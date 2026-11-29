@@ -4472,13 +4472,13 @@
         {
           "nome": "ChipDeEstado",
           "tipo": "componente",
-          "linha": 50,
+          "linha": 55,
           "descricao": "",
           "props": [
             "tom",
             "icone",
             "tamanho",
-            "aoVivo",
+            "ponto",
             "className",
             "children"
           ],
@@ -19395,9 +19395,9 @@
     },
     {
       "arquivo": "propostas/2026-11-28-etiqueta-no-ar.md",
-      "titulo": "Etiqueta \"No ar\" com a bolinha piscando",
-      "status": "aprovada (decisão da dona do produto, 28/11/2026)",
-      "componente": "ChipDeEstado, nova prop aoVivo em src/app/components/ui/chip-de-estado.tsx (mesma API no DS FindLook)"
+      "titulo": "Etiquetas \"Online\" e \"Offline\" com bolinha",
+      "status": "aprovada (decisões da dona do produto, 28 e 29/11/2026)",
+      "componente": "ChipDeEstado, nova prop ponto em src/app/components/ui/chip-de-estado.tsx (mesma API no DS FindLook)"
     },
     {
       "arquivo": "propostas/2026-11-28-link-de-rede-social.md",
