@@ -28,3 +28,6 @@ Templates › Painel administrativo › 6. Chip de estado (`#template-painel-no-
 
 ## Onde já passa a valer no DS
 o badge "Ao vivo" de Feedback › Badges (bolinha parada feita à mão) e o chip "Online" do chat ao vivo no template de landing (`TemplatesResponsivos.tsx`), os dois com a bolinha acesa.
+
+## Vocabulário padronizado (29/11/2026)
+Decisão da dona do produto: "Padronize tudo onde requer alterações". "Online" e "Offline" no lugar de "no ar" e "fora do ar" em todo texto de estado ou ação. No DS: o exemplo de retorno de Usabilidade passa a "Online às 14:32. Os visitantes já veem a atualização.".
