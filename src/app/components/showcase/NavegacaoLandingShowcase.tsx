@@ -1,7 +1,8 @@
 import React, { useRef } from "react";
 import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
-import { DataTable, DoDont, Mono } from "./shared/Guidance";
+import { Callout, DataTable, Mono } from "./shared/Guidance";
+import { SectionBlock, CodeBlock } from "./shared/SectionBlock";
 import { HeroComAba } from "../ui/hero-com-aba";
 import { CurvaSecao } from "../ui/curva-secao";
 import { Parallax } from "../ui/parallax";
@@ -35,14 +36,6 @@ function SubirDaDemo({ raiz, rodape, focoEm }: { raiz: React.RefObject<HTMLDivEl
   return <BotaoSubir raiz={raiz} alvo={rodape} fixo={false} aoLadoDoWhatsApp={false} focoEm={focoEm} />;
 }
 
-function CodeBlock({ children }: { children: string }) {
-  return (
-    <pre className="overflow-hidden whitespace-pre-wrap break-words rounded-md border border-border bg-muted p-4 font-[family-name:var(--font-mono)] text-label leading-relaxed text-foreground">
-      {children}
-    </pre>
-  );
-}
-
 /** Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). */
 function CaixaDeRolagem({ refCaixa, rotulo, altura = "h-120", children, depois }: { refCaixa: React.RefObject<HTMLDivElement | null>; rotulo: string; altura?: string; children: React.ReactNode; depois?: React.ReactNode }) {
   return (
@@ -55,39 +48,44 @@ function CaixaDeRolagem({ refCaixa, rotulo, altura = "h-120", children, depois }
   );
 }
 
-function Bloco({ id, titulo, quando, arquivo, nomes, children, api, props, html, faca, naoFaca }: {
+function Bloco({ id, titulo, quando, arquivo, nomes, children, api, props, html, variacoes, estados, acessibilidade, faca, naoFaca }: {
   id: string; titulo: string; quando: string; arquivo: string; nomes: string[]; children: React.ReactNode;
-  api?: string; props?: React.ReactNode[][]; html?: string; faca: string[]; naoFaca: string[];
+  api?: string; props?: React.ReactNode[][]; html?: string; variacoes?: string; estados?: React.ReactNode[][]; acessibilidade?: string;
+  faca: string[]; naoFaca: string[];
 }) {
   const { t } = useI18n();
+  /* Padrão de documentação de componente do DS (SectionBlock, 29/11/2026): exemplo ao vivo, variações, estados, props,
+     HTML puro e acessibilidade; o SectionBlock põe o "Como usar" e o faça/não faça no fim. */
   return (
-    <section id={id} className="scroll-mt-32 space-y-6">
-      <div>
-        <SectionHeader title={titulo} description={quando} />
-        <dl className="-mt-6 grid gap-2 text-body-sm text-muted-foreground sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
-          <dt>{t("File", "Arquivo")}</dt>
-          <dd className="flex flex-wrap gap-2">{arquivo.split(" · ").map(a => <Mono key={a}>{a}</Mono>)}</dd>
-          <dt>{t("Components", "Componentes")}</dt>
-          <dd className="flex flex-wrap gap-2">{nomes.map(n => <Mono key={n}>{n}</Mono>)}</dd>
-        </dl>
-      </div>
+    <SectionBlock id={id} titulo={titulo} quando={quando} arquivo={arquivo} nomes={nomes} api={api} faca={faca} naoFaca={naoFaca}>
       {children}
-      {props && <DataTable head={[t("Prop", "Prop"), t("What it does", "O que faz")]} rows={props} />}
-      {api && (
+      {variacoes && (
         <div className="space-y-2">
-          <h3 className="text-body-sm font-semibold text-foreground">{t("How to use (React)", "Como usar (React)")}</h3>
-          <CodeBlock>{api}</CodeBlock>
+          <Subtitulo>{t("Variations", "Variações")}</Subtitulo>
+          <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{variacoes}</p>
         </div>
       )}
+      {estados && (
+        <div className="space-y-2">
+          <Subtitulo>{t("States", "Estados")}</Subtitulo>
+          <DataTable head={[t("State", "Estado"), t("What happens", "O que acontece")]} rows={estados} />
+        </div>
+      )}
+      {props && <DataTable head={[t("Prop", "Prop"), t("What it does", "O que faz")]} rows={props} />}
       {html && (
         <div className="space-y-2">
-          <h3 className="text-body-sm font-semibold text-foreground">{t("How to use (HTML pages, plain CSS)", "Como usar (páginas em HTML, CSS puro)")}</h3>
+          <Subtitulo>{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</Subtitulo>
           <CodeBlock>{html}</CodeBlock>
         </div>
       )}
-      <DoDont dos={faca} donts={naoFaca} />
-    </section>
+      {acessibilidade && <Callout title={t("Accessibility", "Acessibilidade")}>{acessibilidade}</Callout>}
+    </SectionBlock>
   );
+}
+
+/** Subtítulo dentro de um bloco de componente (o mesmo estilo do "Como usar" do SectionBlock). */
+function Subtitulo({ children }: { children: React.ReactNode }) {
+  return <h3 className="text-body-sm font-semibold text-foreground">{children}</h3>;
 }
 
 /** Blocos neutros para dar rolagem às demonstrações (decorativos). */
@@ -231,6 +229,14 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/hero-com-aba.tsx"
         nomes={["HeroComAba", "AbaSaibaMais"]}
+        variacoes={t("Computer (from 1024 px): a rounded panel with 16 px of space around and the tab rising from its base; with telaCheia (default), it fills the first screen with the tab visible. Phone and tablet: edge to edge, with a smaller tab and the next section starting with rounded corners. The tab colour (corDaAba) and the panel colour (fundo) come from tokens; the text comes from rotulo. The two drawings are shown above.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base; com telaCheia (padrão), ocupa a primeira tela com a aba visível. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.")}
+        estados={[
+          [t("Hover", "Hover"), t("The arrow capsule turns light grey (--accent), never pink.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
+          [t("Keyboard focus", "Foco pelo teclado"), t("2 px inner outline in --primary around the tab.", "Contorno interno de 2 px em --primary em volta da aba.")],
+          [t("Tapped or clicked", "Tocada ou clicada"), t("Smooth scroll to the next section (instant with reduced motion), stopping right below the fixed header; the focus goes to that section.", "Rolagem suave até a seção seguinte (instantânea com menos movimento), parando logo abaixo do cabeçalho fixo; o foco vai para essa seção.")],
+          [t("Entrance (computer)", "Entrada (computador)"), t("The tab rises from the panel base (0.7 s, after 0.6 s). No entrance on phones or with reduced motion.", "A aba sobe da base do painel (0,7 s, depois de 0,6 s). Sem entrada no celular nem com menos movimento.")],
+        ]}
+        acessibilidade={t("A real link (href=\"#id\"), so it also works without JavaScript. Touch area of 44 px on phones (8 px invisible above and below the 28 px tab). The arrow is aria-hidden: the text names the action. On arrival, the focus goes to the section (tabindex -1), so keyboard and screen reader users continue from there.", "Um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação. Ao chegar, o foco vai para a seção (tabindex -1), para quem usa teclado ou leitor de tela continuar dali.")}
         props={[
           [<Mono>alvo</Mono>, t("id of the next section (\"#about\"). Without it, the element right after the hero.", "id da seção seguinte (\"#sobre\"). Sem ele, o elemento logo depois do hero.")],
           [<Mono>rotulo</Mono>, t("Tab text. Default: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
@@ -313,6 +319,12 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/curva-secao.tsx"
         nomes={["CurvaSecao"]}
+        variacoes={t("Top (posicao=\"topo\", default): painted with the colour of the section above, which comes down over this one. Bottom (\"base\"): painted with the colour of the section below, which comes up. Height: 48 px on phones, 80 px from 640 px and 96 px from 1024 px. The colour comes from a token (cor), so it follows the light and dark themes.", "Topo (posicao=\"topo\", padrão): pintada com a cor da seção de cima, que desce sobre esta. Base (\"base\"): pintada com a cor da seção de baixo, que sobe. Altura: 48 px no celular, 80 px a partir de 640 px e 96 px a partir de 1024 px. A cor vem de um token (cor), então acompanha os temas claro e escuro.")}
+        estados={[
+          [t("Interaction", "Interação"), t("None: it is a drawing, with no hover, focus or click.", "Nenhuma: é um desenho, sem hover, foco nem clique.")],
+          [t("Motion", "Movimento"), t("None: the curve never moves.", "Nenhum: a curva nunca se mexe.")],
+        ]}
+        acessibilidade={t("Decorative: the svg is aria-hidden and focusable=\"false\", with no text. The section's content keeps its own contrast against the section colour.", "Decorativa: o svg é aria-hidden e focusable=\"false\", sem texto. O conteúdo da seção mantém o próprio contraste com a cor da seção.")}
         props={[
           [<Mono>posicao</Mono>, t("\"topo\" (default) or \"base\".", "\"topo\" (padrão) ou \"base\".")],
           [<Mono>cor</Mono>, t("Colour of the neighbouring section, by token. Default: var(--background).", "Cor da seção vizinha, por token. Padrão: var(--background).")],
@@ -359,6 +371,14 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/parallax.tsx"
         nomes={["Parallax"]}
+        variacoes={t("Background: a photo (imagem, framed with posicaoImagem) or any layer (fundo: a texture, lights). Speed from 0 to 0.5 (velocidade, default 0.2). On touch screens it is still by default (desligarNoToque).", "Fundo: uma foto (imagem, enquadrada com posicaoImagem) ou qualquer camada (fundo: uma textura, luzes). Velocidade de 0 a 0,5 (velocidade, padrão 0,2). Nas telas de toque, fica parado por padrão (desligarNoToque).")}
+        estados={[
+          [t("Scrolling", "Rolando"), t("The background layer lags behind the scroll (transform only; nothing changes place in the layout).", "A camada de fundo se atrasa em relação à rolagem (só transform; nada muda de lugar no layout).")],
+          [t("Reduced motion", "Menos movimento"), t("Still: the layer does not move.", "Parado: a camada não se move.")],
+          [t("Touch screen", "Tela de toque"), t("Still by default (desligarNoToque).", "Parado por padrão (desligarNoToque).")],
+          [t("Plain HTML page", "Página em HTML puro"), t("Moves without JavaScript in browsers with scroll-linked animation; in the others, the photo stays still.", "Anda sem JavaScript nos navegadores com animação ligada à rolagem; nos outros, a foto fica parada.")],
+        ]}
+        acessibilidade={t("The background layer is decorative (aria-hidden; the photo has no alternative text). Only the background moves, never text or buttons, and stops with reduced motion. Text goes on a surface with contrast (a card), never straight on the photo.", "A camada de fundo é decorativa (aria-hidden; a foto não tem texto alternativo). Só o fundo se move, nunca texto nem botões, e para com menos movimento. O texto vai numa superfície com contraste (um card), nunca direto sobre a foto.")}
         props={[
           [<Mono>imagem</Mono>, t("Background photo (decorative, no alternative text). Or fundo: any layer (texture, lights).", "Foto do fundo (decorativa, sem texto alternativo). Ou fundo: qualquer camada (textura, luzes).")],
           [<Mono>velocidade</Mono>, t("From 0 to 0.5 (default 0.2): how much the layer lags behind the scroll.", "De 0 a 0,5 (padrão 0,2): quanto a camada se atrasa em relação à rolagem.")],
@@ -405,6 +425,15 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/menu-de-ancoras.tsx"
         nomes={["MenuDeAncoras", "useSecaoAtiva"]}
+        variacoes={t("A row of chips that wraps (horizontal, default); a vertical list from 1024 px (orientacao=\"vertical\", chips below that width); on phones and tablets, optionally a compact select (noCelular=\"seletor\"). Fixed (fixo): it sticks below the site header with a glass background, like the header. The two kinds are shown above.", "Uma fileira de chips que quebra de linha (horizontal, padrão); uma lista vertical a partir de 1024 px (orientacao=\"vertical\", chips abaixo dessa largura); no celular e no tablet, se quiser, uma lista de seleção compacta (noCelular=\"seletor\"). Fixo (fixo): gruda abaixo do cabeçalho do site com fundo de vidro, como o do cabeçalho. Os dois jeitos estão acima.")}
+        estados={[
+          [t("Resting", "Em repouso"), t("Chip with a border and grey text.", "Chip com borda e texto cinza.")],
+          [t("Hover", "Hover"), t("Light grey (--accent), never pink.", "Cinza claro (--accent), nunca rosa.")],
+          [t("Current (section being read)", "Atual (seção em leitura)"), t("Selected pink (--primary-suave), border in --primary and aria-current=\"true\"; in the vertical list, a 3 px line on the left instead of the border. It stays pink on hover.", "Rosa de selecionado (--primary-suave), borda em --primary e aria-current=\"true\"; na lista vertical, um traço de 3 px à esquerda no lugar da borda. Continua rosa com o mouse em cima.")],
+          [t("Keyboard focus", "Foco pelo teclado"), t("2 px outline in --primary, 2 px away.", "Contorno de 2 px em --primary, a 2 px de distância.")],
+          [t("Tapped or clicked", "Tocado ou clicado"), t("Scrolls to the section (instant with reduced motion), stopping below the header and the fixed menu; the focus goes to the section.", "Rola até a seção (instantâneo com menos movimento), parando abaixo do cabeçalho e do menu fixo; o foco vai para a seção.")],
+        ]}
+        acessibilidade={t("<nav> with a name (rotulo, default \"Nesta página\"). The current item has aria-current=\"true\" and also a border (or the line on the left): never colour alone. Chips are 44 px tall; nothing scrolls sideways. The select is the DS Select, with the same name. Colour transitions are switched off with reduced motion.", "<nav> com nome (rotulo, padrão \"Nesta página\"). O item atual tem aria-current=\"true\" e também a borda (ou o traço à esquerda): nunca só cor. Os chips têm 44 px de altura; nada rola para o lado. A lista de seleção é o Select do DS, com o mesmo nome. As transições de cor são desligadas com menos movimento.")}
         props={[
           [<Mono>itens</Mono>, t("{ id, rotulo }[]: the sections, in page order.", "{ id, rotulo }[]: as seções, na ordem da página.")],
           [<Mono>orientacao</Mono>, t("\"horizontal\" (default, chips) or \"vertical\" (list from 1024 px, chips below).", "\"horizontal\" (padrão, chips) ou \"vertical\" (lista a partir de 1024 px, chips abaixo).")],
@@ -498,6 +527,14 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/progresso-de-leitura.tsx"
         nomes={["ProgressoDeLeitura"]}
+        variacoes={t("It follows the whole page (default) or one element (alvo: an article). Position: fixed at the top of the screen (default), sticky (grudado) or absolute (absoluto); topo puts it below a fixed header.", "Acompanha a página toda (padrão) ou um elemento (alvo: um artigo). Posição: fixa no topo da tela (padrão), grudada (grudado) ou absoluta (absoluto); topo põe a barra abaixo de um cabeçalho fixo.")}
+        estados={[
+          [t("Start", "Início"), t("Empty.", "Vazia.")],
+          [t("Scrolling", "Rolando"), t("Fills from 0 to 100% frame by frame, with no transition.", "Enche de 0 a 100% quadro a quadro, sem transição.")],
+          [t("End", "Fim"), t("Full.", "Cheia.")],
+          [t("Plain HTML page", "Página em HTML puro"), t("Fills without JavaScript in browsers with scroll-linked animation (whole page); in the others, there is no bar.", "Enche sem JavaScript nos navegadores com animação ligada à rolagem (página toda); nos outros, não há barra.")],
+        ]}
+        acessibilidade={t("Only a visual cue: aria-hidden, outside screen reading, with no text. It never animates by itself (it follows the scroll), so reduced motion changes nothing.", "Só um sinal visual: aria-hidden, fora da leitura de tela, sem texto. Nunca anima sozinha (acompanha a rolagem), então \"menos movimento\" não muda nada.")}
         props={[
           [<Mono>alvo</Mono>, t("ref of the element to follow (the article). Without it, the whole page.", "ref do elemento a acompanhar (o artigo). Sem ela, a página toda.")],
           [<Mono>posicao</Mono>, t("\"fixo\" (default, top of the screen), \"grudado\" (sticky) or \"absoluto\".", "\"fixo\" (padrão, topo da tela), \"grudado\" (sticky) ou \"absoluto\".")],
@@ -534,6 +571,12 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/secao-fixa.tsx"
         nomes={["SecaoFixa"]}
+        variacoes={t("The sticky column on the left (default) or on the right (lado=\"direita\"); columns of 5/12 and 7/12, 64 px apart; topo sets where it stops (default: below the site header).", "A coluna parada à esquerda (padrão) ou à direita (lado=\"direita\"); colunas de 5/12 e 7/12, a 64 px uma da outra; topo define onde ela para (padrão: abaixo do cabeçalho do site).")}
+        estados={[
+          [t("Computer (from 1024 px)", "Computador (a partir de 1024 px)"), t("The sticky column stays still while the text column scrolls; when the section ends, both leave together.", "A coluna parada fica parada enquanto a de texto rola; quando a seção acaba, as duas saem juntas.")],
+          [t("Phone and tablet", "Celular e tablet"), t("Everything stacks, in the reading order.", "Tudo empilha, na ordem de leitura.")],
+        ]}
+        acessibilidade={t("CSS only (position: sticky): nothing moves by script and there is no animation. On phones it stacks in the reading order of the page.", "Só CSS (position: sticky): nada se move por script e não há animação. No celular, empilha na ordem de leitura da página.")}
         props={[
           [<Mono>fixo</Mono>, t("What stays still: the title with the introduction, or an image.", "O que fica parado: o título com a introdução, ou uma imagem.")],
           [<Mono>children</Mono>, t("The column that scrolls.", "A coluna que rola.")],
@@ -585,6 +628,15 @@ export function NavegacaoLandingShowcase() {
         )}
         arquivo="ui/surgir-ao-rolar.tsx · ui/botao-subir.tsx"
         nomes={["SurgirAoRolar", "TituloQueSurge", "BotaoSubir"]}
+        variacoes={t("Reveal: subir (default: rises 24 px and fades in, 0.7 s) or desfoque (rises from a 6 px blur, 0.9 s); escalonar (the children enter one after the other); repetir (again on each descent); TituloQueSurge (a title word by word). Back to top: fixed beside the WhatsApp button (default), in the corner (aoLadoDoWhatsApp={false}) or inside a box (fixo={false}).", "Entrada: subir (padrão: sobe 24 px e aparece, 0,7 s) ou desfoque (sobe saindo de um desfoque de 6 px, 0,9 s); escalonar (os filhos entram um depois do outro); repetir (de novo a cada descida); TituloQueSurge (um título palavra por palavra). Voltar ao topo: fixo ao lado do botão do WhatsApp (padrão), no canto (aoLadoDoWhatsApp={false}) ou dentro de uma caixa (fixo={false}).")}
+        estados={[
+          [t("Block before the screen", "Bloco antes da tela"), t("Hidden (lower and transparent); with reduced motion, always visible.", "Escondido (mais abaixo e transparente); com menos movimento, sempre visível.")],
+          [t("Block reaching the screen", "Bloco chegando na tela"), t("Enters; with repetir, it hides again when it goes back below the screen.", "Entra; com repetir, volta a se esconder quando fica de novo abaixo da tela.")],
+          [t("Button hidden", "Botão escondido"), t("Until the footer enters: transparent, out of the Tab order (aria-hidden, tabIndex -1).", "Até o rodapé entrar: transparente, fora da ordem do Tab (aria-hidden, tabIndex -1).")],
+          [t("Button visible, hover and focus", "Botão visível, hover e foco"), t("Rises 16 px and appears; hover light grey; focus ring.", "Sobe 16 px e aparece; hover cinza claro; anel de foco.")],
+          [t("Button pressed", "Botão pressionado"), t("Back to the top (instant with reduced motion); the focus goes to focoEm (by default, the <main>).", "Volta ao topo (instantâneo com menos movimento); o foco vai para focoEm (por padrão, o <main>).")],
+        ]}
+        acessibilidade={t("With reduced motion, nothing is hidden and nothing animates. TituloQueSurge keeps the whole text for screen readers (the animated words are hidden from them). The back-to-top button is 56 px, has a name (rotulo) and leaves the Tab order while hidden; after going up, the focus goes to the start of the page.", "Com menos movimento, nada fica escondido e nada anima. O TituloQueSurge deixa o texto inteiro para os leitores de tela (as palavras animadas ficam ocultas para eles). O botão de voltar ao topo tem 56 px, tem nome (rotulo) e sai da ordem do Tab enquanto está escondido; depois de subir, o foco vai para o começo da página.")}
         api={`<SurgirAoRolar escalonar>…blocos…</SurgirAoRolar>
 <BotaoSubir />  {/* aparece quando o rodapé entra na tela */}`}
         faca={[t("Use the reveal on section openings and groups of cards.", "Use a entrada nas aberturas de seção e nos grupos de cards.")]}
