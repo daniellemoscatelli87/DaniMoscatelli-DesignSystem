@@ -130,6 +130,7 @@ const ptLabels: Record<string, string> = {
   "Dashboard": "Dashboard",
   "Panel": "Painel",
   "Panel pieces": "Peças do painel",
+  "Icon with base": "Ícone com base",
   "Settings": "Configurações",
   "Auth": "Autenticação",
   "Team": "Equipe",
@@ -449,6 +450,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "template-painel",     label: "Panel",         sectionId: "templates" },
           { id: "template-painel-pecas", label: "Panel pieces", sectionId: "templates" },
+          { id: "template-icone-com-base", label: "Icon with base", sectionId: "templates" },
           { id: "template-dashboard",  label: "Dashboard",     sectionId: "templates" },
           { id: "template-settings",   label: "Settings",      sectionId: "templates" },
           { id: "template-auth",       label: "Auth",          sectionId: "templates" },

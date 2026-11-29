@@ -23,6 +23,7 @@ import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { PainelTemplate, PecasDoPainel } from "./PainelTemplates";
+import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
 import { SegmentedControl } from "../ui/segmented-control";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -738,6 +739,13 @@ export function TemplatesShowcase() {
         />
         <PecasDoPainel />
       </section>
+
+      {/* Ícone com base: a regra dos três estados, no padrão de documentação de componente (29/11/2026). */}
+      <RegraDoIconeComBase
+        id="template-icone-com-base"
+        medidas={t("Base and icon: sm 32 px with a 16 px icon · md (default) 40 px with a 20 px icon · lg 48 px with a 24 px icon.", "Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 40 px com ícone de 20 px · lg 48 px com ícone de 24 px.")}
+        contraste={t("Measured contrast: icon (#B82828) on the grey base (#E8EDF3), 5.3:1; on the coloured base, 5.1:1, above the 3:1 for graphic elements.", "Contraste medido: ícone (#B82828) na base cinza (#E8EDF3), 5,3:1; na base colorida, 5,1:1, acima dos 3:1 de elemento gráfico.")}
+      />
 
       {/* 1 — Dashboard */}
       <section id="template-dashboard">

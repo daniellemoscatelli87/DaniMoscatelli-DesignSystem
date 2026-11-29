@@ -22,7 +22,6 @@ import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "../ui/side-panel";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { SubTitle, Mono, DoDont } from "./shared/Guidance";
-import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
 
 /* ─────────────────────────────────────────────
    Template do painel (casca + Início), com as peças do painel do DS:
@@ -312,18 +311,7 @@ export function PecasDoPainel() {
       </div>
 
       <div className="space-y-4">
-        <SubTitle>{t("4. Icon with base (ui/painel-dados › IconeComBase)", "4. Ícone com base (ui/painel-dados › IconeComBase)")}</SubTitle>
-        <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
-          {t(
-            "An icon on a base has three states, chosen by what the component does, never by taste (owner's decision, 28/11/2026): disabled (grey icon on a grey base), informative (coloured icon on a light grey base) and clickable (coloured icon on a light coloured base).",
-            "O ícone com base tem três estados, escolhidos pelo que o componente faz, nunca por gosto (decisão da dona do produto, 28/11/2026): desabilitado (ícone cinza na base cinza), informativo (ícone colorido na base cinza clara) e clicável (ícone colorido na base colorida clara).",
-          )}
-        </p>
-        <RegraDoIconeComBase />
-      </div>
-
-      <div className="space-y-4">
-        <SubTitle>{t("5. Card with icon header, soft divider and \"see all\" link", "5. Card com cabeçalho de ícone, divisor suave e link \"ver tudo\"")}</SubTitle>
+        <SubTitle>{t("4. Card with icon header, soft divider and \"see all\" link", "4. Card com cabeçalho de ícone, divisor suave e link \"ver tudo\"")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
             "CardComCabecalho: the Card of the DS with IconeComBase (informative: coloured icon on a grey base, since the card is not clickable), title, one-line description and an action on the right (LinkVerTudo). The header is separated by a DivisorSuave (fades at the sides); sangria lets lists run edge to edge, so row hover covers the whole row.",
@@ -341,7 +329,7 @@ export function PecasDoPainel() {
       </div>
 
       <div className="space-y-4">
-        <SubTitle>{t("6. Status chip (ui/chip-de-estado › ChipDeEstado)", "6. Chip de estado (ui/chip-de-estado › ChipDeEstado)")}</SubTitle>
+        <SubTitle>{t("5. Status chip (ui/chip-de-estado › ChipDeEstado)", "5. Chip de estado (ui/chip-de-estado › ChipDeEstado)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
             "The state of an item always in words (never only by colour or by icon shape), in the end column of a list row; on phones it moves to its own line under the text. Keep few tones per list and the same tone for the same meaning: pink for what still needs action, grey for what is resolved.",
@@ -362,7 +350,7 @@ export function PecasDoPainel() {
       </div>
 
       <div className="space-y-4">
-        <SubTitle>{t("7. Composition bar (ui/barra-de-composicao › BarraDeComposicao)", "7. Barra de composição (ui/barra-de-composicao › BarraDeComposicao)")}</SubTitle>
+        <SubTitle>{t("6. Composition bar (ui/barra-de-composicao › BarraDeComposicao)", "6. Barra de composição (ui/barra-de-composicao › BarraDeComposicao)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
             "How a total splits into 2 to 5 parts, in one bar. Fixed order: title, bar, and the legend below with a dot in each part's colour, the count and the percentage. Colours only from the chart tokens; give each part a tone so the same meaning keeps the same colour (pending in tones 1 and 2, resolved in the context tones).",
