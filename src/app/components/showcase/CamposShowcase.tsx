@@ -24,6 +24,7 @@ import { Calendar } from "../ui/calendar";
 import { CampoDeEndereco, type SugestaoDeEndereco } from "../ui/campo-de-endereco";
 import { SecaoCamposComAfixo, SecaoEscolhaOrdenada, SecaoEscalaDeNotas } from "./shared/LacunasDocs";
 import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
+import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 
 /* Campos (27/11/2026): o campo padrão, e-mail com sugestão, estado e cidade, máscaras, busca, copiar, vários e-mails,
    chips de filtro, cartões de escolha, botão com estados de envio e a tabela que se adapta. */
@@ -401,6 +402,8 @@ function CamposShowcaseBase() {
       </SectionBlock>
 
       <SecaoCaixaDeConsentimento />
+
+      <SecaoCampoComBotao />
 
       <SectionBlock
         id="campos-tabela"

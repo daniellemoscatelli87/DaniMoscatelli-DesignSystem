@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 131,
-    "componentesExportados": 423,
-    "templatesEPadroesSoEmDemonstracao": 75,
+    "arquivosDeComponentes": 132,
+    "componentesExportados": 424,
+    "templatesEPadroesSoEmDemonstracao": 76,
     "secoesComMarcacaoAMao": 47,
     "tokens": 171,
     "paginas": 33,
     "ancoras": 243,
-    "propostas": 52
+    "propostas": 53
   },
   "componentes": [
     {
@@ -560,7 +560,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 422,
+          "linha": 465,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -1105,7 +1105,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 360,
+          "linha": 361,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -1384,7 +1384,7 @@
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 113,
+          "linha": 121,
           "descricao": "Carregando (decisão da dona do produto, 28/11/2026: \"o botão loading é colorido, porém levemente esmaecido\"). O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de …",
           "props": [],
           "reexportaDe": null
@@ -1392,7 +1392,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 131,
+          "linha": 139,
           "descricao": "forwardRef (27/11/2026): com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro …",
           "props": [
             "className",
@@ -1416,6 +1416,7 @@
           "destructive",
           "secondary",
           "outline",
+          "suave",
           "exclusao-contorno",
           "ghost",
           "link"
@@ -1510,6 +1511,18 @@
           "titulo": "Microinterações",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
           "linha": 655,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1749,7 +1762,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 360,
+          "linha": 361,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2109,7 +2122,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2121,7 +2134,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2133,7 +2146,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 338,
+          "linha": 339,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2145,7 +2158,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 405,
+          "linha": 408,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2556,7 +2569,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 375,
+          "linha": 376,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -2580,7 +2593,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 306,
+          "linha": 307,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -2718,7 +2731,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -2735,7 +2748,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 306,
+          "linha": 307,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -2747,7 +2760,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 338,
+          "linha": 339,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -2768,10 +2781,10 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "inputs",
-          "titulo": "Controles de formulário",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 237,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -2841,6 +2854,73 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/campo-com-botao.tsx",
+      "nome": "campo-com-botao",
+      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): A inscrição por e-mail do bloco \"Em breve\" da página inicial do site (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, \"Opção B\"): a cápsula branca continua; por dentro, o Input e o Button do DS;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CampoComBotao",
+          "tipo": "componente",
+          "linha": 107,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "placeholder",
+            "textoDoBotao",
+            "icone",
+            "variante",
+            "estado",
+            "ajuda",
+            "mensagens",
+            "erro",
+            "campoInvalido",
+            "valor",
+            "onValorChange",
+            "valorInicial",
+            "tipo",
+            "nome",
+            "autoComplete",
+            "idDoCampo",
+            "validar",
+            "onEnviar",
+            "onVoltar",
+            "voltarApos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "htmlDoCampoComBotao",
+          "tipo": "utilitário",
+          "linha": 213,
+          "descricao": "O mesmo CampoComBotao em HTML puro (páginas sem React, como a página inicial original do site). `svgDoIcone` é o <svg> do ícone Lucide do estado ocioso, copiado da biblioteca de ícones do DS, sem width/height.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CampoComBotaoProps",
+        "EstadoDoCampoComBotao"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campo-com-botao",
+          "titulo": "Campo com botão",
+          "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
+          "linha": 88,
+          "uso": "direto",
+          "exports": [
+            "CampoComBotao",
+            "htmlDoCampoComBotao"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/campo-copiavel.tsx",
       "nome": "campo-copiavel",
       "quandoUsar": "CampoCopiavel (link ou código para copiar): Um valor só de leitura com o botão Copiar ao lado: o link de uma pesquisa para enviar, um código de convite, uma chave pública. Veio das Pesquisas da área restrita (`pa-link-copiar`).",
@@ -2873,7 +2953,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "CampoCopiavel"
@@ -2919,7 +2999,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -2981,7 +3061,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "direto",
           "exports": [
             "CampoDeEmail"
@@ -3037,7 +3117,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 291,
+          "linha": 292,
           "uso": "direto",
           "exports": [
             "CampoDeEmails"
@@ -3112,7 +3192,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 389,
+          "linha": 390,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -3161,7 +3241,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 306,
+          "linha": 307,
           "uso": "direto",
           "exports": [
             "CampoDeHorario"
@@ -3213,7 +3293,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "direto",
           "exports": [
             "CampoEstadoCidade"
@@ -4228,7 +4308,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 338,
+          "linha": 339,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -4392,10 +4472,10 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "password",
-          "titulo": "Senha",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -4407,7 +4487,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 364,
+          "linha": 407,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -4580,7 +4660,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 405,
+          "linha": 408,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -4675,7 +4755,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "GrupoDeChipsFiltraveis"
@@ -6303,7 +6383,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoVazio"
@@ -7045,6 +7125,19 @@
           ]
         },
         {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campo-com-botao",
+          "titulo": "Campo com botão",
+          "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
+          "linha": 88,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
           "pagina": "secoes-site",
           "paginaRotulo": "Seções do site",
           "ancora": "secoes-artigos",
@@ -7271,7 +7364,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 422,
+          "linha": 465,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7571,7 +7664,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7583,7 +7676,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7595,7 +7688,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 291,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7607,7 +7700,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 306,
+          "linha": 307,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7619,7 +7712,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7631,7 +7724,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 338,
+          "linha": 339,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7643,7 +7736,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 360,
+          "linha": 361,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7655,7 +7748,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 375,
+          "linha": 376,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7667,7 +7760,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 389,
+          "linha": 390,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7679,7 +7772,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 405,
+          "linha": 408,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9666,18 +9759,6 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "buttons",
-          "paginaRotulo": "Botões",
-          "ancora": "inputs",
-          "titulo": "Controles de formulário",
-          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 237,
-          "uso": "direto",
-          "exports": [
-            "Input"
-          ]
-        },
-        {
           "pagina": "catalogo",
           "paginaRotulo": "Catálogo de componentes",
           "ancora": "catalogo-lista",
@@ -9830,7 +9911,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "direto",
           "exports": [
             "Label"
@@ -9914,7 +9995,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 291,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -10069,7 +10150,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -11740,13 +11821,12 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "password",
-          "titulo": "Senha",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254,
+          "linha": 155,
           "uso": "direto",
           "exports": [
-            "regrasPadrao",
             "PasswordConfirm"
           ]
         },
@@ -12072,10 +12152,10 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "password",
-          "titulo": "Senha",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -12348,7 +12428,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 364,
+          "linha": 407,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -12636,10 +12716,10 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "password",
-          "titulo": "Senha",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "Select",
@@ -12655,7 +12735,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 364,
+          "linha": 407,
           "uso": "direto",
           "exports": [
             "Select"
@@ -13881,7 +13961,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 364,
+          "linha": 407,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -13893,7 +13973,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 422,
+          "linha": 465,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -14010,7 +14090,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 405,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "TabelaAdaptavel"
@@ -14288,10 +14368,10 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
-          "ancora": "password",
-          "titulo": "Senha",
+          "ancora": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -14339,7 +14419,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -16777,7 +16857,7 @@
       "nome": "DemoCampos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 40,
+      "linha": 41,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -16788,7 +16868,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246
+          "linha": 247
         }
       ],
       "usaComponentes": [
@@ -16808,7 +16888,7 @@
       "nome": "DemoCalendario",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 197,
+      "linha": 198,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -16819,12 +16899,33 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 375
+          "linha": 376
         }
       ],
       "usaComponentes": [
         "Calendar"
       ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "Palco",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
+      "linha": 25,
+      "descricao": "Palco cinza das demonstrações: a cápsula branca flutua sobre o fundo da página, como no site.",
+      "pagina": "campos",
+      "paginaRotulo": "Campos",
+      "onde": [
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campo-com-botao",
+          "titulo": "Campo com botão",
+          "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
+          "linha": 88
+        }
+      ],
+      "usaComponentes": [],
       "elementosFeitosAMao": 1
     },
     {
@@ -18498,8 +18599,8 @@
       {
         "nome": "--success-foreground",
         "claro": "#FFFFFF",
-        "escuro": null,
-        "papel": "",
+        "escuro": "var(--graphite-900)",
+        "papel": "texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; 29/11/2026, como no FindLook)",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -19396,6 +19497,12 @@
       "titulo": "Recorte de foto",
       "status": "proposta",
       "componente": "RecorteDeFoto em src/app/components/ui/recorte-de-foto.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-11-29-campo-com-botao.md",
+      "titulo": "Campo com botão (inscrição por e-mail) e botão suave",
+      "status": "aprovada (dona do produto, 29/11/2026: \"Opção B\" do modelo `notificar/campo-com-botao.png`)",
+      "componente": null
     }
   ],
   "paginas": [
@@ -20097,34 +20204,28 @@
           "linha": 90
         },
         {
-          "id": "inputs",
-          "titulo": "Controles de formulário",
+          "id": "botao-suave",
+          "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 237
-        },
-        {
-          "id": "password",
-          "titulo": "Senha",
-          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 254
+          "linha": 155
         },
         {
           "id": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 364
+          "linha": 407
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 422
+          "linha": 465
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 468
+          "linha": 511
         },
         {
           "id": "botao-quebra",
@@ -20722,61 +20823,61 @@
           "id": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 246
+          "linha": 247
         },
         {
           "id": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 273
+          "linha": 274
         },
         {
           "id": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 291
+          "linha": 292
         },
         {
           "id": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 306
+          "linha": 307
         },
         {
           "id": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 323
+          "linha": 324
         },
         {
           "id": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 338
+          "linha": 339
         },
         {
           "id": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 360
+          "linha": 361
         },
         {
           "id": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 375
+          "linha": 376
         },
         {
           "id": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 389
+          "linha": 390
         },
         {
           "id": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 405
+          "linha": 408
         },
         {
           "id": "campo-com-prefixo",
@@ -20801,6 +20902,12 @@
           "titulo": "Caixa de consentimento",
           "arquivo": "src/app/components/showcase/shared/SecaoCaixaDeConsentimento.tsx",
           "linha": 18
+        },
+        {
+          "id": "campo-com-botao",
+          "titulo": "Campo com botão",
+          "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
+          "linha": 88
         }
       ]
     },
