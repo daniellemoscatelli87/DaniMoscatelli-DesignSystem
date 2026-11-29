@@ -4,6 +4,7 @@ import {
   DollarSign, FileText, Globe, HelpCircle, Home, Inbox, Info, Layers, LayoutDashboard, Mail, Menu, MessageSquare,
   Moon, PlayCircle, Plus, Rocket, Send, Settings, ShieldCheck, ShoppingCart, Sparkles, Star, Sun, TrendingUp,
   UserPlus, Users, Zap, XCircle,
+  LifeBuoy, CircleX, CircleCheck,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip as ReTooltip,
@@ -114,6 +115,9 @@ const kpis: { rotulo: L; valor: number; variacao: number; icone: React.ElementTy
   { rotulo: { en: "Churn rate (%)", pt: "Taxa de churn (%)" }, valor: 1.8, variacao: -0.3, icone: Activity },
 ];
 
+/* Um ícone por estado (29/11/2026). */
+const ICONE_DA_ATIVIDADE: Record<string, React.ReactNode> = { Sale: <ShoppingCart />, Support: <LifeBuoy />, Cancelled: <CircleX />, Upgrade: <TrendingUp />, Review: <Star /> };
+
 const atividade: { pessoa: string; acao: L; quando: L; tom: "sucesso" | "info" | "erro" | "aviso"; estado: L }[] = [
   { pessoa: "Ana Lima", acao: { en: "purchased Pro plan", pt: "comprou o plano Pro" }, quando: { en: "2m ago", pt: "há 2 min" }, tom: "sucesso", estado: { en: "Sale", pt: "Venda" } },
   { pessoa: "Carlos M.", acao: { en: "opened a support ticket", pt: "abriu um chamado de suporte" }, quando: { en: "14m ago", pt: "há 14 min" }, tom: "info", estado: { en: "Support", pt: "Suporte" } },
@@ -167,7 +171,7 @@ export function DashboardTemplate() {
             icone={<TrendingUp />}
             titulo={t("Revenue overview", "Visão geral da receita")}
             descricao={t("Last 12 months", "Últimos 12 meses")}
-            acao={<ChipDeEstado tom="sucesso">+12,5%</ChipDeEstado>}
+            acao={<ChipDeEstado tom="sucesso" icone={<TrendingUp />}>+12,5%</ChipDeEstado>}
           >
             <div className="h-40" role="img" aria-label={t("Revenue grew from 40 to 110 thousand in 12 months.", "A receita cresceu de 40 para 110 mil em 12 meses.")}>
               <ResponsiveContainer width="100%" height="100%">
@@ -194,7 +198,7 @@ export function DashboardTemplate() {
                     quebraAcoes
                     fim={
                       <span className="flex items-center gap-2">
-                        <ChipDeEstado tom={a.tom}>{bi(a.estado)}</ChipDeEstado>
+                        <ChipDeEstado tom={a.tom} icone={ICONE_DA_ATIVIDADE[a.estado.en]}>{bi(a.estado)}</ChipDeEstado>
                         <span className="text-body-sm tabular-nums text-muted-foreground">{bi(a.quando)}</span>
                       </span>
                     }
@@ -606,7 +610,7 @@ export function LandingTemplate() {
             <CardIndicador compacto soNumeroNoCelular icone={<TrendingUp />} valor={3.4} rotulo={t("Conversion (%)", "Conversão (%)")} variacao={0.5} />
             <CardIndicador compacto soNumeroNoCelular icone={<Activity />} valor={1.8} rotulo="Churn (%)" variacao={-0.3} />
           </GradeDeCards>
-          <CardComCabecalho icone={<BarChart2 />} titulo={t("Revenue, last 12 months", "Receita, últimos 12 meses")} acao={<ChipDeEstado tom="sucesso">+12,5%</ChipDeEstado>}>
+          <CardComCabecalho icone={<BarChart2 />} titulo={t("Revenue, last 12 months", "Receita, últimos 12 meses")} acao={<ChipDeEstado tom="sucesso" icone={<TrendingUp />}>+12,5%</ChipDeEstado>}>
             <div className="h-36" role="img" aria-label={t("Revenue grew every quarter, from 38 to 134 thousand.", "A receita cresceu a cada trimestre, de 38 para 134 mil.")}>
               <ResponsiveContainer width="100%" height="100%">
                 <ReBarChart data={meses} margin={{ top: 4, right: 0, left: -20, bottom: 0 }}>
@@ -635,7 +639,7 @@ export function LandingTemplate() {
               <IconeComBase tom="marca" tamanho="sm">{c.icone}</IconeComBase>
               <h3 className="text-body font-bold text-foreground [text-wrap:pretty]">{c.titulo}</h3>
               <p className="text-body-sm leading-snug text-muted-foreground">{c.texto}</p>
-              {c.chips.length > 0 && <div className="flex flex-wrap gap-2">{c.chips.map(ch => <ChipDeEstado key={ch} tom="neutro">{ch}</ChipDeEstado>)}</div>}
+              {c.chips.length > 0 && <div className="flex flex-wrap gap-2">{c.chips.map(ch => <span key={ch} className="ds-etiqueta-tema">{ch}</span>)}</div>}
             </Card>
           ))}
         </GradeDeCards>
@@ -649,7 +653,7 @@ export function LandingTemplate() {
             checkNasFeitas
             etapas={roadmapItems.map(r => ({
               icone: r.done ? <CheckCircle /> : <Clock />,
-              titulo: <span className="flex flex-wrap items-center gap-2">{bi(r.label)}{r.done && <ChipDeEstado tom="sucesso">{t("Done", "Concluído")}</ChipDeEstado>}</span>,
+              titulo: <span className="flex flex-wrap items-center gap-2">{bi(r.label)}{r.done && <ChipDeEstado tom="sucesso" icone={<CircleCheck />}>{t("Done", "Concluído")}</ChipDeEstado>}</span>,
               descricao: <><span className="block text-label font-semibold text-primary-text">{r.date}</span>{bi(r.desc)}</>,
             }))}
           />
@@ -765,7 +769,7 @@ export function LandingTemplate() {
                   inicio={<IconeComBase tom="marca" tamanho="sm">{c.icone}</IconeComBase>}
                   titulo={c.rotulo}
                   descricao={<span className="break-words">{c.valor}</span>}
-                  fim={<ChipDeEstado tom={c.tom} ponto={c.selo === "Online" ? "aceso" : undefined} className="whitespace-nowrap">{c.selo}</ChipDeEstado>}
+                  fim={c.selo === "Online" ? <ChipDeEstado tom="sucesso" ponto="aceso" className="whitespace-nowrap">{c.selo}</ChipDeEstado> : <span className="ds-etiqueta-tema">{c.selo}</span>}
                   quebraAcoes
                   className="h-full rounded-lg border border-border bg-card px-4"
                 />

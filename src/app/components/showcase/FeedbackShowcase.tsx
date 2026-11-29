@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { Skeleton } from "../ui/skeleton";
-import { Selo } from "@/app/components/ui/selo";
-import { SeloSecao } from "@/app/components/ui/selo-secao";
+import { SecaoEtiquetas, type ExemplosDeEtiquetas } from "./shared/EtiquetasDocs";
 import { AvatarCircles } from "@/app/components/ui/avatar-circles";
-import { MapPin, Plus, SearchX, Sparkles, XCircle } from "lucide-react";
+import { CalendarCheck, CalendarClock, CircleAlert, CircleCheck, CircleDashed, CircleX, Eye, EyeOff, Handshake, Hourglass, Loader, Mail, MailCheck, MailOpen, MailX, MousePointerClick, Plus, SearchX, Send, Sparkles, UserX, Users, XCircle } from "lucide-react";
 import {
   CheckCircle, CheckCircle2, AlertCircle, Info, X,
   Loader2, Clock, Check,
@@ -16,7 +15,6 @@ import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
-import { ChipDeEstado } from "../ui/chip-de-estado";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { GrupoDeChipsFiltraveis } from "../ui/chip-filtravel";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -127,14 +125,6 @@ const tabItems = [
 ];
 
 /* ── Badges ── */
-const badgeVariants = [
-  { label: { en: "Default", pt: "Padrão" },  cls: "bg-muted text-foreground border-border" },
-  { label: { en: "Primary", pt: "Primário" },  cls: "bg-primary/10 text-primary-text border-primary/20" },
-  { label: { en: "Success", pt: "Sucesso" },  cls: "bg-success/10 text-success-text border-success/20" },
-  { label: { en: "Warning", pt: "Aviso" },  cls: "bg-warning/10 text-warning-text border-warning/20" },
-  { label: { en: "Error", pt: "Erro" },    cls: "bg-error/10 text-error-text border-error/20" },
-  { label: { en: "Info", pt: "Info" },     cls: "bg-info/10 text-info-text border-info/20" },
-];
 
 const chipVariants = [
   { label: "Design", pt: "Design", active: true },
@@ -144,13 +134,6 @@ const chipVariants = [
   { label: "Operations", pt: "Operações", active: false },
 ];
 
-const tagVariants = [
-  { label: "react", color: "bg-info/10 text-info-text border-info/20 dark:text-info-text" },
-  { label: "typescript", color: "bg-violet/10 text-violet border-violet/20 dark:text-violet" },
-  { label: "ui-design", color: "bg-primary/10 text-primary-text border-primary/20" },
-  { label: "performance", color: "bg-success/10 text-success-text border-success/20" },
-  { label: "api", color: "bg-muted text-muted-foreground border-border" },
-];
 
 /* ── Timeline ── */
 const timelineItems = [
@@ -163,6 +146,45 @@ const timelineItems = [
 
 function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   const { t, bi, lang } = useI18n();
+  /* Exemplos das etiquetas: textos reais do site e do painel Dani Moscatelli. */
+  const exemplosDm: ExemplosDeEtiquetas = {
+    abertura: { texto: "DM | Experience Intelligence" },
+    aberturaEscura: { texto: t("Contact & partnerships", "Contato & parcerias"), icone: Handshake },
+    sobreFoto: { texto: t("Most recent", "Mais recente"), foto: `${import.meta.env.BASE_URL}fotos/projeto-piloto-hero.webp`, alt: t("Dani Moscatelli in a meeting with clients at the studio office", "Dani Moscatelli em reunião com clientes no escritório do estúdio") },
+    secoes: [t("Social proof & recognition", "Prova social & reconhecimento"), t("Current scenario", "Cenário atual"), t("The challenge", "O desafio"), t("Method", "Método")],
+    tituloDaSecao: t("Real testimonials from people who built and transformed with me", "Depoimentos reais de quem construiu e transformou comigo"),
+    temas: [t("Research", "Pesquisa"), t("Journeys", "Jornadas"), t("Retail and commerce", "Varejo e comércio"), t("Education and Edtechs", "Educação e Edtechs")],
+    pilulas: [
+      { icone: CircleCheck, texto: t("35 recommendations", "35 recomendações") },
+      { icone: Handshake, texto: t("Excellence and commitment", "Excelência e compromisso") },
+      { icone: Users, texto: t("Leaders, clients & peers", "Líderes, clientes & pares") },
+    ],
+    estados: [
+      { estado: t("Unread", "Não lida"), tom: "novo", icone: Mail, nomeDoIcone: "Mail" },
+      { estado: t("3 new", "3 novas"), tom: "novo", icone: Sparkles, nomeDoIcone: "Sparkles" },
+      { estado: t("Not seen", "Não vista"), tom: "novo", icone: EyeOff, nomeDoIcone: "EyeOff" },
+      { estado: t("Authorised", "Autorizado"), tom: "sucesso", icone: CircleCheck, nomeDoIcone: "CircleCheck" },
+      { estado: t("Clicked the link", "Clicou no link"), tom: "sucesso", icone: MousePointerClick, nomeDoIcone: "MousePointerClick" },
+      { estado: t("Complete", "Completa"), tom: "sucesso", icone: CircleCheck, nomeDoIcone: "CircleCheck" },
+      { estado: t("Sent", "Enviado"), tom: "sucesso", icone: Send, nomeDoIcone: "Send" },
+      { estado: "Online", tom: "sucesso", ponto: "aceso" },
+      { estado: t("Awaiting reply", "Aguardando resposta"), tom: "aviso", icone: Hourglass, nomeDoIcone: "Hourglass" },
+      { estado: t("Scheduled", "Agendado"), tom: "aviso", icone: CalendarClock, nomeDoIcone: "CalendarClock" },
+      { estado: t("Sending", "Enviando"), tom: "aviso", icone: Loader, nomeDoIcone: "Loader" },
+      { estado: t("Incomplete", "Incompleta"), tom: "aviso", icone: CircleDashed, nomeDoIcone: "CircleDashed" },
+      { estado: t("Opened 3 times", "Aberto 3 vezes"), tom: "aviso", icone: MailOpen, nomeDoIcone: "MailOpen" },
+      { estado: t("Refused", "Recusado"), tom: "erro", icone: CircleX, nomeDoIcone: "CircleX" },
+      { estado: t("Not sent", "Não enviado"), tom: "erro", icone: CircleAlert, nomeDoIcone: "CircleAlert" },
+      { estado: t("Read", "Lida"), tom: "neutro", icone: MailOpen, nomeDoIcone: "MailOpen" },
+      { estado: t("Answered", "Respondida"), tom: "neutro", icone: MailCheck, nomeDoIcone: "MailCheck" },
+      { estado: t("Meeting booked", "Reunião agendada"), tom: "neutro", icone: CalendarCheck, nomeDoIcone: "CalendarCheck" },
+      { estado: t("Seen", "Vista"), tom: "neutro", icone: Eye, nomeDoIcone: "Eye" },
+      { estado: t("Not invited", "Não convidado"), tom: "neutro", icone: UserX, nomeDoIcone: "UserX" },
+      { estado: t("No e-mail", "Sem e-mail"), tom: "neutro", icone: MailX, nomeDoIcone: "MailX" },
+      { estado: "Offline", tom: "neutro", ponto: "apagado" },
+    ],
+    origemDosEstados: t("The real states of the Dani Moscatelli restricted area (messages, invitations, surveys, partners). \"3 new\" stands for any number.", "Os estados reais da área restrita Dani Moscatelli (mensagens, convites, pesquisas, parceiros). \"3 novas\" vale para qualquer número."),
+  };
   const [defaultTab,   setDefaultTab]   = useState("overview");
   const [underlineTab, setUnderlineTab] = useState("overview");
   const [chipActive, setChipActive] = useState<string[]>(["Design", "Finance"]);
@@ -393,27 +415,14 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
 
       {/* ── BADGES CHIPS TAGS ── */}
       {parte === "rotulos" && (
-      <section id="badges">
-        <SectionHeader title={t("Badges, Chips & Tags", "Badges, chips e tags")} description={t("Compact informational labels for categorization and status indication.", "Rótulos informativos compactos para categorização e indicação de status.")} />
+      <section id="badges" className="space-y-12">
+        {/* Etiquetas: os tipos (29/11/2026). Substituem os antigos Badges, Tags, Selo e Selo de seção desta página. */}
+        <SecaoEtiquetas exemplos={exemplosDm} />
 
-        <SubSection title={t("Badges", "Badges")}>
+        <div id="chips-filtraveis" className="scroll-mt-32">
+        <SubSection title={t("Filter chips (clickable)", "Chips filtráveis (clicáveis)")}>
           <ShowcaseCard>
-            <div className="flex flex-wrap items-center gap-2">
-              {badgeVariants.map(b => (
-                <span key={b.label.en} className={`inline-flex items-center px-2 py-1 rounded-sm text-label font-semibold border ${b.cls}`}>
-                  {bi(b.label)}
-                </span>
-              ))}
-              <ChipDeEstado tom="sucesso" ponto="aceso">{t("Live", "Ao vivo")}</ChipDeEstado>
-              <span className="inline-flex items-center px-2 py-1 rounded-full text-caption font-bold bg-primary text-primary-foreground">
-                42
-              </span>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-
-        <SubSection title={t("Chips (Filterable)", "Chips (filtráveis)")}>
-          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t("Not a tag: a filter chip turns a filter on and off (pressed in the selected pink with the check; grey on hover). A topic tag that needs a click becomes this chip.", "Não é etiqueta: o chip filtrável liga e desliga um filtro (ligado no rosa do selecionado com o check; cinza no hover). Etiqueta de tema que precisa de clique vira este chip.")}</p>
             <GrupoDeChipsFiltraveis
               rotulo={t("Filter by area", "Filtrar por área")}
               valor={chipActive}
@@ -422,81 +431,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             />
           </ShowcaseCard>
         </SubSection>
-
-        <SubSection title={t("Tags", "Tags")}>
-          <ShowcaseCard>
-            <div className="flex flex-wrap gap-2">
-              {tagVariants.map(tag => (
-                <span key={tag.label} className={`inline-flex items-center gap-1 px-2 py-1 rounded-sm text-label font-medium border ${tag.color}`}>
-                  <span className="opacity-60">#</span>{tag.label}
-                </span>
-              ))}
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-
-        <div id="selo" className="scroll-mt-32" />
-        <SubSection title={t("Hero tag (selo)", "Selo (tag do hero)")}>
-          <ShowcaseCard>
-            <p className="mb-4 text-body-sm leading-relaxed text-muted-foreground">
-              {t(
-                "The pill used at the top of the Experience Intelligence page on the studio site: card background, thin border, small uppercase text with wide tracking and a primary dot. Use it to set the context at the top of a page or section (product name, place, theme), never for status or counts.",
-                "A pílula usada no topo da página Experience Intelligence do site do estúdio: fundo de card, borda fina, texto pequeno em caixa alta com espaçamento largo e um ponto na cor primária. Use para situar a pessoa no topo de uma página ou seção (nome do produto, lugar, tema), nunca para status ou contagem.",
-              )}
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Selo>DM | Experience Intelligence</Selo>
-              <Selo icon={<MapPin />}>{t("Local fashion in Curitiba", "Moda local em Curitiba")}</Selo>
-              <Selo tone="primary" icon={<Sparkles />}>{t("New", "Novidade")}</Selo>
-              <Selo size="sm">{t("Section", "Seção")}</Selo>
-              <Selo dot={false}>{t("No dot", "Sem ponto")}</Selo>
-            </div>
-            <div className="mt-4 rounded-md bg-foreground p-5">
-              <p className="mb-3 text-caption font-semibold uppercase tracking-[0.08em] text-background/60">{t("On a dark surface", "Sobre superfície escura")}</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-label font-semibold uppercase tracking-[0.14em] text-white/85"><span aria-hidden className="h-2 w-2 rounded-full bg-primary" />{t("Inverted", "Invertido")}</span>
-              </div>
-            </div>
-            <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
-              <li>• {t("One hero tag per page or section; it comes right above the title.", "Um selo por página ou seção; ele vem logo acima do título.")}</li>
-              <li>• {t("Short text (two to four words), uppercase by the component, never a sentence.", "Texto curto (duas a quatro palavras), caixa alta pelo componente, nunca uma frase.")}</li>
-              <li>• {t("Dot or one icon in the primary color, never both.", "Ponto ou um ícone na cor primária, nunca os dois.")}</li>
-              <li>• {t("It is not interactive. For filters use chips; for status use badges or the status chip.", "Não é interativo. Para filtros use chips; para status use badges ou o chip de status.")}</li>
-            </ul>
-            <pre className="mt-4 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { Selo } from "@/app/components/ui/selo";
-<Selo>DM | Experience Intelligence</Selo>
-<Selo icon={<MapPin />}>Moda local em Curitiba</Selo>`}</code></pre>
-          </ShowcaseCard>
-        </SubSection>
-
-        <SubSection title={t("Section seal", "Selo de seção")}>
-          <div id="selo-secao" className="scroll-mt-32" />
-          <ShowcaseCard>
-            <p className="mb-5 text-body-sm leading-relaxed text-muted-foreground">
-              {t("From the sections of the studio site's Experience Intelligence 2 page (\"Current scenario\", \"The challenge\", \"Method\"): a filled pill in the light primary tint with a thin primary border and the primary text color, uppercase with wide tracking, no dot. It sits centred above a section title and names the subject of the section. The hero tag stays neutral (card surface, dot); this one is coloured.", "Das seções da página Experience Intelligence 2 do site do estúdio (\"Cenário Atual\", \"O Desafio\", \"Método\"): pílula preenchida com o tom claro da primária, borda fina na primária e texto na cor primária de texto, em caixa alta com espaçamento largo, sem ponto. Fica centralizada acima do título da seção e nomeia o assunto dela. O selo do hero continua neutro (fundo de card, ponto); este é colorido.")}
-            </p>
-            <div className="rounded-lg border border-border bg-background px-6 py-10 text-center">
-              <SeloSecao className="mb-4">{t("Current scenario", "Cenário atual")}</SeloSecao>
-              <h3 className="mx-auto max-w-[32ch] text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground" style={{ fontFamily: "var(--font-sans)" }}>{t("Experience stopped being a differentiator. It became a competitive advantage.", "A experiência deixou de ser um diferencial. Ela se tornou uma vantagem competitiva.")}</h3>
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <SeloSecao>{t("The challenge", "O desafio")}</SeloSecao>
-              <SeloSecao>{t("Method", "Método")}</SeloSecao>
-              <SeloSecao size="sm">{t("Compact", "Compacto")} · sm</SeloSecao>
-              <SeloSecao icon={<Sparkles />}>{t("With icon", "Com ícone")}</SeloSecao>
-            </div>
-            <pre className="mt-4 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { SeloSecao } from "@/app/components/ui/selo-secao";
-
-<SeloSecao>Cenário atual</SeloSecao>
-<h2>…</h2>`}</code></pre>
-            <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
-              <li>• {t("One per section, above the title, centred when the title is centred.", "Um por seção, acima do título, centralizado quando o título é centralizado.")}</li>
-              <li>• {t("One to three words naming the subject; never status, count or action.", "De uma a três palavras nomeando o assunto; nunca status, contagem ou ação.")}</li>
-              <li>• {t("Tokens: --primary-muted (fill), primary at 25 % (border), --primary-text (text), --shadow-xs.", "Tokens: --primary-muted (fundo), primária a 25 % (borda), --primary-text (texto), --shadow-xs.")}</li>
-              <li>• {t("Hero of a page: use the hero tag (Selo); sections inside the page: this one.", "Hero de uma página: use o selo do hero (Selo); seções dentro da página: este.")}</li>
-            </ul>
-          </ShowcaseCard>
-        </SubSection>
+        </div>
       </section>
       )}
 
@@ -705,8 +640,10 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
       { name: "--violet-muted", description: t("Violet badge tinted", "Badge violeta com tom"),  light: "rgba(186,105,220,0.10)", dark: "rgba(235,108,255,0.12)", isColor: true },
       { name: "--orange",       description: t("Orange accent badge", "Badge de destaque laranja"),  light: "#fa9852", dark: "#ff8833", isColor: true },
       { name: "--orange-muted", description: t("Orange badge tinted", "Badge laranja com tom"),  light: "rgba(250,152,82,0.10)", dark: "rgba(255,136,51,0.12)", isColor: true },
-      { name: "--card / --border", description: t("Hero tag (selo) surface and border", "Superfície e borda do selo (tag do hero)"), light: "#FFFFFF", dark: "card", isColor: false },
-      { name: "--graphite-700", description: t("Hero tag text (graphite-300 in dark)", "Texto do selo (graphite-300 no escuro)"), light: "graphite-700", dark: "graphite-300", isColor: false },
+      { name: "--card 95% / --graphite-200", description: t("Tag with marker: background and border (dark: --card and --border-strong)", "Etiqueta com marcador: fundo e borda (escuro: --card e --border-strong)"), light: "#FFFFFF / #B3BDD0", dark: "card", isColor: false },
+      { name: "--graphite-700", description: t("Tag with marker: text (graphite-200 in dark)", "Etiqueta com marcador: texto (graphite-200 no escuro)"), light: "#283043", dark: "#B3BDD0", isColor: true },
+      { name: "--etiqueta-secao-fundo", description: t("Section tag background (crimson-50; brand at 15% in dark)", "Fundo da etiqueta de seção (crimson-50; marca a 15% no escuro)"), light: "#FDF2F2", dark: "rgba(204,69,69,0.15)", isColor: true },
+      { name: "--etiqueta-secao-borda", description: t("Section tag border (crimson-100; crimson-300 at 35% in dark)", "Borda da etiqueta de seção (crimson-100; crimson-300 a 35% no escuro)"), light: "#F9DADA", dark: "rgba(232,128,128,0.35)", isColor: true },
       { name: "--muted",        description: t("Neutral / default badge", "Badge neutro / padrão"),light: "#E8EDF3", dark: "rgba(40,48,67,0.60)", isColor: true },
     ],
   },

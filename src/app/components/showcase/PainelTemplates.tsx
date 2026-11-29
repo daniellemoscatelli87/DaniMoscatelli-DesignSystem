@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import {
-  House, Mail, MailCheck, CalendarCheck, Users, ClipboardList, Rocket, Settings, LogOut, Menu, Info,
+  House, Mail, MailCheck, CalendarCheck, CalendarClock, CircleCheck, CircleX, Hourglass, Users, ClipboardList, Rocket, Settings, LogOut, Menu, Info,
 } from "lucide-react";
 import logoIconRed from "../../../imports/IconeLogo-red.png";
 import { useI18n } from "../../i18n";
@@ -135,7 +135,7 @@ function PaginaInicio({ t, bi, emDia }: { t: Tr; bi: (v: { en: string; pt: strin
                 descricao={m.detalhe}
                 fim={
                   <span className="flex items-center gap-2 sm:flex-col sm:items-end sm:gap-1">
-                    <ChipDeEstado tom={m.tom}>{bi(m.estado)}</ChipDeEstado>
+                    <ChipDeEstado tom={m.tom} icone={m.icone}>{bi(m.estado)}</ChipDeEstado>
                     <span className="text-sm tabular-nums text-muted-foreground">{m.quando}</span>
                   </span>
                 }
@@ -365,20 +365,19 @@ export function PecasDoPainel() {
         <SubTitle>{t("6. Status chip (ui/chip-de-estado › ChipDeEstado)", "6. Chip de estado (ui/chip-de-estado › ChipDeEstado)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
-            "The state of an item always in words (never only by colour or by icon shape), in the end column of a list row; on phones it moves to its own line under the text. Keep few tones per list and the same tone for the same meaning: pink for what still needs action, grey for what is resolved.",
-            "O estado de um item sempre em palavras (nunca só pela cor ou pela forma do ícone), na coluna do fim da linha da lista; no celular, desce para uma linha própria embaixo do texto. Poucos tons por lista e o mesmo tom para o mesmo sentido: rosa para o que ainda pede ação, cinza para o que está resolvido.",
+            "The state of an item always in words and always with an icon (one icon per state), in the end column of a list row; on phones it moves to its own line under the text. Same colours as the alerts: filled brand colour only for what is new or needs action, green for what worked, yellow for waiting or in progress, soft red for errors, grey for what is resolved. The full table (state → tone → icon) is in Tags & labels › Tags.",
+            "O estado de um item sempre em palavras e sempre com ícone (um ícone por estado), na coluna do fim da linha da lista; no celular, desce para uma linha própria embaixo do texto. As cores são as dos alertas: cor da marca preenchida só para o que é novo ou pede ação, verde para o que deu certo, amarelo para o que aguarda ou está em andamento, vermelho suave para erro, cinza para o que está resolvido. A tabela completa (estado → tom → ícone) fica em Etiquetas e rótulos › Etiquetas.",
           )}
         </p>
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-5">
-          <ChipDeEstado tom="marca">{t("Unread", "Não lida")}</ChipDeEstado>
-          <ChipDeEstado tom="marca">{t("Unanswered", "Sem resposta")}</ChipDeEstado>
-          <ChipDeEstado tom="neutro">{t("Answered", "Respondida")}</ChipDeEstado>
-          <ChipDeEstado tom="neutro" icone={<CalendarCheck />}>{t("Meeting booked", "Reunião marcada")}</ChipDeEstado>
-          <ChipDeEstado tom="sucesso">{t("Active", "Ativo")}</ChipDeEstado>
-          <ChipDeEstado tom="info">{t("In review", "Em análise")}</ChipDeEstado>
-          <ChipDeEstado tom="aviso">{t("Expiring", "Vencendo")}</ChipDeEstado>
-          <ChipDeEstado tom="erro">{t("Failed", "Falhou")}</ChipDeEstado>
-          <ChipDeEstado tom="marca" tamanho="md">{t("Size md", "Tamanho md")}</ChipDeEstado>
+          <ChipDeEstado tom="novo" icone={<Mail />}>{t("Unread", "Não lida")}</ChipDeEstado>
+          <ChipDeEstado tom="aviso" icone={<Hourglass />}>{t("Awaiting reply", "Aguardando resposta")}</ChipDeEstado>
+          <ChipDeEstado tom="neutro" icone={<MailCheck />}>{t("Answered", "Respondida")}</ChipDeEstado>
+          <ChipDeEstado tom="neutro" icone={<CalendarCheck />}>{t("Meeting booked", "Reunião agendada")}</ChipDeEstado>
+          <ChipDeEstado tom="sucesso" icone={<CircleCheck />}>{t("Complete", "Completa")}</ChipDeEstado>
+          <ChipDeEstado tom="aviso" icone={<CalendarClock />}>{t("Scheduled", "Agendado")}</ChipDeEstado>
+          <ChipDeEstado tom="erro" icone={<CircleX />}>{t("Refused", "Recusado")}</ChipDeEstado>
+          <ChipDeEstado tom="novo" icone={<Mail />} tamanho="md">{t("Unread · md", "Não lida · md")}</ChipDeEstado>
         </div>
         <div id="template-painel-no-ar" className="scroll-mt-32 space-y-3 pt-2">
           <h4 className="text-body font-semibold text-foreground">{t("Live state: \"Online\" and \"Offline\" (ponto)", "Estado ao vivo: \"Online\" e \"Offline\" (ponto)")}</h4>

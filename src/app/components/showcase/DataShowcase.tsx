@@ -6,6 +6,7 @@ import {
   TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight,
   Users, DollarSign, Activity, BarChart2, ChevronUp, ChevronDown,
   ChevronsUpDown, ExternalLink, MoreHorizontal, Filter, Download,
+  CircleCheck, CircleMinus, Hourglass,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
@@ -117,6 +118,8 @@ const tableData = [
 ];
 
 const tomDoStatus: Record<string, "sucesso" | "neutro" | "aviso"> = { Active: "sucesso", Inactive: "neutro", Trial: "aviso" };
+/* Um ícone por estado (decisão de 29/11/2026); o plano é uma categoria: etiqueta de tema. */
+const iconeDoStatus: Record<string, React.ReactNode> = { Active: <CircleCheck />, Inactive: <CircleMinus />, Trial: <Hourglass /> };
 
 type SortDir = "asc" | "desc" | null;
 
@@ -291,7 +294,7 @@ export function DataShowcase() {
                   descricao={<>{row.email}<span className="block">{t(row.plan, planPt[row.plan])} · {row.mrr}</span></>}
                   fim={
                     <span className="flex items-center gap-2">
-                      <ChipDeEstado tom={tomDoStatus[row.status]}>{t(row.status, statusPt[row.status])}</ChipDeEstado>
+                      <ChipDeEstado tom={tomDoStatus[row.status]} icone={iconeDoStatus[row.status]}>{t(row.status, statusPt[row.status])}</ChipDeEstado>
                       <Button variant="ghost" size="icon" aria-label={t(`Actions for ${row.name}`, `Ações de ${row.name}`)}><MoreHorizontal aria-hidden /></Button>
                     </span>
                   }
@@ -333,8 +336,8 @@ export function DataShowcase() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3"><ChipDeEstado tom="neutro">{t(row.plan, planPt[row.plan])}</ChipDeEstado></td>
-                  <td className="px-4 py-3"><ChipDeEstado tom={tomDoStatus[row.status]}>{t(row.status, statusPt[row.status])}</ChipDeEstado></td>
+                  <td className="px-4 py-3"><span className="ds-etiqueta-tema">{t(row.plan, planPt[row.plan])}</span></td>
+                  <td className="px-4 py-3"><ChipDeEstado tom={tomDoStatus[row.status]} icone={iconeDoStatus[row.status]}>{t(row.status, statusPt[row.status])}</ChipDeEstado></td>
                   <td className="px-4 py-3 text-body-sm font-semibold tabular-nums text-foreground">{row.mrr}</td>
                   <td className="hidden px-4 py-3 text-body-sm text-muted-foreground @3xl/tabela:table-cell">{t(row.joined, row.joinedPt)}</td>
                   <td className="px-4 py-3">

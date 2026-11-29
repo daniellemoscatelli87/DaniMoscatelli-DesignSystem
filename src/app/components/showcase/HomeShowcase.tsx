@@ -1,6 +1,7 @@
 import React from "react";
 import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper } from "lucide-react";
 import { useI18n, type Bi } from "../../i18n";
+import { EtiquetaComMarcador } from "../ui/etiqueta";
 import logoVermelho from "../../../imports/LogoVermelho.png";
 import { SectionLabel, CardGrid, useGo, type Navigate, type CardItem } from "./GetStartedShowcase";
 import { changelog, type ChangeKind } from "./shared/changelog";
@@ -72,9 +73,7 @@ export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
           <img src={logoVermelho} alt="" className="hidden sm:block h-24 w-24 object-contain shrink-0 opacity-90" />
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/12 text-primary-text border border-primary/25 text-label font-semibold uppercase tracking-[0.08em]">
-                Design System
-              </span>
+              <EtiquetaComMarcador>Design System</EtiquetaComMarcador>
               <span className="text-caption font-semibold uppercase tracking-[0.12em] text-muted-foreground">v1.0</span>
             </div>
             <h1 className={`${display} text-h2 sm:text-h1 tracking-[-0.035em] text-foreground mb-3 leading-none`}>

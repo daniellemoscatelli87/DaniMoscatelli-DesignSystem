@@ -13,6 +13,7 @@ import {
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
   ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb, Star, ArrowRight, PanelsTopLeft,
+  CircleCheck, CircleMinus, Hourglass,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar,
@@ -172,7 +173,7 @@ const teamMembers = [
   { name: "Fernanda Paiva",   email: "fer@moscatelli.co",    role: "Viewer",    status: "Active",   avatar: "FP" },
 ];
 
-const tomDaFuncao: Record<string, "marca" | "info" | "neutro" | "sucesso"> = { Admin: "marca", Editor: "info", Viewer: "neutro", Developer: "sucesso" };
+/* A função é uma categoria, não um estado: etiqueta de tema (cinza, 29/11/2026). O estado leva tom e ícone. */
 
 const roleLabel: Record<string, L> = {
   Admin:     { en: "Admin", pt: "Admin" },
@@ -188,6 +189,7 @@ const statusLabel: Record<string, L> = {
 };
 
 const tomDoStatus: Record<string, "sucesso" | "neutro" | "aviso"> = { Active: "sucesso", Inactive: "neutro", Pending: "aviso" };
+const iconeDoStatus: Record<string, React.ReactNode> = { Active: <CircleCheck />, Inactive: <CircleMinus />, Pending: <Hourglass /> };
 
 /**
  * Equipe: card nunca rola para o lado. Abaixo de 40rem de largura, a tabela vira lista (LinhaDeLista, com função,
@@ -245,8 +247,8 @@ function TeamTemplate() {
                   quebraAcoes
                   fim={
                     <span className="flex flex-wrap items-center gap-2">
-                      <ChipDeEstado tom={tomDaFuncao[m.role]}>{bi(roleLabel[m.role])}</ChipDeEstado>
-                      <ChipDeEstado tom={tomDoStatus[m.status]}>{bi(statusLabel[m.status])}</ChipDeEstado>
+                      <span className="ds-etiqueta-tema">{bi(roleLabel[m.role])}</span>
+                      <ChipDeEstado tom={tomDoStatus[m.status]} icone={iconeDoStatus[m.status]}>{bi(statusLabel[m.status])}</ChipDeEstado>
                       {acoes(m)}
                     </span>
                   }
@@ -277,8 +279,8 @@ function TeamTemplate() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3"><ChipDeEstado tom={tomDaFuncao[m.role]}>{bi(roleLabel[m.role])}</ChipDeEstado></td>
-                  <td className="px-4 py-3"><ChipDeEstado tom={tomDoStatus[m.status]}>{bi(statusLabel[m.status])}</ChipDeEstado></td>
+                  <td className="px-4 py-3"><span className="ds-etiqueta-tema">{bi(roleLabel[m.role])}</span></td>
+                  <td className="px-4 py-3"><ChipDeEstado tom={tomDoStatus[m.status]} icone={iconeDoStatus[m.status]}>{bi(statusLabel[m.status])}</ChipDeEstado></td>
                   <td className="hidden px-4 py-3 text-label text-muted-foreground @3xl/equipe:table-cell">{t("Jul 2026", "jul. de 2026")}</td>
                   <td className="px-4 py-3"><div className="flex justify-end">{acoes(m)}</div></td>
                 </tr>

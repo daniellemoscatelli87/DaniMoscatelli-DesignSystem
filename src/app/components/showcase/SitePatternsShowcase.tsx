@@ -15,7 +15,7 @@ import { SurgirAoRolar, TituloQueSurge } from "../ui/surgir-ao-rolar";
 import { CurvaSecao } from "../ui/curva-secao";
 import { CardDeFrente, GradeDeFrentes } from "../ui/card-frente";
 import { SegmentedControl } from "../ui/segmented-control";
-import { SeloSecao } from "../ui/selo-secao";
+import { EtiquetaDeSecao } from "../ui/etiqueta";
 import { Button } from "../ui/button";
 import logoSobreClaro from "../../../imports/Logo-Horizontal-DarkMode.png";
 import logoSobreEscuro from "../../../imports/Logo-Horizontal-LightMode.png";
@@ -472,9 +472,8 @@ function SecaoEscopo() {
       <CurvaSecao posicao="base" cor="var(--background)" />
       <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SurgirAoRolar escalonar passo={80} duracao={1400} className="mx-auto mb-8 max-w-3xl text-center sm:mb-16">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-crimson-300/60 bg-transparent px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-crimson-300">
-            <span aria-hidden className="size-1.5 rounded-full bg-crimson-300" />{t("Scope of work", "Escopo de atuação")}
-          </p>
+          {/* Etiqueta de seção (29/11/2026) na versão escura: a classe dark troca só os tokens dela. */}
+          <p className="dark mb-4"><EtiquetaDeSecao>{t("Scope of work", "Escopo de atuação")}</EtiquetaDeSecao></p>
           <h3 id="escopo-demo-titulo" className="mb-4 text-h2 font-bold tracking-[-0.02em] text-graphite-50 sm:text-display-md">{t("Where we can work", "Onde podemos atuar")}</h3>
           <p className="mb-3 text-base font-medium leading-snug text-crimson-300 sm:text-lg">{t("Different challenges. A systemic view of the experience.", "Diferentes desafios. Uma visão sistêmica da experiência.")}</p>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-graphite-300 sm:text-base">
@@ -518,7 +517,7 @@ function SecaoArtigos() {
   return (
     <div className="bg-card px-4 py-14 text-center font-sans sm:px-6 md:py-20">
       <SurgirAoRolar efeito="desfoque">
-        <SeloSecao className="mb-3">{t("Insights & articles", "Insights & artigos")}</SeloSecao>
+        <EtiquetaDeSecao className="mb-3">{t("Insights & articles", "Insights & artigos")}</EtiquetaDeSecao>
       </SurgirAoRolar>
       <TituloQueSurge as="h3" destaque={destaque} className="mx-auto mb-3 max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-h2 md:text-display-md">{titulo}</TituloQueSurge>
       <SurgirAoRolar efeito="desfoque" atraso={200 + titulo.split(" ").length * 45}>
@@ -705,7 +704,7 @@ function SecaoCurvas() {
         </div>
         <div className="relative overflow-hidden bg-graphite-900 px-5 pb-20 pt-20 text-center sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32">
           <CurvaSecao posicao="topo" cor="var(--background)" />
-          <SeloSecao size="sm" className="mb-3 border-crimson-300/60 bg-transparent text-crimson-300">{t("Scope of work", "Escopo de atuação")}</SeloSecao>
+          <p className="dark mb-3"><EtiquetaDeSecao>{t("Scope of work", "Escopo de atuação")}</EtiquetaDeSecao></p>
           <p className="text-h3 font-extrabold tracking-tight text-white">{t("Where we can work", "Onde podemos atuar")}</p>
           <p className="mx-auto mt-1 max-w-md text-body-sm leading-relaxed text-graphite-200">{t("Different challenges. A systemic view of the experience.", "Diferentes desafios. Uma visão sistêmica da experiência.")}</p>
           <CurvaSecao posicao="base" cor="var(--card)" />

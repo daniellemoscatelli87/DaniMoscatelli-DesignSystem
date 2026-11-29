@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { CalendarPlus, ShieldCheck } from "lucide-react";
+import { CalendarPlus, Rocket, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
 import { CaixaDeEntrada, type ItemDaCaixa } from "../ui/caixa-de-entrada";
@@ -25,7 +25,7 @@ function DemoCaixa() {
   const [estado, setEstado] = useState<EstadoDoEnvio>("parado");
   const pessoa = (s: string) => <Avatar className="size-9"><AvatarFallback className="text-label font-semibold">{s}</AvatarFallback></Avatar>;
   const itens: ItemDaCaixa[] = [
-    { id: "1", titulo: t("Example contact 1", "Contato de exemplo 1"), resumo: t("I'd like to understand the Pilot Project…", "Gostaria de entender o Projeto Piloto…"), quando: "09:42", lida: false, inicio: pessoa("C1"), etiqueta: <ChipDeEstado tom="marca">{t("New", "Nova")}</ChipDeEstado> },
+    { id: "1", titulo: t("Example contact 1", "Contato de exemplo 1"), resumo: t("I'd like to understand the Pilot Project…", "Gostaria de entender o Projeto Piloto…"), quando: "09:42", lida: false, inicio: pessoa("C1"), etiqueta: <ChipDeEstado tom="novo" icone={<Sparkles />}>{t("New", "Nova")}</ChipDeEstado> },
     { id: "2", titulo: t("Example contact 2", "Contato de exemplo 2"), resumo: t("Thanks for the meeting yesterday.", "Obrigado pela reunião de ontem."), quando: t("Yesterday", "Ontem"), lida: true, inicio: pessoa("C2") },
     { id: "3", titulo: t("Example contact 3", "Contato de exemplo 3"), resumo: t("Can we move the call to Thursday?", "Podemos passar a conversa para quinta?"), quando: "24/11", lida: true, inicio: pessoa("C3") },
   ];
@@ -157,8 +157,8 @@ function DemoQuadro() {
       rotulo={t("Partners by stage (example)", "Parceiros por etapa (exemplo)")}
       colunas={[
         { id: "analise", titulo: t("In review", "Em análise"), tom: "aviso", cartoes: [{ id: "1", titulo: t("Example partner 1", "Parceira de exemplo 1"), descricao: "UX Research · Sênior", pessoa: av("P1") }] },
-        { id: "convite", titulo: t("Invitation", "Convite"), tom: "info", cartoes: [{ id: "2", titulo: t("Example partner 2", "Parceiro de exemplo 2"), descricao: t("Data engineering", "Engenharia de dados"), etiqueta: <ChipDeEstado tom="info">{t("94% match", "94% compatível")}</ChipDeEstado> }] },
-        { id: "colab", titulo: t("Collaborating", "Em colaboração"), tom: "sucesso", cartoes: [{ id: "3", titulo: t("Example partner 3", "Parceira de exemplo 3"), descricao: "Product Designer", etiqueta: <ChipDeEstado tom="sucesso">Kickoff</ChipDeEstado>, pessoa: av("P3") }] },
+        { id: "convite", titulo: t("Invitation", "Convite"), tom: "info", cartoes: [{ id: "2", titulo: t("Example partner 2", "Parceiro de exemplo 2"), descricao: t("Data engineering", "Engenharia de dados"), etiqueta: <ChipDeEstado tom="info" icone={<Target />}>{t("94% match", "94% compatível")}</ChipDeEstado> }] },
+        { id: "colab", titulo: t("Collaborating", "Em colaboração"), tom: "sucesso", cartoes: [{ id: "3", titulo: t("Example partner 3", "Parceira de exemplo 3"), descricao: "Product Designer", etiqueta: <ChipDeEstado tom="sucesso" icone={<Rocket />}>Kickoff</ChipDeEstado>, pessoa: av("P3") }] },
         { id: "fim", titulo: t("Finished", "Concluídos"), tom: "neutro", cartoes: [] },
       ]}
     />

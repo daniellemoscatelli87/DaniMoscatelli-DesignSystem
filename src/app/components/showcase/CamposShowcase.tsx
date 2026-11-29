@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Building2, Laptop, Send, Store, Trash2, User } from "lucide-react";
+import { Building2, CircleCheck, Hourglass, Laptop, Send, Store, Trash2, User } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
 import { LinhaDeLista } from "../ui/linha-de-lista";
@@ -187,7 +187,7 @@ function DemoTabela() {
         { id: "esp", titulo: t("Specialty", "Especialidade"), celula: p => p.especialidade },
         { id: "cidade", titulo: t("City", "Cidade"), celula: p => p.cidade, prioridade: 3 },
         { id: "desde", titulo: t("Since", "Desde"), celula: p => p.desde, prioridade: 2, alinhar: "fim" },
-        { id: "estado", titulo: "Status", celula: p => <ChipDeEstado tom={p.estado === "ativo" ? "sucesso" : "aviso"}>{p.estado === "ativo" ? t("Active", "Ativo") : t("In review", "Em análise")}</ChipDeEstado> },
+        { id: "estado", titulo: "Status", celula: p => <ChipDeEstado tom={p.estado === "ativo" ? "sucesso" : "aviso"} icone={p.estado === "ativo" ? <CircleCheck /> : <Hourglass />}>{p.estado === "ativo" ? t("Active", "Ativo") : t("In review", "Em análise")}</ChipDeEstado> },
       ]}
       acoes={() => <Button variant="outline" size="sm">{t("Open", "Abrir")}</Button>}
     />

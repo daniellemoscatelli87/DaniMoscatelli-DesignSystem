@@ -1,5 +1,5 @@
 import React from "react";
-import { BarChart3, BookOpen, Briefcase, Code2, Database, Factory, GraduationCap, Handshake, HeartPulse, Landmark, LayoutGrid, LayoutTemplate, Leaf, Lightbulb, Megaphone, MessageCircle, Monitor, Network, Package, PenTool, Search, ShoppingBag, Sparkles, TrendingUp, Truck, Users } from "lucide-react";
+import { BarChart3, BookOpen, CircleCheck, Briefcase, Code2, Database, Factory, GraduationCap, Handshake, HeartPulse, Landmark, LayoutGrid, LayoutTemplate, Leaf, Lightbulb, Megaphone, MessageCircle, Monitor, Network, Package, PenTool, Search, ShoppingBag, Sparkles, TrendingUp, Truck, Users } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, CodeBlock } from "./shared/SectionBlock";
 import { SecaoBotaoWhatsApp, SecaoCardDeRedeSocial, SecaoLinkDeRedeSocial, SecaoPilulaDeDestaque } from "./shared/SecoesRedesEDestaques";
@@ -265,7 +265,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
                 <div className="mx-auto flex max-w-sm items-center gap-3 rounded-lg border border-border bg-card p-4">
                   <img src={`${BASE}avatares/avatar-5.svg`} alt="" className="size-10 rounded-full" />
                   <div className="min-w-0 flex-1"><p className="text-body-sm font-semibold text-foreground">{t("Example person", "Pessoa de exemplo")}</p><p className="text-label text-muted-foreground">UX Research · Sênior</p></div>
-                  <ChipDeEstado tom="sucesso">{t("High match", "Alta compatibilidade")}</ChipDeEstado>
+                  <ChipDeEstado tom="sucesso" icone={<CircleCheck />}>{t("High match", "Alta compatibilidade")}</ChipDeEstado>
                 </div>
               ),
             },
