@@ -280,7 +280,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-com-botao
 
 - **Arquivo:** [src/app/components/ui/campo-com-botao.tsx](src/app/components/ui/campo-com-botao.tsx)
-- **Quando usar:** CampoComBotao (um campo e um botão numa cápsula branca flutuante): A inscrição por e-mail do bloco "Em breve" da página inicial do site ("Seu e-mail corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, "Opção B"): a cápsula branca continua; por dentro, o Input e o Button do DS;
+- **Quando usar:** CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, "Opção B"): a cápsula branca continua; por dentro, o Input e o Button do DS;
 - **Componentes:**
   - `CampoComBotao` (props: `rotulo`, `placeholder`, `textoDoBotao`, `icone`, `variante`, `estado`, `ajuda`, `mensagens`, `erro`, `campoInvalido`, `valor`, `onValorChange`, `valorInicial`, `tipo`, `nome`, `autoComplete`, `idDoCampo`, `validar`, `onEnviar`, `onVoltar`, `voltarApos`, `className`)
 - **Funções e constantes:** `htmlDoCampoComBotao`

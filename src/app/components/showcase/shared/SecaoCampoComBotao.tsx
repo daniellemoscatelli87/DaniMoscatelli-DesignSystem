@@ -46,7 +46,6 @@ function DemoAoVivo() {
         onEnviar={enviar}
         onVoltar={() => setEstado("ocioso")}
         onValorChange={() => { if (estado === "erro") setEstado("ocioso"); }}
-        ajuda={t("We promise value and zero spam. Only the invitation to the first access.", "Prometemos valor e zero spam. Apenas o convite para o primeiro acesso.")}
       />
     </Palco>
   );
@@ -61,7 +60,7 @@ export function SecaoCampoComBotao() {
   const estados: { rotulo: string; no: React.ReactNode }[] = [
     {
       rotulo: t("Idle", "Ocioso"),
-      no: <CampoComBotao rotulo={rotulo} textoDoBotao={botao} icone={sino} mensagens={mensagens} ajuda={t("We promise value and zero spam.", "Prometemos valor e zero spam.")} />,
+      no: <CampoComBotao rotulo={rotulo} textoDoBotao={botao} icone={sino} mensagens={mensagens} />,
     },
     {
       rotulo: t("Sending", "Enviando"),
@@ -78,6 +77,10 @@ export function SecaoCampoComBotao() {
     {
       rotulo: t("Sending failed", "Erro no envio"),
       no: <CampoComBotao rotulo={rotulo} textoDoBotao={botao} icone={sino} mensagens={mensagens} estado="erro" valorInicial="ana@empresa.com.br" />,
+    },
+    {
+      rotulo: t("With help text (ajuda prop; example text)", "Com texto de apoio (prop ajuda; texto de exemplo)"),
+      no: <CampoComBotao rotulo={rotulo} textoDoBotao={botao} icone={sino} mensagens={mensagens} ajuda={t("Help text (example).", "Texto de apoio (exemplo).")} />,
     },
     {
       rotulo: t("Main action of the page (variante=\"default\")", "Ação principal da página (variante=\"default\")"),
@@ -104,7 +107,6 @@ const [estado, setEstado] = useState<EstadoDoCampoComBotao>("ocioso");
   textoDoBotao="Notificar lançamento"
   icone={<Bell />}
   estado={estado}
-  ajuda="Prometemos valor e zero spam. Apenas o convite para o primeiro acesso."
   onEnviar={async (email) => {
     setEstado("enviando");
     try { await salvar(email); setEstado("sucesso"); } catch { setEstado("erro"); }
@@ -114,7 +116,7 @@ const [estado, setEstado] = useState<EstadoDoCampoComBotao>("ocioso");
       faca={[
         t("Use for one field and one action (sign up, notify me).", "Use para um campo e uma ação só (inscrever, avisar)."),
         t("Keep the soft variant when another action of the page is the main one.", "Mantenha a variante suave quando outra ação da página é a principal."),
-        t("Write the help below the capsule (what the person receives, no spam).", "Escreva a ajuda embaixo da cápsula (o que a pessoa vai receber, sem spam)."),
+        t("Use the help below the capsule only for real information (what the person will receive).", "Use a ajuda embaixo da cápsula só para uma informação real (o que a pessoa vai receber)."),
       ]}
       naoFaca={[
         t("Don't use the soft variant for the main action of the page: that is the filled button.", "Não use a variante suave para a ação principal da página: essa é o botão cheio."),
@@ -142,7 +144,7 @@ const [estado, setEstado] = useState<EstadoDoCampoComBotao>("ocioso");
         <DataTable
           head={[t("Prop / state", "Prop / estado"), t("What it does", "O que faz")]}
           rows={[
-            [<Mono>estado="ocioso"</Mono>, t("Ready to send: the field, the button with its icon and the help below.", "Pronto para enviar: o campo, o botão com o ícone e a ajuda embaixo.")],
+            [<Mono>estado="ocioso"</Mono>, t("Ready to send: the field, the button with its icon and, when given, the help below.", "Pronto para enviar: o campo, o botão com o ícone e, quando houver, a ajuda embaixo.")],
             [<Mono>estado="enviando"</Mono>, t("The button keeps its colour at 80%, spins and says \"Enviando…\" (aria-busy, no click); the field is read-only.", "O botão mantém a cor a 80%, gira e diz \"Enviando…\" (ocupado, sem clique); o campo fica só de leitura.")],
             [<Mono>estado="sucesso"</Mono>, t("Success green with the check and \"Obrigado! Até breve!\"; the field is emptied and, after voltarApos (4 s), onVoltar.", "Verde de sucesso com o check e \"Obrigado! Até breve!\"; o campo se esvazia e, depois de voltarApos (4 s), onVoltar.")],
             [<Mono>estado="erro"</Mono>, t("\"Não foi possível enviar. Tente novamente.\" below the capsule, with the error icon; the button goes back to its text to try again.", "\"Não foi possível enviar. Tente novamente.\" embaixo da cápsula, com o ícone de erro; o botão volta ao texto de sempre para tentar de novo.")],
@@ -176,7 +178,7 @@ const [estado, setEstado] = useState<EstadoDoCampoComBotao>("ocioso");
             "A mesma cápsula com as classes do theme.css (bloco \"@ds-css-puro\"). O script da página troca data-estado do botão (ocioso, enviando, sucesso, erro), o texto de .ds-campo-com-botao__rotulo, aria-invalid do campo e a mensagem. HTML pronto em htmlDoCampoComBotao:",
           )}
         </p>
-        <CodeBlock>{htmlDoCampoComBotao({ id: "notify-form", rotulo: "Seu e-mail corporativo", textoDoBotao: "Notificar lançamento", svgDoIcone: SVG_SINO, ajuda: "Prometemos valor e zero spam. Apenas o convite para o primeiro acesso." })}</CodeBlock>
+        <CodeBlock>{htmlDoCampoComBotao({ id: "notify-form", rotulo: "Seu e-mail corporativo", textoDoBotao: "Notificar lançamento", svgDoIcone: SVG_SINO })}</CodeBlock>
       </div>
     </SectionBlock>
   );

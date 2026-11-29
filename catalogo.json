@@ -2856,13 +2856,13 @@
     {
       "arquivo": "src/app/components/ui/campo-com-botao.tsx",
       "nome": "campo-com-botao",
-      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): A inscrição por e-mail do bloco \"Em breve\" da página inicial do site (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, \"Opção B\"): a cápsula branca continua; por dentro, o Input e o Button do DS;",
+      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco \"Em breve\" da página inicial do site Dani Moscatelli (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, \"Opção B\"): a cápsula branca continua; por dentro, o Input e o Button do DS;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CampoComBotao",
           "tipo": "componente",
-          "linha": 107,
+          "linha": 109,
           "descricao": "",
           "props": [
             "rotulo",
@@ -2893,7 +2893,7 @@
         {
           "nome": "htmlDoCampoComBotao",
           "tipo": "utilitário",
-          "linha": 213,
+          "linha": 215,
           "descricao": "O mesmo CampoComBotao em HTML puro (páginas sem React, como a página inicial original do site). `svgDoIcone` é o <svg> do ícone Lucide do estado ocioso, copiado da biblioteca de ícones do DS, sem width/height.",
           "props": [],
           "reexportaDe": null
@@ -2911,7 +2911,7 @@
           "ancora": "campo-com-botao",
           "titulo": "Campo com botão",
           "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
-          "linha": 88,
+          "linha": 91,
           "uso": "direto",
           "exports": [
             "CampoComBotao",
@@ -7130,7 +7130,7 @@
           "ancora": "campo-com-botao",
           "titulo": "Campo com botão",
           "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
-          "linha": 88,
+          "linha": 91,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -16922,7 +16922,7 @@
           "ancora": "campo-com-botao",
           "titulo": "Campo com botão",
           "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
-          "linha": 88
+          "linha": 91
         }
       ],
       "usaComponentes": [],
@@ -20907,7 +20907,7 @@
           "id": "campo-com-botao",
           "titulo": "Campo com botão",
           "arquivo": "src/app/components/showcase/shared/SecaoCampoComBotao.tsx",
-          "linha": 88
+          "linha": 91
         }
       ]
     },
