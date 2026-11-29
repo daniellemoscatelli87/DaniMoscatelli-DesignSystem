@@ -245,7 +245,7 @@ export function PecasDoPainel() {
               </GrupoDoMenu>
             </nav>
           </Exemplo>
-          <Exemplo titulo={t("Counter and bell", "Contador e sino")} descricao={t("ContadorDoPainel: round, red (--primary, 4.66:1 with white) with white bold tabular numbers; two digits become a round-ended pill; above 99, 99+. On the bell it sits on the icon's top-right corner with a 2 px ring.", "ContadorDoPainel: redondo, vermelho (--primary, 4,66:1 com o branco) com número branco em negrito e tabular; com dois algarismos vira pílula de pontas redondas; acima de 99, 99+. No sino, fica no canto superior direito do ícone, com anel de 2 px.")}>
+          <Exemplo titulo={t("Counter and bell", "Contador e sino")} descricao={t("ContadorDoPainel: round, red (--primary, 4.66:1 with white) with white bold tabular numbers; two digits become a round-ended pill; above 99, 99+. On the bell it sits above and to the right of the icon, covering only the tip of its top-right corner, with a 2 px ring; longer numbers grow to the right, never over the bell.", "ContadorDoPainel: redondo, vermelho (--primary, 4,66:1 com o branco) com número branco em negrito e tabular; com dois algarismos vira pílula de pontas redondas; acima de 99, 99+. No sino, fica acima e à direita do ícone, cobrindo só a ponta do canto superior direito, com anel de 2 px; números maiores crescem para a direita, nunca por cima do sino.")}>
             <div className="flex flex-wrap items-center gap-4">
               <ContadorDoPainel valor={3} />
               <ContadorDoPainel valor={12} />

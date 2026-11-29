@@ -11483,8 +11483,8 @@
         {
           "nome": "BotaoDeNotificacoes",
           "tipo": "componente",
-          "linha": 562,
-          "descricao": "Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica sobre o canto superior direito do sino (centro do contador no canto do ícone), com anel de 2 px na cor do cabeçalho.",
+          "linha": 564,
+          "descricao": "Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica acima e à direita do sino, encostado no canto superior direito do ícone e cobrindo só uma ponta dele (cerca de 12% do desenho), …",
           "props": [
             "naoLidas",
             "indicador",
@@ -11495,7 +11495,7 @@
         {
           "nome": "GatilhoDaConta",
           "tipo": "componente",
-          "linha": 588,
+          "linha": 592,
           "descricao": "",
           "props": [
             "nome",
