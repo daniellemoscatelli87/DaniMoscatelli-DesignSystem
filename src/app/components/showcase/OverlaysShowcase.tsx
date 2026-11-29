@@ -315,14 +315,7 @@ export function OverlaysShowcase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      <section id="menu-da-conta">
-        <SectionHeader title={t("Account menu", "Menu da conta")} description={t("The profile menu that opens from the avatar in the panel header: name and e-mail as text, never links, and the account actions.", "O menu do perfil que abre do avatar no cabeçalho do painel: nome e e-mail como texto, nunca link, e as ações da conta.")} />
-        <SubSection title={t("Account menu", "Menu da conta")}>
-          <ShowcaseCard>
-            <MenuDaContaDocs />
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      <MenuDaContaDocs />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">

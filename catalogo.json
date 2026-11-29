@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 132,
     "componentesExportados": 427,
-    "templatesEPadroesSoEmDemonstracao": 76,
+    "templatesEPadroesSoEmDemonstracao": 75,
     "secoesComMarcacaoAMao": 47,
     "tokens": 171,
     "paginas": 33,
@@ -74,7 +74,7 @@
           "ancora": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 396,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -1677,7 +1677,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 328,
+          "linha": 321,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2568,7 +2568,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 328,
+          "linha": 321,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -5566,7 +5566,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 328,
+          "linha": 321,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -6963,6 +6963,19 @@
           ]
         },
         {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "menu-da-conta",
+          "titulo": "Menu da conta",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
           "pagina": "site",
           "paginaRotulo": "Padrões do site",
           "ancora": "site-flutuantes",
@@ -7423,18 +7436,6 @@
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 216,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Overlays",
-          "ancora": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 318,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10560,9 +10561,9 @@
           "paginaRotulo": "Overlays",
           "ancora": "menu-da-conta",
           "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 318,
-          "uso": "dentro de outro exemplo",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32,
+          "uso": "direto",
           "exports": [
             "MenuDaConta",
             "ItemDaConta"
@@ -12021,7 +12022,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 328,
+          "linha": 321,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -16813,31 +16814,6 @@
       "elementosFeitosAMao": 3
     },
     {
-      "nome": "MenuDaContaDocs",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
-      "linha": 11,
-      "descricao": "Documentação do MenuDaConta (28/11/2026): o menu do perfil que abre do avatar no cabeçalho do painel. O mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
-      "pagina": "overlays",
-      "paginaRotulo": "Overlays",
-      "onde": [
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Overlays",
-          "ancora": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 318
-        }
-      ],
-      "usaComponentes": [
-        "GradeDeCards",
-        "ItemDaConta",
-        "MenuDaConta"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
       "nome": "SecaoEscopo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
@@ -17607,7 +17583,7 @@
       "ancora": "accordion",
       "titulo": "Accordion",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 396,
+      "linha": 389,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -20718,28 +20694,28 @@
           "linha": 270
         },
         {
-          "id": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 318
-        },
-        {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 328
+          "linha": 321
         },
         {
           "id": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 396
+          "linha": 389
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 474
+          "linha": 467
+        },
+        {
+          "id": "menu-da-conta",
+          "titulo": "Menu da conta",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32
         }
       ]
     },
