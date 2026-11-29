@@ -184,6 +184,14 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       { estado: "Offline", tom: "neutro", ponto: "apagado" },
     ],
     origemDosEstados: t("The real states of the Dani Moscatelli restricted area (messages, invitations, surveys, partners). \"3 new\" stands for any number.", "Os estados reais da área restrita Dani Moscatelli (mensagens, convites, pesquisas, parceiros). \"3 novas\" vale para qualquer número."),
+    /* Contraste medido no navegador (proposta 2026-11-29-tipos-de-etiqueta). */
+    contraste: {
+      marcador: t("Measured contrast (text on its background): 13.1:1 (dark 9.2:1; outline 10.0:1); the marker, 4.6:1 (dark 3.7:1), above the 3:1 for graphic elements.", "Contraste medido (texto sobre o fundo): 13,1:1 (escuro 9,2:1; contorno 10,0:1); o marcador, 4,6:1 (escuro 3,7:1), acima dos 3:1 de elemento gráfico."),
+      secao: t("Measured contrast: 5.7:1 (dark 6.3:1 on the card, 5.5:1 on the page background).", "Contraste medido: 5,7:1 (escuro 6,3:1 sobre o card, 5,5:1 sobre o fundo da página)."),
+      tema: t("Measured contrast: 14.8:1 (dark 11.9:1).", "Contraste medido: 14,8:1 (escuro 11,9:1)."),
+      pilula: t("Measured contrast: text 16.1:1; the icon above 3:1.", "Contraste medido: texto 16,1:1; o ícone acima de 3:1."),
+      estado: t("Measured contrast (on the card, 29/11/2026): new 4.66:1, success 4.8:1, warning 4.9:1, error 5.3:1, info 4.9:1, neutral 14.8:1; dark: new 4.66:1, success 6.4:1, warning 7.2:1, error 5.3:1, info 6.1:1, neutral 12.4:1.", "Contraste medido (sobre o card, 29/11/2026): novo 4,66:1, sucesso 4,8:1, aviso 4,9:1, erro 5,3:1, info 4,9:1, neutro 14,8:1; no escuro: novo 4,66:1, sucesso 6,4:1, aviso 7,2:1, erro 5,3:1, info 6,1:1, neutro 12,4:1."),
+    },
   };
   const [defaultTab,   setDefaultTab]   = useState("overview");
   const [underlineTab, setUnderlineTab] = useState("overview");
