@@ -13560,7 +13560,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 359,
+          "linha": 360,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -13579,7 +13579,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 409,
+          "linha": 410,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -13593,7 +13593,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 433,
+          "linha": 434,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -13605,7 +13605,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 451,
+          "linha": 452,
           "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo (regra de 28/11/2026); tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
@@ -13620,7 +13620,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 478,
+          "linha": 479,
           "descricao": "",
           "props": [
             "children",
