@@ -12,7 +12,7 @@
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 76
+    "propostas": 77
   },
   "componentes": [
     {
@@ -1213,7 +1213,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "BarraDeNumeros"
@@ -1266,7 +1266,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199,
+          "linha": 178,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -3378,7 +3378,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -4726,7 +4726,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "CardDeNavegacao"
@@ -5261,7 +5261,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "CartaoFlutuante"
@@ -5534,7 +5534,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6413,7 +6413,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -6558,7 +6558,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338,
+          "linha": 317,
           "uso": "direto",
           "exports": [
             "DiagramaDeEcossistema"
@@ -8585,7 +8585,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8598,7 +8598,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9589,7 +9589,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199,
+          "linha": 178,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9601,7 +9601,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9613,7 +9613,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9625,7 +9625,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338,
+          "linha": 317,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12436,7 +12436,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -12585,19 +12585,21 @@
     {
       "arquivo": "src/app/components/ui/lista-de-pilares.tsx",
       "nome": "lista-de-pilares",
-      "quandoUsar": "ListaDePilares (3 a 5 ideias com ícone, em sequência): Os pilares de uma seção institucional: \"Contato · Relacionamento · Indicação\" da Rede de Parceiros (`rx-pilares`, com o feixe que liga os ícones) e os passos de \"Uma nova perspectiva\" do Projeto Piloto. Cada pilar: ícone na base rosa (IconeComBase marca), título curto e uma frase.",
+      "quandoUsar": "ListaDePilares (3 a 5 ideias com ícone, em sequência): Passos em sequência com animação (o modelo dos passos \"Como funciona a parceria\" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo acende por fora, com o mesmo halo rosa do nó, e depois apaga;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "ListaDePilares",
           "tipo": "componente",
-          "linha": 43,
+          "linha": 47,
           "descricao": "",
           "props": [
             "pilares",
             "rotulo",
             "ordenada",
             "linha",
+            "animar",
+            "tamanho",
             "nivel",
             "className"
           ],
@@ -12617,7 +12619,7 @@
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
           "linha": 175,
-          "uso": "direto",
+          "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDePilares"
           ]
@@ -12682,7 +12684,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -12807,7 +12809,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -14852,7 +14854,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -16554,7 +16556,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Simulacao",
@@ -21098,7 +21100,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199
+          "linha": 178
         }
       ],
       "usaComponentes": [
@@ -23946,6 +23948,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-pilares-modelo-do-site.md",
+      "titulo": "Pilares no modelo do site (só no DS Dani Moscatelli)",
+      "status": "decisão da dona do produto (30/11/2026): \"no site ainda é diferente e eu quero que o modelo siga o do site que tem animação\"; e, no mesmo dia: \"Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno\"; revisão do mesmo dia: \"Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido.\" Publicação com o \"sim\" dela.",
+      "componente": "ListaDePilares em src/app/components/ui/lista-de-pilares.tsx (refeito)"
+    },
+    {
       "arquivo": "propostas/2026-11-30-sincronia-publicacao-conjunta.md",
       "titulo": "Sincronia com a publicação conjunta do FindLook (30/11/2026)",
       "status": "sem status",
@@ -25596,37 +25604,37 @@
           "id": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199
+          "linha": 178
         },
         {
           "id": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250
+          "linha": 229
         },
         {
           "id": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276
+          "linha": 255
         },
         {
           "id": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338
+          "linha": 317
         },
         {
           "id": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389
+          "linha": 368
         },
         {
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409
+          "linha": 388
         },
         {
           "id": "secoes-redes-sociais",
