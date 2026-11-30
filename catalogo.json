@@ -6,13 +6,13 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 150,
-    "componentesExportados": 468,
+    "componentesExportados": 469,
     "templatesEPadroesSoEmDemonstracao": 88,
     "secoesComMarcacaoAMao": 49,
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 74
+    "propostas": 75
   },
   "componentes": [
     {
@@ -950,7 +950,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 328,
+          "linha": 323,
           "uso": "direto",
           "exports": [
             "AvisoCookies"
@@ -961,27 +961,19 @@
     {
       "arquivo": "src/app/components/ui/aviso-projeto.tsx",
       "nome": "aviso-projeto",
-      "quandoUsar": "AvisoProjeto (aviso flutuante \"Tem um projeto?\"): Balão da página inicial do site (src/compartilhado/partes.ts e menu.ts) que aponta para o botão do WhatsApp e, ao ser clicado, abre a conversa. Entra com um leve deslize 0,6 s depois de a página abrir e flutua 3 vezes; sem animação para quem pede menos movimento (classe motion-safe:animate-aviso-projeto, com os keyframes no theme.css;",
+      "quandoUsar": "AvisoProjeto (aviso flutuante \"Tem um projeto?\"): mantido só para quem já importava.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "AvisoProjeto",
           "tipo": "componente",
-          "linha": 71,
+          "linha": 33,
           "descricao": "",
           "props": [
             "titulo",
             "texto",
             "rotuloAcao",
-            "rotuloFechar",
-            "href",
-            "onAcao",
-            "onFechar",
-            "posicao",
-            "fixo",
-            "lembrarFechado",
-            "animar",
-            "className"
+            "posicao"
           ],
           "reexportaDe": null
         }
@@ -990,20 +982,7 @@
         "AvisoProjetoProps"
       ],
       "variantes": {},
-      "ondeVer": [
-        {
-          "pagina": "site",
-          "paginaRotulo": "Padrões do site",
-          "ancora": "site-flutuantes",
-          "titulo": "Elementos flutuantes",
-          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
-          "uso": "direto",
-          "exports": [
-            "AvisoProjeto"
-          ]
-        }
-      ]
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/badge.tsx",
@@ -1455,7 +1434,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
+          "linha": 199,
           "uso": "direto",
           "exports": [
             "BotaoSubir"
@@ -1496,7 +1475,7 @@
         {
           "nome": "VERDE_WHATSAPP",
           "tipo": "utilitário",
-          "linha": 37,
+          "linha": 44,
           "descricao": "@deprecated use var(--marca-whatsapp); mantido para quem já importava.",
           "props": [],
           "reexportaDe": null
@@ -1504,7 +1483,7 @@
         {
           "nome": "linkWhatsApp",
           "tipo": "utilitário",
-          "linha": 39,
+          "linha": 46,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1512,7 +1491,7 @@
         {
           "nome": "IconeWhatsApp",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 61,
           "descricao": "O ícone do WhatsApp (o mesmo do LinkDeRedeSocial).",
           "props": [
             "className"
@@ -1522,7 +1501,7 @@
         {
           "nome": "BotaoWhatsApp",
           "tipo": "componente",
-          "linha": 58,
+          "linha": 65,
           "descricao": "",
           "props": [
             "numero",
@@ -1535,15 +1514,57 @@
           "reexportaDe": null
         },
         {
+          "nome": "CHAVE_DO_AVISO_DO_WHATSAPP",
+          "tipo": "utilitário",
+          "linha": 99,
+          "descricao": "Chave padrão da sessão em que o aviso fica fechado.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AvisoDoWhatsApp",
+          "tipo": "componente",
+          "linha": 138,
+          "descricao": "Aviso ao lado do botão do WhatsApp: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na altura dele.",
+          "props": [
+            "titulo",
+            "texto",
+            "destino",
+            "rotuloFechar",
+            "href",
+            "numero",
+            "mensagem",
+            "icone",
+            "onAcao",
+            "onFechar",
+            "fixo",
+            "compacto",
+            "lembrarFechado",
+            "chaveDaSessao",
+            "animar",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "htmlDoBotaoWhatsApp",
           "tipo": "utilitário",
-          "linha": 88,
+          "linha": 202,
           "descricao": "O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "htmlDoAvisoDoWhatsApp",
+          "tipo": "utilitário",
+          "linha": 211,
+          "descricao": "O mesmo aviso em HTML puro (páginas sem React): mesmas classes e mesmos ícones. Nessas páginas, quem fecha é o script da página: no clique do X (.ds-aviso-whatsapp__fechar) e no da ação, põe o atributo hidden no aviso e guarda na sessão.",
           "props": [],
           "reexportaDe": null
         }
       ],
       "tipos": [
+        "AvisoDoWhatsAppProps",
         "BotaoWhatsAppProps"
       ],
       "variantes": {},
@@ -1554,11 +1575,13 @@
           "ancora": "secoes-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 238,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
-            "htmlDoBotaoWhatsApp"
+            "AvisoDoWhatsApp",
+            "htmlDoBotaoWhatsApp",
+            "htmlDoAvisoDoWhatsApp"
           ]
         },
         {
@@ -1567,10 +1590,11 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
+          "linha": 199,
           "uso": "direto",
           "exports": [
-            "BotaoWhatsApp"
+            "BotaoWhatsApp",
+            "AvisoDoWhatsApp"
           ]
         }
       ]
@@ -2081,7 +2105,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
+          "linha": 199,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2093,7 +2117,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 328,
+          "linha": 323,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2105,7 +2129,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2178,6 +2202,30 @@
           "titulo": "Quadro com link esticado",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 469,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "secoes-site",
+          "paginaRotulo": "Seções do site",
+          "ancora": "secoes-redes-sociais",
+          "titulo": "Links de redes sociais",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 23,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "secoes-site",
+          "paginaRotulo": "Seções do site",
+          "ancora": "secoes-botao-whatsapp",
+          "titulo": "Botão do WhatsApp",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 238,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4563,7 +4611,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeArtigo"
@@ -4832,7 +4880,7 @@
           "ancora": "secoes-card-rede-social",
           "titulo": "Card de rede social",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 174,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "CardDeRedeSocial"
@@ -4981,7 +5029,7 @@
           "ancora": "site-frentes",
           "titulo": "Card de frente de atuação",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 623,
+          "linha": 618,
           "uso": "direto",
           "exports": [
             "CardDeFrente",
@@ -4994,7 +5042,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
@@ -6393,7 +6441,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 693,
+          "linha": 688,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6441,7 +6489,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CurvaSecao"
@@ -7609,7 +7657,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 693,
+          "linha": 688,
           "uso": "direto",
           "exports": [
             "EtiquetaDeSecao"
@@ -7636,7 +7684,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaDeSecao"
@@ -8422,7 +8470,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
+          "linha": 199,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8435,7 +8483,7 @@
           "ancora": "site-frentes",
           "titulo": "Card de frente de atuação",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 623,
+          "linha": 618,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8552,7 +8600,7 @@
           "ancora": "secoes-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 22,
+          "linha": 23,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9110,7 +9158,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 130,
+          "linha": 128,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9122,7 +9170,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 328,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9134,7 +9182,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9146,7 +9194,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 693,
+          "linha": 688,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9566,7 +9614,7 @@
           "ancora": "secoes-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 120,
+          "linha": 121,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9578,7 +9626,7 @@
           "ancora": "secoes-card-rede-social",
           "titulo": "Card de rede social",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 174,
+          "linha": 175,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9590,7 +9638,7 @@
           "ancora": "secoes-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 238,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11369,7 +11417,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 739,
+          "linha": 734,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -12266,7 +12314,7 @@
           "ancora": "secoes-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 22,
+          "linha": 23,
           "uso": "direto",
           "exports": [
             "redesSociais",
@@ -12282,7 +12330,7 @@
           "ancora": "secoes-card-rede-social",
           "titulo": "Card de rede social",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 174,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "LinkDeRedeSocial"
@@ -14407,7 +14455,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203,
+          "linha": 199,
           "uso": "direto",
           "exports": [
             "PilulaDeAcao"
@@ -14478,7 +14526,7 @@
           "ancora": "secoes-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 120,
+          "linha": 121,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -14945,7 +14993,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 130,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "RodapeSite"
@@ -15155,7 +15203,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -16668,7 +16716,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SurgirAoRolar",
@@ -20738,7 +20786,7 @@
       "nome": "SecaoEscopo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 466,
+      "linha": 461,
       "descricao": "A seção \"Onde podemos atuar\" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20749,7 +20797,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556
+          "linha": 551
         }
       ],
       "usaComponentes": [
@@ -20765,7 +20813,7 @@
       "nome": "SecaoArtigos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 513,
+      "linha": 508,
       "descricao": "Cabeçalho da seção \"Insights & Artigos\" da Home, com o desfoque do site; os cards são blocos neutros.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20776,7 +20824,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556
+          "linha": 551
         }
       ],
       "usaComponentes": [
@@ -21675,10 +21723,10 @@
       "ancora": "site-flutuantes",
       "titulo": "Elementos flutuantes",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 203,
+      "linha": 199,
       "elementosFeitosAMao": 15,
       "usaComponentes": [
-        "AvisoProjeto",
+        "AvisoDoWhatsApp",
         "BotaoSubir",
         "BotaoWhatsApp",
         "Button",
@@ -21693,7 +21741,7 @@
       "ancora": "site-curvas",
       "titulo": "Divisores curvos",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 693,
+      "linha": 688,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "CurvaSecao",
@@ -21706,10 +21754,12 @@
       "ancora": "secoes-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 229,
-      "elementosFeitosAMao": 4,
+      "linha": 238,
+      "elementosFeitosAMao": 10,
       "usaComponentes": [
-        "BotaoWhatsApp"
+        "AvisoDoWhatsApp",
+        "BotaoWhatsApp",
+        "Button"
       ]
     },
     {
@@ -23736,6 +23786,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-aviso-whatsapp.md",
+      "titulo": "Aviso do WhatsApp no modelo dos balões do DS",
+      "status": "aprovada (dona do produto, 30/11/2026)",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
@@ -25112,37 +25168,37 @@
           "id": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 130
+          "linha": 128
         },
         {
           "id": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 203
+          "linha": 199
         },
         {
           "id": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 328
+          "linha": 323
         },
         {
           "id": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 556
+          "linha": 551
         },
         {
           "id": "site-frentes",
           "titulo": "Card de frente de atuação",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 623
+          "linha": 618
         },
         {
           "id": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 693
+          "linha": 688
         }
       ]
     },
@@ -25428,25 +25484,25 @@
           "id": "secoes-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 22
+          "linha": 23
         },
         {
           "id": "secoes-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 120
+          "linha": 121
         },
         {
           "id": "secoes-card-rede-social",
           "titulo": "Card de rede social",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 174
+          "linha": 175
         },
         {
           "id": "secoes-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229
+          "linha": 238
         }
       ]
     },
