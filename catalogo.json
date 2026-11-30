@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 150,
-    "componentesExportados": 469,
-    "templatesEPadroesSoEmDemonstracao": 88,
+    "arquivosDeComponentes": 152,
+    "componentesExportados": 470,
+    "templatesEPadroesSoEmDemonstracao": 89,
     "secoesComMarcacaoAMao": 49,
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 75
+    "propostas": 76
   },
   "componentes": [
     {
@@ -950,7 +950,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "AvisoCookies"
@@ -1434,7 +1434,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "BotaoSubir"
@@ -1590,7 +1590,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -2105,7 +2105,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2117,7 +2117,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2129,7 +2129,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4240,6 +4240,22 @@
           ]
         },
         {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardContent"
+          ]
+        },
+        {
           "pagina": "develop",
           "paginaRotulo": "Desenvolvimento",
           "ancora": "dev-catalogo",
@@ -4611,7 +4627,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeArtigo"
@@ -4978,13 +4994,13 @@
     {
       "arquivo": "src/app/components/ui/card-frente.tsx",
       "nome": "card-frente",
-      "quandoUsar": "CardDeFrente e GradeDeFrentes (frentes de atuação): Cards da seção \"Onde podemos atuar\" do Projeto Piloto (article.card-frente de projeto-piloto/index.html e src/projeto-piloto.css). Ícone num quadro de 56 px, título, subtítulo em vermelho, descrição e os temas em pílulas, separados por uma linha.",
+      "quandoUsar": "CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CardDeFrente",
           "tipo": "componente",
-          "linha": 98,
+          "linha": 55,
           "descricao": "",
           "props": [
             "numero",
@@ -4999,7 +5015,6 @@
             "barra",
             "nivelTitulo",
             "className",
-            "style",
             "onPointerMove"
           ],
           "reexportaDe": null
@@ -5007,13 +5022,21 @@
         {
           "nome": "GradeDeFrentes",
           "tipo": "componente",
-          "linha": 202,
+          "linha": 110,
           "descricao": "Grade de 3/2 colunas; no celular, um card por linha. Para a entrada em cascata do site: <SurgirAoRolar as={GradeDeFrentes} escalonar>…cards…</SurgirAoRolar>.",
           "props": [
             "rotulo",
             "className",
             "children"
           ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "htmlDoCardDeFrente",
+          "tipo": "utilitário",
+          "linha": 127,
+          "descricao": "HTML do card para páginas em HTML puro (as mesmas classes do componente). `svgDoIcone`: o <svg> do ícone, com aria-hidden. Depois de pôr os cards na página, chame ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts).",
+          "props": [],
           "reexportaDe": null
         }
       ],
@@ -5026,11 +5049,11 @@
         {
           "pagina": "site",
           "paginaRotulo": "Padrões do site",
-          "ancora": "site-frentes",
-          "titulo": "Card de frente de atuação",
+          "ancora": "site-entrada",
+          "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618,
-          "uso": "direto",
+          "linha": 553,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
             "GradeDeFrentes"
@@ -5039,14 +5062,15 @@
         {
           "pagina": "site",
           "paginaRotulo": "Padrões do site",
-          "ancora": "site-entrada",
-          "titulo": "Entrada ao rolar",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 613,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
-            "GradeDeFrentes"
+            "GradeDeFrentes",
+            "htmlDoCardDeFrente"
           ]
         }
       ]
@@ -6441,7 +6465,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6489,7 +6513,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CurvaSecao"
@@ -7657,7 +7681,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "EtiquetaDeSecao"
@@ -7684,7 +7708,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaDeSecao"
@@ -8470,20 +8494,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "site",
-          "paginaRotulo": "Padrões do site",
-          "ancora": "site-frentes",
-          "titulo": "Card de frente de atuação",
-          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9158,7 +9169,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128,
+          "linha": 129,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9170,7 +9181,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9182,7 +9193,19 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9194,7 +9217,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11405,7 +11428,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 131,
+          "linha": 133,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -11417,7 +11440,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 734,
+          "linha": 672,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -11759,7 +11782,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 151,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "Input"
@@ -12077,6 +12100,49 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "src/app/components/ui/ligar-luz-do-cursor.ts",
+      "nome": "ligar-luz-do-cursor",
+      "quandoUsar": "ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco \"@ds-css-puro:card-com-luz\": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "podeSeguirOCursor",
+          "tipo": "utilitário",
+          "linha": 19,
+          "descricao": "A luz pode seguir o cursor: tela com mouse e sem \"menos movimento\".",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "moverLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 25,
+          "descricao": "Leva a luz do card até o ponto (clientX, clientY) da tela.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "aoMoverOCursor",
+          "tipo": "utilitário",
+          "linha": 32,
+          "descricao": "Trata um pointermove no card: só mouse ou caneta, e só quando a luz pode seguir o cursor.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ligarLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 40,
+          "descricao": "Liga a luz em todos os cards .ds-com-luz de dentro de `raiz` (a página toda, se não for passada). Devolve a função que desliga.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/linha-de-lista.tsx",
@@ -12662,6 +12728,51 @@
           "uso": "direto",
           "exports": [
             "versaoLucide"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/luz-do-cursor.tsx",
+      "nome": "luz-do-cursor",
+      "quandoUsar": "LuzDoCursor (a luz suave que segue o cursor dentro de um card): Padrão dos dois DS, no claro e no escuro: no hover, um brilho suave na cor da marca acompanha o mouse por dentro do card e o contorno acende de leve. Tema claro: --primary a 8% sobre o card branco; tema escuro: --primary a 22%. Contorno: --primary-text a 35%. É a mesma luz do CardDeFrente, para qualquer outro card usar.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "LuzDoCursor",
+          "tipo": "componente",
+          "linha": 27,
+          "descricao": "",
+          "props": [
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "useLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 32,
+          "descricao": "Props do card que recebe a luz: a classe ds-com-luz e o onPointerMove. Passe o seu onPointerMove para somar.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "LuzDoCursorProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "LuzDoCursor",
+            "useLuzDoCursor"
           ]
         }
       ]
@@ -14455,7 +14566,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "PilulaDeAcao"
@@ -14993,7 +15104,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128,
+          "linha": 129,
           "uso": "direto",
           "exports": [
             "RodapeSite"
@@ -15203,7 +15314,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -16716,7 +16827,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SurgirAoRolar",
@@ -20786,7 +20897,7 @@
       "nome": "SecaoEscopo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 461,
+      "linha": 462,
       "descricao": "A seção \"Onde podemos atuar\" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20797,7 +20908,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -20813,7 +20924,7 @@
       "nome": "SecaoArtigos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 508,
+      "linha": 510,
       "descricao": "Cabeçalho da seção \"Insights & Artigos\" da Home, com o desfoque do site; os cards são blocos neutros.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20824,7 +20935,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -20834,6 +20945,37 @@
         "TituloQueSurge"
       ],
       "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "CardComLuzDocs",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/CardComLuzDocs.tsx",
+      "linha": 50,
+      "descricao": "",
+      "pagina": "site",
+      "paginaRotulo": "Padrões do site",
+      "onde": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613
+        }
+      ],
+      "usaComponentes": [
+        "Card",
+        "CardContent",
+        "CardDeFrente",
+        "CardDescription",
+        "CardHeader",
+        "CardTitle",
+        "GradeDeCards",
+        "GradeDeFrentes",
+        "LuzDoCursor"
+      ],
+      "elementosFeitosAMao": 2
     },
     {
       "nome": "DemoCampos",
@@ -21482,7 +21624,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 151,
+      "linha": 153,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -21723,7 +21865,7 @@
       "ancora": "site-flutuantes",
       "titulo": "Elementos flutuantes",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 199,
+      "linha": 200,
       "elementosFeitosAMao": 15,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -21741,7 +21883,7 @@
       "ancora": "site-curvas",
       "titulo": "Divisores curvos",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 688,
+      "linha": 626,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "CurvaSecao",
@@ -23792,6 +23934,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-card-com-luz.md",
+      "titulo": "Card com luz",
+      "status": "proposta (decisão da dona do produto em 30/11/2026; publicação com o \"sim\" dela)",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
@@ -24499,7 +24647,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 151
+          "linha": 153
         }
       ]
     },
@@ -25168,37 +25316,37 @@
           "id": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128
+          "linha": 129
         },
         {
           "id": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199
+          "linha": 200
         },
         {
           "id": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323
+          "linha": 324
         },
         {
           "id": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         },
         {
           "id": "site-frentes",
-          "titulo": "Card de frente de atuação",
+          "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618
+          "linha": 613
         },
         {
           "id": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688
+          "linha": 626
         }
       ]
     },

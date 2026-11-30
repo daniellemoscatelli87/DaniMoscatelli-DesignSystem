@@ -13,6 +13,7 @@ import { AvisoCookies } from "../ui/aviso-cookies";
 import { SurgirAoRolar, TituloQueSurge } from "../ui/surgir-ao-rolar";
 import { CurvaSecao } from "../ui/curva-secao";
 import { CardDeFrente, GradeDeFrentes } from "../ui/card-frente";
+import { CardComLuzDocs, type ContrasteMedido } from "./shared/CardComLuzDocs";
 import { SegmentedControl } from "../ui/segmented-control";
 import { EtiquetaDeSecao } from "../ui/etiqueta";
 import { Button } from "../ui/button";
@@ -482,6 +483,7 @@ function SecaoEscopo() {
           {FRENTES.map(f => (
             <CardDeFrente
               key={f.numero}
+              tom="escuro"
               numero={f.numero}
               icone={f.icone}
               titulo={t(...f.titulo)}
@@ -599,84 +601,20 @@ import { GradeDeFrentes, CardDeFrente } from "@/app/components/ui/card-frente";
   );
 }
 
-/* ───────────── Card de frente ───────────── */
+/* ───────────── Card com luz (card de frente) ───────────── */
 
+/** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "6,8:1 (5,3:1 sobre as manchas vermelhas do Projeto Piloto)" };
+
+/** Card com luz: documentação compartilhada com o FindLook, com as frentes reais do Projeto Piloto. */
 function SecaoFrentes() {
   const { t } = useI18n();
-  const f = FRENTES[1];
-  const props = {
-    numero: f.numero,
-    icone: f.icone,
-    titulo: t(...f.titulo),
-    subtitulo: t(...f.subtitulo),
-    descricao: t(...f.descricao),
-    temas: f.temas.map(x => t(...x)),
-    rotuloTemas: t("Topics", "Temas"),
-    nivelTitulo: "h4" as const,
-  };
   return (
-    <section id="site-frentes" className="scroll-mt-24 space-y-6">
-      <SectionHeader
-        title={t("Area of work card", "Card de frente de atuação")}
-        description={t(
-          "The card of the “Onde podemos atuar” section of Projeto Piloto: icon, title, red subtitle, description and topics. Hover it: the card lifts, light runs around the border and a soft glow follows the pointer. On the glass card the icon and topics stay glass, because the card is not clickable.",
-          "O card da seção “Onde podemos atuar” do Projeto Piloto: ícone, título, subtítulo em vermelho, descrição e temas. Passe o mouse: o card sobe, a luz percorre a borda e um brilho suave segue o cursor. No card de vidro, o ícone e os temas continuam em vidro, porque o card não é clicável.",
-        )}
-      />
-      <GradeDeCards className="gap-6 lg:grid-cols-2">
-        <ItemDaGrade className="min-w-0">
-          <Rotulo titulo={t("Dark (as on the site)", "Escuro (como no site)")} desc={t("Light glass over the dark section. It is the default.", "Vidro claro sobre a seção escura. É o padrão.")} />
-          <div className="relative flex flex-col overflow-hidden rounded-lg border border-transparent bg-graphite-950 p-5 sm:p-8">
-            <FundoSecaoEscura />
-            <div className="relative flex flex-1 flex-col"><CardDeFrente {...props} className="flex-1" /></div>
-          </div>
-        </ItemDaGrade>
-        <ItemDaGrade className="min-w-0">
-          <Rotulo titulo={t("Light", "Claro")} desc={t("White DS card for light sections, with the number and the red bar of the original markup turned on.", "Card branco do DS para seções claras, com o número e a barra vermelha da marcação original ligados.")} />
-          <div className="flex flex-col rounded-lg border border-border bg-background p-5 sm:p-8">
-            <CardDeFrente {...props} tom="claro" mostrarNumero barra className="flex-1" />
-          </div>
-        </ItemDaGrade>
-      </GradeDeCards>
-      <DataTable
-        head={["Prop", t("What it does", "O que faz")]}
-        rows={[
-            ["icone, titulo, subtitulo, descricao, temas", t("Content. Topics are short (1 or 2 words); on wide screens they stay on one line.", "Conteúdo. Os temas são curtos (1 ou 2 palavras); em telas largas ficam numa linha só.")],
-            ["tom", t("“escuro” (default, site) or “claro”.", "“escuro” (padrão, site) ou “claro”.")],
-            ["numero + mostrarNumero", t("Large decorative number at the top right. Hidden on the site today.", "Número grande decorativo no canto superior direito. Escondido no site hoje.")],
-            ["barra", t("Red bar that grows at the top on hover. Hidden on the site today.", "Barra vermelha que cresce no topo no hover. Escondida no site hoje.")],
-            ["nivelTitulo", t("Heading level of the title (h3 by default).", "Nível do título (h3 por padrão).")],
-            ["GradeDeFrentes", t("Grid of 1/2/3 columns; carousel with snap on phones (84% per card).", "Grade de 1/2/3 colunas; carrossel com encaixe no celular (84% por card).")],
-          ].map(([nome, desc]) => [<Mono>{nome}</Mono>, desc])}
-      />
-      <Orientacoes
-        quando={[
-          t("Areas of work, services or fronts of a programme: 3 to 6 items of the same kind.", "Frentes de atuação, serviços ou eixos de um programa: de 3 a 6 itens do mesmo tipo."),
-          t("Dark tone inside a dark section; light tone on light pages.", "Tom escuro dentro de uma seção escura; tom claro em páginas claras."),
-          t("On phones, put them in GradeDeFrentes: a carousel that always shows part of the next card.", "No celular, use a GradeDeFrentes: um carrossel que sempre mostra parte do próximo card."),
-        ]}
-        a11y={[
-          t("Each card is an article named by its title; the topics are a list named “Topics”.", "Cada card é um article nomeado pelo título; os temas são uma lista com nome “Temas”."),
-          t("Icon, glow, number and bar are decorative and hidden from screen readers.", "Ícone, brilho, número e barra são decorativos e ficam ocultos para leitores de tela."),
-          t("The phone carousel is a named region that receives focus and scrolls with the arrow keys.", "O carrossel do celular é uma região com nome, que recebe foco e rola com as setas."),
-          t("With reduced motion: no lift, no icon swing and the border light stays still.", "Com movimento reduzido: sem subir, sem balanço do ícone e a luz da borda fica parada."),
-          t("On the dark section, small red text uses crimson-300 (7:1 on graphite-950), as on the site.", "Na seção escura, o texto vermelho pequeno usa crimson-300 (7:1 sobre graphite-950), como no site."),
-        ]}
-      />
-      <Codigo>{`import { CardDeFrente, GradeDeFrentes } from "@/app/components/ui/card-frente";
-import { Search } from "lucide-react";
-
-<GradeDeFrentes aria-label="Frentes de atuação">
-  <CardDeFrente
-    icone={<Search />}
-    titulo="Pesquisa e Estratégia de Experiência"
-    subtitulo="Compreender pessoas e identificar oportunidades"
-    descricao="Investigamos necessidades, expectativas e comportamentos…"
-    temas={["Pesquisa", "Comportamento", "Diagnóstico"]}
-  />
-  …
-</GradeDeFrentes>`}</Codigo>
-    </section>
+    <CardComLuzDocs
+      id="site-frentes"
+      exemplos={FRENTES.map(f => ({ numero: f.numero, icone: f.icone, titulo: t(...f.titulo), subtitulo: t(...f.subtitulo), descricao: t(...f.descricao), temas: f.temas.map(x => t(...x)) }))}
+      contraste={CONTRASTE_CARD_COM_LUZ}
+    />
   );
 }
 
