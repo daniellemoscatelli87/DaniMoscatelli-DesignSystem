@@ -217,7 +217,7 @@ function SecaoFlutuantes() {
           </Moldura>
         </ItemDaGrade>
         <ItemDaGrade>
-          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 639 px, the same balloon, smaller (32 px icon, 14 and 12 px text), never wider than the space to the left of the button.", "Até 639 px, o mesmo balão, menor (ícone de 32 px, textos de 14 e 12 px), nunca mais largo que o espaço à esquerda do botão.")} />
+          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 639 px, the notice as it was live: from the left margin up to the button, with the arrow pointing at it (owner's decision, 30/11/2026).", "Até 639 px, o aviso como estava no ar: da margem esquerda até o botão, com a seta apontando para ele (decisão da dona do produto, 30/11/2026).")} />
           <Moldura className="mx-auto h-[300px] w-full max-w-[390px]" rotulo={t("Phone demo", "Demonstração no celular")}>
             <PaginaFalsa />
             <AvisoDoWhatsApp key={`b${chave}`} compacto {...aviso} />
