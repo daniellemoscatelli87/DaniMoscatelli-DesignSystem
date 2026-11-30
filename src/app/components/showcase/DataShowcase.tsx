@@ -21,6 +21,7 @@ import { Button } from "../ui/button";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { LinhaDeLista } from "../ui/linha-de-lista";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "../ui/pagination";
+import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -127,7 +128,7 @@ type SortDir = "asc" | "desc" | null;
 /* Balão dos gráficos: o tooltip de gráfico do DS (30/11/2026), com a seta apontando para o ponto. */
 const formatarValor = (v: number | string) => (typeof v === "number" && v > 1000 ? `$${(v / 1000).toFixed(0)}K` : v);
 
-export function DataShowcase() {
+function DataShowcaseBase() {
   const { t } = useI18n();
   const dataTokenGroups = getDataTokenGroups(t);
   const areaData = areaDataBase.map((d, i) => ({ ...d, month: t(d.month, areaMonthsPt[i]) }));
@@ -464,5 +465,17 @@ export function CardsDeKpi() {
         );
       })}
     </GradeDeCards>
+  );
+}
+
+/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+export function DataShowcase() {
+  return (
+    <>
+      <DataShowcaseBase  />
+      <div className="mt-20 space-y-20">
+        <SecaoGradeDeMiniaturas />
+      </div>
+    </>
   );
 }
