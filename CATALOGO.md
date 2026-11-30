@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 152 arquivos de componentes em `src/app/components/ui/` com 470 componentes exportados · 89 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 77 propostas de componente.
+**Resumo:** 152 arquivos de componentes em `src/app/components/ui/` com 470 componentes exportados · 90 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 283 âncoras no site (https://designsystem.danimoscatelli.com.br) · 78 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -187,7 +187,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/botao-de-acoes.tsx](src/app/components/ui/botao-de-acoes.tsx)
 - **Quando usar:** BotaoDeAcoes (menu "Ações"): Quando o card tem mais ações, elas ficam num botão de ações padronizado: um botão escrito "Ações", com uma seta para baixo, que abre o menu de opções ao toque. No celular, a palavra "Ações" some e o botão vira um botão com 3 pontinhos verticais.
 - **Componentes:**
-  - `BotaoDeAcoes` (props: `opcoes`, `rotulo`, `soIcone`, `desabilitado`, `alinhar`, `children`, `textos`, `className`)
+  - `BotaoDeAcoes` (props: `opcoes`, `rotulo`, `contexto`, `soIcone`, `desabilitado`, `alinhar`, `children`, `textos`, `className`)
 - **Onde ver:** Cards › A ação no card (`cards#card-acao`) · Cards › Card de publicação (`cards#card-publicacao`)
 
 ### botao-de-envio
@@ -767,7 +767,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GlassCard` (props: `finish`, `intensity`, `tone`, `tint`, `interactive`, `opacity`, `blur`, `className`, `style`, `children`)
   - `GlassScene` (props: `dark`, `className`, `children`)
 - **Funções e constantes:** `glassSceneTexture`, `glassOpacityTable`, `glassTextContrast`
-- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Cards › Vidro: acabamentos (`cards#card-glass`) · Cards › Vidro por fundo (`cards#card-glass-fundos`) · e mais 1 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Templates › Ícone com base (`templates#template-icone-com-base`) · Cards › Vidro: acabamentos (`cards#card-glass`) · e mais 2 seções (ver `catalogo.json`)
 
 ### grade-de-cards
 
@@ -778,7 +778,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 142 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 143 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -1026,10 +1026,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** MenuDaConta, CabecalhoDaConta, ItemDaConta e SeparadorDaConta (menu do perfil no cabeçalho)
 - **Componentes:**
   - `MenuDaConta` (props: `nome`, `email`, `detalhe`, `foto`, `papel`, `rotuloDoGatilho`, `classeDoGatilho`, `gatilho`, `aberto`, `onAbertoChange`, `align`, `className`, `children`, `onCloseAutoFocus`, `onPointerDown`, `onPointerDownOutside`, `onKeyDown`)
-  - `CabecalhoDaConta` (props: `nome`, `email`, `detalhe`, `className`): Nome e e-mail no topo do menu: texto simples, nunca link (anula também os links que o Safari do iPhone cria).
-  - `ItemDaConta` (props: `icone`, `asChild`, `children`): Uma ação da conta. Com asChild, o ícone entra dentro do link filho (ex.: o link do roteador do produto).
-  - `SeparadorDaConta`: Divisor entre grupos de ações (o mesmo do DropdownMenu).
-- **Onde ver:** Overlays › Menu da conta (`overlays#menu-da-conta`) · Templates › Painel (`templates#template-painel`)
+  - `CabecalhoDaConta` (props: `nome`, `email`, `detalhe`, `className`): Nome e e-mail no topo do menu, num cabeçalho cinza claro (--muted): texto simples, nunca link (anula também os links que o Safari do iPhone cria).
+  - `ItemDaConta` (props: `icone`, `asChild`, `children`, `className`): Uma ação da conta. Com asChild, o ícone entra dentro do link filho (ex.: o link do roteador do produto).
+  - `SeparadorDaConta` (props: `className`): Separa grupos de ações por espaço (8 px), sem linha: o leitor de tela continua ouvindo o separador.
+- **Onde ver:** Overlays › Menu da conta (`overlays#menu-da-conta`) · Overlays › 6. Tooltip do menu da conta (`overlays#tooltip-menu-da-conta`) · Overlays › Tooltips (`overlays#tooltips`) · e mais 1 seções (ver `catalogo.json`)
 
 ### menu-de-ancoras
 
@@ -1626,7 +1626,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:392](src/app/components/showcase/TemplatesShowcase.tsx#L392) | `GradeDeCards`, `Select`, `Switch` | 8 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:567](src/app/components/showcase/TemplatesShowcase.tsx#L567) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (48)
+### 2.2 Padrões nas páginas de componentes (49)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1634,7 +1634,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 |---|---|---|---|---|
 | `PecasDoPainel` | Templates › Peças do painel (`templates#template-painel-pecas`) | [src/app/components/showcase/PainelTemplates.tsx:216](src/app/components/showcase/PainelTemplates.tsx#L216) | `Badge`, `BarraDeComposicao`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `Card` +20 | 5 |
 | `Secao` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:490](src/app/components/showcase/TemplatesResponsivos.tsx#L490) |  | 1 |
-| `RegraDoIconeComBase` | Templates › Ícone com base (`templates#template-icone-com-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:26](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L26) | `Card`, `GradeDeCards`, `IconeComBase` | 1 |
+| `RegraDoIconeComBase` | Templates › Ícone com base (`templates#template-icone-com-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:27](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L27) | `Card`, `GlassCard`, `GlassScene`, `GradeDeCards`, `IconeComBase` | 1 |
 | `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/BackgroundsShowcase.tsx:502](src/app/components/showcase/BackgroundsShowcase.tsx#L502) | `SegmentedControl` | 4 |
 | `CenaDoVidro`<br>Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene). | Cards › Vidro: acabamentos (`cards#card-glass`) (+3) | [src/app/components/showcase/CardShowcase.tsx:114](src/app/components/showcase/CardShowcase.tsx#L114) | `DoodleTexture`, `GlassScene` | 2 |
 | `GlassTestCard`<br>Card de teste: título e subtítulo reais sobre o vidro, com avaliação de contraste (WCAG AA) e alerta dentro do card quando a configuração compromete a acessibilidade. | Cards › Vidro: acabamentos (`cards#card-glass`) (+2) | [src/app/components/showcase/CardShowcase.tsx:176](src/app/components/showcase/CardShowcase.tsx#L176) | `GlassCard` | 1 |
@@ -1660,11 +1660,12 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `Alert` | Feedback › Alertas (`feedback#alerts`) | [src/app/components/showcase/FeedbackShowcase.tsx:80](src/app/components/showcase/FeedbackShowcase.tsx#L80) | `Alert`, `AlertDescription`, `AlertTitle` | 1 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |
 | `DrawerDemo`<br>Drawer | Overlays | [src/app/components/showcase/OverlaysShowcase.tsx:127](src/app/components/showcase/OverlaysShowcase.tsx#L127) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 3 |
-| `Ficha`<br>Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição. | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+6) | [src/app/components/showcase/shared/TooltipsDocs.tsx:27](src/app/components/showcase/shared/TooltipsDocs.tsx#L27) |  | 1 |
-| `Palco` | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+3) | [src/app/components/showcase/shared/TooltipsDocs.tsx:40](src/app/components/showcase/shared/TooltipsDocs.tsx#L40) |  | 1 |
-| `DemoCurta`<br>1. Dica curta | Overlays › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
-| `DemoInformacional`<br>3. Tooltip informacional | Overlays › 3. Tooltip informacional (`overlays#tooltip-informacional`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:105](src/app/components/showcase/shared/TooltipsDocs.tsx#L105) | `Button`, `TooltipInformacional` | 2 |
-| `DemoValidacao`<br>Mensagem abaixo (validação) | Overlays › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:244](src/app/components/showcase/shared/TooltipsDocs.tsx#L244) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
+| `Ficha`<br>Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição. | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+7) | [src/app/components/showcase/shared/TooltipsDocs.tsx:28](src/app/components/showcase/shared/TooltipsDocs.tsx#L28) |  | 1 |
+| `Palco` | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+4) | [src/app/components/showcase/shared/TooltipsDocs.tsx:41](src/app/components/showcase/shared/TooltipsDocs.tsx#L41) |  | 1 |
+| `DemoCurta`<br>1. Dica curta | Overlays › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:48](src/app/components/showcase/shared/TooltipsDocs.tsx#L48) | `Button`, `Dica` | 1 |
+| `DemoInformacional`<br>3. Tooltip informacional | Overlays › 3. Tooltip informacional (`overlays#tooltip-informacional`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:106](src/app/components/showcase/shared/TooltipsDocs.tsx#L106) | `Button`, `TooltipInformacional` | 2 |
+| `DemoMenuDaConta`<br>6. Tooltip do menu da conta | Overlays › 6. Tooltip do menu da conta (`overlays#tooltip-menu-da-conta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:212](src/app/components/showcase/shared/TooltipsDocs.tsx#L212) | `ItemDaConta`, `MenuDaConta` | 1 |
+| `DemoValidacao`<br>Mensagem abaixo (validação) | Overlays › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:264](src/app/components/showcase/shared/TooltipsDocs.tsx#L264) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
 | `SecaoEscopo`<br>A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
 | `SecaoArtigos`<br>Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
 | `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
@@ -2105,6 +2106,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
 | [Pilares no modelo do site (só no DS Dani Moscatelli)](propostas/2026-11-30-pilares-modelo-do-site.md) | `ListaDePilares em src/app/components/ui/lista-de-pilares.tsx (refeito)` | decisão da dona do produto (30/11/2026): "no site ainda é diferente e eu quero que o modelo siga o do site que tem animação"; e, no mesmo dia: "Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno"; revisão do mesmo dia: "Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido." Publicação com o "sim" dela. |
 | [Sincronia com a publicação conjunta do FindLook (30/11/2026)](propostas/2026-11-30-sincronia-publicacao-conjunta.md) | — | sem status |
+| [Tooltip do menu da conta, "Mais ações", ícone sobre vidro e um balão por vez](propostas/2026-11-30-tooltip-menu-da-conta.md) | `MenuDaConta em src/app/components/ui/menu-da-conta.tsx · BotaoDeAcoes em src/app/components/ui/botao-de-acoes.tsx · IconeComBase (tom vidro) em src/app/components/ui/painel-dados.tsx · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx` | em revisão |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 
 ## 6. Páginas e âncoras do site
@@ -2132,7 +2134,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Feedback** (`feedback`): `tabs` Abas · `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `toasts` Toasts · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens
-- **Overlays** (`overlays`): `breadcrumb` Breadcrumb · `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação)
+- **Overlays** (`overlays`): `breadcrumb` Breadcrumb · `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `tooltip-menu-da-conta` 6. Tooltip do menu da conta · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação)
 - **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-cabecalho` Cabeçalho do site · `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo
 - **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
