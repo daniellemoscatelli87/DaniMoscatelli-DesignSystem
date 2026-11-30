@@ -13,6 +13,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip as RechartTooltip,
   ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
+import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
 import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -123,21 +124,8 @@ const iconeDoStatus: Record<string, React.ReactNode> = { Active: <CircleCheck />
 
 type SortDir = "asc" | "desc" | null;
 
-const CustomTooltip = ({ active, payload, label }: any) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="bg-card border border-border rounded-md px-3 py-2 text-body-sm shadow-lg">
-        <p className="font-medium text-foreground mb-1">{label}</p>
-        {payload.map((p: any, i: number) => (
-          <p key={i} style={{ color: p.color }} className="font-medium">
-            {p.name}: {typeof p.value === "number" && p.value > 1000 ? `$${(p.value/1000).toFixed(0)}K` : p.value}
-          </p>
-        ))}
-      </div>
-    );
-  }
-  return null;
-};
+/* Balão dos gráficos: o tooltip de gráfico do DS (30/11/2026), com a seta apontando para o ponto. */
+const formatarValor = (v: number | string) => (typeof v === "number" && v > 1000 ? `$${(v / 1000).toFixed(0)}K` : v);
 
 export function DataShowcase() {
   const { t } = useI18n();
@@ -210,7 +198,7 @@ export function DataShowcase() {
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={v => `$${v/1000}K`} />
-                <RechartTooltip content={<CustomTooltip />} />
+                <RechartTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico formatar={formatarValor} />} />
                 <Area type="monotone" dataKey="revenue" stroke="var(--chart-1)" strokeWidth={1.5} fill="url(#gradRevenue)" name={t("Revenue", "Receita")} />
                 <Area type="monotone" dataKey="users" stroke="var(--chart-6)" strokeWidth={1.5} fill="url(#gradUsers)" name={t("Users", "Usuários")} />
               </AreaChart>
@@ -261,7 +249,7 @@ export function DataShowcase() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-              <RechartTooltip content={<CustomTooltip />} cursor={{ fill: "var(--muted)", radius: 4 }} />
+              <RechartTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico formatar={formatarValor} />} cursor={{ fill: "var(--muted)", radius: 4 }} />
               <Bar dataKey="value" fill="var(--chart-1)" radius={[4, 4, 0, 0]} name={t("Sessions", "Sessões")} />
             </BarChart>
           </ResponsiveContainer>

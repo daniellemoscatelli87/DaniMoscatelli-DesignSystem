@@ -2,7 +2,7 @@ import * as React from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { cn } from "./utils";
 import { Card } from "./card";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Dica } from "./tooltip";
 
 /**
  * Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo".
@@ -96,15 +96,15 @@ function Variacao({ valor, comparacao, className }: { valor: number; comparacao?
   );
 }
 
-/* ── Explicação acessível (toque, teclado e mouse) ───────────── */
+/* ── Explicação acessível (toque, teclado e mouse): a Dica longa do DS ── */
 function Explicacao({ termo, children }: { termo: string; children: React.ReactNode }) {
+  // Dica longa do DS (30/11/2026, padrão único de balões): abre no mouse, no foco e no toque, branca com borda e seta.
   return (
-    <Popover>
-      <PopoverTrigger aria-label={`O que é ${termo}?`} data-alvo-compacto="" className={cn("relative inline-flex h-6 w-6 items-center after:absolute after:-inset-2.5 after:content-[''] justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground", foco)}>
+    <Dica variante="longa" texto={children}>
+      <button type="button" aria-label={`O que é ${termo}?`} data-alvo-compacto="" className={cn("relative inline-flex h-6 w-6 items-center after:absolute after:-inset-2.5 after:content-[''] justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground", foco)}>
         <Info aria-hidden className="h-4 w-4" />
-      </PopoverTrigger>
-      <PopoverContent className="w-64 text-body-sm leading-relaxed">{children}</PopoverContent>
-    </Popover>
+      </button>
+    </Dica>
   );
 }
 

@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 144,
-    "componentesExportados": 444,
-    "templatesEPadroesSoEmDemonstracao": 83,
-    "secoesComMarcacaoAMao": 50,
+    "arquivosDeComponentes": 146,
+    "componentesExportados": 453,
+    "templatesEPadroesSoEmDemonstracao": 88,
+    "secoesComMarcacaoAMao": 49,
     "tokens": 173,
     "paginas": 34,
-    "ancoras": 265,
-    "propostas": 62
+    "ancoras": 273,
+    "propostas": 63
   },
   "componentes": [
     {
@@ -74,7 +74,7 @@
           "ancora": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 392,
+          "linha": 369,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -486,7 +486,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 216,
+          "linha": 205,
           "uso": "na página, fora das seções",
           "exports": [
             "AlertDialog",
@@ -622,7 +622,7 @@
         {
           "nome": "AlternadorCompacto",
           "tipo": "componente",
-          "linha": 61,
+          "linha": 62,
           "descricao": "",
           "props": [
             "options",
@@ -815,7 +815,7 @@
         {
           "nome": "AvatarCircles",
           "tipo": "componente",
-          "linha": 43,
+          "linha": 50,
           "descricao": "",
           "props": [
             "numPeople",
@@ -865,6 +865,18 @@
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 216,
+          "uso": "direto",
+          "exports": [
+            "AvatarCircles"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-avatar",
+          "titulo": "5. Tooltip do avatar",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 444,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1129,7 +1141,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1414,7 +1426,7 @@
         {
           "nome": "BotaoSubir",
           "tipo": "componente",
-          "linha": 36,
+          "linha": 37,
           "descricao": "",
           "props": [
             "alvo",
@@ -1481,7 +1493,7 @@
         {
           "nome": "VERDE_WHATSAPP",
           "tipo": "utilitário",
-          "linha": 33,
+          "linha": 35,
           "descricao": "@deprecated use var(--marca-whatsapp); mantido para quem já importava.",
           "props": [],
           "reexportaDe": null
@@ -1489,7 +1501,7 @@
         {
           "nome": "linkWhatsApp",
           "tipo": "utilitário",
-          "linha": 35,
+          "linha": 37,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1497,7 +1509,7 @@
         {
           "nome": "IconeWhatsApp",
           "tipo": "componente",
-          "linha": 50,
+          "linha": 52,
           "descricao": "O ícone do WhatsApp (o mesmo do LinkDeRedeSocial).",
           "props": [
             "className"
@@ -1507,7 +1519,7 @@
         {
           "nome": "BotaoWhatsApp",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 56,
           "descricao": "",
           "props": [
             "numero",
@@ -1522,7 +1534,7 @@
         {
           "nome": "htmlDoBotaoWhatsApp",
           "tipo": "utilitário",
-          "linha": 82,
+          "linha": 86,
           "descricao": "O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone.",
           "props": [],
           "reexportaDe": null
@@ -1646,7 +1658,7 @@
           "ancora": "breadcrumb",
           "titulo": "Breadcrumb",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 228,
+          "linha": 217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Breadcrumb",
@@ -1778,7 +1790,7 @@
           "ancora": "enter-presets",
           "titulo": "Presets de entrada e saída",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 146,
+          "linha": 147,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1790,7 +1802,7 @@
           "ancora": "spring",
           "titulo": "Física de mola",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 269,
+          "linha": 270,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1802,7 +1814,7 @@
           "ancora": "micro",
           "titulo": "Microinterações",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 655,
+          "linha": 656,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1946,7 +1958,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 272,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2018,7 +2030,31 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 324,
+          "linha": 301,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "bloqueio-e-validacao",
+          "titulo": "Botão cinza e mensagem abaixo",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 474,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2186,7 +2222,7 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1637,
+          "linha": 1644,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2198,7 +2234,7 @@
           "ancora": "canvas-reveal-bg",
           "titulo": null,
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1642,
+          "linha": 1649,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2210,7 +2246,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1657,
+          "linha": 1664,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2222,7 +2258,7 @@
           "ancora": "hover",
           "titulo": "Interações de hover",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 466,
+          "linha": 467,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2234,7 +2270,7 @@
           "ancora": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 814,
+          "linha": 815,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2246,7 +2282,7 @@
           "ancora": "wobble-card",
           "titulo": "Card com wobble",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1960,
+          "linha": 1921,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2258,7 +2294,7 @@
           "ancora": "shine-border",
           "titulo": "Shine Border",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 2057,
+          "linha": 2018,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2414,7 +2450,7 @@
           "ancora": "kpi-cards",
           "titulo": "Cards de KPI",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 173,
+          "linha": 161,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2426,7 +2462,7 @@
           "ancora": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 179,
+          "linha": 167,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2451,6 +2487,42 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
           "linha": 448,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2957,7 +3029,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 324,
+          "linha": 301,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3012,8 +3084,8 @@
         {
           "nome": "MensagemDeErro",
           "tipo": "componente",
-          "linha": 119,
-          "descricao": "Texto de erro de um campo ou grupo: ícone + texto na cor de texto do erro (nunca só a cor).",
+          "linha": 124,
+          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani Moscatelli (decisão da dona do produto, 30/11/2026, nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, …",
           "props": [
             "id",
             "children",
@@ -3022,9 +3094,29 @@
           "reexportaDe": null
         },
         {
+          "nome": "irAoPrimeiroErro",
+          "tipo": "utilitário",
+          "linha": 137,
+          "descricao": "Depois do toque no botão: leva a tela e o foco ao primeiro campo com erro (aria-invalid) dentro de `raiz` (o formulário). Sem rolagem suave com \"menos movimento\". Devolve o campo encontrado.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AnuncioDeErros",
+          "tipo": "componente",
+          "linha": 155,
+          "descricao": "Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir (\"Confira 2 campos marcados em vermelho.\"). Invisível na tela (as mensagens já estão embaixo de cada campo).",
+          "props": [
+            "quantidade",
+            "vez",
+            "textos"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "GradeDeCampos",
           "tipo": "componente",
-          "linha": 128,
+          "linha": 169,
           "descricao": "Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais).",
           "props": [
             "children",
@@ -3035,7 +3127,7 @@
         {
           "nome": "ResumoDeErros",
           "tipo": "componente",
-          "linha": 139,
+          "linha": 180,
           "descricao": "Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.",
           "props": [
             "erros",
@@ -3048,7 +3140,7 @@
         {
           "nome": "mascaraTelefone",
           "tipo": "utilitário",
-          "linha": 170,
+          "linha": 211,
           "descricao": "(41) 99999-9999 ou (41) 3333-3333, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3056,7 +3148,7 @@
         {
           "nome": "mascaraCnpj",
           "tipo": "utilitário",
-          "linha": 179,
+          "linha": 220,
           "descricao": "12.345.678/0001-90, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3064,7 +3156,7 @@
         {
           "nome": "cnpjValido",
           "tipo": "utilitário",
-          "linha": 189,
+          "linha": 230,
           "descricao": "Confere os dígitos verificadores do CNPJ (só o formato; não consulta a Receita).",
           "props": [],
           "reexportaDe": null
@@ -3072,7 +3164,7 @@
         {
           "nome": "CampoDeTelefone",
           "tipo": "componente",
-          "linha": 204,
+          "linha": 245,
           "descricao": "Telefone com DDD; teclado numérico no celular.",
           "props": [
             "valor",
@@ -3084,7 +3176,7 @@
         {
           "nome": "CampoDeCnpj",
           "tipo": "componente",
-          "linha": 209,
+          "linha": 250,
           "descricao": "CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.",
           "props": [
             "valor",
@@ -3164,6 +3256,20 @@
           "uso": "direto",
           "exports": [
             "Campo"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528,
+          "uso": "direto",
+          "exports": [
+            "Campo",
+            "irAoPrimeiroErro",
+            "AnuncioDeErros"
           ]
         },
         {
@@ -4411,7 +4517,7 @@
           "ancora": "gs-overview",
           "titulo": "O que é o Design System Dani Moscatelli?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 182,
+          "linha": 178,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4423,7 +4529,7 @@
           "ancora": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 206,
+          "linha": 202,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4435,7 +4541,7 @@
           "ancora": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 222,
+          "linha": 218,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4447,7 +4553,7 @@
           "ancora": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 233,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4931,7 +5037,7 @@
         {
           "nome": "ChartContainer",
           "tipo": "componente",
-          "linha": 37,
+          "linha": 38,
           "descricao": "",
           "props": [
             "id",
@@ -4944,7 +5050,7 @@
         {
           "nome": "ChartStyle",
           "tipo": "componente",
-          "linha": 72,
+          "linha": 73,
           "descricao": "",
           "props": [
             "id",
@@ -4955,15 +5061,15 @@
         {
           "nome": "ChartTooltip",
           "tipo": "utilitário",
-          "linha": 105,
-          "descricao": "",
+          "linha": 109,
+          "descricao": "Balão do gráfico (30/11/2026): o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px, sombra média).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "ChartTooltipContent",
           "tipo": "componente",
-          "linha": 107,
+          "linha": 111,
           "descricao": "",
           "props": [
             "active",
@@ -4985,7 +5091,7 @@
         {
           "nome": "ChartLegend",
           "tipo": "utilitário",
-          "linha": 251,
+          "linha": 255,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -4993,7 +5099,7 @@
         {
           "nome": "ChartLegendContent",
           "tipo": "componente",
-          "linha": 253,
+          "linha": 257,
           "descricao": "",
           "props": [
             "className",
@@ -5097,7 +5203,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5139,7 +5245,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 272,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -5992,7 +6098,7 @@
           "ancora": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 814,
+          "linha": 815,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -6281,7 +6387,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 324,
+          "linha": 301,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -6289,6 +6395,128 @@
             "DialogContent",
             "DialogTitle",
             "DialogDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/dica-de-grafico.tsx",
+      "nome": "dica-de-grafico",
+      "quandoUsar": "DicaDeGrafico (tipo 4 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): o valor do ponto, da barra ou da fatia, com a cor da série, no mesmo balão dos outros tipos (branco, borda fina, cantos de 12 px, sombra média e a seta com borda apontando para o ponto). Três peças, todas daqui:",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "DicaDeGrafico",
+          "tipo": "componente",
+          "linha": 40,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "linhas",
+            "seta",
+            "deslocamentoDaSeta",
+            "className",
+            "style"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "lerDica",
+          "tipo": "utilitário",
+          "linha": 72,
+          "descricao": "Texto de um data-dica em título e linhas: \"Novembro\\nVisualizações: 1.284\".",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "DicasDoGrafico",
+          "tipo": "componente",
+          "linha": 90,
+          "descricao": "Mostra a DicaDeGrafico das partes com `data-dica` do bloco em que está (o elemento pai). Mouse: ao passar; toque: ao tocar, e fecha ao tocar fora; Esc e rolagem fecham. O balão vai para o fim da página (portal), por cima de tudo.",
+          "props": [
+            "emSvg"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ConteudoDaDicaDeGrafico",
+          "tipo": "componente",
+          "linha": 187,
+          "descricao": "O conteúdo do balão no Recharts. Use com propsDaDicaDeGrafico, que põe o balão centrado acima do ponto.",
+          "props": [
+            "active",
+            "payload",
+            "label",
+            "formatar",
+            "formatarTitulo",
+            "nomes",
+            "semNome"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "propsDaDicaDeGrafico",
+          "tipo": "utilitário",
+          "linha": 210,
+          "descricao": "Props prontas para o <Tooltip> do Recharts: balão acima do ponto, sem o salto de posição e sem animação; no toque, abre ao tocar (trigger \"click\").",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "ConteudoDaDicaDeGraficoProps",
+        "DicaDeGraficoProps",
+        "LinhaDaDica"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "charts",
+          "titulo": "Gráficos",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 167,
+          "uso": "direto",
+          "exports": [
+            "ConteudoDaDicaDeGrafico"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-grafico",
+          "titulo": "4. Tooltip de gráfico",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 412,
+          "uso": "direto",
+          "exports": [
+            "ConteudoDaDicaDeGrafico",
+            "propsDaDicaDeGrafico"
+          ]
+        },
+        {
+          "pagina": "templates",
+          "paginaRotulo": "Templates",
+          "ancora": "template-dashboard",
+          "titulo": "Dashboard",
+          "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
+          "linha": 753,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ConteudoDaDicaDeGrafico"
+          ]
+        },
+        {
+          "pagina": "templates",
+          "paginaRotulo": "Templates",
+          "ancora": "template-landing",
+          "titulo": "Landing page",
+          "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
+          "linha": 795,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ConteudoDaDicaDeGrafico"
           ]
         }
       ]
@@ -6354,7 +6582,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1657,
+          "linha": 1664,
           "uso": "dentro de outro exemplo",
           "exports": [
             "doodleTextureFiles",
@@ -6697,7 +6925,7 @@
           "ancora": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 271,
+          "linha": 248,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -7600,7 +7828,7 @@
           "ancora": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 814,
+          "linha": 815,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8404,7 +8632,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8518,6 +8746,90 @@
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
           "linha": 733,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-grafico",
+          "titulo": "4. Tooltip de gráfico",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 412,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-avatar",
+          "titulo": "5. Tooltip do avatar",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 444,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9146,7 +9458,7 @@
         {
           "nome": "CORES_SERIES",
           "tipo": "utilitário",
-          "linha": 34,
+          "linha": 35,
           "descricao": "Tons de 4 séries lado a lado ou empilhadas, por importância (coresPorImportancia(4)). Mantido por compatibilidade: para outro número de séries, use coresPorImportancia ou coresDasSeries.",
           "props": [],
           "reexportaDe": null
@@ -9154,7 +9466,7 @@
         {
           "nome": "quebrarTexto",
           "tipo": "utilitário",
-          "linha": 43,
+          "linha": 44,
           "descricao": "Quebra um texto em linhas que caibam em `maximo` px (estimativa). Palavras maiores que a linha não são cortadas.",
           "props": [],
           "reexportaDe": null
@@ -9162,7 +9474,7 @@
         {
           "nome": "resumoDaDistribuicao",
           "tipo": "utilitário",
-          "linha": 153,
+          "linha": 154,
           "descricao": "Mínimo, quartis, mediana, máximo, bigodes (regra de 1,5 × IQR) e valores fora do padrão.",
           "props": [],
           "reexportaDe": null
@@ -9170,7 +9482,7 @@
         {
           "nome": "BarrasAgrupadas",
           "tipo": "componente",
-          "linha": 202,
+          "linha": 203,
           "descricao": "Barras agrupadas, deitadas: em cada grupo, uma barra por série com o valor escrito no fim. O nome de cada série aparece em cima das barras do primeiro grupo (e na legenda).",
           "props": [
             "grupos",
@@ -9185,7 +9497,7 @@
         {
           "nome": "BarrasEmpilhadas",
           "tipo": "componente",
-          "linha": 253,
+          "linha": 254,
           "descricao": "Barras empilhadas com o total escrito no fim. As partes não levam texto: embaixo de cada barra, uma linha com o valor de cada parte, na mesma ordem e com um ponto na cor dela.",
           "props": [
             "categorias",
@@ -9199,7 +9511,7 @@
         {
           "nome": "Pirulito",
           "tipo": "componente",
-          "linha": 303,
+          "linha": 305,
           "descricao": "Pirulito: haste fina e um ponto no valor, escrito ao lado. Mais leve que barras quando há muitos itens.",
           "props": [
             "itens",
@@ -9216,7 +9528,7 @@
         {
           "nome": "AreaEmpilhada",
           "tipo": "componente",
-          "linha": 420,
+          "linha": 422,
           "descricao": "Área empilhada: o topo é o total; cada camada é a parte de uma série. Nome e último valor no fim de cada camada.",
           "props": [
             "series",
@@ -9232,7 +9544,7 @@
         {
           "nome": "Streamgraph",
           "tipo": "componente",
-          "linha": 464,
+          "linha": 466,
           "descricao": "Streamgraph: camadas empilhadas em torno de um eixo central, em curvas suaves. Mostra o volume e a mistura mudando no tempo; não serve para ler valores exatos (estão no fim de cada camada e na tabela).",
           "props": [
             "series",
@@ -9247,7 +9559,7 @@
         {
           "nome": "LinhaDoTempo",
           "tipo": "componente",
-          "linha": 520,
+          "linha": 522,
           "descricao": "Linha do tempo com espaçamento proporcional: cada evento é um ponto no eixo, com data e nome em faixas abaixo (as faixas se multiplicam quando os nomes não cabem lado a lado). Diferente do componente Timeline (lista de etapas).",
           "props": [
             "eventos",
@@ -9262,7 +9574,7 @@
         {
           "nome": "CalendarioDeCalor",
           "tipo": "componente",
-          "linha": 599,
+          "linha": 601,
           "descricao": "Calendário de calor: uma coluna por semana, uma linha por dia da semana, cor pela escala sequencial. O dia de maior valor fica contornado e escrito abaixo; o valor de cada dia aparece ao passar o cursor e na tabela.",
           "props": [
             "dias",
@@ -9278,7 +9590,7 @@
         {
           "nome": "GraficoDeVelas",
           "tipo": "componente",
-          "linha": 680,
+          "linha": 682,
           "descricao": "Velas: em cada período, o traço vai da mínima à máxima e o corpo da abertura ao fechamento. Corpo cheio quando fechou acima da abertura, vazado quando fechou abaixo (a forma diz a direção, não só a cor).",
           "props": [
             "velas",
@@ -9293,7 +9605,7 @@
         {
           "nome": "Pizza",
           "tipo": "componente",
-          "linha": 742,
+          "linha": 744,
           "descricao": "Pizza: mesmas regras da rosca (partes do maior para o menor, \"Outros\" em grafite no fim, percentual junto de cada fatia).",
           "props": [
             "partes",
@@ -9308,7 +9620,7 @@
         {
           "nome": "Waffle",
           "tipo": "componente",
-          "linha": 783,
+          "linha": 785,
           "descricao": "Waffle: 100 quadrados, cada um é 1% do total; as partes se preenchem em ordem, da maior para a menor.",
           "props": [
             "partes",
@@ -9323,7 +9635,7 @@
         {
           "nome": "Piramide",
           "tipo": "componente",
-          "linha": 821,
+          "linha": 823,
           "descricao": "Pirâmide: dois grupos de costas um para o outro, faixa a faixa, com o valor escrito na ponta de cada barra.",
           "props": [
             "faixas",
@@ -9339,7 +9651,7 @@
         {
           "nome": "Dispersao",
           "tipo": "componente",
-          "linha": 869,
+          "linha": 871,
           "descricao": "Dispersão: um ponto por item em dois eixos. Os destaques ficam na cor primária e com o nome escrito.",
           "props": [
             "pontos",
@@ -9356,7 +9668,7 @@
         {
           "nome": "MatrizDeCorrelacao",
           "tipo": "componente",
-          "linha": 956,
+          "linha": 958,
           "descricao": "Matriz de correlação (metade de baixo, numa tabela de verdade): a cor mostra a força da relação, pela escala sequencial, e as listras mostram a direção (com listras: quando uma sobe, a outra desce).",
           "props": [
             "variaveis",
@@ -9372,7 +9684,7 @@
         {
           "nome": "Radar",
           "tipo": "componente",
-          "linha": 1037,
+          "linha": 1040,
           "descricao": "Radar: cada eixo é uma medida na mesma escala. A série em destaque é preenchida e tem os valores escritos junto do nome de cada eixo, fora da área; as outras são só contorno (tracejado), para não depender só da cor.",
           "props": [
             "eixos",
@@ -9388,7 +9700,7 @@
         {
           "nome": "CoordenadasParalelas",
           "tipo": "componente",
-          "linha": 1114,
+          "linha": 1117,
           "descricao": "Coordenadas paralelas: compara itens em várias medidas de escalas diferentes; cada eixo mostra o próprio mínimo e máximo.",
           "props": [
             "eixos",
@@ -9402,7 +9714,7 @@
         {
           "nome": "Sankey",
           "tipo": "componente",
-          "linha": 1187,
+          "linha": 1190,
           "descricao": "Sankey: fluxos entre etapas; a espessura de cada faixa é a quantidade. O nome e o valor de cada nó ficam escritos ao lado dele; a faixa em destaque fica no tom 1 e as outras no cinza de contexto (tom 6).",
           "props": [
             "nos",
@@ -9417,7 +9729,7 @@
         {
           "nome": "RedeDeConexoes",
           "tipo": "componente",
-          "linha": 1270,
+          "linha": 1273,
           "descricao": "Rede de conexões em círculo: cada nó num ponto do círculo, ligações curvas por dentro, com espessura pela força. As ligações do nó em destaque ficam na cor primária; passar o cursor num nó realça as ligações dele.",
           "props": [
             "nos",
@@ -9431,7 +9743,7 @@
         {
           "nome": "Histograma",
           "tipo": "componente",
-          "linha": 1343,
+          "linha": 1346,
           "descricao": "Histograma: quantos valores caem em cada faixa. A contagem fica escrita em cima de cada barra quando cabe.",
           "props": [
             "valores",
@@ -9449,7 +9761,7 @@
         {
           "nome": "BoxPlot",
           "tipo": "componente",
-          "linha": 1439,
+          "linha": 1442,
           "descricao": "Box plot: a caixa vai do 1º ao 3º quartil (a metade do meio), o traço é a mediana, os bigodes vão até 1,5 × a caixa e os pontos vazados são valores fora do padrão. A mediana fica escrita ao lado de cada grupo.",
           "props": [
             "grupos",
@@ -9464,7 +9776,7 @@
         {
           "nome": "Violino",
           "tipo": "componente",
-          "linha": 1487,
+          "linha": 1490,
           "descricao": "Violino: o contorno mostra onde os valores se concentram em cada grupo (densidade estimada, espelhada). Dentro, a barra escura é a metade do meio e o ponto é a mediana, escrita ao lado do nome.",
           "props": [
             "grupos",
@@ -9479,7 +9791,7 @@
         {
           "nome": "Densidade",
           "tipo": "componente",
-          "linha": 1549,
+          "linha": 1552,
           "descricao": "Curvas de densidade: a forma de cada distribuição, suavizada, para comparar onde cada grupo se concentra. O nome de cada série fica escrito no pico da curva; o eixo vertical não tem unidade (só a forma importa).",
           "props": [
             "series",
@@ -9494,7 +9806,7 @@
         {
           "nome": "MapaDePontos",
           "tipo": "componente",
-          "linha": 1704,
+          "linha": 1707,
           "descricao": "Mapa de pontos esquemático: cada ponto é um lugar (loja, unidade…) na posição aproximada que o produto informar. Os tipos mudam a forma e o tom; os destaques têm o nome escrito. Não é mapa em escala e não usa dados geográficos.",
           "props": [
             "regioes",
@@ -9513,7 +9825,7 @@
         {
           "nome": "MapaDeBolhas",
           "tipo": "componente",
-          "linha": 1762,
+          "linha": 1765,
           "descricao": "Mapa de bolhas esquemático: uma bolha por lugar, com a área proporcional ao valor. Nome e valor ficam escritos embaixo da bolha, fora dela. Não é mapa em escala e não usa dados geográficos.",
           "props": [
             "regioes",
@@ -9705,7 +10017,7 @@
         {
           "nome": "CORES_GRAFICO",
           "tipo": "utilitário",
-          "linha": 43,
+          "linha": 44,
           "descricao": "Os tons da paleta, do destaque (1) ao contexto (o último). Para escolher tons, use coresPorImportancia.",
           "props": [],
           "reexportaDe": null
@@ -9713,7 +10025,7 @@
         {
           "nome": "COR_NEUTRA",
           "tipo": "utilitário",
-          "linha": 45,
+          "linha": 46,
           "descricao": "Cinza de contexto (o último tom): \"Outros\" e informação sem destaque, sempre por último.",
           "props": [],
           "reexportaDe": null
@@ -9721,7 +10033,7 @@
         {
           "nome": "corDoTom",
           "tipo": "utilitário",
-          "linha": 48,
+          "linha": 49,
           "descricao": "Tom da paleta (1 ao último) como cor CSS.",
           "props": [],
           "reexportaDe": null
@@ -9729,7 +10041,7 @@
         {
           "nome": "coresPorImportancia",
           "tipo": "utilitário",
-          "linha": 54,
+          "linha": 55,
           "descricao": "Índices dos tons para `n` séries, da mais importante para a mais contextual (tabela em graficos-paleta.ts). Acima do número de tons, as séries a mais ficam no último tom (agrupe-as em \"Outros\").",
           "props": [],
           "reexportaDe": null
@@ -9737,7 +10049,7 @@
         {
           "nome": "coresDasSeries",
           "tipo": "utilitário",
-          "linha": 63,
+          "linha": 64,
           "descricao": "Cores de séries já ordenadas por importância. Quando há partes `neutro` (\"Outros\"), as outras usam os tons de n + 1 séries sem o último, e \"Outros\" fica no cinza seguinte, sem saltos (tomDosOutros em graficos-paleta.ts): no tom 6 quando as …",
           "props": [],
           "reexportaDe": null
@@ -9745,7 +10057,7 @@
         {
           "nome": "coresDeFoco",
           "tipo": "utilitário",
-          "linha": 80,
+          "linha": 81,
           "descricao": "Gráficos de um foco só (barras ordenadas, pirulito, inclinação, halteres, ranking, destaques): o 1º destaque no tom 1, um 2º destaque no tom 2 (nunca mais de 2 tons intensos), destaques além disso na faixa de apoio (3 a 5) e todo o …",
           "props": [],
           "reexportaDe": null
@@ -9753,7 +10065,7 @@
         {
           "nome": "coresDeContexto",
           "tipo": "utilitário",
-          "linha": 86,
+          "linha": 87,
           "descricao": "Tons de contexto para `n` séries sem destaque que precisam ser diferenciadas (tonsDeContexto em graficos-paleta.ts).",
           "props": [],
           "reexportaDe": null
@@ -9761,7 +10073,7 @@
         {
           "nome": "COR_GRADE",
           "tipo": "utilitário",
-          "linha": 91,
+          "linha": 92,
           "descricao": "Linhas de grade.",
           "props": [],
           "reexportaDe": null
@@ -9769,7 +10081,7 @@
         {
           "nome": "TRACO_DA_GRADE",
           "tipo": "utilitário",
-          "linha": 93,
+          "linha": 94,
           "descricao": "Grade horizontal tracejada dos gráficos de área (sem linhas de eixo).",
           "props": [],
           "reexportaDe": null
@@ -9777,7 +10089,7 @@
         {
           "nome": "LINHA_DA_AREA",
           "tipo": "utilitário",
-          "linha": 102,
+          "linha": 103,
           "descricao": "Estilo das áreas (aprovado pela dona do produto, 20/11/2026, o mesmo de \"Visão geral das buscas\"): linha fina (1,5 px) na cor da série no topo de cada área ou camada e preenchimento em degradê vertical transparente da mesma cor.",
           "props": [],
           "reexportaDe": null
@@ -9785,7 +10097,7 @@
         {
           "nome": "DegradeDaArea",
           "tipo": "componente",
-          "linha": 103,
+          "linha": 104,
           "descricao": "",
           "props": [
             "id",
@@ -9799,7 +10111,7 @@
         {
           "nome": "useIdDoSvg",
           "tipo": "utilitário",
-          "linha": 114,
+          "linha": 115,
           "descricao": "Id de SVG único por instância, sem os caracteres que o React põe no useId (quebram o `url(#…)`).",
           "props": [],
           "reexportaDe": null
@@ -9807,7 +10119,7 @@
         {
           "nome": "curvaMonotona",
           "tipo": "utilitário",
-          "linha": 123,
+          "linha": 124,
           "descricao": "Curva suave monotônica em X (como a \"monotone\" do Recharts/d3): passa por todos os pontos e não ultrapassa os dados entre eles (sem picos falsos nem valores abaixo de zero). Os pontos podem vir da esquerda para a direita ou ao contrário.",
           "props": [],
           "reexportaDe": null
@@ -9815,7 +10127,7 @@
         {
           "nome": "ESCALA_SEQUENCIAL",
           "tipo": "utilitário",
-          "linha": 154,
+          "linha": 155,
           "descricao": "Escala contínua (do menor para o maior), pelos tokens --chart-seq-* de cada DS: do cinza (tom 6) ao vermelho (tom 1); os tons de cada passo estão em TONS_DA_ESCALA (graficos-paleta.ts).",
           "props": [],
           "reexportaDe": null
@@ -9823,7 +10135,7 @@
         {
           "nome": "PontoDaCor",
           "tipo": "componente",
-          "linha": 162,
+          "linha": 163,
           "descricao": "Ponto na cor da marca, antes de um valor escrito fora dela (liga o número à parte).",
           "props": [
             "cor",
@@ -9834,7 +10146,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 171,
+          "linha": 172,
           "descricao": "Número no formato da localidade (padrão pt-BR), sem casas decimais por padrão.",
           "props": [],
           "reexportaDe": null
@@ -9842,7 +10154,7 @@
         {
           "nome": "formatarPercentual",
           "tipo": "utilitário",
-          "linha": 175,
+          "linha": 176,
           "descricao": "Percentual já calculado (0 a 100).",
           "props": [],
           "reexportaDe": null
@@ -9850,7 +10162,7 @@
         {
           "nome": "soma",
           "tipo": "utilitário",
-          "linha": 179,
+          "linha": 180,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -9858,7 +10170,7 @@
         {
           "nome": "useLargura",
           "tipo": "utilitário",
-          "linha": 182,
+          "linha": 183,
           "descricao": "Largura real do elemento, atualizada quando muda (0 até medir).",
           "props": [],
           "reexportaDe": null
@@ -9866,7 +10178,7 @@
         {
           "nome": "marcasDoEixo",
           "tipo": "utilitário",
-          "linha": 198,
+          "linha": 199,
           "descricao": "Marcas de eixo \"redondas\" entre 0 (ou mínimo) e o máximo.",
           "props": [],
           "reexportaDe": null
@@ -9874,7 +10186,7 @@
         {
           "nome": "afastar",
           "tipo": "utilitário",
-          "linha": 211,
+          "linha": 212,
           "descricao": "Afasta rótulos verticais que se sobrepõem (mantém a ordem, distância mínima `gap`).",
           "props": [],
           "reexportaDe": null
@@ -9882,7 +10194,7 @@
         {
           "nome": "larguraTexto",
           "tipo": "utilitário",
-          "linha": 224,
+          "linha": 225,
           "descricao": "Largura aproximada de um texto (Plus Jakarta / Inter em px).",
           "props": [],
           "reexportaDe": null
@@ -9890,7 +10202,7 @@
         {
           "nome": "fmtPadrao",
           "tipo": "utilitário",
-          "linha": 234,
+          "linha": 235,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -9898,7 +10210,7 @@
         {
           "nome": "TabelaDeDados",
           "tipo": "componente",
-          "linha": 241,
+          "linha": 242,
           "descricao": "Tabela de dados (alternativa acessível ao gráfico e detalhamento para quem quer conferir).",
           "props": [
             "dados",
@@ -9910,7 +10222,7 @@
         {
           "nome": "DescobertaVisual",
           "tipo": "componente",
-          "linha": 298,
+          "linha": 299,
           "descricao": "Card de descoberta: conclusão, gráfico, por que importa, próximo passo e dados (recolhidos).",
           "props": [
             "tema",
@@ -9930,7 +10242,7 @@
         {
           "nome": "LegendaDoGrafico",
           "tipo": "componente",
-          "linha": 355,
+          "linha": 356,
           "descricao": "Legenda compacta (sempre junto de rótulos diretos, nunca sozinha)",
           "props": [
             "itens",
@@ -9941,7 +10253,7 @@
         {
           "nome": "arco",
           "tipo": "utilitário",
-          "linha": 387,
+          "linha": 388,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -9949,7 +10261,7 @@
         {
           "nome": "GraficoDeRosca",
           "tipo": "componente",
-          "linha": 399,
+          "linha": 400,
           "descricao": "Rosca de participação, no traço fino do DS: as partes nos tons por importância (da maior para a menor; a maior no tom 1), \"Outros\" em cinza de contexto no fim, percentuais escritos junto de cada parte e lista com nome, quantidade e …",
           "props": [
             "partes",
@@ -9965,7 +10277,7 @@
         {
           "nome": "BarrasOrdenadas",
           "tipo": "componente",
-          "linha": 502,
+          "linha": 503,
           "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra.",
           "props": [
             "itens",
@@ -9983,7 +10295,7 @@
         {
           "nome": "faixa",
           "tipo": "utilitário",
-          "linha": 560,
+          "linha": 561,
           "descricao": "Faixa da escala sequencial (0 a 3) para um valor.",
           "props": [],
           "reexportaDe": null
@@ -9991,7 +10303,7 @@
         {
           "nome": "LegendaSequencial",
           "tipo": "componente",
-          "linha": 565,
+          "linha": 566,
           "descricao": "",
           "props": [
             "menos",
@@ -10002,7 +10314,7 @@
         {
           "nome": "MapaDeCalorPorRegiao",
           "tipo": "componente",
-          "linha": 583,
+          "linha": 584,
           "descricao": "Mapa de calor esquemático: cada região é um bloco numa grade, na posição aproximada (não é mapa em escala). As posições vêm por props; nada de dados geográficos é buscado. O nome fica escrito acima de cada bloco, fora da cor;",
           "props": [
             "regioes",
@@ -10019,7 +10331,7 @@
         {
           "nome": "GraficoDeHalteres",
           "tipo": "componente",
-          "linha": 649,
+          "linha": 651,
           "descricao": "Halteres: para cada item, um ponto para cada medida ligados por uma linha; os valores ficam escritos nos pontos.",
           "props": [
             "itens",
@@ -10035,7 +10347,7 @@
         {
           "nome": "GraficoDeLinhas",
           "tipo": "componente",
-          "linha": 732,
+          "linha": 734,
           "descricao": "Linhas finas com o nome e o último valor escritos no fim de cada linha; passe o cursor para ler cada ponto. Cores: com uma série em `destaque`, ela fica no tom 1 e as outras no contexto (do tom 6 em diante);",
           "props": [
             "series",
@@ -10052,7 +10364,7 @@
         {
           "nome": "GraficoDeInclinacao",
           "tipo": "componente",
-          "linha": 843,
+          "linha": 855,
           "descricao": "Duas colunas (antes e agora) ligadas por linhas: o destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10068,7 +10380,7 @@
         {
           "nome": "Mosaico",
           "tipo": "componente",
-          "linha": 934,
+          "linha": 946,
           "descricao": "Mosaico (treemap): a área de cada bloco é a fatia do total. Tons por importância, do maior bloco (tom 1) ao menor; \"Outros\" em cinza de contexto.",
           "props": [
             "itens",
@@ -10082,7 +10394,7 @@
         {
           "nome": "BarrasEmpilhadas100",
           "tipo": "componente",
-          "linha": 1000,
+          "linha": 1013,
           "descricao": "Barras 100%: cada linha soma 100%; o percentual de cada parte fica escrito logo acima dela. Categorias em ordem de importância.",
           "props": [
             "categorias",
@@ -10097,7 +10409,7 @@
         {
           "nome": "GraficoDeBolhas",
           "tipo": "componente",
-          "linha": 1047,
+          "linha": 1060,
           "descricao": "Bolhas: posição em dois eixos e tamanho como terceira medida. O destaque no tom 1; o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10114,7 +10426,7 @@
         {
           "nome": "MapaDeCalorMatricial",
           "tipo": "componente",
-          "linha": 1126,
+          "linha": 1139,
           "descricao": "Matriz com a cor de cada célula pela escala sequencial. É uma tabela de verdade: as células não mostram o número (ele fica para leitores de tela, na dica ao passar o cursor e em Ver dados);",
           "props": [
             "linhas",
@@ -10132,7 +10444,7 @@
         {
           "nome": "GraficoDeRanking",
           "tipo": "componente",
-          "linha": 1188,
+          "linha": 1202,
           "descricao": "Bump chart: como a posição de cada item muda ao longo dos períodos. O destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "series",
@@ -10145,7 +10457,7 @@
         {
           "nome": "Funil",
           "tipo": "componente",
-          "linha": 1256,
+          "linha": 1270,
           "descricao": "Funil: etapas da jornada com o valor escrito e, entre elas, quanto seguiu para a próxima. A maior perda fica marcada: a etapa logo depois dela é o ponto de atenção (tom 1) e as outras ficam no cinza de contexto. Sem a marca, todas no tom 1.",
           "props": [
             "etapas",
@@ -10394,6 +10706,18 @@
           "exports": [
             "TabelaDeDados"
           ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-grafico",
+          "titulo": "4. Tooltip de gráfico",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 412,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GraficoDeLinhas"
+          ]
         }
       ]
     },
@@ -10519,7 +10843,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 165,
+          "linha": 161,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -11005,7 +11329,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 216,
+          "linha": 205,
           "uso": "na página, fora das seções",
           "exports": [
             "Input"
@@ -11171,6 +11495,18 @@
           ]
         },
         {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
           "pagina": "campos",
           "paginaRotulo": "Campos",
           "ancora": "campos-emails",
@@ -11236,7 +11572,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 272,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "LinhaDeLista"
@@ -11320,7 +11656,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -12381,7 +12717,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 242,
+          "linha": 231,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -12397,7 +12733,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 272,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "Pagination",
@@ -12570,7 +12906,7 @@
           "nome": "Explicacao",
           "tipo": "componente",
           "linha": 100,
-          "descricao": "Explicação acessível (toque, teclado e mouse)",
+          "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
             "children"
@@ -12672,6 +13008,18 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350,
+          "uso": "direto",
+          "exports": [
+            "Explicacao"
           ]
         },
         {
@@ -13571,7 +13919,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 324,
+          "linha": 301,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -14183,7 +14531,7 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1637,
+          "linha": 1644,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -14195,7 +14543,7 @@
           "ancora": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1647,
+          "linha": 1654,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -14207,7 +14555,7 @@
           "ancora": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1652,
+          "linha": 1659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -14219,7 +14567,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1657,
+          "linha": 1664,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -14680,7 +15028,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 216,
+          "linha": 205,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -14957,7 +15305,7 @@
         {
           "nome": "useSidebar",
           "tipo": "utilitário",
-          "linha": 47,
+          "linha": 48,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14965,7 +15313,7 @@
         {
           "nome": "SidebarProvider",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 57,
           "descricao": "",
           "props": [
             "defaultOpen",
@@ -14980,7 +15328,7 @@
         {
           "nome": "Sidebar",
           "tipo": "componente",
-          "linha": 154,
+          "linha": 155,
           "descricao": "",
           "props": [
             "side",
@@ -14994,7 +15342,7 @@
         {
           "nome": "SidebarTrigger",
           "tipo": "componente",
-          "linha": 256,
+          "linha": 257,
           "descricao": "",
           "props": [
             "className",
@@ -15005,7 +15353,7 @@
         {
           "nome": "SidebarRail",
           "tipo": "componente",
-          "linha": 282,
+          "linha": 283,
           "descricao": "",
           "props": [
             "className"
@@ -15015,7 +15363,7 @@
         {
           "nome": "SidebarInset",
           "tipo": "componente",
-          "linha": 307,
+          "linha": 310,
           "descricao": "",
           "props": [
             "className"
@@ -15025,7 +15373,7 @@
         {
           "nome": "SidebarInput",
           "tipo": "componente",
-          "linha": 321,
+          "linha": 324,
           "descricao": "",
           "props": [
             "className"
@@ -15035,7 +15383,7 @@
         {
           "nome": "SidebarHeader",
           "tipo": "componente",
-          "linha": 335,
+          "linha": 338,
           "descricao": "",
           "props": [
             "className"
@@ -15045,7 +15393,7 @@
         {
           "nome": "SidebarFooter",
           "tipo": "componente",
-          "linha": 346,
+          "linha": 349,
           "descricao": "",
           "props": [
             "className"
@@ -15055,7 +15403,7 @@
         {
           "nome": "SidebarSeparator",
           "tipo": "componente",
-          "linha": 357,
+          "linha": 360,
           "descricao": "",
           "props": [
             "className"
@@ -15065,7 +15413,7 @@
         {
           "nome": "SidebarContent",
           "tipo": "componente",
-          "linha": 371,
+          "linha": 374,
           "descricao": "",
           "props": [
             "className"
@@ -15075,7 +15423,7 @@
         {
           "nome": "SidebarGroup",
           "tipo": "componente",
-          "linha": 385,
+          "linha": 388,
           "descricao": "",
           "props": [
             "className"
@@ -15085,7 +15433,7 @@
         {
           "nome": "SidebarGroupLabel",
           "tipo": "componente",
-          "linha": 396,
+          "linha": 399,
           "descricao": "",
           "props": [
             "className",
@@ -15096,7 +15444,7 @@
         {
           "nome": "SidebarGroupAction",
           "tipo": "componente",
-          "linha": 417,
+          "linha": 420,
           "descricao": "",
           "props": [
             "className",
@@ -15107,7 +15455,7 @@
         {
           "nome": "SidebarGroupContent",
           "tipo": "componente",
-          "linha": 440,
+          "linha": 443,
           "descricao": "",
           "props": [
             "className"
@@ -15117,7 +15465,7 @@
         {
           "nome": "SidebarMenu",
           "tipo": "componente",
-          "linha": 454,
+          "linha": 457,
           "descricao": "",
           "props": [
             "className"
@@ -15127,7 +15475,7 @@
         {
           "nome": "SidebarMenuItem",
           "tipo": "componente",
-          "linha": 465,
+          "linha": 468,
           "descricao": "",
           "props": [
             "className"
@@ -15137,7 +15485,7 @@
         {
           "nome": "SidebarMenuButton",
           "tipo": "componente",
-          "linha": 498,
+          "linha": 501,
           "descricao": "",
           "props": [
             "asChild",
@@ -15152,7 +15500,7 @@
         {
           "nome": "SidebarMenuAction",
           "tipo": "componente",
-          "linha": 548,
+          "linha": 551,
           "descricao": "",
           "props": [
             "className",
@@ -15164,7 +15512,7 @@
         {
           "nome": "SidebarMenuBadge",
           "tipo": "componente",
-          "linha": 580,
+          "linha": 583,
           "descricao": "",
           "props": [
             "className"
@@ -15174,7 +15522,7 @@
         {
           "nome": "SidebarMenuSkeleton",
           "tipo": "componente",
-          "linha": 602,
+          "linha": 605,
           "descricao": "",
           "props": [
             "className",
@@ -15185,7 +15533,7 @@
         {
           "nome": "SidebarMenuSub",
           "tipo": "componente",
-          "linha": 640,
+          "linha": 643,
           "descricao": "",
           "props": [
             "className"
@@ -15195,7 +15543,7 @@
         {
           "nome": "SidebarMenuSubItem",
           "tipo": "componente",
-          "linha": 655,
+          "linha": 658,
           "descricao": "",
           "props": [
             "className"
@@ -15205,7 +15553,7 @@
         {
           "nome": "SidebarMenuSubButton",
           "tipo": "componente",
-          "linha": 669,
+          "linha": 672,
           "descricao": "",
           "props": [
             "asChild",
@@ -15466,7 +15814,7 @@
           "ancora": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 814,
+          "linha": 815,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Stepper"
@@ -15664,6 +16012,18 @@
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 706,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Switch"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -16097,7 +16457,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 216,
+          "linha": 205,
           "uso": "na página, fora das seções",
           "exports": [
             "Textarea"
@@ -16252,13 +16612,32 @@
     {
       "arquivo": "src/app/components/ui/tooltip.tsx",
       "nome": "tooltip",
-      "quandoUsar": "Dica curta ao passar o mouse ou focar.",
-      "fonteDescricao": "catálogo do site",
+      "quandoUsar": "Tooltip e Dica: o padrão único dos balões (decisão da dona do produto, 29 e 30/11/2026, nos dois DS: \"todos devem ser brancos, com borda fina e uma setinha que conecta com a informação que está sendo exibida\"). Fundo --popover (branco no tema claro), borda de 1 px --border-strong (a --border some sobre o fundo cinza), cantos --radius-md (12 px: o token mais perto dos 10 px do modelo aprovado), sombra --shadow-md e …",
+      "fonteDescricao": "comentário do arquivo",
       "exports": [
+        {
+          "nome": "classeDoBalao",
+          "tipo": "utilitário",
+          "linha": 30,
+          "descricao": "Desenho do balão (fundo, borda fina, cantos, sombra). Exportado para os balões que não são do Radix (gráficos).",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SetaDoBalao",
+          "tipo": "componente",
+          "linha": 37,
+          "descricao": "A seta do balão: um losango com a mesma borda fina, recortado pela metade. Sobe 1 px para cobrir a borda do balão onde os dois se encontram, assim a borda do balão continua pela seta sem linha no meio. 16 × 8 px.",
+          "props": [
+            "className",
+            "style"
+          ],
+          "reexportaDe": null
+        },
         {
           "nome": "TooltipProvider",
           "tipo": "componente",
-          "linha": 8,
+          "linha": 57,
           "descricao": "",
           "props": [
             "delayDuration"
@@ -16268,33 +16647,99 @@
         {
           "nome": "Tooltip",
           "tipo": "componente",
-          "linha": 21,
+          "linha": 78,
           "descricao": "",
-          "props": [],
+          "props": [
+            "open",
+            "defaultOpen",
+            "onOpenChange",
+            "abrirNoToque",
+            "children"
+          ],
           "reexportaDe": null
         },
         {
           "nome": "TooltipTrigger",
           "tipo": "componente",
-          "linha": 31,
+          "linha": 119,
           "descricao": "",
-          "props": [],
+          "props": [
+            "onPointerDown",
+            "onClick"
+          ],
           "reexportaDe": null
         },
         {
           "nome": "TooltipContent",
           "tipo": "componente",
-          "linha": 37,
+          "linha": 163,
           "descricao": "",
           "props": [
             "className",
             "sideOffset",
+            "collisionPadding",
+            "variante",
+            "seta",
             "children"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "Dica",
+          "tipo": "componente",
+          "linha": 222,
+          "descricao": "Dica (tipos 1 e 2): o jeito curto de pôr um balão num elemento. <Dica texto=\"Notificações\"><Button size=\"icon\" aria-label=\"Notificações\"><Bell /></Button></Dica> <Dica variante=\"longa\" texto=\"Buscas feitas por pessoas da sua região que …",
+          "props": [
+            "texto",
+            "children",
+            "variante",
+            "lado",
+            "alinhar",
+            "abrirNoToque",
+            "aberto",
+            "onAbertoChange",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "DicaDeAvatar",
+          "tipo": "componente",
+          "linha": 250,
+          "descricao": "Tipo 5, tooltip do avatar: ao passar o mouse, focar ou tocar no avatar, a foto, o nome e o papel da pessoa.",
+          "props": [
+            "nome",
+            "papel",
+            "foto",
+            "children",
+            "lado",
+            "abrirNoToque",
+            "onAbertoChange",
+            "acompanhar"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BotaoComMotivo",
+          "tipo": "componente",
+          "linha": 302,
+          "descricao": "Motivo do botão desabilitado (decisão da dona do produto, 30/11/2026: \"no cenário específico ali do botão cinza use um tooltip padrão no hover para mostrar a mensagem\").",
+          "props": [
+            "motivo",
+            "ladoDoMotivo",
+            "varianteDoMotivo",
+            "onClick",
+            "className"
           ],
           "reexportaDe": null
         }
       ],
-      "tipos": [],
+      "tipos": [
+        "BotaoComMotivoProps",
+        "DicaDeAvatarProps",
+        "DicaProps",
+        "VarianteDaDica"
+      ],
       "variantes": {},
       "ondeVer": [
         {
@@ -16302,13 +16747,722 @@
           "paginaRotulo": "Overlays",
           "ancora": "tooltips",
           "titulo": "Tooltips",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 256,
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 292,
           "uso": "direto",
           "exports": [
-            "Tooltip",
-            "TooltipTrigger",
-            "TooltipContent"
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318,
+          "uso": "direto",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350,
+          "uso": "direto",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380,
+          "uso": "direto",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492,
+          "uso": "direto",
+          "exports": [
+            "BotaoComMotivo"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "bloqueio-e-validacao",
+          "titulo": "Botão cinza e mensagem abaixo",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 474,
+          "uso": "direto",
+          "exports": [
+            "BotaoComMotivo"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528,
+          "uso": "direto",
+          "exports": [
+            "BotaoComMotivo"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": "gs-overview",
+          "titulo": "O que é o Design System Dani Moscatelli?",
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 178,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": "gs-structure",
+          "titulo": "Usando o sistema",
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 202,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": "gs-design",
+          "titulo": "Design",
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 218,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": "gs-develop",
+          "titulo": "Desenvolvimento",
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 229,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-catalogo",
+          "titulo": "Consulte o catálogo antes de montar qualquer peça",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 144,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-announcements",
+          "titulo": "As últimas do desenvolvimento",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 204,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-platforms",
+          "titulo": "Plataformas",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 227,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-setup",
+          "titulo": "Como os tokens são definidos no código",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 266,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-reference",
+          "titulo": "Referência de tokens",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 286,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-workflow",
+          "titulo": "Mantendo design e código em sincronia",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 340,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": "dev-ai",
+          "titulo": "Construindo com IA",
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 373,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "brand",
+          "paginaRotulo": "Identidade de marca",
+          "ancora": "brand-logo-vertical",
+          "titulo": "Logo vertical",
+          "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
+          "linha": 206,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "brand",
+          "paginaRotulo": "Identidade de marca",
+          "ancora": "brand-logo-horizontal",
+          "titulo": "Logo horizontal",
+          "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
+          "linha": 241,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "brand",
+          "paginaRotulo": "Identidade de marca",
+          "ancora": "brand-symbol",
+          "titulo": "Símbolo / Ícone",
+          "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
+          "linha": 276,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "colors",
+          "paginaRotulo": "Fundamentos",
+          "ancora": "colors-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
+          "linha": 569,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "grid",
+          "paginaRotulo": "Grid e espaçamento",
+          "ancora": "grid-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/GridShowcase.tsx",
+          "linha": 305,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-principles",
+          "titulo": "Princípios",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 277,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-hierarchy",
+          "titulo": "Hierarquia de ações",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 286,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-targets",
+          "titulo": "Tamanho de alvo",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 305,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-feedback",
+          "titulo": "Status do sistema",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 325,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-states",
+          "titulo": "Estados de conteúdo",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 345,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-errors",
+          "titulo": "Erros e microcopy",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 354,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-destructive",
+          "titulo": "Ações destrutivas",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 378,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": "ux-checklist",
+          "titulo": "Revisão rápida",
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 387,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "voice",
+          "paginaRotulo": "Tom de voz e UX writing",
+          "ancora": "escrita-principios",
+          "titulo": "Princípios",
+          "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
+          "linha": 105,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "voice",
+          "paginaRotulo": "Tom de voz e UX writing",
+          "ancora": "escrita-tipos",
+          "titulo": "Tipos de informação",
+          "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
+          "linha": 125,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-principles",
+          "titulo": "Princípios",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 428,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-contrast",
+          "titulo": "Contraste",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 445,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-focus",
+          "titulo": "Foco",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 468,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-keyboard",
+          "titulo": "Teclado",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 492,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-forms",
+          "titulo": "Formulários e rótulos",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 504,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-structure",
+          "titulo": "Estrutura e ARIA",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 523,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-motion",
+          "titulo": "Motion",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 547,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-checklist",
+          "titulo": "Checklist",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 561,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "backgrounds",
+          "paginaRotulo": "Fundos",
+          "ancora": "gradient-anim-bg",
+          "titulo": "Gradiente animado",
+          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
+          "linha": 1644,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "backgrounds",
+          "paginaRotulo": "Fundos",
+          "ancora": "backgrounds-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
+          "linha": 1789,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "motion",
+          "paginaRotulo": "Motion Design",
+          "ancora": "orbiting-circles",
+          "titulo": "Círculos orbitais",
+          "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
+          "linha": 1601,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "DicaDeAvatar"
+          ]
+        },
+        {
+          "pagina": "templates",
+          "paginaRotulo": "Templates",
+          "ancora": "templates-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
+          "linha": 801,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "buttons-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 511,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-tokens",
+          "titulo": "Tokens de card",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1354,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "data-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 368,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "feedback-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 576,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": "badges-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 587,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icons-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 294,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "overlays-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+          "linha": 447,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "header",
+          "paginaRotulo": "Header e menus",
+          "ancora": "header-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
+          "linha": 817,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-tokens",
+          "titulo": "Tokens",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 365,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        },
+        {
+          "pagina": "timeline",
+          "paginaRotulo": "Linha do tempo",
+          "ancora": "timeline-usage",
+          "titulo": "Uso",
+          "arquivo": "src/app/components/showcase/TimelineShowcase.tsx",
+          "linha": 106,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dica"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/tooltip-informacional.tsx",
+      "nome": "tooltip-informacional",
+      "quandoUsar": "TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook (\"Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer\").",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "TooltipInformacional",
+          "tipo": "componente",
+          "linha": 56,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "titulo",
+            "descricao",
+            "numeros",
+            "acoes",
+            "children",
+            "gatilho",
+            "ancora",
+            "aberto",
+            "abertoInicial",
+            "onAbertoChange",
+            "lado",
+            "alinhar",
+            "textoFechar",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "NumeroDoTooltip",
+        "TooltipInformacionalProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380,
+          "uso": "direto",
+          "exports": [
+            "TooltipInformacional"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltips",
+          "titulo": "Tooltips",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 292,
+          "uso": "direto",
+          "exports": [
+            "TooltipInformacional"
           ]
         }
       ]
@@ -16682,7 +17836,7 @@
       "nome": "LogoCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 86,
+      "linha": 89,
       "descricao": "Logo card",
       "pagina": "brand",
       "paginaRotulo": "Identidade de marca",
@@ -16693,7 +17847,7 @@
           "ancora": "brand-logo-vertical",
           "titulo": "Logo vertical",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 203
+          "linha": 206
         },
         {
           "pagina": "brand",
@@ -16701,7 +17855,7 @@
           "ancora": "brand-logo-horizontal",
           "titulo": "Logo horizontal",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 238
+          "linha": 241
         },
         {
           "pagina": "brand",
@@ -16709,17 +17863,19 @@
           "ancora": "brand-symbol",
           "titulo": "Símbolo / Ícone",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 273
+          "linha": 276
         }
       ],
-      "usaComponentes": [],
+      "usaComponentes": [
+        "Dica"
+      ],
       "elementosFeitosAMao": 3
     },
     {
       "nome": "ColorChip",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 125,
+      "linha": 128,
       "descricao": "Color chip",
       "pagina": "brand",
       "paginaRotulo": "Identidade de marca",
@@ -16730,7 +17886,7 @@
           "ancora": "brand-colors",
           "titulo": "Paleta da marca",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 590
+          "linha": 593
         }
       ],
       "usaComponentes": [],
@@ -16740,7 +17896,7 @@
       "nome": "RuleCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 157,
+      "linha": 160,
       "descricao": "Do / Don't card",
       "pagina": "brand",
       "paginaRotulo": "Identidade de marca",
@@ -16751,7 +17907,7 @@
           "ancora": "brand-rules",
           "titulo": "Regras de uso",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 638
+          "linha": 641
         }
       ],
       "usaComponentes": [],
@@ -16944,6 +18100,7 @@
       "paginaRotulo": "Tom de voz e UX writing",
       "onde": [],
       "usaComponentes": [
+        "Dica",
         "GradeDeCards"
       ],
       "elementosFeitosAMao": 8
@@ -17099,7 +18256,7 @@
       "nome": "GradientControls",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 151,
+      "linha": 158,
       "descricao": "Inline control panel — lives inside the card, outside the preview",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17110,17 +18267,19 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1637
+          "linha": 1644
         }
       ],
-      "usaComponentes": [],
+      "usaComponentes": [
+        "Dica"
+      ],
       "elementosFeitosAMao": 1
     },
     {
       "nome": "GradientAnimCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 201,
+      "linha": 208,
       "descricao": "Dedicated card for Gradient Animation — combines preview + controls + docs",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17131,11 +18290,12 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1637
+          "linha": 1644
         }
       ],
       "usaComponentes": [
         "Button",
+        "Dica",
         "SegmentedControl"
       ],
       "elementosFeitosAMao": 3
@@ -17144,7 +18304,7 @@
       "nome": "BigBangCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1105,
+      "linha": 1112,
       "descricao": "BIG BANG CARD — previews with controls",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17155,7 +18315,7 @@
           "ancora": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1647
+          "linha": 1654
         }
       ],
       "usaComponentes": [
@@ -17167,7 +18327,7 @@
       "nome": "BgLinesCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1172,
+      "linha": 1179,
       "descricao": "BG LINES CARD — previews with controls",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17178,7 +18338,7 @@
           "ancora": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1652
+          "linha": 1659
         }
       ],
       "usaComponentes": [
@@ -17190,7 +18350,7 @@
       "nome": "EffectCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1385,
+      "linha": 1392,
       "descricao": "",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17204,7 +18364,7 @@
       "nome": "DoodleTextureCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1528,
+      "linha": 1535,
       "descricao": "DOODLE TEXTURE — textura de ícones de traço",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -17215,7 +18375,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1657
+          "linha": 1664
         }
       ],
       "usaComponentes": [
@@ -17229,7 +18389,7 @@
       "nome": "SpringPlayground",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 308,
+      "linha": 309,
       "descricao": "",
       "pagina": "motion",
       "paginaRotulo": "Motion Design",
@@ -17240,7 +18400,7 @@
           "ancora": "spring",
           "titulo": "Física de mola",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 269
+          "linha": 270
         }
       ],
       "usaComponentes": [],
@@ -17250,7 +18410,7 @@
       "nome": "MagneticButton",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 608,
+      "linha": 609,
       "descricao": "",
       "pagina": "motion",
       "paginaRotulo": "Motion Design",
@@ -17261,7 +18421,7 @@
           "ancora": "hover",
           "titulo": "Interações de hover",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 466
+          "linha": 467
         }
       ],
       "usaComponentes": [],
@@ -17271,7 +18431,7 @@
       "nome": "DurationBars",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1062,
+      "linha": 1063,
       "descricao": "",
       "pagina": "motion",
       "paginaRotulo": "Motion Design",
@@ -17282,7 +18442,7 @@
           "ancora": "motion-tokens",
           "titulo": "Tokens de movimento",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1033
+          "linha": 1034
         }
       ],
       "usaComponentes": [],
@@ -17292,7 +18452,7 @@
       "nome": "OrbitCanvas",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1410,
+      "linha": 1411,
       "descricao": "",
       "pagina": "motion",
       "paginaRotulo": "Motion Design",
@@ -17303,7 +18463,7 @@
           "ancora": "orbiting-circles",
           "titulo": "Círculos orbitais",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1640
+          "linha": 1601
         }
       ],
       "usaComponentes": [],
@@ -17313,7 +18473,7 @@
       "nome": "AvatarOrbitCanvas",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1558,
+      "linha": 1554,
       "descricao": "",
       "pagina": "motion",
       "paginaRotulo": "Motion Design",
@@ -17324,11 +18484,13 @@
           "ancora": "orbiting-circles",
           "titulo": "Círculos orbitais",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1640
+          "linha": 1601
         }
       ],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 3
+      "usaComponentes": [
+        "DicaDeAvatar"
+      ],
+      "elementosFeitosAMao": 1
     },
     {
       "nome": "PainelTemplate",
@@ -17432,7 +18594,7 @@
       "nome": "CascaDoTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 54,
+      "linha": 55,
       "descricao": "Casca dos templates: a mesma do template do Painel, com o menu montado a partir de uma lista de itens.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17477,7 +18639,7 @@
       "nome": "DashboardTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 138,
+      "linha": 139,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17499,6 +18661,7 @@
         "CardComCabecalho",
         "CardIndicador",
         "ChipDeEstado",
+        "ConteudoDaDicaDeGrafico",
         "GatilhoDaConta",
         "GradeDeCards",
         "GrupoDoMenu",
@@ -17520,7 +18683,7 @@
       "nome": "SettingsTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 227,
+      "linha": 228,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17571,7 +18734,7 @@
       "nome": "InboxTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 377,
+      "linha": 378,
       "descricao": "Caixa de entrada: a CaixaDeEntrada do DS (27/11/2026). Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17599,7 +18762,7 @@
       "nome": "Secao",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 489,
+      "linha": 490,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17620,7 +18783,7 @@
       "nome": "LandingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
-      "linha": 503,
+      "linha": 504,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -17649,6 +18812,7 @@
         "CardIndicador",
         "Checkbox",
         "ChipDeEstado",
+        "ConteudoDaDicaDeGrafico",
         "Drawer",
         "DrawerContent",
         "DrawerFooter",
@@ -17819,7 +18983,7 @@
       "nome": "CanvasRevealCard",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 495,
+      "linha": 502,
       "descricao": "Cards com revelação em canvas (usado na página Cards › Animação).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -18044,7 +19208,7 @@
       "nome": "CardsDeKpi",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 438,
+      "linha": 426,
       "descricao": "Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -18067,7 +19231,7 @@
       "nome": "WobbleCardConteudo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1863,
+      "linha": 1824,
       "descricao": "Card com wobble: demonstração com controles (usada na página Cards).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -18088,7 +19252,7 @@
       "nome": "ShineBorderConteudo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1967,
+      "linha": 1928,
       "descricao": "Shine Border: velocidades, combinações de cor, tokens e acessibilidade (usado na página Cards).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -18341,7 +19505,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         }
       ],
       "usaComponentes": [
@@ -18364,7 +19528,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         }
       ],
       "usaComponentes": [],
@@ -18385,7 +19549,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         }
       ],
       "usaComponentes": [
@@ -18410,7 +19574,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         }
       ],
       "usaComponentes": [
@@ -18433,7 +19597,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         }
       ],
       "usaComponentes": [
@@ -18586,7 +19750,7 @@
       "nome": "DrawerDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 137,
+      "linha": 126,
       "descricao": "Drawer",
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
@@ -18601,6 +19765,193 @@
         "SheetTitle"
       ],
       "elementosFeitosAMao": 3
+    },
+    {
+      "nome": "Ficha",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 27,
+      "descricao": "Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição.",
+      "pagina": "overlays",
+      "paginaRotulo": "Overlays",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-grafico",
+          "titulo": "4. Tooltip de gráfico",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 412
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-avatar",
+          "titulo": "5. Tooltip do avatar",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 444
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528
+        }
+      ],
+      "usaComponentes": [],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "Palco",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 40,
+      "descricao": "",
+      "pagina": "overlays",
+      "paginaRotulo": "Overlays",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-avatar",
+          "titulo": "5. Tooltip do avatar",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 444
+        }
+      ],
+      "usaComponentes": [],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "DemoCurta",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 47,
+      "descricao": "1. Dica curta",
+      "pagina": "overlays",
+      "paginaRotulo": "Overlays",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Dica"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "DemoInformacional",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 105,
+      "descricao": "3. Tooltip informacional",
+      "pagina": "overlays",
+      "paginaRotulo": "Overlays",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "TooltipInformacional"
+      ],
+      "elementosFeitosAMao": 2
+    },
+    {
+      "nome": "DemoValidacao",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 244,
+      "descricao": "Mensagem abaixo (validação)",
+      "pagina": "overlays",
+      "paginaRotulo": "Overlays",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528
+        }
+      ],
+      "usaComponentes": [
+        "AnuncioDeErros",
+        "Button",
+        "Campo"
+      ],
+      "elementosFeitosAMao": 1
     },
     {
       "nome": "SecaoEscopo",
@@ -19066,7 +20417,7 @@
       "ancora": "brand-symbol-usage",
       "titulo": "Uso do símbolo",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 320,
+      "linha": 323,
       "elementosFeitosAMao": 3,
       "usaComponentes": []
     },
@@ -19076,7 +20427,7 @@
       "ancora": "brand-responsive",
       "titulo": "Responsividade",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 442,
+      "linha": 445,
       "elementosFeitosAMao": 17,
       "usaComponentes": []
     },
@@ -19086,7 +20437,7 @@
       "ancora": "brand-clearspace",
       "titulo": "Área de respiro",
       "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-      "linha": 705,
+      "linha": 708,
       "elementosFeitosAMao": 10,
       "usaComponentes": []
     },
@@ -19203,7 +20554,7 @@
       "ancora": "section-backgrounds",
       "titulo": "Guia de composição",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1673,
+      "linha": 1680,
       "elementosFeitosAMao": 8,
       "usaComponentes": []
     },
@@ -19213,7 +20564,7 @@
       "ancora": "spring",
       "titulo": "Física de mola",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 269,
+      "linha": 270,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Button"
@@ -19225,7 +20576,7 @@
       "ancora": "stagger",
       "titulo": "Stagger e sequências",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 406,
+      "linha": 407,
       "elementosFeitosAMao": 3,
       "usaComponentes": []
     },
@@ -19235,7 +20586,7 @@
       "ancora": "hover",
       "titulo": "Interações de hover",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 466,
+      "linha": 467,
       "elementosFeitosAMao": 8,
       "usaComponentes": []
     },
@@ -19245,7 +20596,7 @@
       "ancora": "micro",
       "titulo": "Microinterações",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 655,
+      "linha": 656,
       "elementosFeitosAMao": 6,
       "usaComponentes": [
         "Button"
@@ -19257,7 +20608,7 @@
       "ancora": "loaders",
       "titulo": "Loaders e progresso",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 814,
+      "linha": 815,
       "elementosFeitosAMao": 11,
       "usaComponentes": [
         "BalaoDaConversa",
@@ -19272,7 +20623,7 @@
       "ancora": "layout",
       "titulo": "Transições de layout",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 969,
+      "linha": 970,
       "elementosFeitosAMao": 6,
       "usaComponentes": []
     },
@@ -19282,7 +20633,7 @@
       "ancora": "animated-list",
       "titulo": "Lista animada",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1253,
+      "linha": 1254,
       "elementosFeitosAMao": 7,
       "usaComponentes": []
     },
@@ -19292,7 +20643,7 @@
       "ancora": "orbiting-circles",
       "titulo": "Círculos orbitais",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1640,
+      "linha": 1601,
       "elementosFeitosAMao": 6,
       "usaComponentes": []
     },
@@ -19425,9 +20776,11 @@
       "ancora": "charts",
       "titulo": "Gráficos",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 179,
+      "linha": 167,
       "elementosFeitosAMao": 3,
-      "usaComponentes": []
+      "usaComponentes": [
+        "ConteudoDaDicaDeGrafico"
+      ]
     },
     {
       "pagina": "data",
@@ -19435,7 +20788,7 @@
       "ancora": "table",
       "titulo": "Tabela",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 272,
+      "linha": 260,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Button",
@@ -19507,22 +20860,10 @@
     {
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
-      "ancora": "tooltips",
-      "titulo": "Tooltips",
-      "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 256,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": [
-        "Tooltip"
-      ]
-    },
-    {
-      "pagina": "overlays",
-      "paginaRotulo": "Overlays",
       "ancora": "dropdown",
       "titulo": "Dropdown",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 271,
+      "linha": 248,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -19538,7 +20879,7 @@
       "ancora": "accordion",
       "titulo": "Accordion",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 392,
+      "linha": 369,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -21066,7 +22407,7 @@
         "titulo": "Tokens de movimento",
         "resumo": "Durações e curvas oficiais de movimento",
         "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-        "linha": 1033
+        "linha": 1034
       },
       {
         "ancora": "ux-destructive",
@@ -21121,7 +22462,7 @@
         "ancora": "brand-symbol-usage",
         "titulo": "Uso do símbolo",
         "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-        "linha": 320
+        "linha": 323
       },
       {
         "pagina": "brand",
@@ -21129,7 +22470,7 @@
         "ancora": "brand-rules",
         "titulo": "Regras de uso",
         "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-        "linha": 638
+        "linha": 641
       },
       {
         "pagina": "tokens",
@@ -21558,6 +22899,12 @@
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-tooltips.md",
+      "titulo": "Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo",
+      "status": "aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo)",
+      "componente": null
     }
   ],
   "paginas": [
@@ -21589,25 +22936,25 @@
           "id": "gs-overview",
           "titulo": "O que é o Design System Dani Moscatelli?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 182
+          "linha": 178
         },
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 206
+          "linha": 202
         },
         {
           "id": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 222
+          "linha": 218
         },
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 233
+          "linha": 229
         }
       ]
     },
@@ -21675,67 +23022,67 @@
           "id": "brand",
           "titulo": null,
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 192
+          "linha": 195
         },
         {
           "id": "brand-logo-vertical",
           "titulo": "Logo vertical",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 203
+          "linha": 206
         },
         {
           "id": "brand-logo-horizontal",
           "titulo": "Logo horizontal",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 238
+          "linha": 241
         },
         {
           "id": "brand-symbol",
           "titulo": "Símbolo / Ícone",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 273
+          "linha": 276
         },
         {
           "id": "brand-symbol-usage",
           "titulo": "Uso do símbolo",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 320
+          "linha": 323
         },
         {
           "id": "brand-responsive",
           "titulo": "Responsividade",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 442
+          "linha": 445
         },
         {
           "id": "brand-backgrounds",
           "titulo": "Aplicação em fundos",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 562
+          "linha": 565
         },
         {
           "id": "brand-colors",
           "titulo": "Paleta da marca",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 590
+          "linha": 593
         },
         {
           "id": "brand-typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 611
+          "linha": 614
         },
         {
           "id": "brand-rules",
           "titulo": "Regras de uso",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 638
+          "linha": 641
         },
         {
           "id": "brand-clearspace",
           "titulo": "Área de respiro",
           "arquivo": "src/app/components/showcase/BrandShowcase.tsx",
-          "linha": 705
+          "linha": 708
         }
       ]
     },
@@ -22030,43 +23377,43 @@
           "id": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1637
+          "linha": 1644
         },
         {
           "id": "canvas-reveal-bg",
           "titulo": null,
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1642
+          "linha": 1649
         },
         {
           "id": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1647
+          "linha": 1654
         },
         {
           "id": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1652
+          "linha": 1659
         },
         {
           "id": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1657
+          "linha": 1664
         },
         {
           "id": "section-backgrounds",
           "titulo": "Guia de composição",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1673
+          "linha": 1680
         },
         {
           "id": "backgrounds-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1782
+          "linha": 1789
         }
       ]
     },
@@ -22079,85 +23426,85 @@
           "id": "enter-presets",
           "titulo": "Presets de entrada e saída",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 146
+          "linha": 147
         },
         {
           "id": "easing",
           "titulo": "Referência de easing",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 203
+          "linha": 204
         },
         {
           "id": "spring",
           "titulo": "Física de mola",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 269
+          "linha": 270
         },
         {
           "id": "stagger",
           "titulo": "Stagger e sequências",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 406
+          "linha": 407
         },
         {
           "id": "hover",
           "titulo": "Interações de hover",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 466
+          "linha": 467
         },
         {
           "id": "micro",
           "titulo": "Microinterações",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 655
+          "linha": 656
         },
         {
           "id": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 814
+          "linha": 815
         },
         {
           "id": "layout",
           "titulo": "Transições de layout",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 969
+          "linha": 970
         },
         {
           "id": "motion-tokens",
           "titulo": "Tokens de movimento",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1033
+          "linha": 1034
         },
         {
           "id": "marquee",
           "titulo": "Marquee",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1183
+          "linha": 1184
         },
         {
           "id": "animated-list",
           "titulo": "Lista animada",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1253
+          "linha": 1254
         },
         {
           "id": "orbiting-circles",
           "titulo": "Círculos orbitais",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1640
+          "linha": 1601
         },
         {
           "id": "wobble-card",
           "titulo": "Card com wobble",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 1960
+          "linha": 1921
         },
         {
           "id": "shine-border",
           "titulo": "Shine Border",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-          "linha": 2057
+          "linha": 2018
         }
       ]
     },
@@ -22577,31 +23924,31 @@
           "id": "kpi-cards",
           "titulo": "Cards de KPI",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 173
+          "linha": 161
         },
         {
           "id": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 179
+          "linha": 167
         },
         {
           "id": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 272
+          "linha": 260
         },
         {
           "id": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 368
+          "linha": 356
         },
         {
           "id": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 380
+          "linha": 368
         }
       ]
     },
@@ -22784,7 +24131,7 @@
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 295
+          "linha": 294
         }
       ]
     },
@@ -22797,49 +24144,97 @@
           "id": "breadcrumb",
           "titulo": "Breadcrumb",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 228
+          "linha": 217
         },
         {
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 242
-        },
-        {
-          "id": "tooltips",
-          "titulo": "Tooltips",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 256
+          "linha": 231
         },
         {
           "id": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 271
+          "linha": 248
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 324
+          "linha": 301
         },
         {
           "id": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 392
+          "linha": 369
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 470
+          "linha": 447
         },
         {
           "id": "menu-da-conta",
           "titulo": "Menu da conta",
           "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
           "linha": 32
+        },
+        {
+          "id": "tooltips",
+          "titulo": "Tooltips",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 292
+        },
+        {
+          "id": "tooltip-curta",
+          "titulo": "1. Dica curta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 318
+        },
+        {
+          "id": "tooltip-longa",
+          "titulo": "2. Dica longa",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 350
+        },
+        {
+          "id": "tooltip-informacional",
+          "titulo": "3. Tooltip informacional",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 380
+        },
+        {
+          "id": "tooltip-grafico",
+          "titulo": "4. Tooltip de gráfico",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 412
+        },
+        {
+          "id": "tooltip-avatar",
+          "titulo": "5. Tooltip do avatar",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 444
+        },
+        {
+          "id": "bloqueio-e-validacao",
+          "titulo": "Botão cinza e mensagem abaixo",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 474
+        },
+        {
+          "id": "botao-com-motivo",
+          "titulo": "Motivo do botão desabilitado",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 492
+        },
+        {
+          "id": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 528
         }
       ]
     },

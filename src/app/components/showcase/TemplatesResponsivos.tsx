@@ -9,6 +9,7 @@ import {
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip as ReTooltip,
 } from "recharts";
+import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
 import { useI18n } from "../../i18n";
 import {
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, ItemDoMenu, GrupoDoMenu, BarraSuperiorDoPainel,
@@ -182,7 +183,7 @@ export function DashboardTemplate() {
                       <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <ReTooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12, color: "var(--popover-foreground)" }} itemStyle={{ color: "var(--popover-foreground)" }} />
+                  <ReTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />
                   <Area type="monotone" dataKey="v" stroke="var(--primary)" strokeWidth={2} fill="url(#tplReceita)" dot={false} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -617,7 +618,7 @@ export function LandingTemplate() {
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis dataKey="m" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
                   <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                  <ReTooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12, color: "var(--popover-foreground)" }} />
+                  <ReTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />
                   <Bar dataKey="v" name={t("Revenue", "Receita")} fill="var(--primary)" radius={[4, 4, 0, 0]} />
                 </ReBarChart>
               </ResponsiveContainer>
