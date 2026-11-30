@@ -17,6 +17,7 @@ import {
 } from "../ui/graficos-catalogo";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
+import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 
 /* Charts and visualizations (19/11/2026). Every number on this page is fictitious example data
    (neutral service examples): none describes real clients, units, regions or contacts. */
@@ -1191,6 +1192,10 @@ function GraficosShowcaseBase() {
         </div>
       </section>
 
+      {/* ── CARD DE RESULTADO E RESUMO (30/11/2026, no bloco do card de descoberta) ── */}
+      <SecaoCardDeResultado />
+      <SecaoResumoDeResultado />
+
       {/* ── COMPONENTS ── */}
       <section id="graficos-componentes" className="scroll-mt-32">
         <SectionHeader
@@ -1205,6 +1210,7 @@ function GraficosShowcaseBase() {
           rows={[
             ["coresPorImportancia", t("Series tones by importance", "Tons das séries por importância"), t("n (number of series): returns tones 1 to 7 in order, from most important to most contextual; with coresDasSeries, coresDeFoco and coresDeContexto", "n (número de séries): devolve os tons de 1 a 7 em sequência, do mais importante ao mais contextual; com coresDasSeries, coresDeFoco e coresDeContexto")],
             ["DescobertaVisual", t("Card with the 4 steps and See data", "Card com os 4 passos e Ver dados"), "tema, conclusao, contexto, porQueImporta, acao, dados, selo, numerar, rotulos"],
+            ["CardDeResultado · ResumoDeResultado", t("Result of a question: header, summary, bars, notes and See numbers (ui/card-de-resultado.tsx)", "Resultado de uma pergunta: cabeçalho, resumo, barras, notas e Ver números (ui/card-de-resultado.tsx)"), "rotulo, titulo, respostas, contexto, resumo, itens, children, notas, extra, dados, recolherNoCelular, expandido, vazio, carregando"],
             ["GraficoDeRosca", t("Share of up to 5 parts", "Participação de até 5 partes"), "partes (rotulo, valor, neutro), centro, formatarQuantidade, tamanho, localidade"],
             ["BarrasOrdenadas", t("Ranking of values", "Ranking de valores"), "itens, destaques, ordenar, posicao, cores (\"foco\" | \"importancia\")"],
             ["MapaDeCalorPorRegiao", t("Heat by region (schematic)", "Calor por região (esquemático)"), "regioes (id, rotulo, valor, coluna, linha), colunas, linhas, destaque, rotulos"],

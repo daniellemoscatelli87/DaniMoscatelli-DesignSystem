@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 133,
-    "componentesExportados": 428,
+    "arquivosDeComponentes": 134,
+    "componentesExportados": 430,
     "templatesEPadroesSoEmDemonstracao": 77,
     "secoesComMarcacaoAMao": 46,
     "tokens": 173,
     "paginas": 33,
-    "ancoras": 249,
-    "propostas": 55
+    "ancoras": 251,
+    "propostas": 56
   },
   "componentes": [
     {
@@ -2158,7 +2158,7 @@
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1128,
+          "linha": 1129,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -4209,6 +4209,93 @@
           "uso": "direto",
           "exports": [
             "CardDeRedeSocial"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/card-de-resultado.tsx",
+      "nome": "card-de-resultado",
+      "quandoUsar": "Card de resultado e resumo de resultado (30/11/2026, decisão da dona do produto: \"Modelo A, inclusive essa arquitetura de informação desse card como um todo\"). Mostra o resultado de uma pergunta, de um comparativo ou de qualquer distribuição com uma resposta que se destaca, sempre na mesma ordem: 1. cabeçalho: rótulo pequeno (\"Pergunta 6\"), o título (a pergunta) e a linha de contexto (\"48 responderam\"); 2.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ResumoDeResultado",
+          "tipo": "componente",
+          "linha": 55,
+          "descricao": "Resumo de resultado: o CardIndicador do DS com o recheio do \"resumo\" (rótulo do que se mede, o número grande e a resposta).",
+          "props": [
+            "rotulo",
+            "valor",
+            "formato",
+            "formatar",
+            "apoio",
+            "icone",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeResultado",
+          "tipo": "componente",
+          "linha": 153,
+          "descricao": "Card de resultado: cabeçalho (rótulo, título, quantos responderam), o resumo em destaque (ResumoDeResultado), o gráfico (barras ou children), notas e \"Ver números\". Card do DS só de borda; o resumo é um CardIndicador dentro dele.",
+          "props": [
+            "rotulo",
+            "titulo",
+            "respostas",
+            "contexto",
+            "resumo",
+            "itens",
+            "formatar",
+            "ordenar",
+            "destaque",
+            "children",
+            "notas",
+            "extra",
+            "dados",
+            "recolherNoCelular",
+            "expandido",
+            "vazio",
+            "carregando",
+            "nivel",
+            "rotulos",
+            "className",
+            "id"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CardDeResultadoProps",
+        "ItemDoResultado",
+        "ResumoDeResultadoProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
+          "ancora": "card-de-resultado",
+          "titulo": "Card de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 70,
+          "uso": "direto",
+          "exports": [
+            "ResumoDeResultado",
+            "CardDeResultado"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
+          "ancora": "resumo-de-resultado",
+          "titulo": "Resumo de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 222,
+          "uso": "direto",
+          "exports": [
+            "ResumoDeResultado"
           ]
         }
       ]
@@ -7342,7 +7429,7 @@
           "ancora": "graficos-cores",
           "titulo": "Cores dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 544,
+          "linha": 545,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7354,7 +7441,7 @@
           "ancora": "graficos-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 860,
+          "linha": 861,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7366,7 +7453,7 @@
           "ancora": "graficos-rosca",
           "titulo": "Rosca",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 904,
+          "linha": 905,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7378,7 +7465,7 @@
           "ancora": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 961,
+          "linha": 962,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7390,10 +7477,36 @@
           "ancora": "graficos-acessibilidade",
           "titulo": "Acessibilidade dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1256,
+          "linha": 1262,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
+          "ancora": "card-de-resultado",
+          "titulo": "Card de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 70,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
+          "ancora": "resumo-de-resultado",
+          "titulo": "Resumo de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 222,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
           ]
         },
         {
@@ -7786,7 +7899,7 @@
           "ancora": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359,
+          "linha": 360,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7798,7 +7911,7 @@
           "ancora": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376,
+          "linha": 377,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7810,7 +7923,7 @@
           "ancora": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408,
+          "linha": 409,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7822,7 +7935,7 @@
           "ancora": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424,
+          "linha": 425,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7834,7 +7947,7 @@
           "ancora": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459,
+          "linha": 460,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7846,7 +7959,7 @@
           "ancora": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487,
+          "linha": 488,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8946,7 +9059,7 @@
           "ancora": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359,
+          "linha": 360,
           "uso": "direto",
           "exports": [
             "BarrasAgrupadas",
@@ -8960,7 +9073,7 @@
           "ancora": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376,
+          "linha": 377,
           "uso": "direto",
           "exports": [
             "AreaEmpilhada",
@@ -8976,7 +9089,7 @@
           "ancora": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408,
+          "linha": 409,
           "uso": "direto",
           "exports": [
             "Pizza",
@@ -8990,7 +9103,7 @@
           "ancora": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424,
+          "linha": 425,
           "uso": "direto",
           "exports": [
             "Dispersao",
@@ -9007,7 +9120,7 @@
           "ancora": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459,
+          "linha": 460,
           "uso": "direto",
           "exports": [
             "resumoDaDistribuicao",
@@ -9023,7 +9136,7 @@
           "ancora": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487,
+          "linha": 488,
           "uso": "direto",
           "exports": [
             "MapaDePontos",
@@ -9036,7 +9149,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1195,
+          "linha": 1200,
           "uso": "direto",
           "exports": [
             "BarrasAgrupadas",
@@ -9583,7 +9696,7 @@
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1128,
+          "linha": 1129,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -9609,7 +9722,7 @@
           "ancora": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424,
+          "linha": 425,
           "uso": "direto",
           "exports": [
             "formatarNumero",
@@ -9622,7 +9735,7 @@
           "ancora": "graficos-cores",
           "titulo": "Cores dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 544,
+          "linha": 545,
           "uso": "direto",
           "exports": [
             "formatarNumero",
@@ -9640,7 +9753,7 @@
           "ancora": "graficos-rosca",
           "titulo": "Rosca",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 904,
+          "linha": 905,
           "uso": "direto",
           "exports": [
             "GraficoDeRosca"
@@ -9652,7 +9765,7 @@
           "ancora": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 961,
+          "linha": 962,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -9675,7 +9788,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1195,
+          "linha": 1200,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -9696,10 +9809,22 @@
         {
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
+          "ancora": "card-de-resultado",
+          "titulo": "Card de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 70,
+          "uso": "direto",
+          "exports": [
+            "GraficoDeRosca"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
           "ancora": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359,
+          "linha": 360,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeDados"
@@ -9711,7 +9836,7 @@
           "ancora": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376,
+          "linha": 377,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeDados"
@@ -9723,7 +9848,7 @@
           "ancora": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408,
+          "linha": 409,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeDados"
@@ -9735,7 +9860,7 @@
           "ancora": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459,
+          "linha": 460,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeDados"
@@ -9747,7 +9872,7 @@
           "ancora": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487,
+          "linha": 488,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeDados"
@@ -9949,7 +10074,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -10215,7 +10340,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 150,
+          "linha": 151,
           "uso": "direto",
           "exports": [
             "Input"
@@ -14538,7 +14663,7 @@
           "ancora": "graficos-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 860,
+          "linha": 861,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -14550,7 +14675,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1195,
+          "linha": 1200,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -16861,7 +16986,7 @@
       "nome": "RoscaAntiga",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 27,
+      "linha": 28,
       "descricao": "Earlier donut, reproduced only for comparison (thick ring, number of parts in the centre, graphite as a peer series).",
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
@@ -16872,7 +16997,7 @@
           "ancora": "graficos-rosca",
           "titulo": "Rosca",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 904
+          "linha": 905
         }
       ],
       "usaComponentes": [],
@@ -16882,7 +17007,7 @@
       "nome": "Cartao",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 73,
+      "linha": 74,
       "descricao": "",
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
@@ -16893,7 +17018,7 @@
           "ancora": "graficos-cores",
           "titulo": "Cores dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 544
+          "linha": 545
         },
         {
           "pagina": "graficos",
@@ -16901,7 +17026,7 @@
           "ancora": "graficos-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 860
+          "linha": 861
         },
         {
           "pagina": "graficos",
@@ -16909,7 +17034,7 @@
           "ancora": "graficos-rosca",
           "titulo": "Rosca",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 904
+          "linha": 905
         },
         {
           "pagina": "graficos",
@@ -16917,7 +17042,7 @@
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1128
+          "linha": 1129
         }
       ],
       "usaComponentes": [],
@@ -16927,7 +17052,7 @@
       "nome": "CartaoDoCatalogo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 119,
+      "linha": 120,
       "descricao": "Catalog card: name, component, when to use, the chart, the reading caveat and See data.",
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
@@ -16938,7 +17063,7 @@
           "ancora": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359
+          "linha": 360
         },
         {
           "pagina": "graficos",
@@ -16946,7 +17071,7 @@
           "ancora": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376
+          "linha": 377
         },
         {
           "pagina": "graficos",
@@ -16954,7 +17079,7 @@
           "ancora": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408
+          "linha": 409
         },
         {
           "pagina": "graficos",
@@ -16962,7 +17087,7 @@
           "ancora": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424
+          "linha": 425
         },
         {
           "pagina": "graficos",
@@ -16970,7 +17095,7 @@
           "ancora": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459
+          "linha": 460
         },
         {
           "pagina": "graficos",
@@ -16978,7 +17103,7 @@
           "ancora": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487
+          "linha": 488
         }
       ],
       "usaComponentes": [
@@ -16990,7 +17115,7 @@
       "nome": "Familia",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 154,
+      "linha": 155,
       "descricao": "",
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
@@ -17001,7 +17126,7 @@
           "ancora": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359
+          "linha": 360
         },
         {
           "pagina": "graficos",
@@ -17009,7 +17134,7 @@
           "ancora": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376
+          "linha": 377
         },
         {
           "pagina": "graficos",
@@ -17017,7 +17142,7 @@
           "ancora": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408
+          "linha": 409
         },
         {
           "pagina": "graficos",
@@ -17025,7 +17150,7 @@
           "ancora": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424
+          "linha": 425
         },
         {
           "pagina": "graficos",
@@ -17033,7 +17158,7 @@
           "ancora": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459
+          "linha": 460
         },
         {
           "pagina": "graficos",
@@ -17041,7 +17166,7 @@
           "ancora": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487
+          "linha": 488
         }
       ],
       "usaComponentes": [
@@ -17869,7 +17994,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 150,
+      "linha": 151,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -17929,7 +18054,7 @@
       "ancora": "graficos-cores",
       "titulo": "Cores dos gráficos",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 544,
+      "linha": 545,
       "elementosFeitosAMao": 9,
       "usaComponentes": [
         "BarrasEmpilhadas100",
@@ -17946,7 +18071,7 @@
       "ancora": "graficos-escolher",
       "titulo": "Como escolher",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 860,
+      "linha": 861,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "GradeDeCards"
@@ -17958,7 +18083,7 @@
       "ancora": "graficos-inteligencia",
       "titulo": "Design de inteligência",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 1128,
+      "linha": 1129,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "BarrasOrdenadas",
@@ -19589,7 +19714,7 @@
         "titulo": "Como escolher",
         "resumo": "Gráficos: como escolher",
         "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-        "linha": 860
+        "linha": 861
       },
       {
         "ancora": "graficos-cores",
@@ -19598,7 +19723,7 @@
         "titulo": "Cores dos gráficos",
         "resumo": "Gráficos: cores e ordem dos tons",
         "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-        "linha": 544
+        "linha": 545
       },
       {
         "ancora": "header-usage",
@@ -20020,6 +20145,12 @@
       "arquivo": "propostas/2026-11-29-tipos-de-etiqueta.md",
       "titulo": "Tipos de etiqueta",
       "status": "decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-dm.png` da pasta de trabalho",
+      "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-card-de-resultado.md",
+      "titulo": "Card de resultado e resumo de resultado",
+      "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
       "componente": null
     }
   ],
@@ -20706,7 +20837,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 150
+          "linha": 151
         }
       ]
     },
@@ -20913,85 +21044,97 @@
           "id": "graficos-catalogo",
           "titulo": "Catálogo completo",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 350
+          "linha": 351
         },
         {
           "id": "graficos-catalogo-comparacao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 359
+          "linha": 360
         },
         {
           "id": "graficos-catalogo-tempo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 376
+          "linha": 377
         },
         {
           "id": "graficos-catalogo-composicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 408
+          "linha": 409
         },
         {
           "id": "graficos-catalogo-relacoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 424
+          "linha": 425
         },
         {
           "id": "graficos-catalogo-distribuicao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 459
+          "linha": 460
         },
         {
           "id": "graficos-catalogo-geografia",
           "titulo": null,
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 487
+          "linha": 488
         },
         {
           "id": "graficos-cores",
           "titulo": "Cores dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 544
+          "linha": 545
         },
         {
           "id": "graficos-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 860
+          "linha": 861
         },
         {
           "id": "graficos-rosca",
           "titulo": "Rosca",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 904
+          "linha": 905
         },
         {
           "id": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 961
+          "linha": 962
         },
         {
           "id": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1128
+          "linha": 1129
         },
         {
           "id": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1195
+          "linha": 1200
         },
         {
           "id": "graficos-acessibilidade",
           "titulo": "Acessibilidade dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1256
+          "linha": 1262
+        },
+        {
+          "id": "card-de-resultado",
+          "titulo": "Card de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 70
+        },
+        {
+          "id": "resumo-de-resultado",
+          "titulo": "Resumo de resultado",
+          "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
+          "linha": 222
         },
         {
           "id": "barras-destaque-e-funil",
