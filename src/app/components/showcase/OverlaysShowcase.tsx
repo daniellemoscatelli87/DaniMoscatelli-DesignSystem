@@ -14,6 +14,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "../ui/sheet";
 import { Button } from "../ui/button";
 import { SectionHeader } from "./shared/SectionHeader";
+import { MenuDaContaDocs } from "./shared/MenuDaContaDocs";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "../ui/dialog";
@@ -312,6 +313,9 @@ export function OverlaysShowcase() {
           </ShowcaseCard>
         </SubSection>
       </section>
+
+      {/* ── MENU DA CONTA ── */}
+      <MenuDaContaDocs />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">
