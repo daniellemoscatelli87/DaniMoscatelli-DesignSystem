@@ -259,7 +259,6 @@ export function IconsShowcase() {
                   <button
                     key={`${cat.name}-${label}`}
                     onClick={() => handleCopy(label)}
-                    title={label}
                     className={`flex flex-col items-center gap-2 p-3 rounded-md border transition-all duration-150 cursor-pointer
                       ${copied === label
                         ? "border-primary/40 bg-primary/5 text-primary-text"
@@ -270,7 +269,7 @@ export function IconsShowcase() {
                       ? <Check className="w-5 h-5 text-primary-text" strokeWidth={2} />
                       : <Icon className="w-5 h-5" strokeWidth={1.75} />
                     }
-                    <span className="text-caption font-medium text-center leading-tight w-full truncate">
+                    <span className="text-caption font-medium text-center leading-tight w-full [overflow-wrap:anywhere]">
                       {copied === label ? t("Copied!", "Copiado!") : label}
                     </span>
                   </button>

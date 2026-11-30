@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { rotuloVersao } from "../../versao";
 import { CheckCircle, XCircle, Copy, Check, Download, Monitor, Tablet, Smartphone, Globe, Share2, Image as ImageIcon, UserCircle2, LayoutDashboard } from "lucide-react";
 import { useI18n } from "../../i18n";
+import { Dica } from "../ui/tooltip";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import logoVerticalLight from "@/imports/Logo-Vertical-LightMode-1.png";
 import logoVerticalDark from "@/imports/Logo-Vertical-DarkMode.png";
@@ -49,24 +50,26 @@ function DownloadButtons({ asset }: { asset: DownloadAsset }) {
     "inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1 text-label font-semibold text-foreground transition-colors hover:border-[var(--border-strong)] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   return (
     <div className="flex shrink-0 items-center gap-2">
+      <Dica texto={t("PNG, transparent background", "PNG, fundo transparente")}>
       <button
         type="button"
         onClick={() => downloadPng(asset.png, `${asset.filename}.png`)}
         className={btn}
         aria-label={t(`Download ${asset.filename} as PNG with transparent background`, `Baixar ${asset.filename} em PNG com fundo transparente`)}
-        title={t("PNG, transparent background", "PNG, fundo transparente")}
       >
         <Download size={13} aria-hidden /> PNG
       </button>
+      </Dica>
+      <Dica texto={t("SVG, vector", "SVG, vetorial")}>
       <button
         type="button"
         onClick={() => downloadSvg(asset.svg, `${asset.filename}.svg`)}
         className={btn}
         aria-label={t(`Download ${asset.filename} as SVG`, `Baixar ${asset.filename} em SVG`)}
-        title={t("SVG, vector", "SVG, vetorial")}
       >
         <Download size={13} aria-hidden /> SVG
       </button>
+      </Dica>
     </div>
   );
 }
