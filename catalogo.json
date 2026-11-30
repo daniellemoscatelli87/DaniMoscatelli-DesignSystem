@@ -8,7 +8,7 @@
     "arquivosDeComponentes": 152,
     "componentesExportados": 470,
     "templatesEPadroesSoEmDemonstracao": 90,
-    "secoesComMarcacaoAMao": 49,
+    "secoesComMarcacaoAMao": 48,
     "tokens": 174,
     "paginas": 34,
     "ancoras": 284,
@@ -2729,7 +2729,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 329,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3451,7 +3451,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 329,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -7745,7 +7745,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 329,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -8661,7 +8661,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 273,
+          "linha": 271,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9830,7 +9830,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 329,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9842,7 +9842,7 @@
           "ancora": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 333,
+          "linha": 331,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -16087,7 +16087,7 @@
     {
       "arquivo": "src/app/components/ui/side-panel.tsx",
       "nome": "side-panel",
-      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais um rodapé opcional);",
+      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16164,8 +16164,8 @@
         {
           "nome": "SidePanelFooter",
           "tipo": "componente",
-          "linha": 139,
-          "descricao": "Rodapé discreto abaixo da barra de ação (nota de segurança, assinatura).",
+          "linha": 142,
+          "descricao": "Nota discreta abaixo da barra de ação: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).",
           "props": [
             "className"
           ],
@@ -16181,7 +16181,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 273,
+          "linha": 271,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -16199,7 +16199,7 @@
           "ancora": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303,
+          "linha": 301,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -18371,7 +18371,7 @@
           "ancora": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 372,
+          "linha": 370,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21401,7 +21401,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 273
+          "linha": 271
         },
         {
           "pagina": "sidepanel",
@@ -21409,7 +21409,7 @@
           "ancora": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303
+          "linha": 301
         }
       ],
       "usaComponentes": [
@@ -21427,7 +21427,7 @@
       "nome": "PainelDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx",
-      "linha": 26,
+      "linha": 28,
       "descricao": "Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê.",
       "pagina": "sidepanel",
       "paginaRotulo": "Painel lateral",
@@ -21438,7 +21438,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331
+          "linha": 329
         }
       ],
       "usaComponentes": [
@@ -22045,16 +22045,6 @@
       "usaComponentes": [
         "AlternadorCompacto"
       ]
-    },
-    {
-      "pagina": "sidepanel",
-      "paginaRotulo": "Painel lateral",
-      "ancora": "sidepanel-anatomy",
-      "titulo": "Anatomia",
-      "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-      "linha": 237,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": []
     }
   ],
   "tokens": {
@@ -23579,7 +23569,7 @@
         "ancora": "sidepanel-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-        "linha": 355
+        "linha": 353
       },
       {
         "pagina": "timeline",
@@ -25887,49 +25877,49 @@
           "id": "sidepanel-anatomy",
           "titulo": "Anatomia",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 237
+          "linha": 235
         },
         {
           "id": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 273
+          "linha": 271
         },
         {
           "id": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303
+          "linha": 301
         },
         {
           "id": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331
+          "linha": 329
         },
         {
           "id": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 333
+          "linha": 331
         },
         {
           "id": "sidepanel-a11y",
           "titulo": "Checklist de acessibilidade",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 335
+          "linha": 333
         },
         {
           "id": "sidepanel-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 355
+          "linha": 353
         },
         {
           "id": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 372
+          "linha": 370
         }
       ]
     },

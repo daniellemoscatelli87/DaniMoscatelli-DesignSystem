@@ -5,7 +5,7 @@ import { Callout, DataTable } from "./Guidance";
 import { Button } from "../../ui/button";
 import { Campo, GradeDeCampos } from "../../ui/campo";
 import { EtiquetaComMarcador } from "../../ui/etiqueta";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 
 /*
  * Documentação das faixas do painel lateral (cabeçalho e barra de ação em degradê, classes .ds-painel-lateral__… do
@@ -16,11 +16,13 @@ const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" cl
   <div class="ds-painel-lateral__topo px-6 pt-5">…etiqueta, título e texto…</div>
   <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
   <div class="ds-painel-lateral__acoes px-6"><button type="submit">Enviar</button></div>
-  <!-- rodapé opcional: a nota fica separada por uma linha fina -->
+  <!-- nota opcional: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
+  <div class="ds-painel-lateral__rodape px-6"><svg aria-hidden="true">…cadeado…</svg> Ambiente seguro.</div>
 </aside>
 
 <!-- Em React, o SidePanel já aplica as três classes: -->
-<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>`;
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>
+<SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>`;
 
 /** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
 function PainelDeExemplo({ rotulo }: { rotulo: string }) {
@@ -48,6 +50,7 @@ function PainelDeExemplo({ rotulo }: { rotulo: string }) {
       <div className="ds-painel-lateral__acoes px-6">
         <Button className="w-full" type="button">{t("Request a meeting", "Solicitar reunião")}<ArrowRight aria-hidden /></Button>
       </div>
+      <div className="ds-painel-lateral__rodape px-6"><Lock aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}</div>
     </div>
   );
 }
@@ -68,12 +71,13 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       faca={[
         t("Use the full SidePanel: the bands come ready.", "Use o SidePanel completo: as faixas vêm prontas."),
         t("In plain HTML, apply the three classes together: top on the header, body on the scrolling area and actions on the button bar.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
-        t("Keep only the main button in the action bar; a note (security, signature) goes in the footer below it.", "Deixe só o botão principal na barra de ação; uma nota (segurança, assinatura) vai no rodapé, embaixo dela."),
+        t("Keep only the main button in the action bar; the security note (lock + \"Secure environment.\") goes centred below it.", "Deixe só o botão principal na barra de ação; a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
       ]}
       naoFaca={[
         t("Don't add a line (border) between the body and the action bar: the gradient already separates them.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
         t("Don't give the action bar its own background (bg-card, bg-white): it covers the gradient.", "Não dê fundo próprio à barra de ação (bg-card, bg-white): ele cobre o degradê."),
         t("Don't use vertical padding utilities (py-…, pb-…) on the body or the bar: they cancel the room the gradient needs.", "Não use espaçamento vertical utilitário (py-…, pb-…) no corpo ou na barra: ele anula o respiro do degradê."),
+        t("Don't put a line between the action bar and the note, or a brand name next to the note: the panel already says where the person is.", "Não ponha linha entre a barra de ação e a nota, nem nome de marca ao lado da nota: o painel já diz onde a pessoa está."),
       ]}
     >
       <ShowcaseCard rotulo={t("Live example · scroll the fields", "Exemplo ao vivo · role os campos")}>
@@ -87,7 +91,7 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
           [t("Action bar", "Barra de ação"), t("The mirror: 32 px of gradient from transparent, over the end of the body, then 12 px around the button on the full band.", "O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.")],
           [t("Body", "Corpo"), t("Scrolls on its own; 16 px at the bottom, plus 32 px when an action bar follows, so the last field comes out whole from under the gradient.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
           [t("Clicks and scroll", "Clique e rolagem"), t("Only the button takes the click: scrolling and tapping on the gradient reach the content behind it.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
-          [t("Footer (optional)", "Rodapé (opcional)"), t("Below the action bar, separated by a thin line (--border), background --muted at 60%: it is a note, not part of the action.", "Embaixo da barra de ação, separado por uma linha fina (--border), fundo --muted a 60%: é uma nota, não faz parte da ação.")],
+          [t("Security note (optional)", "Nota de segurança (opcional)"), t("Below the button, on the same band and with no line: lock (12 px) + \"Secure environment.\" in 11 px (--text-caption), --muted-foreground, centred, 12 px from the bottom edge. No brand name next to it.", "Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
         ]}
       />
     </SectionBlock>
@@ -113,7 +117,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
           [
             t("Side panel (SidePanel)", "Painel lateral (SidePanel)"),
             t("A longer task that should not take the person off the page: a form with several fields, the details of an item, notifications, the menu of the restricted area on the phone.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações, o menu da área restrita no celular."),
-            t("From the right (or left); full screen on the phone, 540 px on the computer (640 px in the large size); rounded corners; header with label, title and text; scrolling body; action bar and footer; header and action bands in a gradient.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e rodapé; faixas do cabeçalho e da ação em degradê."),
+            t("From the right (or left); full screen on the phone, 540 px on the computer (640 px in the large size); rounded corners; header with label, title and text; scrolling body; action bar and an optional centred security note; header and action bands in a gradient.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê."),
           ],
           [
             t("Sheet", "Sheet"),
