@@ -13512,7 +13512,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 175,
+          "linha": 290,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -13538,7 +13538,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 416,
+          "linha": 544,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página. Aba ativa com o texto e o indicador na cor da marca (o indicador desliza até a aba escolhida); as outras em cinza, ficando escuras no hover; linha divisória sutil na largura toda.",
           "props": [
             "abas",
