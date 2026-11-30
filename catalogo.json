@@ -12,7 +12,7 @@
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 75
+    "propostas": 76
   },
   "componentes": [
     {
@@ -23789,6 +23789,12 @@
       "arquivo": "propostas/2026-11-30-aviso-whatsapp.md",
       "titulo": "Aviso do WhatsApp no modelo dos balões do DS",
       "status": "aprovada (dona do produto, 30/11/2026)",
+      "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-busca-do-site.md",
+      "titulo": "Busca do site do design system: a correspondência exata primeiro",
+      "status": "implementada no branch, aguardando o \"sim\" da dona do produto",
       "componente": null
     },
     {
