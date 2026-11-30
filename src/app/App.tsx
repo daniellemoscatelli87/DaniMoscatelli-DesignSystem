@@ -317,6 +317,8 @@ const ptLabels: Record<string, string> = {
   "Anatomy": "Anatomia",
   "Behavior": "Comportamento",
   "Contact form": "Formulário de contato",
+  "Header and action bands": "Faixas do cabeçalho e da ação",
+  "Which panel to use": "Qual painel usar",
   "Accessibility checklist": "Checklist de acessibilidade",
   "Usage": "Uso",
 };
@@ -721,6 +723,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "sidepanel-anatomy",  label: "Anatomy",                 sectionId: "sidepanel" },
           { id: "sidepanel-behavior", label: "Behavior",                sectionId: "sidepanel" },
           { id: "sidepanel-contact",  label: "Contact form",            sectionId: "sidepanel" },
+          { id: "sidepanel-faixas",   label: "Header and action bands", sectionId: "sidepanel" },
+          { id: "sidepanel-qual-usar", label: "Which panel to use",     sectionId: "sidepanel" },
           { id: "sidepanel-a11y",     label: "Accessibility checklist", sectionId: "sidepanel" },
           { id: "sidepanel-usage",    label: "Usage",                   sectionId: "sidepanel" },
           { id: "sidepanel-tokens",   label: "Tokens",                  sectionId: "sidepanel" },
