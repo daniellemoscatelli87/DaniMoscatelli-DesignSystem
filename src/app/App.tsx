@@ -131,6 +131,7 @@ const ptLabels: Record<string, string> = {
   "Dashboard": "Dashboard",
   "Panel": "Painel",
   "Panel pieces": "Peças do painel",
+  "Icon with base": "Ícone com base",
   "Settings": "Configurações",
   "Auth": "Autenticação",
   "Team": "Equipe",
@@ -244,6 +245,7 @@ const ptLabels: Record<string, string> = {
   "Logo strip": "Faixa de logos",
   "Quote": "Citação",
   "Pillars": "Pilares",
+  "Benefits for both sides": "Benefícios dos dois lados",
   "Floating card and lights": "Cartão flutuante e luzes",
   "Step simulation": "Simulação em etapas",
   "Numbers and navigation cards": "Números e cards de navegação",
@@ -467,6 +469,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "template-painel",     label: "Panel",         sectionId: "templates" },
           { id: "template-painel-pecas", label: "Panel pieces", sectionId: "templates" },
+          { id: "template-icone-com-base", label: "Icon with base", sectionId: "templates" },
           { id: "template-dashboard",  label: "Dashboard",     sectionId: "templates" },
           { id: "template-settings",   label: "Settings",      sectionId: "templates" },
           { id: "template-auth",       label: "Auth",          sectionId: "templates" },
@@ -652,6 +655,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "secoes-logos",       label: "Logo strip",        sectionId: "secoes-site" },
           { id: "secoes-citacao",     label: "Quote",             sectionId: "secoes-site" },
           { id: "secoes-pilares",     label: "Pillars",           sectionId: "secoes-site" },
+          { id: "secoes-beneficios",  label: "Benefits for both sides", sectionId: "secoes-site" },
           { id: "secoes-flutuantes",  label: "Floating card and lights", sectionId: "secoes-site" },
           { id: "secoes-simulacao",   label: "Step simulation",   sectionId: "secoes-site" },
           { id: "secoes-numeros",     label: "Numbers and navigation cards", sectionId: "secoes-site" },
@@ -1304,7 +1308,7 @@ function AppShell() {
                       onClick={() => selectSearchResult(result.sectionId, result.anchor)}
                       className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]">
                         <ResultIcon className="h-4 w-4" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">

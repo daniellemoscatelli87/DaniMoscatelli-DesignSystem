@@ -24,6 +24,7 @@ import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { PainelTemplate, PecasDoPainel } from "./PainelTemplates";
+import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
 import { SegmentedControl } from "../ui/segmented-control";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -51,7 +52,7 @@ function TemplateLabel({ icon: Icon, label }: { icon: React.ElementType; label: 
   return (
     <div className="flex items-center gap-2 mb-4">
       <div className="h-7 w-7 rounded-sm bg-muted flex items-center justify-center">
-        <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+        <Icon className="h-3.5 w-3.5 text-[var(--primary-text,var(--primary))]" />
       </div>
       <span className="text-body-sm font-semibold uppercase tracking-[0.07em] text-muted-foreground">{label}</span>
     </div>
@@ -431,8 +432,8 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
               >
                 {/* Topo: ícone do plano e, no destacado, o selo no estilo do card com wobble */}
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="h-8 w-8 rounded-full flex items-center justify-center bg-[var(--primary-muted)] dark:bg-muted shrink-0">
-                    <Icon aria-hidden className="h-4 w-4 text-[var(--primary-text,var(--primary))] dark:text-muted-foreground" />
+                  <div className="h-8 w-8 rounded-full flex items-center justify-center bg-muted shrink-0">
+                    <Icon aria-hidden className="h-4 w-4 text-[var(--primary-text,var(--primary))]" />
                   </div>
                   {plan.highlight && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-[var(--primary-muted)] px-2 py-1 text-caption font-bold uppercase tracking-[0.06em] text-[var(--primary-text,var(--primary))] whitespace-nowrap">
@@ -740,6 +741,13 @@ export function TemplatesShowcase() {
         />
         <PecasDoPainel />
       </section>
+
+      {/* Ícone com base: a regra dos três estados, no padrão de documentação de componente (29/11/2026). */}
+      <RegraDoIconeComBase
+        id="template-icone-com-base"
+        medidas={t("Base and icon: sm 32 px with a 16 px icon · md (default) 40 px with a 20 px icon · lg 48 px with a 24 px icon.", "Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 40 px com ícone de 20 px · lg 48 px com ícone de 24 px.")}
+        contraste={t("Measured contrast: icon (#B82828) on the grey base (#E8EDF3), 5.3:1; on the coloured base, 5.1:1, above the 3:1 for graphic elements.", "Contraste medido: ícone (#B82828) na base cinza (#E8EDF3), 5,3:1; na base colorida, 5,1:1, acima dos 3:1 de elemento gráfico.")}
+      />
 
       {/* 1 — Dashboard */}
       <section id="template-dashboard">
