@@ -6,8 +6,7 @@ import { PageHeader } from "./GetStartedShowcase";
 import { SectionHeader } from "./shared/SectionHeader";
 import { DataTable, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { RodapeSite } from "../ui/rodape-site";
-import { BotaoWhatsApp, linkWhatsApp } from "../ui/botao-whatsapp";
-import { AvisoProjeto } from "../ui/aviso-projeto";
+import { AvisoDoWhatsApp, BotaoWhatsApp } from "../ui/botao-whatsapp";
 import { BotaoSubir } from "../ui/botao-subir";
 import { PilulaDeAcao } from "../ui/pilula-de-acao";
 import { AvisoCookies } from "../ui/aviso-cookies";
@@ -30,7 +29,6 @@ import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
    caixas de demonstração (prop fixo={false}).
    ───────────────────────────────────────────────────────────── */
 
-const WHATS = linkWhatsApp("5541997485414", "Olá, Dani! Vim pelo site danimoscatelli.com.br e gostaria de conversar sobre um projeto.");
 
 function Lista({ itens }: { itens: string[] }) {
   return (
@@ -188,9 +186,7 @@ function SecaoFlutuantes() {
   const aviso = {
     titulo: t("Got a project?", "Tem um projeto?"),
     texto: t("Let's talk about it.", "Vamos conversar sobre ele."),
-    rotuloAcao: t("Got a project? Chat with Dani on WhatsApp", "Tem um projeto? Conversar com a Dani no WhatsApp"),
     rotuloFechar: t("Close notice", "Fechar aviso"),
-    href: WHATS,
     fixo: false,
     lembrarFechado: false,
   };
@@ -214,26 +210,26 @@ function SecaoFlutuantes() {
       </Button>
       <GradeDeCards className="gap-6 lg:grid-cols-2">
         <ItemDaGrade>
-          <Rotulo titulo={t("Computer: notice above the button", "Computador: aviso acima do botão")} desc={t("From 1024 px, the notice floats above the WhatsApp button, with the arrow pointing down.", "A partir de 1024 px, o aviso flutua acima do botão do WhatsApp, com a seta para baixo.")} />
+          <Rotulo titulo={t("Computer: notice to the left of the button", "Computador: aviso à esquerda do botão")} desc={t("The DS balloon to the left of the WhatsApp button, centred on it, with the arrow pointing at it; it no longer covers what is above the button (owner's decision, 30/11/2026).", "O balão do DS à esquerda do botão do WhatsApp, centralizado nele, com a seta apontando para ele; não cobre mais o que fica acima do botão (decisão da dona do produto, 30/11/2026).")} />
           <Moldura className="h-[300px]" rotulo={t("Computer demo", "Demonstração no computador")}>
             <PaginaFalsa />
-            <AvisoProjeto key={`a${chave}`} posicao="acima" {...aviso} />
+            <AvisoDoWhatsApp key={`a${chave}`} {...aviso} />
             <BotaoWhatsApp {...whats} />
           </Moldura>
         </ItemDaGrade>
         <ItemDaGrade>
-          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 1023 px, it takes the space to the left of the button, with the arrow pointing right.", "Até 1023 px, ocupa o espaço à esquerda do botão, com a seta para a direita.")} />
-          <Moldura className="mx-auto h-[300px] max-w-[390px]" rotulo={t("Phone demo", "Demonstração no celular")}>
+          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 639 px, the notice as it was live: from the left margin up to the button, with the arrow pointing at it (owner's decision, 30/11/2026).", "Até 639 px, o aviso como estava no ar: da margem esquerda até o botão, com a seta apontando para ele (decisão da dona do produto, 30/11/2026).")} />
+          <Moldura className="mx-auto h-[300px] w-full max-w-[390px]" rotulo={t("Phone demo", "Demonstração no celular")}>
             <PaginaFalsa />
-            <AvisoProjeto key={`b${chave}`} posicao="ao-lado" {...aviso} />
-            <BotaoWhatsApp {...whats} />
+            <AvisoDoWhatsApp key={`b${chave}`} compacto {...aviso} />
+            <BotaoWhatsApp {...whats} className="sm:bottom-5 sm:right-5" />
           </Moldura>
         </ItemDaGrade>
       </GradeDeCards>
       <div>
         <Rotulo titulo={t("Back to top", "Voltar ao topo")} desc={t("Scroll to the end of the box: when the footer appears, the button comes in beside the WhatsApp button.", "Role até o fim da caixa: quando o rodapé aparece, o botão entra ao lado do botão do WhatsApp.")} />
         <Moldura className="mx-auto h-[300px] max-w-[390px]" rotulo={t("Back-to-top demo", "Demonstração do voltar ao topo")}>
-          <div ref={raiz} id="site-flutuantes-rolagem" tabIndex={0} aria-label={t("Scrollable demo page", "Página de demonstração com rolagem")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+          <div ref={raiz} id="site-flutuantes-rolagem" role="region" tabIndex={0} aria-label={t("Scrollable demo page (back to top)", "Página de demonstração com rolagem (voltar ao topo)")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
             <div data-topo-demo className="focus-visible:outline-none"><PaginaFalsa /></div>
             <PaginaFalsa />
             <PaginaFalsa />
@@ -255,7 +251,7 @@ function SecaoFlutuantes() {
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Moldura className="mx-auto h-[340px] w-full max-w-[390px]" rotulo={t("Action pill on the phone (Seja Parceiro)", "Pílula de ação no celular (Seja Parceiro)")}>
-            <div ref={raizCel} id="pilula-celular-rolagem" tabIndex={0} aria-label={t("Scrollable demo page", "Página de demonstração com rolagem")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+            <div ref={raizCel} id="pilula-celular-rolagem" role="region" tabIndex={0} aria-label={t("Scrollable demo page (pill on the phone)", "Página de demonstração com rolagem (pílula no celular)")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               <PaginaFalsa /><PaginaFalsa /><PaginaFalsa />
               <div className="px-5 pb-28 pt-2">
                 <div aria-hidden className="space-y-3 rounded-lg bg-card p-5 shadow-sm">
@@ -268,7 +264,7 @@ function SecaoFlutuantes() {
             <BotaoWhatsApp {...whats} className="sm:bottom-5 sm:right-5" />
           </Moldura>
           <Moldura className="h-[340px] w-full" rotulo={t("Action pill on the computer (Projeto Piloto)", "Pílula de ação no computador (Projeto Piloto)")}>
-            <div ref={raizPc} id="pilula-computador-rolagem" tabIndex={0} aria-label={t("Scrollable demo page", "Página de demonstração com rolagem")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+            <div ref={raizPc} id="pilula-computador-rolagem" role="region" tabIndex={0} aria-label={t("Scrollable demo page (pill on the computer)", "Página de demonstração com rolagem (pílula no computador)")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               <div aria-hidden className="space-y-3 bg-graphite-100 p-5 dark:bg-graphite-800">
                 <div className="h-5 w-1/2 rounded-full bg-graphite-200 dark:bg-white/10" />
                 <div className="h-3 w-3/4 rounded-full bg-graphite-200/70 dark:bg-white/5" />
@@ -305,13 +301,12 @@ function SecaoFlutuantes() {
           t("The WhatsApp green (#25D366) is the WhatsApp brand colour, only on that button, with a white icon: product owner's exception, 19/11/2026.", "O verde do WhatsApp (#25D366) é a cor da marca do WhatsApp, só nesse botão, com ícone branco: exceção da dona do produto, 19/11/2026."),
         ]}
       />
-      <Codigo>{`import { BotaoWhatsApp, linkWhatsApp } from "@/app/components/ui/botao-whatsapp";
-import { AvisoProjeto } from "@/app/components/ui/aviso-projeto";
+      <Codigo>{`import { AvisoDoWhatsApp, BotaoWhatsApp } from "@/app/components/ui/botao-whatsapp";
 import { BotaoSubir } from "@/app/components/ui/botao-subir";
 import { PilulaDeAcao } from "@/app/components/ui/pilula-de-acao";
 
 <BotaoWhatsApp numero="5541997485414" mensagem="Olá, Dani! ..." />
-<AvisoProjeto href={linkWhatsApp("5541997485414")} />   {/* só na Home */}
+<AvisoDoWhatsApp titulo="Tem um projeto?" texto="Vamos conversar sobre ele." />   {/* só na Home, à esquerda do botão */}
 <BotaoSubir />                                          {/* aparece com o rodapé */}
 <PilulaDeAcao rotulo="Quero ser parceiro" href="/rede-parceiros/cadastro/"
   mostrarApos={botaoDoHero} esconderCom={[botaoDoConvite]} sempreAte={1023} />`}</Codigo>
@@ -609,7 +604,7 @@ import { GradeDeFrentes, CardDeFrente } from "@/app/components/ui/card-frente";
 /* ───────────── Card com luz (card de frente) ───────────── */
 
 /** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
-const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "4,9:1" };
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "6,8:1 (5,3:1 sobre as manchas vermelhas do Projeto Piloto)" };
 
 /** Card com luz: documentação compartilhada com o FindLook, com as frentes reais do Projeto Piloto. */
 function SecaoFrentes() {

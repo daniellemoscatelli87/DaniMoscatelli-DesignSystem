@@ -1,5 +1,6 @@
 import React from "react";
-import { CircleCheck, Handshake, Users } from "lucide-react";
+import { CircleCheck, Handshake, RotateCcw, Users } from "lucide-react";
+import { Button } from "../../ui/button";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard, CodeBlock } from "./SectionBlock";
 import { Callout, DataTable, Mono } from "./Guidance";
@@ -7,7 +8,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { GrupoDeRedesSociais, LinkDeRedeSocial, htmlDoLinkDeRedeSocial, nomeDaRede, redesSociais } from "../../ui/link-de-rede-social";
 import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "../../ui/pilula-de-destaque";
 import { CardDeRedeSocial } from "../../ui/card-de-rede-social";
-import { BotaoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
+import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
 
 /* Documentação do LinkDeRedeSocial e da PilulaDeDestaque (28/11/2026, aprovados pela dona do produto): as pílulas
    "Me siga nas redes sociais" do hero e os destaques da seção de depoimentos da página inicial do site. */
@@ -225,6 +226,14 @@ export function SecaoCardDeRedeSocial() {
 
 export function SecaoBotaoWhatsApp() {
   const { t } = useI18n();
+  const [chave, setChave] = React.useState(0);
+  const aviso = {
+    titulo: t("Got a project?", "Tem um projeto?"),
+    texto: t("Let's talk about it.", "Vamos conversar sobre ele."),
+    rotuloFechar: t("Close notice", "Fechar aviso"),
+    fixo: false,
+    lembrarFechado: false,
+  };
   return (
     <SectionBlock
       id="secoes-botao-whatsapp"
@@ -234,18 +243,22 @@ export function SecaoBotaoWhatsApp() {
         "O botão flutuante do WhatsApp de todas as páginas do site: um círculo de 56 px no verde oficial do WhatsApp com o ícone branco, no canto inferior direito, que abre a conversa em nova aba com uma mensagem pronta. Mesmo componente e API nos dois DS. No site, aparece junto dos elementos flutuantes (Padrões do site › Elementos flutuantes).",
       )}
       arquivo="ui/botao-whatsapp.tsx · styles/theme.css (.ds-botao-whatsapp)"
-      nomes={["BotaoWhatsApp", "IconeWhatsApp", "linkWhatsApp", "htmlDoBotaoWhatsApp"]}
+      nomes={["BotaoWhatsApp", "AvisoDoWhatsApp", "IconeWhatsApp", "linkWhatsApp", "htmlDoBotaoWhatsApp", "htmlDoAvisoDoWhatsApp"]}
       api={`<BotaoWhatsApp />   {/* número e mensagem padrão do estúdio */}
 <BotaoWhatsApp numero="55…" mensagem="Olá! …" rotulo="Conversar com a Dani no WhatsApp" />
+<AvisoDoWhatsApp titulo="Tem um projeto?" texto="Vamos conversar sobre ele." />   {/* o balão à esquerda do botão */}
 <footer className="ds-espaco-botao-whatsapp">…</footer>   {/* o fim da página nunca fica embaixo do botão */}`}
       faca={[
         t("One button per page, always in the same corner.", "Um botão por página, sempre no mesmo canto."),
         t("Give the last block of the page (the footer) the class .ds-espaco-botao-whatsapp.", "Dê ao último bloco da página (o rodapé) a classe .ds-espaco-botao-whatsapp."),
         t("Write in rotulo who the person will talk to.", "Escreva em rotulo com quem a pessoa vai conversar."),
+        t("Notice: at most one per page, with a short question and an invitation (two lines).", "Aviso: no máximo um por página, com uma pergunta curta e um convite (duas linhas)."),
       ]}
       naoFaca={[
         t("Don't change the green or put text on the button.", "Não troque o verde nem ponha texto no botão."),
         t("Don't put another floating element in the same corner without the DS layers (45 for the button).", "Não ponha outro flutuante no mesmo canto fora das camadas do DS (45 para o botão)."),
+        t("Don't put the notice above the button: it covered the social links of the home page. It always opens to the left.", "Não ponha o aviso acima do botão: ele cobria os links das redes sociais da página inicial. Ele sempre abre à esquerda."),
+        t("Don't bring the notice back after the person closes it in the same session.", "Não traga o aviso de volta depois que a pessoa fechou, na mesma sessão."),
       ]}
     >
       <ShowcaseCard rotulo={t("Inside a box (fixo={false}), as on a page", "Dentro de uma caixa (fixo={false}), como numa página")}>
@@ -258,6 +271,29 @@ export function SecaoBotaoWhatsApp() {
           <BotaoWhatsApp fixo={false} />
         </div>
       </ShowcaseCard>
+      <ShowcaseCard rotulo={t("With the notice (AvisoDoWhatsApp): computer (from 640 px) and phone (up to 639 px, as it was live)", "Com o aviso (AvisoDoWhatsApp): computador (a partir de 640 px) e celular (até 639 px, como estava no ar)")}>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div data-demo="aviso-whatsapp" className="relative h-56 overflow-hidden rounded-lg border border-border bg-background">
+            <div aria-hidden className="space-y-3 p-4">
+              <div className="h-4 w-2/3 rounded-full bg-graphite-200" />
+              <div className="h-3 w-1/2 rounded-full bg-graphite-100" />
+            </div>
+            <AvisoDoWhatsApp key={`pc${chave}`} {...aviso} />
+            <BotaoWhatsApp fixo={false} />
+          </div>
+          <div data-demo="aviso-whatsapp-celular" className="relative mx-auto h-56 w-full max-w-[390px] overflow-hidden rounded-lg border border-border bg-background">
+            <div aria-hidden className="space-y-3 p-4">
+              <div className="h-4 w-2/3 rounded-full bg-graphite-200" />
+              <div className="h-3 w-1/2 rounded-full bg-graphite-100" />
+            </div>
+            <AvisoDoWhatsApp key={`cel${chave}`} compacto {...aviso} />
+            <BotaoWhatsApp fixo={false} className="sm:bottom-5 sm:right-5" />
+          </div>
+        </div>
+        <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setChave((k) => k + 1)}>
+          <RotateCcw aria-hidden /> {t("Show the notices again", "Mostrar os avisos de novo")}
+        </Button>
+      </ShowcaseCard>
       <DataTable
         head={[t("Prop or class", "Prop ou classe"), t("What it does", "O que faz")]}
         rows={[
@@ -265,13 +301,24 @@ export function SecaoBotaoWhatsApp() {
           [<Mono>rotulo · titulo</Mono>, t("The name read by screen readers (\" (abre em nova aba)\" is added) and the tooltip.", "O nome lido pelos leitores de tela (com \" (abre em nova aba)\" no fim) e a dica do mouse.")],
           [<Mono>fixo</Mono>, t("true (default): fixed on the page, 20 px from the edge (24 px from 640 px) plus the device safe area, layer 45 (above the fixed bars, 43, and the other floating pieces, 44). false: inside a box.", "true (padrão): fixo na página, 20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e dos outros flutuantes, 44). false: dentro de uma caixa.")],
           [<Mono>.ds-botao-whatsapp (--na-caixa) · __icone · .ds-espaco-botao-whatsapp</Mono>, t("The same drawing in plain HTML pages (theme.css, block \"@ds-css-puro\"); ready HTML from htmlDoBotaoWhatsApp. The footer class leaves 96 px under the content.", "O mesmo desenho nas páginas de HTML puro (theme.css, bloco \"@ds-css-puro\"); HTML pronto em htmlDoBotaoWhatsApp. A classe do rodapé deixa 96 px embaixo do conteúdo.")],
+          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, t("The notice beside the button: the DS balloon (white --popover, 1 px --border-strong, 12 px corners, --shadow-md and the bordered arrow), from 640 px, to the LEFT of the button and centred on it, with the arrow pointing at it, up to 320 px wide. Up to 639 px, the site's usual notice, as it was live (owner's decision, 30/11/2026: \"On desktop the change is approved; on mobile leave it as it is today at 390px\"): from the left margin up to 12 px before the button, 16 px corners, --border, --shadow-xl, 32 px icon, 13 and 12 px text. Bold title, muted text, icon on the pink base (default: lightbulb).", "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso de sempre do site, como estava no ar (decisão da dona do produto, 30/11/2026: \"No desktop aprovado a mudança, no mobile deixar como está hj com 390px\"): da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada).")],
+          [<Mono>href · numero · mensagem · destino · onAcao</Mono>, t("The whole balloon opens the chat in a new tab (default: the button's number and message). Its name starts with what is written (title and text, WCAG 2.5.3) and ends with destino, read only by screen readers (default: the button's label) and \"(abre em nova aba)\". Clicking it also closes the notice.", "O balão todo abre a conversa em nova aba (padrão: o número e a mensagem do botão). O nome dele começa pelo que está escrito (título e texto, regra 2.5.3 da WCAG) e termina com destino, lido só pelos leitores de tela (padrão: o rótulo do botão), e \"(abre em nova aba)\". O clique também fecha o aviso.")],
+          [<Mono>rotuloFechar · onFechar · lembrarFechado · chaveDaSessao</Mono>, t("The X (\"Fechar aviso\") closes it; once closed it does not come back in the same session (sessionStorage, key in chaveDaSessao). Turn lembrarFechado off in demos.", "O X (\"Fechar aviso\") fecha; fechado, não volta na mesma sessão (sessionStorage, chave em chaveDaSessao). Desligue lembrarFechado em demonstrações.")],
+          [<Mono>fixo · compacto · animar</Mono>, t("fixo={false}: inside a box, next to a BotaoWhatsApp fixo={false}. compacto: the phone look at any width (demos). animar: it comes in 0.6 s after the page opens, sliding from the button, and sways 3 times towards it; still with reduced motion.", "fixo={false}: dentro de uma caixa, ao lado de um BotaoWhatsApp fixo={false}. compacto: o desenho do celular em qualquer largura (demonstrações). animar: entra 0,6 s depois de a página abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com \"menos movimento\".")],
+          [<Mono>.ds-aviso-whatsapp (--na-caixa, --compacto, --parado) · __acao · __icone · __textos · __titulo · __texto · __fechar</Mono>, t("The same notice in plain HTML (block \"@ds-css-puro\"), ready HTML from htmlDoAvisoDoWhatsApp. There, the page's script closes it: the hidden attribute plus the session key, on the X and on the action.", "O mesmo aviso em HTML puro (bloco \"@ds-css-puro\"), HTML pronto em htmlDoAvisoDoWhatsApp. Lá, quem fecha é o script da página: o atributo hidden e a chave da sessão, no X e na ação.")],
         ]}
       />
       <CodeBlock>{htmlDoBotaoWhatsApp().replace(/<path d="[^"]+"/, '<path d="…"')}</CodeBlock>
+      <CodeBlock>{htmlDoAvisoDoWhatsApp({ titulo: "Tem um projeto?", texto: "Vamos conversar sobre ele." }).replace(/<svg[^]*?<\/svg>/g, "<svg…/>").replace(/></g, ">\n<")}</CodeBlock>
       <Callout title={t("Accessibility and exception", "Acessibilidade e exceção")}>
         {t(
           "56 × 56 px target (above 44 px), name in rotulo, focus ring, grows 5% on hover and stays still with reduced motion. The WhatsApp green with the white icon is the product owner's exception (19/11/2026): the icon on the green is 2:1, below the 3:1 of graphic elements; the button's name is what screen readers read.",
           "Alvo de 56 × 56 px (acima de 44 px), nome em rotulo, anel de foco, cresce 5% no hover e fica parado com \"menos movimento\". O verde do WhatsApp com o ícone branco é exceção da dona do produto (19/11/2026): o ícone sobre o verde tem 2:1, abaixo dos 3:1 dos elementos gráficos; o nome do botão é o que os leitores de tela leem.",
+        )}
+        {" "}
+        {t(
+          "Notice: the action is a link whose name starts with the visible text and ends with destino; the X is a separate button (\"Fechar aviso\"), 32 px drawn and 44 px to touch, reachable by keyboard; no animation with reduced motion. The notice is an invitation only: the button stays on the page when it is closed.",
+          "Aviso: a ação é um link cujo nome começa pelo texto visível e termina com destino; o X é um botão à parte (\"Fechar aviso\"), 32 px de desenho e 44 px de toque, alcançável pelo teclado; sem animação com \"menos movimento\". O aviso é só um convite: o botão continua na página depois que ele fecha.",
         )}
       </Callout>
     </SectionBlock>
