@@ -15,7 +15,7 @@ import {
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, ItemDoMenu, GrupoDoMenu, BarraSuperiorDoPainel,
   BotaoDeNotificacoes, GatilhoDaConta, ContadorDoPainel,
 } from "../ui/painel-shell";
-import { CabecalhoDaPagina } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
 import { CardIndicador, CardComCabecalho, IconeComBase } from "../ui/painel-dados";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { LinhaDeLista } from "../ui/linha-de-lista";
@@ -25,7 +25,6 @@ import { Card, CardContent, CardFooter } from "../ui/card";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { SegmentedControl } from "../ui/segmented-control";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "../ui/side-panel";
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "../ui/drawer";
@@ -71,7 +70,7 @@ function CascaDoTemplate({ itens, ativo, chave, children }: { itens: ItemDaCasca
   );
   return (
     <MenuLateralProvider chave={chave}>
-      <div className="@container/painel relative flex h-[min(760px,88vh)] min-h-[560px] flex-col overflow-hidden bg-background">
+      <div data-destino-da-barra className="@container/painel relative [contain:layout] flex h-[min(760px,88vh)] min-h-[560px] flex-col overflow-hidden bg-background">
         <BarraSuperiorDoPainel>
           <Button variant="ghost" size="icon" onClick={() => setGaveta(true)} aria-label={t("Open menu", "Abrir menu")} aria-expanded={gaveta} className="size-11 @4xl/painel:hidden">
             <Menu aria-hidden className="size-5" />
@@ -144,7 +143,8 @@ export function DashboardTemplate() {
         <CabecalhoDaPagina
           titulo="Dashboard"
           descricao={t("July 29, 2026", "29 de julho de 2026")}
-          acoes={<Button><Plus aria-hidden />{t("New report", "Novo relatório")}</Button>}
+          acaoPrincipal={{ rotulo: t("New report", "Novo relatório"), icone: <Plus /> }}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Dashboard template)", "Ações da página (template Dashboard)"), cancelar: t("Cancel", "Cancelar") }}
         />
         <section aria-label={t("Summary", "Resumo")}>
           {/* 2 × 2 até um conteúdo de 44rem, 4 lado a lado a partir dele; no celular, só rótulo e número */}
@@ -252,21 +252,29 @@ export function SettingsTemplate() {
 
   return (
     <CascaDoTemplate itens={MENU_CONFIG(t)} ativo="configuracoes" chave="dm-ds:template-config:menu-recolhido">
-      <Tabs value={aba} onValueChange={setAba} className="gap-6">
+      <div className="space-y-6">
         <CabecalhoDaPagina
+          trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: t("Settings", "Configurações") }]}
           titulo={t("Settings", "Configurações")}
           descricao={t("Manage your account preferences.", "Gerencie as preferências da sua conta.")}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (Settings template)", "Trilha (template Configurações)") }}
           abas={
-            <TabsList aria-label={t("Settings sections", "Seções das configurações")}>
-              <TabsTrigger value="perfil">{t("Profile", "Perfil")}</TabsTrigger>
-              <TabsTrigger value="notificacoes">{t("Notifications", "Notificações")}</TabsTrigger>
-              <TabsTrigger value="aparencia">{t("Appearance", "Aparência")}</TabsTrigger>
-              <TabsTrigger value="cobranca">{t("Billing", "Cobrança")}</TabsTrigger>
-            </TabsList>
+            <AbasDaPagina
+              idBase="template-config"
+              rotulo={t("Settings sections", "Seções das configurações")}
+              valor={aba}
+              onChange={setAba}
+              abas={[
+                { valor: "perfil", rotulo: t("Profile", "Perfil") },
+                { valor: "notificacoes", rotulo: t("Notifications", "Notificações") },
+                { valor: "aparencia", rotulo: t("Appearance", "Aparência") },
+                { valor: "cobranca", rotulo: t("Billing", "Cobrança") },
+              ]}
+            />
           }
         />
 
-        <TabsContent value="perfil">
+        {aba === "perfil" && <div id="template-config-painel" role="tabpanel" aria-labelledby="template-config-aba-perfil">
           <Card orientacao="vertical" className="max-w-2xl">
             <CardContent className="space-y-6 pb-6 pt-6">
               <div className="flex items-center gap-4">
@@ -291,9 +299,9 @@ export function SettingsTemplate() {
               <Button onClick={() => setSalvo(true)}>{t("Save changes", "Salvar alterações")}</Button>
             </CardFooter>
           </Card>
-        </TabsContent>
+        </div>}
 
-        <TabsContent value="notificacoes">
+        {aba === "notificacoes" && <div id="template-config-painel" role="tabpanel" aria-labelledby="template-config-aba-notificacoes">
           <Card orientacao="vertical" className="max-w-2xl gap-0 py-2">
             <ul>
               {[
@@ -315,9 +323,9 @@ export function SettingsTemplate() {
               ))}
             </ul>
           </Card>
-        </TabsContent>
+        </div>}
 
-        <TabsContent value="aparencia">
+        {aba === "aparencia" && <div id="template-config-painel" role="tabpanel" aria-labelledby="template-config-aba-aparencia">
           <Card orientacao="vertical" className="max-w-2xl">
             <CardContent className="space-y-3 pt-6">
               <p id="tpl-tema" className="text-body-sm font-semibold text-foreground">{t("Theme", "Tema")}</p>
@@ -333,9 +341,9 @@ export function SettingsTemplate() {
               />
             </CardContent>
           </Card>
-        </TabsContent>
+        </div>}
 
-        <TabsContent value="cobranca">
+        {aba === "cobranca" && <div id="template-config-painel" role="tabpanel" aria-labelledby="template-config-aba-cobranca">
           <div className="max-w-2xl space-y-4">
             <CardComCabecalho
               icone={<Star />}
@@ -351,8 +359,8 @@ export function SettingsTemplate() {
               acao={<Button variant="outline" size="sm">{t("Update", "Atualizar")}</Button>}
             />
           </div>
-        </TabsContent>
-      </Tabs>
+        </div>}
+      </div>
     </CascaDoTemplate>
   );
 }

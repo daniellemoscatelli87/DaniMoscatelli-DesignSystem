@@ -86,7 +86,7 @@ const itens: Item[] = [
   { nome: "menubar", en: "Horizontal menu bar, like desktop apps.", pt: "Barra de menus horizontal, como em programas de computador." },
   { nome: "navigation-menu", en: "Site navigation with submenus.", pt: "Navegação de site com submenus." },
   { nome: "pagination", en: "Page navigation with active page in the primary color.", pt: "Navegação entre páginas, com a ativa na cor primária.", pagina: P.overlays },
-  { nome: "painel-cabecalho", en: "Panel page header: title, period selector and split button.", pt: "Cabeçalho das páginas do painel: título, seletor de período e botão dividido.", pagina: P.form },
+  { nome: "painel-cabecalho", en: "Page header of the panel screens: trail, pre-title, title, description, up to two actions with \"More actions\" and the underlined tabs (AbasDaPagina); floating action bar on phone and tablet.", pt: "Cabeçalho das telas do painel: trilha, pré-título, título, descrição, até duas ações com \"Mais ações\" e as abas sublinhadas (AbasDaPagina); barra de ações flutuante no celular e no tablet.", pagina: P.overlays },
   { nome: "painel-dados", en: "Panel indicators: KPI card, chart, score ring and checklist.", pt: "Indicadores do painel: card de KPI, gráfico, anel de pontuação e checklist.", pagina: P.dados },
   { nome: "painel-produtos", en: "Product table with tabs, bulk actions and performance.", pt: "Tabela de produtos com abas, ações em lote e desempenho.", pagina: P.dados },
   { nome: "painel-shell", en: "Panel frame: store selector, side menu, search, notifications and account.", pt: "Moldura do painel: seletor de loja, menu lateral, busca, notificações e conta.", pagina: P.templates },

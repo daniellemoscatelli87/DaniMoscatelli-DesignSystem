@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import {
-  House, Mail, MailCheck, CalendarCheck, CalendarClock, CircleCheck, CircleX, Hourglass, Users, ClipboardList, Rocket, Settings, LogOut, Menu, Info,
+  House, Mail, MailCheck, CalendarCheck, CalendarClock, CircleCheck, CircleX, Hourglass, Users, ClipboardList, Rocket, Settings, LogOut, Menu, Info, Download, Send,
 } from "lucide-react";
 import logoIconRed from "../../../imports/IconeLogo-red.png";
 import { useI18n } from "../../i18n";
@@ -8,7 +8,7 @@ import {
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, ItemDoMenu, GrupoDoMenu, BarraSuperiorDoPainel,
   BotaoDeNotificacoes, ContadorDoPainel, CampoDeBuscaGlobal,
 } from "../ui/painel-shell";
-import { CabecalhoDaPagina } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
 import { CardIndicador, CardComCabecalho, IconeComBase, LinkVerTudo } from "../ui/painel-dados";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { LinhaDeLista } from "../ui/linha-de-lista";
@@ -18,7 +18,6 @@ import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } from "../ui/alerta-com-aca
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "../ui/side-panel";
 import { MenuDaConta, ItemDaConta } from "../ui/menu-da-conta";
 import { SubTitle, Mono, DoDont } from "./shared/Guidance";
@@ -155,7 +154,7 @@ export function PainelTemplate({ emDia = false }: { emDia?: boolean }) {
   const ir = (p: Pagina) => { setPagina(p); setGaveta(false); };
   return (
     <MenuLateralProvider chave="dm-ds:template-painel:menu-recolhido">
-      <div className="@container/painel relative flex h-[min(820px,88vh)] min-h-[560px] flex-col overflow-hidden bg-background">
+      <div data-destino-da-barra className="@container/painel relative [contain:layout] flex h-[min(820px,88vh)] min-h-[560px] flex-col overflow-hidden bg-background">
         <BarraSuperiorDoPainel>
           <Button variant="ghost" size="icon" onClick={() => setGaveta(true)} aria-label={t("Open menu", "Abrir menu")} aria-expanded={gaveta} className="size-11 @4xl/painel:hidden">
             <Menu aria-hidden className="size-5" />
@@ -215,6 +214,7 @@ function Exemplo({ titulo, descricao, children }: { titulo: string; descricao?: 
 
 export function PecasDoPainel() {
   const { t } = useI18n();
+  const [abaPecas, setAbaPecas] = useState("perfis");
   return (
     <div className="space-y-10">
       <div className="space-y-4">
@@ -258,26 +258,22 @@ export function PecasDoPainel() {
         <SubTitle>{t("2. Page header (ui/painel-cabecalho)", "2. Cabeçalho da página (ui/painel-cabecalho)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
-            "CabecalhoDaPagina: title (Heading \"page\", the **highlight** in --primary-text), description in --foreground (on the grey background --muted-foreground is below 4.5:1), actions on the right that move below the text when they do not fit, and optional tabs. It sits outside any card; the content comes below, in cards.",
-            "CabecalhoDaPagina: título (Heading \"page\", o **destaque** em --primary-text), descrição em --foreground (no fundo cinza o --muted-foreground fica abaixo de 4,5:1), ações à direita que descem para baixo do texto quando não cabem e abas opcionais. Fica fora de qualquer card; o conteúdo vem embaixo, em cards.",
+            "CabecalhoDaPagina: trail and page actions in the first line, pre-title in the brand colour, title (Heading \"page\", the **highlight** in --primary-text), description in the secondary text colour and the underlined tabs (AbasDaPagina). It sits outside any card; the content comes below, in cards. Below 1280 px of screen the trail becomes \"back\" and the actions go to a floating bar. Full documentation: Overlays › Page header.",
+            "CabecalhoDaPagina: trilha e ações da página na primeira linha, pré-título na cor da marca, título (Heading \"page\", o **destaque** em --primary-text), descrição na cor de texto secundário e as abas sublinhadas (AbasDaPagina). Fica fora de qualquer card; o conteúdo vem embaixo, em cards. Abaixo de 1280 px de tela, a trilha vira \"voltar\" e as ações vão para uma barra flutuante. Documentação completa: Sobreposições › Cabeçalho da página.",
           )}
         </p>
         <div className="rounded-xl border border-border bg-background p-5 sm:p-6">
           <CabecalhoDaPagina
             nivel={3}
-            saudacao={t("Restricted area", "Área restrita")}
+            modo="computador"
+            trilha={[{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros") }]}
+            preTitulo={t("Hello, Ana! 👋", "Olá, Ana! 👋")}
             titulo={t("Partner **network**", "Rede de **parceiros**")}
             descricao={t("Profiles, applications and the emails sent to partners.", "Perfis, candidaturas e os e-mails enviados aos parceiros.")}
-            acoes={<><Button variant="outline">{t("Export", "Exportar")}</Button><Button>{t("New announcement", "Novo comunicado")}</Button></>}
-            abas={
-              <Tabs defaultValue="perfis">
-                <TabsList aria-label={t("Partner pages", "Páginas de parceiros")}>
-                  <TabsTrigger value="perfis">{t("Profiles", "Perfis")}</TabsTrigger>
-                  <TabsTrigger value="candidaturas">{t("Applications", "Candidaturas")}</TabsTrigger>
-                  <TabsTrigger value="emails">E-mails</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            }
+            acaoSecundaria={{ rotulo: t("Export", "Exportar"), icone: <Download /> }}
+            acaoPrincipal={{ rotulo: t("New announcement", "Novo comunicado"), icone: <Send /> }}
+            textos={{ maisAcoes: t("More actions", "Mais ações"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (panel pieces)", "Trilha (peças do painel)") }}
+            abas={<AbasDaPagina rotulo={t("Partner pages", "Páginas de parceiros")} valor={abaPecas} onChange={setAbaPecas} abas={[{ valor: "perfis", rotulo: t("Profiles", "Perfis") }, { valor: "candidaturas", rotulo: t("Applications", "Candidaturas") }, { valor: "emails", rotulo: "E-mails" }]} />}
           />
         </div>
       </div>
