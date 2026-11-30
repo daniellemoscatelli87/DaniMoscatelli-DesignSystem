@@ -176,8 +176,8 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         id="secoes-pilares"
         titulo={t("Pillars", "Pilares")}
         quando={t(
-          "Three to five ideas in sequence, each with an icon, a short title and a sentence (Contact · Relationship · Referral). Side by side with a line linking the icons; one under the other on phones.",
-          "Três a cinco ideias em sequência, cada uma com ícone, título curto e uma frase (Contato · Relacionamento · Indicação). Lado a lado com uma linha que liga os ícones; um embaixo do outro no celular.",
+          "Three to five ideas in sequence, each with an icon, a short title and a sentence (Contact · Relationship · Referral). Side by side with a line linking the icons; one under the other on phones. It is a component of its own: the icons keep the original pink base and do not follow the icon-with-base rule (product owner's decision, 30/11/2026).",
+          "Três a cinco ideias em sequência, cada uma com ícone, título curto e uma frase (Contato · Relacionamento · Indicação). Lado a lado com uma linha que liga os ícones; um embaixo do outro no celular. É um componente à parte: os ícones ficam na base rosada original e não seguem a regra do ícone com base (decisão da dona do produto, 30/11/2026).",
         )}
         arquivo="ui/lista-de-pilares.tsx"
         nomes={["ListaDePilares"]}
