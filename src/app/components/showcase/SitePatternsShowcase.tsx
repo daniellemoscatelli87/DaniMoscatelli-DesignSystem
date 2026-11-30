@@ -13,6 +13,7 @@ import { AvisoCookies } from "../ui/aviso-cookies";
 import { SurgirAoRolar, TituloQueSurge } from "../ui/surgir-ao-rolar";
 import { CurvaSecao } from "../ui/curva-secao";
 import { CardDeFrente, GradeDeFrentes } from "../ui/card-frente";
+import { CardComLuzDocs, type ContrasteMedido } from "./shared/CardComLuzDocs";
 import { SegmentedControl } from "../ui/segmented-control";
 import { EtiquetaDeSecao } from "../ui/etiqueta";
 import { Button } from "../ui/button";
@@ -200,8 +201,8 @@ function SecaoFlutuantes() {
       <SectionHeader
         title={t("Floating elements", "Elementos flutuantes")}
         description={t(
-          "Fixed at the bottom right of every site page: the WhatsApp button; on Home, the “Got a project?” notice pointing to it; on Seja Parceiro and Projeto Piloto, the action pill beside it; and, when the footer appears, the back-to-top button. The WhatsApp green is the only colour outside the DS (product owner's exception, 19/11/2026).",
-          "Fixos no canto inferior direito de todas as páginas do site: o botão do WhatsApp; na Home, o aviso “Tem um projeto?” apontando para ele; no Seja Parceiro e no Projeto Piloto, a pílula de ação ao lado dele; e, quando o rodapé aparece, o botão de voltar ao topo. O verde do WhatsApp é a única cor fora do DS (exceção da dona do produto, 19/11/2026).",
+          "Fixed at the bottom right of every site page: the WhatsApp button; on Home, the “Got a project?” notice pointing to it; on Seja Parceiro and Projeto Piloto, the action pill beside it; and, when the footer appears, the back-to-top button. The WhatsApp green is the only colour outside the DS.",
+          "Fixos no canto inferior direito de todas as páginas do site: o botão do WhatsApp; na Home, o aviso “Tem um projeto?” apontando para ele; no Seja Parceiro e no Projeto Piloto, a pílula de ação ao lado dele; e, quando o rodapé aparece, o botão de voltar ao topo. O verde do WhatsApp é a única cor fora do DS.",
         )}
       />
       <Button type="button" variant="outline" size="sm" onClick={() => setChave(k => k + 1)}>
@@ -209,7 +210,7 @@ function SecaoFlutuantes() {
       </Button>
       <GradeDeCards className="gap-6 lg:grid-cols-2">
         <ItemDaGrade>
-          <Rotulo titulo={t("Computer: notice to the left of the button", "Computador: aviso à esquerda do botão")} desc={t("The DS balloon to the left of the WhatsApp button, centred on it, with the arrow pointing at it; it no longer covers what is above the button (owner's decision, 30/11/2026).", "O balão do DS à esquerda do botão do WhatsApp, centralizado nele, com a seta apontando para ele; não cobre mais o que fica acima do botão (decisão da dona do produto, 30/11/2026).")} />
+          <Rotulo titulo={t("Computer: notice to the left of the button", "Computador: aviso à esquerda do botão")} desc={t("The DS balloon to the left of the WhatsApp button, centred on it, with the arrow pointing at it; it no longer covers what is above the button.", "O balão do DS à esquerda do botão do WhatsApp, centralizado nele, com a seta apontando para ele; não cobre mais o que fica acima do botão.")} />
           <Moldura className="h-[300px]" rotulo={t("Computer demo", "Demonstração no computador")}>
             <PaginaFalsa />
             <AvisoDoWhatsApp key={`a${chave}`} {...aviso} />
@@ -217,7 +218,7 @@ function SecaoFlutuantes() {
           </Moldura>
         </ItemDaGrade>
         <ItemDaGrade>
-          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 639 px, the notice as it was live: from the left margin up to the button, with the arrow pointing at it (owner's decision, 30/11/2026).", "Até 639 px, o aviso como estava no ar: da margem esquerda até o botão, com a seta apontando para ele (decisão da dona do produto, 30/11/2026).")} />
+          <Rotulo titulo={t("Phone: notice beside the button", "Celular: aviso ao lado do botão")} desc={t("Up to 639 px, the notice as it was live: from the left margin up to the button, with the arrow pointing at it.", "Até 639 px, o aviso como estava no ar: da margem esquerda até o botão, com a seta apontando para ele.")} />
           <Moldura className="mx-auto h-[300px] w-full max-w-[390px]" rotulo={t("Phone demo", "Demonstração no celular")}>
             <PaginaFalsa />
             <AvisoDoWhatsApp key={`b${chave}`} compacto {...aviso} />
@@ -297,7 +298,7 @@ function SecaoFlutuantes() {
           t("With reduced motion: no entrance, no floating and the return to the top is instant.", "Com movimento reduzido: sem entrada, sem flutuar e a volta ao topo é instantânea."),
           t("Touch areas of 56 × 56 px.", "Áreas de toque de 56 × 56 px."),
           t("Hidden action pill also leaves the Tab order and screen readers; its text says the action.", "A pílula de ação escondida também sai da ordem do Tab e dos leitores de tela; o texto dela diz a ação."),
-          t("The WhatsApp green (#25D366) is the WhatsApp brand colour, only on that button, with a white icon: product owner's exception, 19/11/2026.", "O verde do WhatsApp (#25D366) é a cor da marca do WhatsApp, só nesse botão, com ícone branco: exceção da dona do produto, 19/11/2026."),
+          t("The WhatsApp green (#25D366) is the WhatsApp brand colour, only on that button, with a white icon: an exception to the DS palette.", "O verde do WhatsApp (#25D366) é a cor da marca do WhatsApp, só nesse botão, com ícone branco: uma exceção à paleta do DS."),
         ]}
       />
       <Codigo>{`import { AvisoDoWhatsApp, BotaoWhatsApp } from "@/app/components/ui/botao-whatsapp";
@@ -467,7 +468,7 @@ function SecaoEscopo() {
       <CurvaSecao posicao="base" cor="var(--background)" />
       <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SurgirAoRolar escalonar passo={80} duracao={1400} className="mx-auto mb-8 max-w-3xl text-center sm:mb-16">
-          {/* Etiqueta de seção (29/11/2026) na versão escura: a classe dark troca só os tokens dela. */}
+          {/* Etiqueta de seção na versão escura: a classe dark troca só os tokens dela. */}
           <p className="dark mb-4"><EtiquetaDeSecao>{t("Scope of work", "Escopo de atuação")}</EtiquetaDeSecao></p>
           <h3 id="escopo-demo-titulo" className="mb-4 text-h2 font-bold tracking-[-0.02em] text-graphite-50 sm:text-display-md">{t("Where we can work", "Onde podemos atuar")}</h3>
           <p className="mb-3 text-base font-medium leading-snug text-crimson-300 sm:text-lg">{t("Different challenges. A systemic view of the experience.", "Diferentes desafios. Uma visão sistêmica da experiência.")}</p>
@@ -482,6 +483,7 @@ function SecaoEscopo() {
           {FRENTES.map(f => (
             <CardDeFrente
               key={f.numero}
+              tom="escuro"
               numero={f.numero}
               icone={f.icone}
               titulo={t(...f.titulo)}
@@ -599,84 +601,20 @@ import { GradeDeFrentes, CardDeFrente } from "@/app/components/ui/card-frente";
   );
 }
 
-/* ───────────── Card de frente ───────────── */
+/* ───────────── Card com luz (card de frente) ───────────── */
 
+/** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "6,8:1 (5,3:1 sobre as manchas vermelhas do Projeto Piloto)" };
+
+/** Card com luz: documentação compartilhada com o FindLook, com as frentes reais do Projeto Piloto. */
 function SecaoFrentes() {
   const { t } = useI18n();
-  const f = FRENTES[1];
-  const props = {
-    numero: f.numero,
-    icone: f.icone,
-    titulo: t(...f.titulo),
-    subtitulo: t(...f.subtitulo),
-    descricao: t(...f.descricao),
-    temas: f.temas.map(x => t(...x)),
-    rotuloTemas: t("Topics", "Temas"),
-    nivelTitulo: "h4" as const,
-  };
   return (
-    <section id="site-frentes" className="scroll-mt-24 space-y-6">
-      <SectionHeader
-        title={t("Area of work card", "Card de frente de atuação")}
-        description={t(
-          "The card of the “Onde podemos atuar” section of Projeto Piloto: icon, title, red subtitle, description and topics. Hover it: the card lifts, light runs around the border and a soft glow follows the pointer. On the glass card the icon and topics stay glass, because the card is not clickable.",
-          "O card da seção “Onde podemos atuar” do Projeto Piloto: ícone, título, subtítulo em vermelho, descrição e temas. Passe o mouse: o card sobe, a luz percorre a borda e um brilho suave segue o cursor. No card de vidro, o ícone e os temas continuam em vidro, porque o card não é clicável.",
-        )}
-      />
-      <GradeDeCards className="gap-6 lg:grid-cols-2">
-        <ItemDaGrade className="min-w-0">
-          <Rotulo titulo={t("Dark (as on the site)", "Escuro (como no site)")} desc={t("Light glass over the dark section. It is the default.", "Vidro claro sobre a seção escura. É o padrão.")} />
-          <div className="relative flex flex-col overflow-hidden rounded-lg border border-transparent bg-graphite-950 p-5 sm:p-8">
-            <FundoSecaoEscura />
-            <div className="relative flex flex-1 flex-col"><CardDeFrente {...props} className="flex-1" /></div>
-          </div>
-        </ItemDaGrade>
-        <ItemDaGrade className="min-w-0">
-          <Rotulo titulo={t("Light", "Claro")} desc={t("White DS card for light sections, with the number and the red bar of the original markup turned on.", "Card branco do DS para seções claras, com o número e a barra vermelha da marcação original ligados.")} />
-          <div className="flex flex-col rounded-lg border border-border bg-background p-5 sm:p-8">
-            <CardDeFrente {...props} tom="claro" mostrarNumero barra className="flex-1" />
-          </div>
-        </ItemDaGrade>
-      </GradeDeCards>
-      <DataTable
-        head={["Prop", t("What it does", "O que faz")]}
-        rows={[
-            ["icone, titulo, subtitulo, descricao, temas", t("Content. Topics are short (1 or 2 words); on wide screens they stay on one line.", "Conteúdo. Os temas são curtos (1 ou 2 palavras); em telas largas ficam numa linha só.")],
-            ["tom", t("“escuro” (default, site) or “claro”.", "“escuro” (padrão, site) ou “claro”.")],
-            ["numero + mostrarNumero", t("Large decorative number at the top right. Hidden on the site today.", "Número grande decorativo no canto superior direito. Escondido no site hoje.")],
-            ["barra", t("Red bar that grows at the top on hover. Hidden on the site today.", "Barra vermelha que cresce no topo no hover. Escondida no site hoje.")],
-            ["nivelTitulo", t("Heading level of the title (h3 by default).", "Nível do título (h3 por padrão).")],
-            ["GradeDeFrentes", t("Grid of 1/2/3 columns; carousel with snap on phones (84% per card).", "Grade de 1/2/3 colunas; carrossel com encaixe no celular (84% por card).")],
-          ].map(([nome, desc]) => [<Mono>{nome}</Mono>, desc])}
-      />
-      <Orientacoes
-        quando={[
-          t("Areas of work, services or fronts of a programme: 3 to 6 items of the same kind.", "Frentes de atuação, serviços ou eixos de um programa: de 3 a 6 itens do mesmo tipo."),
-          t("Dark tone inside a dark section; light tone on light pages.", "Tom escuro dentro de uma seção escura; tom claro em páginas claras."),
-          t("On phones, put them in GradeDeFrentes: a carousel that always shows part of the next card.", "No celular, use a GradeDeFrentes: um carrossel que sempre mostra parte do próximo card."),
-        ]}
-        a11y={[
-          t("Each card is an article named by its title; the topics are a list named “Topics”.", "Cada card é um article nomeado pelo título; os temas são uma lista com nome “Temas”."),
-          t("Icon, glow, number and bar are decorative and hidden from screen readers.", "Ícone, brilho, número e barra são decorativos e ficam ocultos para leitores de tela."),
-          t("The phone carousel is a named region that receives focus and scrolls with the arrow keys.", "O carrossel do celular é uma região com nome, que recebe foco e rola com as setas."),
-          t("With reduced motion: no lift, no icon swing and the border light stays still.", "Com movimento reduzido: sem subir, sem balanço do ícone e a luz da borda fica parada."),
-          t("On the dark section, small red text uses crimson-300 (7:1 on graphite-950), as on the site.", "Na seção escura, o texto vermelho pequeno usa crimson-300 (7:1 sobre graphite-950), como no site."),
-        ]}
-      />
-      <Codigo>{`import { CardDeFrente, GradeDeFrentes } from "@/app/components/ui/card-frente";
-import { Search } from "lucide-react";
-
-<GradeDeFrentes aria-label="Frentes de atuação">
-  <CardDeFrente
-    icone={<Search />}
-    titulo="Pesquisa e Estratégia de Experiência"
-    subtitulo="Compreender pessoas e identificar oportunidades"
-    descricao="Investigamos necessidades, expectativas e comportamentos…"
-    temas={["Pesquisa", "Comportamento", "Diagnóstico"]}
-  />
-  …
-</GradeDeFrentes>`}</Codigo>
-    </section>
+    <CardComLuzDocs
+      id="site-frentes"
+      exemplos={FRENTES.map(f => ({ numero: f.numero, icone: f.icone, titulo: t(...f.titulo), subtitulo: t(...f.subtitulo), descricao: t(...f.descricao), temas: f.temas.map(x => t(...x)) }))}
+      contraste={CONTRASTE_CARD_COM_LUZ}
+    />
   );
 }
 

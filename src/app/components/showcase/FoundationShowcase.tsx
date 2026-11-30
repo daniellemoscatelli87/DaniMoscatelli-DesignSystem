@@ -171,8 +171,8 @@ export function FoundationShowcase() {
             ))}
           </div>
           <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t(
-            "Product owner's decision (27/11/2026), the same in both design systems: the selected state uses the middle pink, hover becomes light grey, and the stronger pink is only for highlights. A selected item under the pointer keeps the selected pink.",
-            "Decisão da dona do produto (27/11/2026), igual nos dois design systems: o selecionado fica no rosa do meio, o hover passa a ser cinza claro e o rosa mais forte é só para destaque. Um item selecionado com o mouse em cima continua no rosa do selecionado.",
+            "The same in both design systems: the selected state uses the middle pink, hover becomes light grey, and the stronger pink is only for highlights. A selected item under the pointer keeps the selected pink.",
+            "Igual nos dois design systems: o selecionado fica no rosa do meio, o hover passa a ser cinza claro e o rosa mais forte é só para destaque. Um item selecionado com o mouse em cima continua no rosa do selecionado.",
           )}</p>
         </SubSection>
 
@@ -604,13 +604,13 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
     group: t("Semantic Colors", "Cores semânticas"),
     tokens: [
       { name: "--success",         description: t("Positive / confirmed", "Positivo / confirmado"),     light: "#388459", dark: "#22C55E", isColor: true },
-      { name: "--warning",         description: t("Caution / pending (yellowish orange, 23/11/2026)", "Atenção / pendente (laranja amarelado, 23/11/2026)"),        light: "#F0A020", dark: "#F5B040", isColor: true },
-      { name: "--error",           description: t("Error / danger: the brand red, darker (crimson 500; owner's decision of 28/11/2026, replaces the pink of 23/11)", "Erro / perigo: o vermelho da marca, mais escuro (carmim 500; decisão da dona do produto de 28/11/2026, substitui o rosa de 23/11)"),           light: "#B82828", dark: "#E88080", isColor: true },
+      { name: "--warning",         description: t("Caution / pending (yellowish orange)", "Atenção / pendente (laranja amarelado)"),        light: "#F0A020", dark: "#F5B040", isColor: true },
+      { name: "--error",           description: t("Error / danger: the brand red, darker (crimson 500)", "Erro / perigo: o vermelho da marca, mais escuro (carmim 500)"),           light: "#B82828", dark: "#E88080", isColor: true },
       { name: "--info",            description: t("Informational", "Informativo"),            light: "#3D7CAA", dark: "#3B82F6", isColor: true },
       { name: "--success-text",    description: t("Success as text or icon on light backgrounds (alerts): 5.0:1", "Sucesso como texto ou ícone sobre fundo claro (alertas): 5,0:1"), light: "#327650", dark: "#22C55E", isColor: true },
       { name: "--info-text",       description: t("Info as text or icon on light backgrounds (alerts): 5.0:1", "Info como texto ou ícone sobre fundo claro (alertas): 5,0:1"),       light: "#366E97", dark: "#3B82F6", isColor: true },
       { name: "--warning-text",    description: t("Warning as text or icon on light backgrounds (alerts): 5.1:1", "Aviso como texto ou ícone sobre fundo claro (alertas): 5,1:1"),   light: "#935E0A", dark: "#F5B040", isColor: true },
-      { name: "--error-text",      description: t("Error as text or icon on light backgrounds: 6.2:1 on white, 5.6:1 on the alert (28/11/2026)", "Erro como texto ou ícone sobre fundo claro: 6,2:1 no branco, 5,6:1 no alerta (28/11/2026)"),     light: "#B82828", dark: "#E88080", isColor: true },
+      { name: "--error-text",      description: t("Error as text or icon on light backgrounds: 6.2:1 on white, 5.6:1 on the alert", "Erro como texto ou ícone sobre fundo claro: 6,2:1 no branco, 5,6:1 no alerta"),     light: "#B82828", dark: "#E88080", isColor: true },
       { name: "--destructive",     description: t("Destructive action", "Ação destrutiva"),       light: "#D44D4D", dark: "#D44D4D", isColor: true },
       { name: "--violet",          description: t("Accent purple", "Roxo de destaque"),            light: "#ba69dc", dark: "#eb6cff", isColor: true },
       { name: "--orange",          description: t("Accent orange", "Laranja de destaque"),            light: "#fa9852", dark: "#ff8833", isColor: true },
@@ -642,7 +642,7 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
     group: t("Shape", "Forma"),
     tokens: [
       { name: "--radius",    description: t("Base border radius", "Raio de borda base"),    light: "0.75rem",                   dark: undefined },
-      { name: "--radius-xs", description: t("Checkbox only (6 px, 28/11/2026)", "Só a caixa de marcar (6 px, 28/11/2026)"),   light: "calc(0.75rem - 6px)",        dark: undefined },
+      { name: "--radius-xs", description: t("Checkbox only (6 px)", "Só a caixa de marcar (6 px)"),   light: "calc(0.75rem - 6px)",        dark: undefined },
       { name: "--radius-sm", description: t("Small radius (card)", "Raio pequeno (card)"),   light: "calc(0.75rem - 4px)",        dark: undefined },
       { name: "--radius-md", description: t("Medium radius", "Raio médio"),         light: "0.75rem",                   dark: undefined },
       { name: "--radius-lg", description: t("Large radius (dialog)", "Raio grande (diálogo)"), light: "calc(0.75rem + 4px)",        dark: undefined },

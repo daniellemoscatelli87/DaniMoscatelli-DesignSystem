@@ -4,7 +4,7 @@ import { CaixaDeConsentimento } from "../../ui/caixa-de-consentimento";
 import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 
-/* Documentação da CaixaDeConsentimento (28/11/2026, aprovada pela dona do produto). */
+/* Documentação da CaixaDeConsentimento. */
 export function SecaoCaixaDeConsentimento() {
   const { t } = useI18n();
   const [aceito, setAceito] = useState(true);

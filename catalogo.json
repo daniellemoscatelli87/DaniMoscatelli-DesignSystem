@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 150,
-    "componentesExportados": 469,
-    "templatesEPadroesSoEmDemonstracao": 88,
+    "arquivosDeComponentes": 152,
+    "componentesExportados": 470,
+    "templatesEPadroesSoEmDemonstracao": 89,
     "secoesComMarcacaoAMao": 49,
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 76
+    "propostas": 78
   },
   "componentes": [
     {
@@ -103,7 +103,7 @@
     {
       "arquivo": "src/app/components/ui/acoes-do-card.tsx",
       "nome": "acoes-do-card",
-      "quandoUsar": "AcoesDoCard (a linha da ação do card) — regra da dona do produto, 28/11/2026: \"Em todo tipo de card, a ação (botão) fica do lado direito e/ou ocupando 100% da largura do card. Com 2 botões num card pequeno, os dois ocupam a largura toda, um embaixo do outro (apenas no mobile). No desktop, se houver espaço, um ao lado do outro.\"",
+      "quandoUsar": "AcoesDoCard (a linha da ação do card): Em todo tipo de card, a ação (botão) fica do lado direito ou ocupa a largura toda do card. Com 2 botões num card pequeno, os dois ocupam a largura toda, um embaixo do outro (só no celular). No computador, se houver espaço, um ao lado do outro.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -131,7 +131,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "AcoesDoCard"
@@ -244,7 +244,7 @@
     {
       "arquivo": "src/app/components/ui/alert.tsx",
       "nome": "alert",
-      "quandoUsar": "Alerta (padrão de todos os alertas, decisão da dona do produto de 23/11/2026): Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base (caixa de 44 px, cantos --radius-md, base na cor do estado a 18% ou 30% no aviso, ícone de 20 px na cor de ícone do estado), …",
+      "quandoUsar": "Alerta (padrão de todos os alertas): Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base (caixa de 44 px, cantos --radius-md, base na cor do estado a 18% ou 30% no aviso, ícone de 20 px na cor de ícone do estado), título de 15 px em negrito e o resto em 14 …",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -502,7 +502,7 @@
     {
       "arquivo": "src/app/components/ui/alerta-com-acao.tsx",
       "nome": "alerta-com-acao",
-      "quandoUsar": "Alerta com ação (aprovado pela dona do produto em 23/11/2026): Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal de contorno (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, de contorno (sem preenchimento);",
+      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal de contorno (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, de contorno (sem preenchimento); - dentro do card só o título muda de tamanho (15 px);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -619,13 +619,13 @@
     {
       "arquivo": "src/app/components/ui/alternador-compacto.tsx",
       "nome": "alternador-compacto",
-      "quandoUsar": "AlternadorCompacto (28/11/2026, pedido da dona do produto: \"esse componente de claro/escuro – português/inglês é um switch que deve estar disponível no DS para outros usos\")",
+      "quandoUsar": "AlternadorCompacto (o seletor de claro/escuro e de idioma do cabeçalho, disponível para outros usos)",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "AlternadorCompacto",
           "tipo": "componente",
-          "linha": 62,
+          "linha": 61,
           "descricao": "",
           "props": [
             "options",
@@ -950,7 +950,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "AvisoCookies"
@@ -967,7 +967,7 @@
         {
           "nome": "AvisoProjeto",
           "tipo": "componente",
-          "linha": 33,
+          "linha": 31,
           "descricao": "",
           "props": [
             "titulo",
@@ -1002,7 +1002,7 @@
           "nome": "Badge",
           "tipo": "componente",
           "linha": 29,
-          "descricao": "forwardRef (28/11/2026): funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).",
+          "descricao": "forwardRef: funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).",
           "props": [
             "className",
             "variant",
@@ -1111,7 +1111,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1213,7 +1213,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "BarraDeNumeros"
@@ -1236,7 +1236,7 @@
     {
       "arquivo": "src/app/components/ui/beneficios-dos-dois-lados.tsx",
       "nome": "beneficios-dos-dois-lados",
-      "quandoUsar": "BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, \"Para sua empresa\" e \"Para o Studio\"), num card só. Prévia aprovada pela dona do produto em 28/11/2026. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
+      "quandoUsar": "BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, \"Para sua empresa\" e \"Para o Studio\"), num card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -1266,7 +1266,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199,
+          "linha": 178,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -1277,7 +1277,7 @@
     {
       "arquivo": "src/app/components/ui/botao-de-acoes.tsx",
       "nome": "botao-de-acoes",
-      "quandoUsar": "BotaoDeAcoes (menu \"Ações\") — pedido da dona do produto, 28/11/2026: \"Se houver mais ações no card, vamos criar um botão de ações padronizado, inspirado no que já existe no painel administrativo. É um botão escrito 'Ações', com uma seta apontando para baixo. Quando a pessoa toca, abre o menu de opções. No mobile a palavra 'Ações' não aparece, e esse botão vira um botão com 3 pontinhos verticais dentro.\"",
+      "quandoUsar": "BotaoDeAcoes (menu \"Ações\"): Quando o card tem mais ações, elas ficam num botão de ações padronizado: um botão escrito \"Ações\", com uma seta para baixo, que abre o menu de opções ao toque. No celular, a palavra \"Ações\" some e o botão vira um botão com 3 pontinhos verticais.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -1310,7 +1310,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1322,7 +1322,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 387,
+          "linha": 386,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1434,7 +1434,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "BotaoSubir"
@@ -1469,13 +1469,13 @@
     {
       "arquivo": "src/app/components/ui/botao-whatsapp.tsx",
       "nome": "botao-whatsapp",
-      "quandoUsar": "BotaoWhatsApp (botão flutuante do WhatsApp): Botão redondo de 56 px no canto inferior direito que abre a conversa no WhatsApp em nova aba, com uma mensagem pronta. Mesmo componente e mesma API nos dois design systems (pedido da dona do produto, 28/11/2026), documentado junto das peças de redes sociais (LinkDeRedeSocial). Só os valores padrão mudam: o número e a mensagem de cada marca.",
+      "quandoUsar": "BotaoWhatsApp (botão flutuante do WhatsApp): Botão redondo de 56 px no canto inferior direito que abre a conversa no WhatsApp em nova aba, com uma mensagem pronta. Mesmo componente e mesma API nos dois design systems, documentado junto das peças de redes sociais (LinkDeRedeSocial). Só os valores padrão mudam: o número e a mensagem de cada marca.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "VERDE_WHATSAPP",
           "tipo": "utilitário",
-          "linha": 44,
+          "linha": 43,
           "descricao": "@deprecated use var(--marca-whatsapp); mantido para quem já importava.",
           "props": [],
           "reexportaDe": null
@@ -1483,7 +1483,7 @@
         {
           "nome": "linkWhatsApp",
           "tipo": "utilitário",
-          "linha": 46,
+          "linha": 45,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1491,7 +1491,7 @@
         {
           "nome": "IconeWhatsApp",
           "tipo": "componente",
-          "linha": 61,
+          "linha": 60,
           "descricao": "O ícone do WhatsApp (o mesmo do LinkDeRedeSocial).",
           "props": [
             "className"
@@ -1501,7 +1501,7 @@
         {
           "nome": "BotaoWhatsApp",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 64,
           "descricao": "",
           "props": [
             "numero",
@@ -1516,7 +1516,7 @@
         {
           "nome": "CHAVE_DO_AVISO_DO_WHATSAPP",
           "tipo": "utilitário",
-          "linha": 99,
+          "linha": 98,
           "descricao": "Chave padrão da sessão em que o aviso fica fechado.",
           "props": [],
           "reexportaDe": null
@@ -1524,7 +1524,7 @@
         {
           "nome": "AvisoDoWhatsApp",
           "tipo": "componente",
-          "linha": 140,
+          "linha": 139,
           "descricao": "Aviso ao lado do botão do WhatsApp. A partir de 640 px: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na …",
           "props": [
             "titulo",
@@ -1549,7 +1549,7 @@
         {
           "nome": "htmlDoBotaoWhatsApp",
           "tipo": "utilitário",
-          "linha": 204,
+          "linha": 203,
           "descricao": "O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone.",
           "props": [],
           "reexportaDe": null
@@ -1557,7 +1557,7 @@
         {
           "nome": "htmlDoAvisoDoWhatsApp",
           "tipo": "utilitário",
-          "linha": 213,
+          "linha": 212,
           "descricao": "O mesmo aviso em HTML puro (páginas sem React): mesmas classes e mesmos ícones. Nessas páginas, quem fecha é o script da página: no clique do X (.ds-aviso-whatsapp__fechar) e no da ação, põe o atributo hidden no aviso e guarda na sessão.",
           "props": [],
           "reexportaDe": null
@@ -1590,7 +1590,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1701,7 +1701,7 @@
     {
       "arquivo": "src/app/components/ui/button.tsx",
       "nome": "button",
-      "quandoUsar": "Padrão único (decisão de 16/11/2026): botão de 40 px, mesma altura do campo de texto. Forma: pílula (28/11/2026). Texto no token do botão (14 px, seminegrito; escala tipográfica de 27/11/2026). No toque (celular ou tela de dedo), todo botão tem 44 px de altura (decisão de 27/11/2026); no computador com mouse, 40 px (sm: 32 px).",
+      "quandoUsar": "Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -1715,16 +1715,16 @@
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 121,
-          "descricao": "Carregando (decisão da dona do produto, 28/11/2026: \"o botão loading é colorido, porém levemente esmaecido\"). O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de …",
+          "linha": 120,
+          "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 139,
-          "descricao": "forwardRef (27/11/2026): com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro …",
+          "linha": 138,
+          "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
             "variant",
@@ -1973,7 +1973,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2105,7 +2105,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2117,7 +2117,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2129,7 +2129,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2833,7 +2833,7 @@
     {
       "arquivo": "src/app/components/ui/cadastro-em-etapas.tsx",
       "nome": "cadastro-em-etapas",
-      "quandoUsar": "Cadastro em etapas (trazido do FindLook Design System, 27/11/2026: mesmos nomes e mesma API; só as peças gerais, sem o formulário do lojista). Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário longo: - MolduraDoCadastro: card com o Stepper do DS no topo.",
+      "quandoUsar": "Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais, sem o formulário do lojista). Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário longo: - MolduraDoCadastro: card com o Stepper do DS no topo.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -2988,7 +2988,7 @@
     {
       "arquivo": "src/app/components/ui/caixa-de-consentimento.tsx",
       "nome": "caixa-de-consentimento",
-      "quandoUsar": "CaixaDeConsentimento (28/11/2026, aprovada pela dona do produto; mesma API nos dois DS)",
+      "quandoUsar": "CaixaDeConsentimento (mesma API nos dois DS): Um \"sim\" de consentimento (receber avisos, aceitar os termos) num card que a pessoa marca inteiro: caixa de marcar QUADRADA (22 px, cantos de 6 px), título e a frase legal, com os links do texto. Uma caixa de marcar nativa dentro de um <label>: tocar em qualquer parte do card marca e desmarca (o card inteiro é o alvo de toque, bem acima de 44 px).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3152,7 +3152,7 @@
     {
       "arquivo": "src/app/components/ui/campo.tsx",
       "nome": "campo",
-      "quandoUsar": "Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos vínculos de acessibilidade. Mesma API do Campo do DS FindLook (decisão de 27/11/2026: um campo só) e serve a todos os formulários: contato, cadastro de parceiro, área restrita, telas de conta.",
+      "quandoUsar": "Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos vínculos de acessibilidade. Mesma API do Campo do DS FindLook (um campo só nos dois DS) e serve a todos os formulários: contato, cadastro de parceiro, área restrita, telas de conta.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3185,7 +3185,7 @@
           "nome": "MensagemDeErro",
           "tipo": "componente",
           "linha": 124,
-          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani Moscatelli (decisão da dona do produto, 30/11/2026, nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, …",
+          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani Moscatelli (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text …",
           "props": [
             "id",
             "children",
@@ -3378,7 +3378,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -3438,7 +3438,7 @@
     {
       "arquivo": "src/app/components/ui/campo-com-botao.tsx",
       "nome": "campo-com-botao",
-      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco \"Em breve\" da página inicial do site Dani Moscatelli (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026, \"Opção B\"): a cápsula branca continua; por dentro, o Input e o Button do DS;",
+      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco \"Em breve\" da página inicial do site Dani Moscatelli (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3546,7 +3546,7 @@
     {
       "arquivo": "src/app/components/ui/campo-de-busca.tsx",
       "nome": "campo-de-busca",
-      "quandoUsar": "CampoDeBusca (buscar numa lista): mesma API nos dois DS (FindLook e Dani Moscatelli, 27/11/2026). O campo de busca das listas e tabelas (parceiros, pesquisas, contatos): lupa à esquerda, o texto e o botão Limpar (×) quando há texto, que devolve o foco ao campo. Enter não envia formulário; Esc limpa. Para buscar no sistema inteiro, use o CampoDeBuscaGlobal do painel.",
+      "quandoUsar": "CampoDeBusca (buscar numa lista): mesma API nos dois DS (FindLook e Dani Moscatelli). O campo de busca das listas e tabelas (parceiros, pesquisas, contatos): lupa à esquerda, o texto e o botão Limpar (×) quando há texto, que devolve o foco ao campo. Enter não envia formulário; Esc limpa. Para buscar no sistema inteiro, use o CampoDeBuscaGlobal do painel.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3710,7 +3710,7 @@
     {
       "arquivo": "src/app/components/ui/campo-de-endereco.tsx",
       "nome": "campo-de-endereco",
-      "quandoUsar": "CampoDeEndereco (endereço com sugestões): O campo de endereço que sugere enquanto a pessoa digita, como o \"Presencial\" do agendamento de reuniões da área restrita (que sugeria endereços do OpenStreetMap e se perdeu na versão em React). Mesmo arquivo e mesma API nos dois DS (27/11/2026).",
+      "quandoUsar": "CampoDeEndereco (endereço com sugestões): O campo de endereço que sugere enquanto a pessoa digita, como o \"Presencial\" do agendamento de reuniões da área restrita (que sugeria endereços do OpenStreetMap e se perdeu na versão em React). Mesmo arquivo e mesma API nos dois DS.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3886,14 +3886,14 @@
     {
       "arquivo": "src/app/components/ui/card.tsx",
       "nome": "card",
-      "quandoUsar": "Card vertical (padrão) ou horizontal (27/11/2026). Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho; a prop orientacao fixa a orientação. Horizontal: mídia ou ícone (CardMidia) à esquerda, cabeçalho e conteúdo ocupando o resto da largura e, embaixo, numa linha de largura inteira, o rodapé com o divisor do card (DivisorDoCard) e as ações no canto inferior direito (\"Card com ação: divisor e …",
+      "quandoUsar": "Card vertical (padrão) ou horizontal. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho; a prop orientacao fixa a orientação. Horizontal: mídia ou ícone (CardMidia) à esquerda, cabeçalho e conteúdo ocupando o resto da largura e, embaixo, numa linha de largura inteira, o rodapé com o divisor do card (DivisorDoCard) e as ações no canto inferior direito (card com ação: divisor e botão no canto …",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Card",
           "tipo": "componente",
           "linha": 35,
-          "descricao": "forwardRef (28/11/2026): o card pode ser o filho de um Radix com asChild (HoverCardTrigger, CollapsibleTrigger).",
+          "descricao": "forwardRef: o card pode ser o filho de um Radix com asChild (HoverCardTrigger, CollapsibleTrigger).",
           "props": [
             "className",
             "orientacao",
@@ -3967,7 +3967,7 @@
           "nome": "CardFooter",
           "tipo": "componente",
           "linha": 149,
-          "descricao": "Rodapé do card: a linha da ação (regra da dona do produto, 28/11/2026). As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da …",
+          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).",
           "props": [
             "className",
             "children"
@@ -4228,7 +4228,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4237,6 +4237,22 @@
             "CardDescription",
             "CardContent",
             "CardFooter"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardContent"
           ]
         },
         {
@@ -4566,7 +4582,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-artigo.tsx",
       "nome": "card-de-artigo",
-      "quandoUsar": "CardDeArtigo (artigo, insight ou notícia): Desde 28/11/2026, é o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com \"Ler artigo\" como convite. Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className).",
+      "quandoUsar": "CardDeArtigo (artigo, insight ou notícia): É o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com \"Ler artigo\" como convite. Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className). O tempo de leitura fica à esquerda e \"Ler artigo →\" à direita da linha da ação, depois do divisor (regra da ação nos cards).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4611,7 +4627,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeArtigo"
@@ -4622,7 +4638,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-depoimento.tsx",
       "nome": "card-de-depoimento",
-      "quandoUsar": "CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems (decisão da dona do produto, 28/11/2026): o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como \"Recomendação no LinkedIn\").",
+      "quandoUsar": "CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como \"Recomendação no LinkedIn\"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas de apresentação;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4710,7 +4726,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "CardDeNavegacao"
@@ -4781,7 +4797,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-publicacao.tsx",
       "nome": "card-de-publicacao",
-      "quandoUsar": "CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS (28/11/2026)",
+      "quandoUsar": "CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4829,7 +4845,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 387,
+          "linha": 386,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -4840,7 +4856,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-rede-social.tsx",
       "nome": "card-de-rede-social",
-      "quandoUsar": "CardDeRedeSocial (convite para ver tudo numa rede social): O card \"Veja todas as 35 recomendações na íntegra\" da seção de depoimentos da página inicial: o selo de verificado, o título, o texto e o botão em pílula que abre a rede (\"Acessar Recomendações no LinkedIn\"). Só no DS Dani Moscatelli (pedido da dona do produto, 28/11/2026), na área das redes sociais, junto do LinkDeRedeSocial.",
+      "quandoUsar": "CardDeRedeSocial (convite para ver tudo numa rede social): O card \"Veja todas as 35 recomendações na íntegra\" da seção de depoimentos da página inicial: o selo de verificado, o título, o texto e o botão em pílula que abre a rede (\"Acessar Recomendações no LinkedIn\"). Só no DS Dani Moscatelli, na área das redes sociais, junto do LinkDeRedeSocial.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4891,13 +4907,13 @@
     {
       "arquivo": "src/app/components/ui/card-de-resultado.tsx",
       "nome": "card-de-resultado",
-      "quandoUsar": "Card de resultado e resumo de resultado (30/11/2026, decisão da dona do produto: \"Modelo A, inclusive essa arquitetura de informação desse card como um todo\"). Mostra o resultado de uma pergunta, de um comparativo ou de qualquer distribuição com uma resposta que se destaca, sempre na mesma ordem: 1. cabeçalho: rótulo pequeno (\"Pergunta 6\"), o título (a pergunta) e a linha de contexto (\"48 responderam\"); 2.",
+      "quandoUsar": "Card de resultado e resumo de resultado. Mostra o resultado de uma pergunta, de um comparativo ou de qualquer distribuição com uma resposta que se destaca, sempre na mesma ordem: 1. cabeçalho: rótulo pequeno (\"Pergunta 6\"), o título (a pergunta) e a linha de contexto (\"48 responderam\"); 2.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "ResumoDeResultado",
           "tipo": "componente",
-          "linha": 58,
+          "linha": 57,
           "descricao": "Resumo de resultado: o CardIndicador do DS com o recheio do \"resumo\" (rótulo do que se mede, o número grande e a resposta).",
           "props": [
             "rotulo",
@@ -4913,7 +4929,7 @@
         {
           "nome": "CardDeResultado",
           "tipo": "componente",
-          "linha": 159,
+          "linha": 158,
           "descricao": "Card de resultado: cabeçalho (rótulo, título, quantos responderam), o resumo em destaque (ResumoDeResultado), o gráfico (barras ou children), notas e \"Ver números\". Card do DS só de borda; o resumo é um CardIndicador dentro dele.",
           "props": [
             "rotulo",
@@ -4954,7 +4970,7 @@
           "ancora": "card-de-resultado",
           "titulo": "Card de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 70,
+          "linha": 69,
           "uso": "direto",
           "exports": [
             "ResumoDeResultado",
@@ -4967,7 +4983,7 @@
           "ancora": "resumo-de-resultado",
           "titulo": "Resumo de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 222,
+          "linha": 221,
           "uso": "direto",
           "exports": [
             "ResumoDeResultado"
@@ -4978,13 +4994,13 @@
     {
       "arquivo": "src/app/components/ui/card-frente.tsx",
       "nome": "card-frente",
-      "quandoUsar": "CardDeFrente e GradeDeFrentes (frentes de atuação): Cards da seção \"Onde podemos atuar\" do Projeto Piloto (article.card-frente de projeto-piloto/index.html e src/projeto-piloto.css). Ícone num quadro de 56 px, título, subtítulo em vermelho, descrição e os temas em pílulas, separados por uma linha.",
+      "quandoUsar": "CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CardDeFrente",
           "tipo": "componente",
-          "linha": 98,
+          "linha": 55,
           "descricao": "",
           "props": [
             "numero",
@@ -4999,7 +5015,6 @@
             "barra",
             "nivelTitulo",
             "className",
-            "style",
             "onPointerMove"
           ],
           "reexportaDe": null
@@ -5007,13 +5022,21 @@
         {
           "nome": "GradeDeFrentes",
           "tipo": "componente",
-          "linha": 202,
+          "linha": 110,
           "descricao": "Grade de 3/2 colunas; no celular, um card por linha. Para a entrada em cascata do site: <SurgirAoRolar as={GradeDeFrentes} escalonar>…cards…</SurgirAoRolar>.",
           "props": [
             "rotulo",
             "className",
             "children"
           ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "htmlDoCardDeFrente",
+          "tipo": "utilitário",
+          "linha": 127,
+          "descricao": "HTML do card para páginas em HTML puro (as mesmas classes do componente). `svgDoIcone`: o <svg> do ícone, com aria-hidden. Depois de pôr os cards na página, chame ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts).",
+          "props": [],
           "reexportaDe": null
         }
       ],
@@ -5026,11 +5049,11 @@
         {
           "pagina": "site",
           "paginaRotulo": "Padrões do site",
-          "ancora": "site-frentes",
-          "titulo": "Card de frente de atuação",
+          "ancora": "site-entrada",
+          "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618,
-          "uso": "direto",
+          "linha": 553,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
             "GradeDeFrentes"
@@ -5039,14 +5062,15 @@
         {
           "pagina": "site",
           "paginaRotulo": "Padrões do site",
-          "ancora": "site-entrada",
-          "titulo": "Entrada ao rolar",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 613,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
-            "GradeDeFrentes"
+            "GradeDeFrentes",
+            "htmlDoCardDeFrente"
           ]
         }
       ]
@@ -5143,7 +5167,7 @@
     {
       "arquivo": "src/app/components/ui/cartao-de-escolha.tsx",
       "nome": "cartao-de-escolha",
-      "quandoUsar": "Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System (27/11/2026), com o mesmo nome e a mesma API; no DM, substitui os cartões selecionáveis feitos à mão (opções \"não sei\" do app EI, \"Meu negócio é…\" da gaveta de contato do site).",
+      "quandoUsar": "Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System, com o mesmo nome e a mesma API; no DM, substitui os cartões selecionáveis feitos à mão (opções \"não sei\" do app EI, \"Meu negócio é…\" da gaveta de contato do site).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -5237,7 +5261,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "CartaoFlutuante"
@@ -5279,7 +5303,7 @@
           "nome": "ChartTooltip",
           "tipo": "utilitário",
           "linha": 109,
-          "descricao": "Balão do gráfico (30/11/2026): o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px, sombra média).",
+          "descricao": "Balão do gráfico: o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px, sombra média). Para o balão com a seta apontando para o ponto, use ConteudoDaDicaDeGrafico + propsDaDicaDeGrafico (dica-de-grafico.tsx): …",
           "props": [],
           "reexportaDe": null
         },
@@ -5337,7 +5361,7 @@
     {
       "arquivo": "src/app/components/ui/checkbox.tsx",
       "nome": "checkbox",
-      "quandoUsar": "Caixa de seleção. O desenho tem 20 px, QUADRADO, com cantos de 6 px (--radius-xs, 28/11/2026: com 8 px parecia redonda e se confundia com o rádio); no toque (celular ou tela de dedo, 27/11/2026) a área clicável cresce para 44 × 44 px em volta dele, com margem negativa, sem mudar o tamanho do desenho nem o espaço que ele ocupa.",
+      "quandoUsar": "Caixa de seleção. O desenho tem 20 px, QUADRADO, com cantos de 6 px (--radius-xs: com 8 px parecia redonda e se confundia com o rádio); no toque (celular ou tela de dedo) a área clicável cresce para 44 × 44 px em volta dele, com margem negativa, sem mudar o tamanho do desenho nem o espaço que ele ocupa.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -5510,7 +5534,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -5817,7 +5841,7 @@
           "nome": "CommandDialog",
           "tipo": "componente",
           "linha": 37,
-          "descricao": "CommandDialog (28/11/2026, igual nos dois DS): o título e a descrição ficam dentro da janela (escondidos na tela, lidos por leitores de tela), como o Radix pede.",
+          "descricao": "CommandDialog (igual nos dois DS): o título e a descrição ficam dentro da janela (escondidos na tela, lidos por leitores de tela), como o Radix pede.",
           "props": [
             "title",
             "description",
@@ -6389,7 +6413,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -6441,7 +6465,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6489,7 +6513,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CurvaSecao"
@@ -6534,7 +6558,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338,
+          "linha": 317,
           "uso": "direto",
           "exports": [
             "DiagramaDeEcossistema"
@@ -6683,7 +6707,7 @@
     {
       "arquivo": "src/app/components/ui/dica-de-grafico.tsx",
       "nome": "dica-de-grafico",
-      "quandoUsar": "DicaDeGrafico (tipo 4 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): o valor do ponto, da barra ou da fatia, com a cor da série, no mesmo balão dos outros tipos (branco, borda fina, cantos de 12 px, sombra média e a seta com borda apontando para o ponto). Três peças, todas daqui:",
+      "quandoUsar": "DicaDeGrafico (tipo 4 do padrão de balões): o valor do ponto, da barra ou da fatia, com a cor da série, no mesmo balão dos outros tipos (branco, borda fina, cantos de 12 px, sombra média e a seta com borda apontando para o ponto). Três peças, todas daqui:",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -6805,7 +6829,7 @@
     {
       "arquivo": "src/app/components/ui/divisor-do-card.tsx",
       "nome": "divisor-do-card",
-      "quandoUsar": "Divisor do rodapé do card (27/11/2026): o Separator do design system (1 px, --border). O Card horizontal mostra este divisor acima das ações (\"Card com ação: divisor e botão no canto inferior direito\", dona do produto). Cada design system aponta para o próprio divisor.",
+      "quandoUsar": "Divisor do rodapé do card: o Separator do design system (1 px, --border). O Card horizontal mostra este divisor acima das ações (card com ação: divisor e botão no canto inferior direito). Cada design system aponta para o próprio divisor.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7336,7 +7360,7 @@
     {
       "arquivo": "src/app/components/ui/estado-vazio.tsx",
       "nome": "estado-vazio",
-      "quandoUsar": "EstadoVazio, EstadoFinal e PaginaDeErro: as três telas \"sem conteúdo\" do DS. Mesma API nos dois DS (FindLook e Dani Moscatelli, 27/11/2026).",
+      "quandoUsar": "EstadoVazio, EstadoFinal e PaginaDeErro: as três telas \"sem conteúdo\" do DS. Mesma API nos dois DS (FindLook e Dani Moscatelli).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7533,7 +7557,7 @@
     {
       "arquivo": "src/app/components/ui/etiqueta.tsx",
       "nome": "etiqueta",
-      "quandoUsar": "Etiquetas: os tipos (decisões da dona do produto, 28 e 29/11/2026): \"A gente não vai levar por exemplo tag do Hero, a gente vai levar tipos ... e explicar em que situações eles são usados, ou seja criando um modelo a ser replicado.\" Cada tipo tem um papel só, o mesmo desenho em qualquer página e a mesma API nos dois design systems (Dani Moscatelli e FindLook):",
+      "quandoUsar": "Etiquetas: os tipos: \"A gente não vai levar por exemplo tag do Hero, a gente vai levar tipos ... e explicar em que situações eles são usados, ou seja criando um modelo a ser replicado.\" Cada tipo tem um papel só, o mesmo desenho em qualquer página e a mesma API nos dois design systems (Dani Moscatelli e FindLook):",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7657,7 +7681,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "EtiquetaDeSecao"
@@ -7684,7 +7708,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaDeSecao"
@@ -7972,7 +7996,7 @@
     {
       "arquivo": "src/app/components/ui/grade-de-cards.tsx",
       "nome": "grade-de-cards",
-      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).",
+      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -8309,7 +8333,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8322,7 +8346,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 387,
+          "linha": 386,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8394,7 +8418,7 @@
           "ancora": "card-de-resultado",
           "titulo": "Card de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 70,
+          "linha": 69,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8407,7 +8431,7 @@
           "ancora": "resumo-de-resultado",
           "titulo": "Resumo de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 222,
+          "linha": 221,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8470,20 +8494,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "site",
-          "paginaRotulo": "Padrões do site",
-          "ancora": "site-frentes",
-          "titulo": "Card de frente de atuação",
-          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8574,7 +8585,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389,
+          "linha": 368,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8587,7 +8598,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9158,7 +9169,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128,
+          "linha": 129,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9170,7 +9181,7 @@
           "ancora": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9182,7 +9193,19 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9194,7 +9217,7 @@
           "ancora": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688,
+          "linha": 626,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9566,7 +9589,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199,
+          "linha": 178,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9578,7 +9601,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9590,7 +9613,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9602,7 +9625,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338,
+          "linha": 317,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9829,7 +9852,7 @@
     {
       "arquivo": "src/app/components/ui/grade-de-miniaturas.tsx",
       "nome": "grade-de-miniaturas",
-      "quandoUsar": "Grade de miniaturas (28/11/2026, igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).",
+      "quandoUsar": "Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -9872,7 +9895,7 @@
     {
       "arquivo": "src/app/components/ui/graficos-catalogo.tsx",
       "nome": "graficos-catalogo",
-      "quandoUsar": "Catálogo completo de gráficos (19/11/2026): os modelos do catálogo de referência que não estão entre os recomendados. Mesmas regras de graficos-inteligencia.tsx: componentes de apresentação (dados por props), só os tokens de gráfico (--chart-1 a --chart-N, --chart-neutral, --chart-grid, --chart-seq-*;",
+      "quandoUsar": "Catálogo completo de gráficos: os modelos do catálogo de referência que não estão entre os recomendados. Mesmas regras de graficos-inteligencia.tsx: componentes de apresentação (dados por props), só os tokens de gráfico (--chart-1 a --chart-N, --chart-neutral, --chart-grid, --chart-seq-*;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -10431,7 +10454,7 @@
     {
       "arquivo": "src/app/components/ui/graficos-inteligencia.tsx",
       "nome": "graficos-inteligencia",
-      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).",
+      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -10510,7 +10533,7 @@
           "nome": "LINHA_DA_AREA",
           "tipo": "utilitário",
           "linha": 103,
-          "descricao": "Estilo das áreas (aprovado pela dona do produto, 20/11/2026, o mesmo de \"Visão geral das buscas\"): linha fina (1,5 px) na cor da série no topo de cada área ou camada e preenchimento em degradê vertical transparente da mesma cor.",
+          "descricao": "Estilo das áreas (o mesmo de \"Visão geral das buscas\"): linha fina (1,5 px) na cor da série no topo de cada área ou camada e preenchimento em degradê vertical transparente da mesma cor.",
           "props": [],
           "reexportaDe": null
         },
@@ -10750,7 +10773,7 @@
           "nome": "BarrasOrdenadas",
           "tipo": "componente",
           "linha": 716,
-          "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do …",
+          "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens, o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do link é o …",
           "props": [
             "itens",
             "destaques",
@@ -11131,7 +11154,7 @@
           "ancora": "card-de-resultado",
           "titulo": "Card de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 70,
+          "linha": 69,
           "uso": "direto",
           "exports": [
             "GraficoDeRosca"
@@ -11405,7 +11428,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 131,
+          "linha": 133,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -11417,7 +11440,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 734,
+          "linha": 672,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -11731,7 +11754,7 @@
     {
       "arquivo": "src/app/components/ui/input.tsx",
       "nome": "input",
-      "quandoUsar": "Input (campo de digitar). Repassa a ref (forwardRef, 28/11/2026), como o Button: funciona dentro de um Radix com asChild (PopoverTrigger, FormControl) e com react-hook-form.",
+      "quandoUsar": "Input (campo de digitar). Repassa a ref (forwardRef), como o Button: funciona dentro de um Radix com asChild (PopoverTrigger, FormControl) e com react-hook-form.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -11759,7 +11782,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 151,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "Input"
@@ -11881,7 +11904,7 @@
     {
       "arquivo": "src/app/components/ui/item-marcavel.tsx",
       "nome": "item-marcavel",
-      "quandoUsar": "Item marcável (28/11/2026, igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio do Plano de divulgação do FindLook. O ItemDeChecklist do painel (FindLook) é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
+      "quandoUsar": "Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio do Plano de divulgação do FindLook. O ItemDeChecklist do painel (FindLook) é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -11937,7 +11960,7 @@
     {
       "arquivo": "src/app/components/ui/label.tsx",
       "nome": "label",
-      "quandoUsar": "Label. `obrigatorio` (28/11/2026) põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.",
+      "quandoUsar": "Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -12077,6 +12100,49 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "src/app/components/ui/ligar-luz-do-cursor.ts",
+      "nome": "ligar-luz-do-cursor",
+      "quandoUsar": "ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco \"@ds-css-puro:card-com-luz\": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "podeSeguirOCursor",
+          "tipo": "utilitário",
+          "linha": 19,
+          "descricao": "A luz pode seguir o cursor: tela com mouse e sem \"menos movimento\".",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "moverLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 25,
+          "descricao": "Leva a luz do card até o ponto (clientX, clientY) da tela.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "aoMoverOCursor",
+          "tipo": "utilitário",
+          "linha": 32,
+          "descricao": "Trata um pointermove no card: só mouse ou caneta, e só quando a luz pode seguir o cursor.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ligarLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 40,
+          "descricao": "Liga a luz em todos os cards .ds-com-luz de dentro de `raiz` (a página toda, se não for passada). Devolve a função que desliga.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/linha-de-lista.tsx",
@@ -12225,13 +12291,13 @@
     {
       "arquivo": "src/app/components/ui/link-de-rede-social.tsx",
       "nome": "link-de-rede-social",
-      "quandoUsar": "LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de \"Me siga nas redes sociais\" da página inicial do site (`ih-redes`): o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede. Aprovados pela dona do produto em 28/11/2026.",
+      "quandoUsar": "LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de \"Me siga nas redes sociais\" da página inicial do site (`ih-redes`): o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "redesSociais",
           "tipo": "utilitário",
-          "linha": 75,
+          "linha": 74,
           "descricao": "As redes que o DS conhece, na ordem da documentação.",
           "props": [],
           "reexportaDe": null
@@ -12239,7 +12305,7 @@
         {
           "nome": "nomeDaRede",
           "tipo": "utilitário",
-          "linha": 78,
+          "linha": 77,
           "descricao": "Nome da rede como a marca escreve (\"LinkedIn\", \"YouTube\").",
           "props": [],
           "reexportaDe": null
@@ -12247,7 +12313,7 @@
         {
           "nome": "IconeDeRedeSocial",
           "tipo": "componente",
-          "linha": 96,
+          "linha": 95,
           "descricao": "O ícone da marca (aria-hidden), na cor oficial quando dentro de .ds-link-rede-social--<rede>.",
           "props": [
             "rede",
@@ -12258,7 +12324,7 @@
         {
           "nome": "LinkDeRedeSocial",
           "tipo": "componente",
-          "linha": 117,
+          "linha": 116,
           "descricao": "",
           "props": [
             "rede",
@@ -12275,7 +12341,7 @@
         {
           "nome": "GrupoDeRedesSociais",
           "tipo": "componente",
-          "linha": 142,
+          "linha": 141,
           "descricao": "Lista dos links: cada LinkDeRedeSocial vira um item; centralizados e quebrando em linhas, 12 px entre eles.",
           "props": [
             "alinhamento",
@@ -12287,7 +12353,7 @@
         {
           "nome": "svgDaRedeSocial",
           "tipo": "utilitário",
-          "linha": 157,
+          "linha": 156,
           "descricao": "O svg da marca em HTML puro (aria-hidden), com a classe dada: o mesmo desenho do IconeDeRedeSocial.",
           "props": [],
           "reexportaDe": null
@@ -12295,7 +12361,7 @@
         {
           "nome": "htmlDoLinkDeRedeSocial",
           "tipo": "utilitário",
-          "linha": 167,
+          "linha": 166,
           "descricao": "O mesmo link em HTML puro, para as páginas que não usam React (as páginas originais do site): mesmas classes, mesmo ícone, mesmo aviso de nova aba. Precisa do bloco \"@ds-css-puro\" do theme.css na página.",
           "props": [],
           "reexportaDe": null
@@ -12370,7 +12436,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -12447,7 +12513,7 @@
     {
       "arquivo": "src/app/components/ui/lista-de-passos.tsx",
       "nome": "lista-de-passos",
-      "quandoUsar": "Lista de passos (28/11/2026, igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.",
+      "quandoUsar": "Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -12519,19 +12585,21 @@
     {
       "arquivo": "src/app/components/ui/lista-de-pilares.tsx",
       "nome": "lista-de-pilares",
-      "quandoUsar": "ListaDePilares (3 a 5 ideias com ícone, em sequência): Os pilares de uma seção institucional: \"Contato · Relacionamento · Indicação\" da Rede de Parceiros (`rx-pilares`, com o feixe que liga os ícones) e os passos de \"Uma nova perspectiva\" do Projeto Piloto. Cada pilar: ícone na base rosa (IconeComBase marca), título curto e uma frase.",
+      "quandoUsar": "ListaDePilares (3 a 5 ideias com ícone, em sequência): Passos em sequência com animação (o modelo dos passos \"Como funciona a parceria\" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo acende por fora, com o mesmo halo rosa do nó, e depois apaga;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "ListaDePilares",
           "tipo": "componente",
-          "linha": 43,
+          "linha": 47,
           "descricao": "",
           "props": [
             "pilares",
             "rotulo",
             "ordenada",
             "linha",
+            "animar",
+            "tamanho",
             "nivel",
             "className"
           ],
@@ -12551,7 +12619,7 @@
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
           "linha": 175,
-          "uso": "direto",
+          "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDePilares"
           ]
@@ -12616,7 +12684,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -12667,9 +12735,54 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/luz-do-cursor.tsx",
+      "nome": "luz-do-cursor",
+      "quandoUsar": "LuzDoCursor (a luz suave que segue o cursor dentro de um card): Padrão dos dois DS, no claro e no escuro: no hover, um brilho suave na cor da marca acompanha o mouse por dentro do card e o contorno acende de leve. Tema claro: --primary a 8% sobre o card branco; tema escuro: --primary a 22%. Contorno: --primary-text a 35%. É a mesma luz do CardDeFrente, para qualquer outro card usar.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "LuzDoCursor",
+          "tipo": "componente",
+          "linha": 27,
+          "descricao": "",
+          "props": [
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "useLuzDoCursor",
+          "tipo": "utilitário",
+          "linha": 32,
+          "descricao": "Props do card que recebe a luz: a classe ds-com-luz e o onPointerMove. Passe o seu onPointerMove para somar.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "LuzDoCursorProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "LuzDoCursor",
+            "useLuzDoCursor"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/luzes-difusas.tsx",
       "nome": "luzes-difusas",
-      "quandoUsar": "Luzes difusas (tema escuro). Trazido do FindLook Design System (27/11/2026), mesmo nome e mesma API, com as cores deste DS (primária, violeta e crimson-600). No site do estúdio: os círculos de luz atrás da foto do hero da página inicial e do card \"Empresas atendidas\" (`ih-luz`).",
+      "quandoUsar": "Luzes difusas (tema escuro). Trazido do FindLook Design System, mesmo nome e mesma API, com as cores deste DS (primária, violeta e crimson-600). No site do estúdio: os círculos de luz atrás da foto do hero da página inicial e do card \"Empresas atendidas\" (`ih-luz`).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -12696,7 +12809,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -13269,7 +13382,7 @@
           "nome": "PaginationContent",
           "tipo": "componente",
           "linha": 27,
-          "descricao": "Lista de páginas: fica sempre numa linha só (nunca deixa a seta sozinha na linha de baixo). No celular, mostre menos páginas: a primeira, a atual com as vizinhas e a última, com reticências no meio (regra do DS, 27/11/2026).",
+          "descricao": "Lista de páginas: fica sempre numa linha só (nunca deixa a seta sozinha na linha de baixo). No celular, mostre menos páginas: a primeira, a atual com as vizinhas e a última, com reticências no meio (regra do DS).",
           "props": [
             "className"
           ],
@@ -13380,7 +13493,7 @@
     {
       "arquivo": "src/app/components/ui/painel-cabecalho.tsx",
       "nome": "painel-cabecalho",
-      "quandoUsar": "Cabeçalho da página do painel, \"Opção A\" (aprovada pela dona do produto para os painéis; trazido do FindLook Design System, ui/painel-cabecalho.tsx, com as cores e o Heading deste DS): saudação opcional, título (Heading tamanho \"page\", com o destaque entre ** ** em --primary-text), descrição, ações e, opcionalmente, as abas da página. Fica fora de qualquer card, direto no fundo cinza da página;",
+      "quandoUsar": "Cabeçalho da página do painel (o padrão dos painéis; trazido do FindLook Design System, ui/painel-cabecalho.tsx, com as cores e o Heading deste DS): saudação opcional, título (Heading tamanho \"page\", com o destaque entre ** ** em --primary-text), descrição, ações e, opcionalmente, as abas da página. Fica fora de qualquer card, direto no fundo cinza da página;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13459,7 +13572,7 @@
     {
       "arquivo": "src/app/components/ui/painel-dados.tsx",
       "nome": "painel-dados",
-      "quandoUsar": "Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link \"ver tudo\"; desde 30/11/2026, também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (vindos da publicação conjunta do FindLook, com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS.",
+      "quandoUsar": "Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link \"ver tudo\"; também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (vindos da publicação conjunta do FindLook, com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13654,7 +13767,7 @@
           "nome": "CardDeInformacao",
           "tipo": "componente",
           "linha": 452,
-          "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo (regra de 28/11/2026); tom=\"desabilitado\" para uma informação indisponível.",
+          "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo; tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
             "rotulo",
@@ -13805,7 +13918,7 @@
     {
       "arquivo": "src/app/components/ui/painel-shell.tsx",
       "nome": "painel-shell",
-      "quandoUsar": "Casca do painel (área restrita, painéis de produto): a moldura aprovada pela dona do produto para o site do design system e para a área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS. BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda;",
+      "quandoUsar": "Casca do painel (área restrita, painéis de produto): a moldura padrão do site do design system e da área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS. BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda; busca, notificações e perfil à direita) e, embaixo dela, o menu lateral branco com linha à direita, sobre o fundo cinza da página (--background).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13899,7 +14012,7 @@
         {
           "nome": "ContadorDoPainel",
           "tipo": "componente",
-          "linha": 251,
+          "linha": 250,
           "descricao": "Contador redondo do painel: fundo vermelho e número branco em negrito, números tabulares. Círculo de 20 px com um algarismo; com dois ou mais, vira pílula com as pontas redondas (largura mínima de 20 px, nunca um oval alto).",
           "props": [
             "valor",
@@ -13912,7 +14025,7 @@
         {
           "nome": "BotaoRecolherMenu",
           "tipo": "componente",
-          "linha": 274,
+          "linha": 273,
           "descricao": "",
           "props": [
             "className",
@@ -13926,7 +14039,7 @@
         {
           "nome": "TopoDoMenu",
           "tipo": "componente",
-          "linha": 307,
+          "linha": 306,
           "descricao": "Topo do menu lateral (como no site do DS): o botão \"≡ Menu\", centralizado quando recolhido.",
           "props": [
             "className",
@@ -13937,7 +14050,7 @@
         {
           "nome": "BarraSuperiorDoPainel",
           "tipo": "componente",
-          "linha": 323,
+          "linha": 322,
           "descricao": "Faixa branca de ponta a ponta no alto do painel, acima do menu lateral, com linha fina embaixo. O logo fica à esquerda; busca e notificações à direita; o perfil (GatilhoDaConta) sempre na ponta direita.",
           "props": [
             "className",
@@ -13948,7 +14061,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 332,
+          "linha": 331,
           "descricao": "Iniciais e avatar",
           "props": [],
           "reexportaDe": null
@@ -13956,7 +14069,7 @@
         {
           "nome": "AvatarPainel",
           "tipo": "componente",
-          "linha": 337,
+          "linha": 336,
           "descricao": "Avatar do painel (Avatar do DS, 36 px): foto, ou as iniciais na base rosa clara com texto --primary-text.",
           "props": [
             "nome",
@@ -13968,7 +14081,7 @@
         {
           "nome": "ItemDoMenu",
           "tipo": "componente",
-          "linha": 371,
+          "linha": 370,
           "descricao": "",
           "props": [
             "icone",
@@ -13984,7 +14097,7 @@
         {
           "nome": "GrupoDoMenu",
           "tipo": "componente",
-          "linha": 423,
+          "linha": 422,
           "descricao": "",
           "props": [
             "titulo",
@@ -14004,7 +14117,7 @@
         {
           "nome": "CardDeAjuda",
           "tipo": "componente",
-          "linha": 485,
+          "linha": 484,
           "descricao": "Card de ajuda (rodapé do menu)",
           "props": [
             "titulo",
@@ -14017,7 +14130,7 @@
         {
           "nome": "CampoDeBuscaGlobal",
           "tipo": "componente",
-          "linha": 531,
+          "linha": 530,
           "descricao": "Barra superior: busca, sino e conta",
           "props": [
             "placeholder",
@@ -14030,7 +14143,7 @@
         {
           "nome": "BotaoDeNotificacoes",
           "tipo": "componente",
-          "linha": 564,
+          "linha": 563,
           "descricao": "Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica acima e à direita do sino, encostado no canto superior direito do ícone e cobrindo só uma ponta dele (cerca de 12% do desenho), …",
           "props": [
             "naoLidas",
@@ -14042,7 +14155,7 @@
         {
           "nome": "GatilhoDaConta",
           "tipo": "componente",
-          "linha": 597,
+          "linha": 596,
           "descricao": "",
           "props": [
             "nome",
@@ -14257,7 +14370,7 @@
     {
       "arquivo": "src/app/components/ui/partner-card.tsx",
       "nome": "partner-card",
-      "quandoUsar": "PartnerCard (card de convite ao parceiro): Card que convida ao cadastro: selo, título com destaque, texto curto, ação principal (no horizontal, o visual fica à esquerda, como a mídia do Card, e as ações na ponta direita; 28/11/2026) e link secundário opcional. Vertical ou horizontal; tamanhos p, m e g.",
+      "quandoUsar": "PartnerCard (card de convite ao parceiro): Card que convida ao cadastro: selo, título com destaque, texto curto, ação principal (no horizontal, o visual fica à esquerda, como a mídia do Card, e as ações na ponta direita) e link secundário opcional. Vertical ou horizontal; tamanhos p, m e g. Sem orientation, segue a GradeDeCards: horizontal quando a grade virou lista.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -14455,7 +14568,7 @@
           "ancora": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "PilulaDeAcao"
@@ -14472,7 +14585,7 @@
         {
           "nome": "PilulaDeDestaque",
           "tipo": "componente",
-          "linha": 29,
+          "linha": 28,
           "descricao": "",
           "props": [
             "icone",
@@ -14484,7 +14597,7 @@
         {
           "nome": "GrupoDePilulasDeDestaque",
           "tipo": "componente",
-          "linha": 44,
+          "linha": 43,
           "descricao": "A lista das pílulas (<ul>); os filhos são PilulaDeDestaque. Dê um aria-label quando não houver título perto.",
           "props": [
             "alinhamento",
@@ -14495,7 +14608,7 @@
         {
           "nome": "htmlDaPilulaDeDestaque",
           "tipo": "utilitário",
-          "linha": 60,
+          "linha": 59,
           "descricao": "A mesma pílula em HTML puro (páginas sem React). `svgDoIcone` é o <svg> do ícone Lucide, copiado da biblioteca de ícones do DS (Ícones › Biblioteca), sem width/height: a classe dá os 18 px e a cor.",
           "props": [],
           "reexportaDe": null
@@ -14713,7 +14826,7 @@
     {
       "arquivo": "src/app/components/ui/prosa.tsx",
       "nome": "prosa",
-      "quandoUsar": "Prosa (texto longo: Termos de uso, Política de privacidade, páginas de ajuda): mesma API nos dois DS (FindLook e Dani Moscatelli, 27/11/2026). Aplica a tipografia do DS a um texto corrido em HTML simples (h1, h2, h3, p, ul, ol, a, strong, blockquote, table, hr), sem classes em cada elemento.",
+      "quandoUsar": "Prosa (texto longo: Termos de uso, Política de privacidade, páginas de ajuda): mesma API nos dois DS (FindLook e Dani Moscatelli). Aplica a tipografia do DS a um texto corrido em HTML simples (h1, h2, h3, p, ul, ol, a, strong, blockquote, table, hr), sem classes em cada elemento.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -14741,7 +14854,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409,
+          "linha": 388,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -14752,7 +14865,7 @@
     {
       "arquivo": "src/app/components/ui/quadro.tsx",
       "nome": "quadro",
-      "quandoUsar": "Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli, 27/11/2026), com dois jeitos de usar e as mesmas props:",
+      "quandoUsar": "Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli), com dois jeitos de usar e as mesmas props:",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -14824,7 +14937,7 @@
           "nome": "RadioGroupItem",
           "tipo": "componente",
           "linha": 23,
-          "descricao": "Opção de rádio: desenho de 20 px; no toque, área clicável de 44 × 44 px em volta, sem mudar o desenho (27/11/2026).",
+          "descricao": "Opção de rádio: desenho de 20 px; no toque, área clicável de 44 × 44 px em volta, sem mudar o desenho.",
           "props": [
             "className"
           ],
@@ -14993,7 +15106,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128,
+          "linha": 129,
           "uso": "direto",
           "exports": [
             "RodapeSite"
@@ -15133,7 +15246,7 @@
           "nome": "useEscolhaSegmentada",
           "tipo": "utilitário",
           "linha": 50,
-          "descricao": "Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto (28/11/2026): valor controlado ou não, sempre uma opção selecionada, e as setas selecionando a próxima opção habilitada (como em um grupo de rádio), com volta ao …",
+          "descricao": "Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto: valor controlado ou não, sempre uma opção selecionada, e as setas selecionando a próxima opção habilitada (como em um grupo de rádio), com volta ao início e o foco …",
           "props": [],
           "reexportaDe": null
         },
@@ -15203,7 +15316,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -15601,7 +15714,7 @@
     {
       "arquivo": "src/app/components/ui/seletor-de-etapa.tsx",
       "nome": "seletor-de-etapa",
-      "quandoUsar": "Seletor de etapa (28/11/2026, igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
+      "quandoUsar": "Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -15645,7 +15758,7 @@
     {
       "arquivo": "src/app/components/ui/selo.tsx",
       "nome": "selo",
-      "quandoUsar": "Selo (tag do hero): OBSOLETO desde 29/11/2026. Use a EtiquetaComMarcador (ui/etiqueta.tsx).",
+      "quandoUsar": "Selo (tag do hero): OBSOLETO. Use a EtiquetaComMarcador (ui/etiqueta.tsx): As etiquetas são tipos com um desenho só: todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor. O Selo continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaComMarcador, com o mesmo tamanho, cor e altura. - dot e icon viram o marcador (o ponto ou o ícone);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -15669,7 +15782,7 @@
     {
       "arquivo": "src/app/components/ui/selo-secao.tsx",
       "nome": "selo-secao",
-      "quandoUsar": "SeloSecao (selo de seção): OBSOLETO desde 29/11/2026. Use a EtiquetaDeSecao (ui/etiqueta.tsx).",
+      "quandoUsar": "SeloSecao (selo de seção): OBSOLETO. Use a EtiquetaDeSecao (ui/etiqueta.tsx): A etiqueta de seção tem um desenho só, o de \"PROVA SOCIAL & RECONHECIMENTO\" da página inicial, em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao. - icon deixa de aparecer (o tipo não tem ícone);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -15874,7 +15987,7 @@
           "nome": "BrilhoDeSelecionado",
           "tipo": "componente",
           "linha": 78,
-          "descricao": "Borda do card selecionado (trazido do FindLook Design System, 27/11/2026, mesmo nome e mesma API): o brilho que corre por cima da borda de 2 px na primária dos cards que se escolhem (CartaoDeEscolha).",
+          "descricao": "Borda do card selecionado (trazido do FindLook Design System, mesmo nome e mesma API): o brilho que corre por cima da borda de 2 px na primária dos cards que se escolhem (CartaoDeEscolha).",
           "props": [
             "className"
           ],
@@ -15884,7 +15997,7 @@
           "nome": "molduraDoSelecionavel",
           "tipo": "utilitário",
           "linha": 87,
-          "descricao": "Moldura do card selecionável (regra dos rosas claros, 27/11/2026): selecionado = borda de 2 px na primária e fundo no rosa de selecionado (--primary-suave), que continua com o mouse em cima;",
+          "descricao": "Moldura do card selecionável (regra dos rosas claros): selecionado = borda de 2 px na primária e fundo no rosa de selecionado (--primary-suave), que continua com o mouse em cima;",
           "props": [],
           "reexportaDe": null
         }
@@ -16443,7 +16556,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Simulacao",
@@ -16570,7 +16683,7 @@
     {
       "arquivo": "src/app/components/ui/stepper.tsx",
       "nome": "stepper",
-      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas: Trazido do FindLook Design System (mesmo nome e mesma API, 27/11/2026), com a escala deste DS: etapas em abas numeradas (\"01\", \"02\"…), lado a lado sobre uma linha. Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário em várias telas.",
+      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas: Trazido do FindLook Design System (mesmo nome e mesma API), com a escala deste DS: etapas em abas numeradas (\"01\", \"02\"…), lado a lado sobre uma linha. Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário em várias telas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16625,7 +16738,7 @@
     {
       "arquivo": "src/app/components/ui/surgir-ao-rolar.tsx",
       "nome": "surgir-ao-rolar",
-      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).",
+      "quandoUsar": "No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16716,7 +16829,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SurgirAoRolar",
@@ -16728,7 +16841,7 @@
     {
       "arquivo": "src/app/components/ui/switch.tsx",
       "nome": "switch",
-      "quandoUsar": "Interruptor: trilho de 44 × 24 px; no toque, a área clicável tem 44 px de altura, sem mudar o desenho (27/11/2026).",
+      "quandoUsar": "Interruptor: trilho de 44 × 24 px; no toque, a área clicável tem 44 px de altura, sem mudar o desenho.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16846,13 +16959,13 @@
     {
       "arquivo": "src/app/components/ui/tabela-adaptavel.tsx",
       "nome": "tabela-adaptavel",
-      "quandoUsar": "Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli, 27/11/2026): seleção, ordem controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`). A tabela das listas do painel (parceiros, pesquisas, contatos) que nunca rola para o lado (regra da dona do produto, 18/11/2026).",
+      "quandoUsar": "Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`). A tabela das listas do painel (parceiros, pesquisas, contatos) que nunca rola para o lado.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 121,
+          "linha": 120,
           "descricao": "",
           "props": [
             "colunas",
@@ -16880,7 +16993,7 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 316,
+          "linha": 315,
           "descricao": "Barra de ferramentas",
           "props": [
             "busca",
@@ -17179,7 +17292,7 @@
           "nome": "Textarea",
           "tipo": "componente",
           "linha": 15,
-          "descricao": "forwardRef (28/11/2026): a ref chega ao <textarea> (Radix asChild, react-hook-form), como no Button e no Input.",
+          "descricao": "forwardRef: a ref chega ao <textarea> (Radix asChild, react-hook-form), como no Button e no Input.",
           "props": [
             "className",
             "contador",
@@ -17425,7 +17538,7 @@
     {
       "arquivo": "src/app/components/ui/tooltip.tsx",
       "nome": "tooltip",
-      "quandoUsar": "Tooltip e Dica: o padrão único dos balões (decisão da dona do produto, 29 e 30/11/2026, nos dois DS: \"todos devem ser brancos, com borda fina e uma setinha que conecta com a informação que está sendo exibida\"). Fundo --popover (branco no tema claro), borda de 1 px --border-strong (a --border some sobre o fundo cinza), cantos --radius-md (12 px: o token mais perto dos 10 px do modelo aprovado), sombra --shadow-md e …",
+      "quandoUsar": "Tooltip e Dica: o padrão único dos balões, igual nos dois DS: todos são brancos, com borda fina e uma seta que liga o balão à informação que ele explica. Fundo --popover (branco no tema claro), borda de 1 px --border-strong (a --border some sobre o fundo cinza), cantos --radius-md (12 px: o token mais perto dos 10 px do modelo aprovado), sombra --shadow-md e uma seta com a mesma borda fina, que aponta para o que o …",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -17536,7 +17649,7 @@
           "nome": "BotaoComMotivo",
           "tipo": "componente",
           "linha": 302,
-          "descricao": "Motivo do botão desabilitado (decisão da dona do produto, 30/11/2026: \"no cenário específico ali do botão cinza use um tooltip padrão no hover para mostrar a mensagem\").",
+          "descricao": "Motivo do botão desabilitado: no botão cinza (desabilitado), a mensagem aparece num tooltip padrão ao passar o mouse. Um botão desabilitado de verdade (disabled) não recebe o mouse nem o foco;",
           "props": [
             "motivo",
             "ladoDoMotivo",
@@ -18220,7 +18333,7 @@
     {
       "arquivo": "src/app/components/ui/tooltip-informacional.tsx",
       "nome": "tooltip-informacional",
-      "quandoUsar": "TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook (\"Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer\").",
+      "quandoUsar": "TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook (\"Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer\").",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -18639,7 +18752,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136,
+          "linha": 135,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19564,7 +19677,7 @@
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesResponsivos.tsx",
       "linha": 378,
-      "descricao": "Caixa de entrada: a CaixaDeEntrada do DS (27/11/2026). Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida.",
+      "descricao": "Caixa de entrada: a CaixaDeEntrada do DS. Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
       "onde": [
@@ -20104,7 +20217,7 @@
       "nome": "CardExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-      "linha": 48,
+      "linha": 47,
       "descricao": "Card de exemplo da regra: título, texto e a linha da ação.",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -20115,7 +20228,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136
+          "linha": 135
         }
       ],
       "usaComponentes": [
@@ -20786,7 +20899,7 @@
       "nome": "SecaoEscopo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 461,
+      "linha": 462,
       "descricao": "A seção \"Onde podemos atuar\" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20797,7 +20910,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -20813,7 +20926,7 @@
       "nome": "SecaoArtigos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 508,
+      "linha": 510,
       "descricao": "Cabeçalho da seção \"Insights & Artigos\" da Home, com o desfoque do site; os cards são blocos neutros.",
       "pagina": "site",
       "paginaRotulo": "Padrões do site",
@@ -20824,7 +20937,7 @@
           "ancora": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -20834,6 +20947,37 @@
         "TituloQueSurge"
       ],
       "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "CardComLuzDocs",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/CardComLuzDocs.tsx",
+      "linha": 50,
+      "descricao": "",
+      "pagina": "site",
+      "paginaRotulo": "Padrões do site",
+      "onde": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Padrões do site",
+          "ancora": "site-frentes",
+          "titulo": "Card com luz",
+          "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
+          "linha": 613
+        }
+      ],
+      "usaComponentes": [
+        "Card",
+        "CardContent",
+        "CardDeFrente",
+        "CardDescription",
+        "CardHeader",
+        "CardTitle",
+        "GradeDeCards",
+        "GradeDeFrentes",
+        "LuzDoCursor"
+      ],
+      "elementosFeitosAMao": 2
     },
     {
       "nome": "DemoCampos",
@@ -20915,7 +21059,7 @@
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/PecasAdminShowcase.tsx",
       "linha": 24,
-      "descricao": "Peças da área restrita (27/11/2026): caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo.",
+      "descricao": "Peças da área restrita: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo.",
       "pagina": "pecas-admin",
       "paginaRotulo": "Peças da área restrita",
       "onde": [
@@ -20956,7 +21100,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199
+          "linha": 178
         }
       ],
       "usaComponentes": [
@@ -21482,7 +21626,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 151,
+      "linha": 153,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -21542,7 +21686,7 @@
       "ancora": "card-acao",
       "titulo": "A ação no card",
       "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-      "linha": 136,
+      "linha": 135,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "AcoesDoCard",
@@ -21723,7 +21867,7 @@
       "ancora": "site-flutuantes",
       "titulo": "Elementos flutuantes",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 199,
+      "linha": 200,
       "elementosFeitosAMao": 15,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -21741,7 +21885,7 @@
       "ancora": "site-curvas",
       "titulo": "Divisores curvos",
       "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-      "linha": 688,
+      "linha": 626,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "CurvaSecao",
@@ -22731,7 +22875,7 @@
         "nome": "--muted-foreground",
         "claro": "#5A6A80",
         "escuro": "var(--graphite-300)",
-        "papel": "4,83:1 no fundo #EDF0F5 e 5,6:1 no branco (dona do produto, 27/11/2026)",
+        "papel": "4,83:1 no fundo #EDF0F5 e 5,6:1 no branco",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -22766,14 +22910,14 @@
         "nome": "--success",
         "claro": "#388459",
         "escuro": "#22C55E",
-        "papel": "texto branco atinge 4,5:1 (decisão de 16/11/2026)",
+        "papel": "texto branco atinge 4,5:1",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
         "nome": "--success-foreground",
         "claro": "#FFFFFF",
         "escuro": "var(--graphite-900)",
-        "papel": "texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; 29/11/2026, como no FindLook)",
+        "papel": "texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no FindLook)",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -22787,14 +22931,14 @@
         "nome": "--success-text",
         "claro": "#327650",
         "escuro": "var(--success)",
-        "papel": "verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026)",
+        "papel": "verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
         "nome": "--warning",
         "claro": "#F0A020",
         "escuro": "#F5B040",
-        "papel": "laranja amarelado (decisão de 23/11/2026): só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1)",
+        "papel": "laranja amarelado: só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1)",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -22815,14 +22959,14 @@
         "nome": "--warning-text",
         "claro": "#935E0A",
         "escuro": "var(--warning)",
-        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026)",
+        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
         "nome": "--error",
         "claro": "var(--crimson-500)",
         "escuro": "var(--crimson-300)",
-        "papel": "carmim 300 no tema escuro (28/11/2026): 6,6:1 no card escuro, 6,0:1 no fundo do alerta, 5,0:1 na base do ícone; texto sobre ele em grafite (6,5:1)",
+        "papel": "carmim 300 no tema escuro: 6,6:1 no card escuro, 6,0:1 no fundo do alerta, 5,0:1 na base do ícone; texto sobre ele em grafite (6,5:1)",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -22850,7 +22994,7 @@
         "nome": "--info",
         "claro": "#3D7CAA",
         "escuro": "#3B82F6",
-        "papel": "texto branco atinge 4,5:1 (decisão de 16/11/2026)",
+        "papel": "texto branco atinge 4,5:1",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -22871,7 +23015,7 @@
         "nome": "--info-text",
         "claro": "#366E97",
         "escuro": "var(--info)",
-        "papel": "azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026)",
+        "papel": "azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -23798,10 +23942,22 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-card-com-luz.md",
+      "titulo": "Card com luz",
+      "status": "proposta (decisão da dona do produto em 30/11/2026; publicação com o \"sim\" dela)",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-pilares-modelo-do-site.md",
+      "titulo": "Pilares no modelo do site (só no DS Dani Moscatelli)",
+      "status": "decisão da dona do produto (30/11/2026): \"no site ainda é diferente e eu quero que o modelo siga o do site que tem animação\"; e, no mesmo dia: \"Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno\"; revisão do mesmo dia: \"Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido.\" Publicação com o \"sim\" dela.",
+      "componente": "ListaDePilares em src/app/components/ui/lista-de-pilares.tsx (refeito)"
     },
     {
       "arquivo": "propostas/2026-11-30-sincronia-publicacao-conjunta.md",
@@ -24505,7 +24661,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 151
+          "linha": 153
         }
       ]
     },
@@ -24705,13 +24861,13 @@
           "id": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 136
+          "linha": 135
         },
         {
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 387
+          "linha": 386
         }
       ]
     },
@@ -24808,13 +24964,13 @@
           "id": "card-de-resultado",
           "titulo": "Card de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 70
+          "linha": 69
         },
         {
           "id": "resumo-de-resultado",
           "titulo": "Resumo de resultado",
           "arquivo": "src/app/components/showcase/shared/CardDeResultadoDocs.tsx",
-          "linha": 222
+          "linha": 221
         },
         {
           "id": "barras-destaque-e-funil",
@@ -25174,37 +25330,37 @@
           "id": "site-rodape",
           "titulo": "Rodapé",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 128
+          "linha": 129
         },
         {
           "id": "site-flutuantes",
           "titulo": "Elementos flutuantes",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 199
+          "linha": 200
         },
         {
           "id": "site-cookies",
           "titulo": "Aviso de cookies",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 323
+          "linha": 324
         },
         {
           "id": "site-entrada",
           "titulo": "Entrada ao rolar",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 551
+          "linha": 553
         },
         {
           "id": "site-frentes",
-          "titulo": "Card de frente de atuação",
+          "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 618
+          "linha": 613
         },
         {
           "id": "site-curvas",
           "titulo": "Divisores curvos",
           "arquivo": "src/app/components/showcase/SitePatternsShowcase.tsx",
-          "linha": 688
+          "linha": 626
         }
       ]
     },
@@ -25454,37 +25610,37 @@
           "id": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 199
+          "linha": 178
         },
         {
           "id": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 250
+          "linha": 229
         },
         {
           "id": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 276
+          "linha": 255
         },
         {
           "id": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 338
+          "linha": 317
         },
         {
           "id": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 389
+          "linha": 368
         },
         {
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 409
+          "linha": 388
         },
         {
           "id": "secoes-redes-sociais",

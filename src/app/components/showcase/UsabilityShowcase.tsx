@@ -58,7 +58,7 @@ function FeedbackDemo() {
   };
   return (
     <Panel className="p-5 flex flex-col items-start gap-3">
-      {/* O BotaoDeEnvio do DS (28/11/2026): publicando = cor do botão um pouco esmaecida, com o giro; publicado = check. */}
+      {/* O BotaoDeEnvio do DS: publicando = cor do botão um pouco esmaecida, com o giro; publicado = check. */}
       <BotaoDeEnvio
         estado={state === "loading" ? "enviando" : state === "done" ? "feito" : "parado"}
         textos={{ enviando: t("Publishing…", "Publicando…"), feito: t("Published", "Publicado") }}

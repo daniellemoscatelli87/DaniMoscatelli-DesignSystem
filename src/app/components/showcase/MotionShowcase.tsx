@@ -38,7 +38,7 @@ function Token({ name, value }: { name: string; value: string }) {
 }
 
 /* ── Replay button ── */
-/** Repetir uma animação: botão fantasma do DS, no pé do card (mt-auto), na largura toda do card (regra da ação nos cards, 28/11/2026). */
+/** Repetir uma animação: botão fantasma do DS, no pé do card (mt-auto), na largura toda do card (regra da ação nos cards). */
 function ReplayBtn({ onClick }: { onClick: () => void }) {
   const { t } = useI18n();
   return (
@@ -1473,7 +1473,7 @@ const avatarRings: AvatarOrbitRingDef[] = [
 
 type AvatarHoverInfo = AvatarPerson | null;
 
-/* AvatarRing — cada avatar é o gatilho da DicaDeAvatar do DS (30/11/2026, tipo 5 do padrão de balões): abre no mouse,
+/* AvatarRing — cada avatar é o gatilho da DicaDeAvatar do DS (tipo 5 do padrão de balões): abre no mouse,
    no foco do teclado e no toque; enquanto ela está aberta, as órbitas param. O balão fica no fim da página (portal) e
    acompanha o avatar que cresce (acompanhar). A escala fica no mesmo elemento da rotação, sem camada extra. */
 function AvatarRing({

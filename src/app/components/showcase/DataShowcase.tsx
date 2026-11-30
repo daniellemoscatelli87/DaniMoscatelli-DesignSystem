@@ -120,12 +120,12 @@ const tableData = [
 ];
 
 const tomDoStatus: Record<string, "sucesso" | "neutro" | "aviso"> = { Active: "sucesso", Inactive: "neutro", Trial: "aviso" };
-/* Um ícone por estado (decisão de 29/11/2026); o plano é uma categoria: etiqueta de tema. */
+/* Um ícone por estado; o plano é uma categoria: etiqueta de tema. */
 const iconeDoStatus: Record<string, React.ReactNode> = { Active: <CircleCheck />, Inactive: <CircleMinus />, Trial: <Hourglass /> };
 
 type SortDir = "asc" | "desc" | null;
 
-/* Balão dos gráficos: o tooltip de gráfico do DS (30/11/2026), com a seta apontando para o ponto. */
+/* Balão dos gráficos: o tooltip de gráfico do DS, com a seta apontando para o ponto. */
 const formatarValor = (v: number | string) => (typeof v === "number" && v > 1000 ? `$${(v / 1000).toFixed(0)}K` : v);
 
 function DataShowcaseBase() {
@@ -353,7 +353,7 @@ function DataShowcaseBase() {
         </ShowcaseCard>
       </section>
 
-      {/* ── LINHAS COM TAGS E AÇÕES (regras da dona do produto, 24/11/2026) ── */}
+      {/* ── LINHAS COM TAGS E AÇÕES ── */}
       <section id="linhas-colunas" className="scroll-mt-32">
         <SectionHeader
           title={t("Rows with tags and actions", "Linhas com tags e ações")}
@@ -468,7 +468,7 @@ export function CardsDeKpi() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function DataShowcase() {
   return (
     <>

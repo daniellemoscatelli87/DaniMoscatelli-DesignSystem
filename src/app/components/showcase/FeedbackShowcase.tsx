@@ -190,7 +190,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       secao: t("Measured contrast: 5.7:1 (dark 6.3:1 on the card, 5.5:1 on the page background).", "Contraste medido: 5,7:1 (escuro 6,3:1 sobre o card, 5,5:1 sobre o fundo da página)."),
       tema: t("Measured contrast: 14.8:1 (dark 11.9:1).", "Contraste medido: 14,8:1 (escuro 11,9:1)."),
       pilula: t("Measured contrast: text 16.1:1; the icon above 3:1.", "Contraste medido: texto 16,1:1; o ícone acima de 3:1."),
-      estado: t("Measured contrast (on the card, 29/11/2026): new 4.66:1, success 4.8:1, warning 4.9:1, error 5.3:1, info 4.9:1, neutral 14.8:1; dark: new 4.66:1, success 6.4:1, warning 7.2:1, error 5.3:1, info 6.1:1, neutral 12.4:1.", "Contraste medido (sobre o card, 29/11/2026): novo 4,66:1, sucesso 4,8:1, aviso 4,9:1, erro 5,3:1, info 4,9:1, neutro 14,8:1; no escuro: novo 4,66:1, sucesso 6,4:1, aviso 7,2:1, erro 5,3:1, info 6,1:1, neutro 12,4:1."),
+      estado: t("Measured contrast (on the card): new 4.66:1, success 4.8:1, warning 4.9:1, error 5.3:1, info 4.9:1, neutral 14.8:1; dark: new 4.66:1, success 6.4:1, warning 7.2:1, error 5.3:1, info 6.1:1, neutral 12.4:1.", "Contraste medido (sobre o card): novo 4,66:1, sucesso 4,8:1, aviso 4,9:1, erro 5,3:1, info 4,9:1, neutro 14,8:1; no escuro: novo 4,66:1, sucesso 6,4:1, aviso 7,2:1, erro 5,3:1, info 6,1:1, neutro 12,4:1."),
     },
   };
   const [defaultTab,   setDefaultTab]   = useState("overview");
@@ -424,7 +424,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── BADGES CHIPS TAGS ── */}
       {parte === "rotulos" && (
       <section id="badges" className="space-y-12">
-        {/* Etiquetas: os tipos (29/11/2026). Substituem os antigos Badges, Tags, Selo e Selo de seção desta página. */}
+        {/* Etiquetas: os tipos. Substituem os antigos Badges, Tags, Selo e Selo de seção desta página. */}
         <SecaoEtiquetas exemplos={exemplosDm} />
 
         <div id="chips-filtraveis" className="scroll-mt-32">
@@ -665,7 +665,7 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
   },
 ];
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>

@@ -353,7 +353,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
 /** Foto de exemplo para os cards com imagem (a mesma do Projeto Piloto). */
 const FOTO = { src: `${import.meta.env.BASE_URL}fotos/projeto-piloto-hero.webp`, alt: { en: "Dani Moscatelli in a meeting with clients at the studio office", pt: "Dani Moscatelli em reunião com clientes no escritório do estúdio" } };
 
-/* ── Mesma altura, ou um por linha (regra da dona do produto, 27/11/2026) ── */
+/* ── Mesma altura, ou um por linha ── */
 /** Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. */
 function DemoMesmaAltura() {
   const { t } = useI18n();
@@ -698,7 +698,7 @@ export function CardShowcase() {
         <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("Same Card, same parts: orientacao=\"horizontal\" puts the CardMidia on the left and the header and content in the rest of the width; the footer goes below, across the whole card. Inside a GradeDeCards that became a list, the Card turns horizontal on its own.", "O mesmo Card, as mesmas partes: orientacao=\"horizontal\" põe a CardMidia à esquerda e o cabeçalho e o conteúdo no resto da largura; o rodapé vai para baixo, na largura inteira do card. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho.")}</p>
         <div className="mt-4">
           <Callout title={t("Card with an action: divider and the action on the right", "Card com ação: divisor e a ação à direita")}>
-            <p>{t("Rules of the product owner (27/11 and 28/11/2026). In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons go one below the other. See The action in the card, below.", "Regras da dona do produto (27/11 e 28/11/2026). No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões ficam um embaixo do outro. Veja A ação no card, mais abaixo.")}</p>
+            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons go one below the other. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões ficam um embaixo do outro. Veja A ação no card, mais abaixo.")}</p>
           </Callout>
         </div>
       </section>
@@ -707,8 +707,8 @@ export function CardShowcase() {
         <SectionHeader
           title={t("Same height, or one per row", "Mesma altura, ou um por linha")}
           description={t(
-            "Rule of the product owner (27/11/2026): cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
-            "Regra da dona do produto (27/11/2026): cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
+            "Cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
+            "Cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
           )}
         />
         <div className="space-y-6">
@@ -1284,7 +1284,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             dos={[
               t("Group content that shares one subject or task.", "Agrupe conteúdos que compartilham um assunto ou tarefa."),
               t("Keep card structures consistent within the same grid.", "Mantenha estruturas consistentes no mesmo grid."),
-              t("Put cards side by side in a GradeDeCards: same height, actions at the bottom and, with very different content, one per row (rule of 27/11/2026).", "Coloque cards lado a lado numa GradeDeCards: mesma altura, ações na base e, com conteúdo muito diferente, um por linha (regra de 27/11/2026)."),
+              t("Put cards side by side in a GradeDeCards: same height, actions at the bottom and, with very different content, one per row.", "Coloque cards lado a lado numa GradeDeCards: mesma altura, ações na base e, com conteúdo muito diferente, um por linha."),
               t("Choose border and shadow by the background (see How to choose).", "Escolha borda e sombra pelo fundo (veja Como escolher)."),
               t("Use one primary action and move secondary actions to the footer or menu.", "Use uma ação principal e mova ações secundárias para o rodapé ou menu."),
             ]}

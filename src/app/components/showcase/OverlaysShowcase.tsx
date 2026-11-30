@@ -166,7 +166,7 @@ const accordionStyles = `
   .animate-accordion-up   { animation: accordion-up   0.18s ease-in; }
 `;
 
-/* Campo de data dentro de uma janela (27/11/2026): o Popover com o Calendar abre ancorado no campo, por cima da janela. */
+/* Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. */
 function DataNaJanela() {
   const { t } = useI18n();
   const [aberta, setAberta] = useState(false);
@@ -242,7 +242,7 @@ function OverlaysShowcaseBase() {
         </SubSection>
       </section>
 
-      {/* ── TOOLTIPS: o padrão único dos balões (30/11/2026) ── */}
+      {/* ── TOOLTIPS: o padrão único dos balões ── */}
       <TooltipsDocs />
 
       {/* ── DROPDOWN ── */}
@@ -599,7 +599,7 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
   },
 ];
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function OverlaysShowcase() {
   return (
     <>

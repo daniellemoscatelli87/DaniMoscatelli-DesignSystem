@@ -18,7 +18,7 @@ import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
 import logoSobreClaro from "../../../imports/Logo-Horizontal-DarkMode.png";
 
-/* Molduras e estados (27/11/2026): cabeçalho do site, rodapé, moldura das telas de conta, estados vazio/final/erro,
+/* Molduras e estados: cabeçalho do site, rodapé, moldura das telas de conta, estados vazio/final/erro,
    alerta por tom e logo. */
 
 function DemoCabecalho() {
@@ -141,7 +141,7 @@ export function MoldurasShowcase() {
         <div className="overflow-hidden rounded-xl border border-border">
           <RodapeSite variante="claro" logo={logoSobreClaro} />
         </div>
-        <Callout title={t("Compared with the site (27/11/2026)", "Comparado com o site (27/11/2026)")}>
+        <Callout title={t("Compared with the site", "Comparado com o site")}>
           {t(
             "Same links (Home, Projeto Piloto, Seja Parceiro, Privacy policy, Cookie preferences, Restricted area), same copyright, city and design system credit, same three variants. Nothing new was needed; the phone alignment of the links is being fixed with the other existing components.",
             "Mesmos links (Home, Projeto Piloto, Seja Parceiro, Política de privacidade, Preferências de cookies, Área restrita), mesmos direitos, cidade e crédito do design system, as mesmas três variantes. Nada novo foi preciso; o alinhamento dos links no celular está sendo corrigido junto com os outros componentes existentes.",
@@ -280,7 +280,7 @@ export function MoldurasShowcase() {
           t("Don't repeat the logo inside the card.", "Não repita o logo dentro do card."),
         ]}
       >
-        <Callout title={t("Rule (owner's decision, 28/11/2026)", "Regra (decisão da dona do produto, 28/11/2026)")}>
+        <Callout title={t("Rule", "Regra")}>
           {t(
             "Broken or incomplete link = the standard 404 page. Never show a form with a disabled button and a notice.",
             "Link quebrado ou incompleto = página 404 padrão; nunca mostrar formulário com botão desativado e aviso.",

@@ -5,7 +5,7 @@ import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "..
 import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
 /**
- * Documentation for Alerta com ação (approved by the product owner on 23/11/2026).
+ * Documentation for Alerta com ação.
  * Same structure as the FindLook DS; example texts adapted to studio projects.
  */
 
@@ -201,8 +201,8 @@ export function AlertaComAcaoDoc() {
         </Panel>
         <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
           <Mono>--info-text</Mono>, <Mono>--success-text</Mono>, <Mono>--warning-text</Mono> {t("and", "e")} <Mono>--error-text</Mono> {t(
-            "are new (23/11/2026): only for text and icons on light backgrounds. In the dark theme they point to",
-            "são novos (23/11/2026): servem só para texto e ícone sobre fundo claro. No tema escuro, apontam para",
+            "are new: only for text and icons on light backgrounds. In the dark theme they point to",
+            "são novos: servem só para texto e ícone sobre fundo claro. No tema escuro, apontam para",
           )} <Mono>--info</Mono>, <Mono>--success</Mono>, <Mono>--warning</Mono> {t("and", "e")} <Mono>--error</Mono>. {t("The link uses", "O link usa")} <Mono>--foreground</Mono>, {t("with a 35% underline that turns solid on hover.", "com sublinhado a 35% que fica inteiro no hover.")}
         </p>
       </div>

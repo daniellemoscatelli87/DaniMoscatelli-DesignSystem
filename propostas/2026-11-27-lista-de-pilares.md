@@ -26,3 +26,6 @@ Estado nunca só por cor; movimento só sem "menos movimento". Textos visíveis 
 
 ## Capturas
 `capturas-dm-novos/<largura>-<âncora>.png` (pasta de trabalho da entrega), nas quatro larguras.
+
+## Atualização (30/11/2026)
+Refeita no modelo dos passos do Projeto Piloto do site, com a luz e o círculo só com contorno: ver [Pilares no modelo do site](2026-11-30-pilares-modelo-do-site.md).

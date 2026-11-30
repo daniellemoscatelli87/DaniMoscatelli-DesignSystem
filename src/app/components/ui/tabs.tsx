@@ -21,7 +21,7 @@ function Tabs({
 /**
  * Lista de abas: nunca rola para o lado. Quando as abas não cabem numa linha, quebram para a linha de baixo. No celular
  * (abaixo de 640 px) viram uma grade de colunas iguais (quantas couberem com 8rem cada, em geral duas), na largura toda,
- * e cada aba tem 44 px de altura (regra do DS, 27/11/2026).
+ * e cada aba tem 44 px de altura (regra do DS).
  */
 function TabsList({
   className,

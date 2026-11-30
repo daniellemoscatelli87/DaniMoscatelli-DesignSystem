@@ -3,7 +3,7 @@ import { cn } from "./utils";
 import { Heading } from "./heading";
 
 /**
- * Cabeçalho da página do painel, "Opção A" (aprovada pela dona do produto para os painéis; trazido do FindLook Design
+ * Cabeçalho da página do painel (o padrão dos painéis; trazido do FindLook Design
  * System, ui/painel-cabecalho.tsx, com as cores e o Heading deste DS): saudação opcional, título (Heading tamanho
  * "page", com o destaque entre ** ** em --primary-text), descrição, ações e, opcionalmente, as abas da página. Fica
  * fora de qualquer card, direto no fundo cinza da página; o conteúdo vem embaixo, em cards (CardComCabecalho,

@@ -7,7 +7,6 @@ import { CardDeDepoimento } from "../ui/card-de-depoimento";
 import { CardDeArtigo } from "../ui/card-de-artigo";
 import { FaixaDeLogos } from "../ui/faixa-de-logos";
 import { Citacao } from "../ui/citacao";
-import { ListaDePilares } from "../ui/lista-de-pilares";
 import { CartaoFlutuante } from "../ui/cartao-flutuante";
 import { Simulacao, MockDeCampo } from "../ui/simulacao";
 import { DiagramaDeEcossistema } from "../ui/diagrama-de-ecossistema";
@@ -23,8 +22,9 @@ import { Logo } from "../ui/logo";
 import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
+import { SecaoListaDePilares } from "./shared/SecaoListaDePilares";
 
-/* Seções do site (27/11/2026): peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
+/* Seções do site: peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
 
 const BASE = import.meta.env.BASE_URL;
 const FOTO = `${BASE}fotos/projeto-piloto-hero.webp`;
@@ -57,8 +57,8 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card (owner's decision, 28/11/2026): quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop, all the same height. Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento (decisão da dona do produto, 28/11/2026): aspas, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador, todos da mesma altura. Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop, all the same height. Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
+          "O card padrão de depoimento: aspas, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador, todos da mesma altura. Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
         )}
         arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
         nomes={["CardDeDepoimento"]}
@@ -172,30 +172,9 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         </GradeDeCards>
       </SectionBlock>
 
-      <SectionBlock
-        id="secoes-pilares"
-        titulo={t("Pillars", "Pilares")}
-        quando={t(
-          "Three to five ideas in sequence, each with an icon, a short title and a sentence (Contact · Relationship · Referral). Side by side with a line linking the icons; one under the other on phones.",
-          "Três a cinco ideias em sequência, cada uma com ícone, título curto e uma frase (Contato · Relacionamento · Indicação). Lado a lado com uma linha que liga os ícones; um embaixo do outro no celular.",
-        )}
-        arquivo="ui/lista-de-pilares.tsx"
-        nomes={["ListaDePilares"]}
-        api={`<ListaDePilares rotulo="A força das conexões" pilares={[{ icone: <MessageCircle />, titulo: "Contato", texto: "…" }]} />`}
-      >
-        <ShowcaseCard>
-          <ListaDePilares
-            rotulo={t("The strength of connections", "A força das conexões")}
-            pilares={[
-              { icone: <MessageCircle />, titulo: t("Contact", "Contato"), texto: t("Every partnership starts with a conversation.", "Toda parceria começa com uma conversa.") },
-              { icone: <Users />, titulo: t("Relationship", "Relacionamento"), texto: t("Trust grows project after project.", "A confiança cresce projeto a projeto.") },
-              { icone: <Handshake />, titulo: t("Referral", "Indicação"), texto: t("The right talent arrives through people.", "O talento certo chega pelas pessoas.") },
-            ]}
-          />
-        </ShowcaseCard>
-      </SectionBlock>
+      <SecaoListaDePilares id="secoes-pilares" />
 
-      {/* Conteúdo real do Projeto Piloto (página projeto-piloto do site), com o título novo da dona do produto (28/11/2026). */}
+      {/* Conteúdo real do Projeto Piloto (página projeto-piloto do site), com o título atual. */}
       <SecaoBeneficiosDosDoisLados
         id="secoes-beneficios"
         lados={[

@@ -13,7 +13,7 @@ export function navegarPara(secao: string, ancora?: string) {
  * (por exemplo, tudo sobre cards fica em Cards). Mostra o motivo e um botão para ir até lá.
  *
  * Celular (abaixo de 640 px), como o Alerta com ação: uma borda esquerda só. O ícone fica na linha do título,
- * centralizado com ele; o texto começa na mesma borda do ícone e o botão ocupa a largura toda (regra da ação nos cards, 28/11/2026). Do 640 px em diante: ícone numa coluna,
+ * centralizado com ele; o texto começa na mesma borda do ícone e o botão ocupa a largura toda (regra da ação nos cards). Do 640 px em diante: ícone numa coluna,
  * título e texto na coluna do meio e o botão à direita, centralizado na altura.
  */
 export function VejaEm({ secao, ancora, titulo, texto, rotuloBotao }: { secao: string; ancora?: string; titulo: string; texto: string; rotuloBotao?: string }) {
