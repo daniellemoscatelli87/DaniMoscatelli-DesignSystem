@@ -13,7 +13,7 @@ import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
    Tokens em styles/theme.css: --space-*, --grid-columns/-margin/-gutter,
    --content-reading/-default/-wide e --section-space(-hero), com as
    classes .ds-container(-reading/-wide), .ds-grid e .ds-section(-hero); --espaco-abaixo-do-cabecalho e
-   .ds-abaixo-do-cabecalho (28/11/2026).
+   .ds-abaixo-do-cabecalho.
    ───────────────────────────────────────────────────────────── */
 
 

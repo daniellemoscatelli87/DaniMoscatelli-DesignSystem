@@ -1065,7 +1065,7 @@ function AppShell() {
         `}</style>
         <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 shrink-0 text-left">
           <img src={logoIconRed} alt="" className="h-[34px] w-[34px] object-contain shrink-0" />
-          {/* Celular (26/11/2026): só o símbolo abaixo de 640 px (28/11: os seletores de idioma e tema cresceram para 44 px no toque); "| Design System" a partir de 1280 px (antes disso encostava na busca), para nunca encostar nos seletores */}
+          {/* Celular: só o símbolo abaixo de 640 px (os seletores de idioma e tema têm 44 px no toque); "| Design System" a partir de 1280 px (antes disso encostava na busca), para nunca encostar nos seletores */}
           <div className="hidden sm:flex items-center gap-0 min-w-0">
             <span
               className="ds-wordmark text-body-lg font-semibold tracking-tight whitespace-nowrap"
@@ -1104,7 +1104,7 @@ function AppShell() {
         </button>
 
 
-        {/* Idioma e tema: o AlternadorCompacto do DS (28/11/2026), o mesmo desenho dos seletores feitos à mão antes */}
+        {/* Idioma e tema: o AlternadorCompacto do DS, o mesmo desenho dos seletores feitos à mão antes */}
         <AlternadorCompacto
           aria-label={t("Language", "Idioma")}
           value={lang}

@@ -23,7 +23,7 @@ import { cn } from "./utils";
  * Temas numa linha só quando o card tem largura para isso (o conteúdo do card a partir de 320 px, consulta de
  * contêiner); abaixo disso, quebram em mais linhas. No site, a regra era pela tela (a partir de 1280 px).
  *
- * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral: regra do DS de 27/11/2026, que
+ * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral: regra do DS, que
  * trocou o carrossel do celular), 2 colunas a partir de 768 px e 3 a partir de 1024 px, 24 px entre os cards. Cards
  * lado a lado sempre com a mesma altura.
  */
@@ -58,7 +58,7 @@ const TONS = {
     brilhoTopo: true,
     luz: "color-mix(in srgb, var(--primary) 10%, transparent)",
     numero: "text-white/[0.08] group-hover:text-crimson-400",
-    // card de vidro não é clicável: ícone e temas continuam em vidro no hover (decisão da dona do produto, 19/11/2026)
+    // card de vidro não é clicável: ícone e temas continuam em vidro no hover
     icone: "border-white/15 bg-white/[0.08] text-white",
     titulo: "text-graphite-50",
     subtitulo: "text-crimson-300",

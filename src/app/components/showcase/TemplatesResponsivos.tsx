@@ -42,7 +42,7 @@ import { BarraDeNumeros } from "../ui/barra-de-numeros";
 import { CardDeDepoimento } from "../ui/card-de-depoimento";
 
 /* ─────────────────────────────────────────────
-   Templates de painel que se adaptam ao celular (27/11/2026).
+   Templates de painel que se adaptam ao celular.
    Dashboard, Configurações e Caixa de entrada usam a casca do painel do DS (barra superior, menu lateral que recolhe e
    vira gaveta abaixo de 56rem de largura) e as peças do painel: nada de colunas fixas espremidas no celular.
    Os nomes e números são exemplos.
@@ -116,7 +116,7 @@ const kpis: { rotulo: L; valor: number; variacao: number; icone: React.ElementTy
   { rotulo: { en: "Churn rate (%)", pt: "Taxa de churn (%)" }, valor: 1.8, variacao: -0.3, icone: Activity },
 ];
 
-/* Um ícone por estado (29/11/2026). */
+/* Um ícone por estado. */
 const ICONE_DA_ATIVIDADE: Record<string, React.ReactNode> = { Sale: <ShoppingCart />, Support: <LifeBuoy />, Cancelled: <CircleX />, Upgrade: <TrendingUp />, Review: <Star /> };
 
 const atividade: { pessoa: string; acao: L; quando: L; tom: "sucesso" | "info" | "erro" | "aviso"; estado: L }[] = [
@@ -372,7 +372,7 @@ const notificacoes: { icone: React.ElementType; tom: TomDaNotificacao; titulo: L
 ];
 
 /**
- * Caixa de entrada: a CaixaDeEntrada do DS (27/11/2026). Lista e leitura lado a lado a partir de 42rem de largura da
+ * Caixa de entrada: a CaixaDeEntrada do DS. Lista e leitura lado a lado a partir de 42rem de largura da
  * própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida.
  */
 export function InboxTemplate() {

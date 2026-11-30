@@ -24,7 +24,7 @@ import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 
-/* Seções do site (27/11/2026): peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
+/* Seções do site: peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
 
 const BASE = import.meta.env.BASE_URL;
 const FOTO = `${BASE}fotos/projeto-piloto-hero.webp`;
@@ -57,8 +57,8 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card (owner's decision, 28/11/2026): quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop, all the same height. Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento (decisão da dona do produto, 28/11/2026): aspas, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador, todos da mesma altura. Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop, all the same height. Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
+          "O card padrão de depoimento: aspas, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador, todos da mesma altura. Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
         )}
         arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
         nomes={["CardDeDepoimento"]}
@@ -195,7 +195,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         </ShowcaseCard>
       </SectionBlock>
 
-      {/* Conteúdo real do Projeto Piloto (página projeto-piloto do site), com o título novo da dona do produto (28/11/2026). */}
+      {/* Conteúdo real do Projeto Piloto (página projeto-piloto do site), com o título atual. */}
       <SecaoBeneficiosDosDoisLados
         id="secoes-beneficios"
         lados={[

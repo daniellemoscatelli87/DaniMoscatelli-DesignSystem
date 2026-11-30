@@ -20,7 +20,7 @@ import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
 import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 import { SecaoBarrasComLink } from "./shared/PecasDoProdutoDocs";
 
-/* Charts and visualizations (19/11/2026). Every number on this page is fictitious example data
+/* Charts and visualizations. Every number on this page is fictitious example data
    (neutral service examples): none describes real clients, units, regions or contacts. */
 
 type T = (en: string, pt: string) => string;
@@ -505,7 +505,7 @@ function SecaoCatalogo() {
   );
 }
 
-/** Chart palette (product owner's decision, 21/11/2026), in order of importance. */
+/** Chart palette, in order of importance. */
 const PALETA = ["#D44D4D", "#F0828B", "#F2BDC2", "#D99BA1", "#BFA0A3", "#D4D7DC", "#EBEEF4"];
 
 /** "Chart colors" area: 7-tone palette, ranges, the 5 rules and applied examples built with the real components. */
@@ -547,8 +547,8 @@ function SecaoCores() {
       <SectionHeader
         title={t("Chart colors", "Cores dos gráficos")}
         description={t(
-          "Chart palette: 7 tones in order of importance, from the brand red to gray, the same in the light and dark themes. Further left means more visual emphasis; further right, more neutral and contextual. Product owner's decision, 21/11/2026.",
-          "Paleta dos gráficos: 7 tons em ordem de importância, do vermelho da marca ao cinza, os mesmos no tema claro e no escuro. Quanto mais à esquerda, mais ênfase visual; quanto mais à direita, mais neutro e contextual. Decisão da dona do produto, 21/11/2026.",
+          "Chart palette: 7 tones in order of importance, from the brand red to gray, the same in the light and dark themes. Further left means more visual emphasis; further right, more neutral and contextual.",
+          "Paleta dos gráficos: 7 tons em ordem de importância, do vermelho da marca ao cinza, os mesmos no tema claro e no escuro. Quanto mais à esquerda, mais ênfase visual; quanto mais à direita, mais neutro e contextual.",
         )}
       />
       <Cartao>
@@ -648,8 +648,8 @@ function SecaoCores() {
             "Nenhum texto sobre a cor do gráfico: valores e rótulos ficam fora da marca, sempre na mesma cor de texto.",
           )}</p>
           <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground">{t(
-            "No single text color reaches 4.5:1 on every tone of the palette, and switching the text color from one part to another makes the chart harder to read. So bars, slices, cells, blocks and bubbles carry no numbers or names. Values and names in --foreground; --muted-foreground only for secondary text, such as axes. When a value has to be tied to a part (stacked bars, treemap, donut), it follows a dot in that part's color, in the same order as the parts. Product owner's decision, 19/11/2026.",
-            "Nenhuma cor de texto passa de 4,5:1 sobre todos os tons da paleta, e trocar a cor do texto de uma parte para outra confunde a leitura. Por isso barras, fatias, células, blocos e bolhas não levam número nem nome. Valores e nomes em --foreground; --muted-foreground só no texto secundário, como os eixos. Quando o valor precisa ser ligado a uma parte (barras empilhadas, mosaico, rosca), ele vem depois de um ponto na cor dela, na mesma ordem das partes. Decisão da dona do produto, 19/11/2026.",
+            "No single text color reaches 4.5:1 on every tone of the palette, and switching the text color from one part to another makes the chart harder to read. So bars, slices, cells, blocks and bubbles carry no numbers or names. Values and names in --foreground; --muted-foreground only for secondary text, such as axes. When a value has to be tied to a part (stacked bars, treemap, donut), it follows a dot in that part's color, in the same order as the parts.",
+            "Nenhuma cor de texto passa de 4,5:1 sobre todos os tons da paleta, e trocar a cor do texto de uma parte para outra confunde a leitura. Por isso barras, fatias, células, blocos e bolhas não levam número nem nome. Valores e nomes em --foreground; --muted-foreground só no texto secundário, como os eixos. Quando o valor precisa ser ligado a uma parte (barras empilhadas, mosaico, rosca), ele vem depois de um ponto na cor dela, na mesma ordem das partes.",
           )}</p>
           <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{t("Areas:", "Áreas:")}</span> {t("a thin line in the series color and a transparent gradient fill.", "linha fina na cor da série e preenchimento em degradê transparente.")}</p>
         </div>
@@ -1193,7 +1193,7 @@ function GraficosShowcaseBase() {
         </div>
       </section>
 
-      {/* ── CARD DE RESULTADO E RESUMO (30/11/2026, no bloco do card de descoberta) ── */}
+      {/* ── CARD DE RESULTADO E RESUMO (no bloco do card de descoberta) ── */}
       <SecaoCardDeResultado />
       <SecaoResumoDeResultado />
 
@@ -1286,7 +1286,7 @@ function GraficosShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function GraficosShowcase() {
   return (
     <>

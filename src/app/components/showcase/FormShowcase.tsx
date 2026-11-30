@@ -88,7 +88,7 @@ function FormShowcaseBase() {
 
       {/* ── BUTTONS ── */}
       <section id="buttons">
-        <SectionHeader title={t("Buttons", "Botões")} description={t("Button hierarchy: primary filled in crimson for the one main action; secondary with an outline for the other actions (a single variant, owner's decision of 28/11/2026: use variant=\"secondary\"; variant=\"outline\" is the same button, kept as an alias); ghost for tertiary actions; link for low-emphasis navigation. The Crimson outline is for a secondary action that needs brand emphasis.", "Hierarquia de botões: principal preenchido em crimson para a única ação principal; secundário de contorno para as outras ações (uma variante só, decisão da dona do produto de 28/11/2026: use variant=\"secondary\"; variant=\"outline\" é o mesmo botão, mantido como apelido); ghost para ações terciárias; link para navegação de baixa ênfase. O contorno crimson fica para uma ação secundária que pede destaque da marca.")} />
+        <SectionHeader title={t("Buttons", "Botões")} description={t("Button hierarchy: primary filled in crimson for the one main action; secondary with an outline for the other actions (a single variant: use variant=\"secondary\"; variant=\"outline\" is the same button, kept as an alias); ghost for tertiary actions; link for low-emphasis navigation. The Crimson outline is for a secondary action that needs brand emphasis.", "Hierarquia de botões: principal preenchido em crimson para a única ação principal; secundário de contorno para as outras ações (uma variante só: use variant=\"secondary\"; variant=\"outline\" é o mesmo botão, mantido como apelido); ghost para ações terciárias; link para navegação de baixa ênfase. O contorno crimson fica para uma ação secundária que pede destaque da marca.")} />
 
         <SubSection title={t("Variants", "Variantes")}>
           <ShowcaseCard>
@@ -109,8 +109,8 @@ function FormShowcaseBase() {
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "Two different states that never share a look (owner's decision, 28/11/2026). Disabled means the action is not available right now (something is missing, or there is no permission): grey background, no colour, no click. Loading means the action was accepted and is working: the button keeps its own colour, slightly faded (80%), with the spinner before the text; it is marked aria-busy, takes no clicks and keeps its width. With reduced motion the spinner stops and the text still says it is loading.",
-                "Dois estados diferentes, que nunca têm a mesma cara (decisão da dona do produto, 28/11/2026). Desabilitado quer dizer que a ação não está disponível agora (falta preencher algo ou não há permissão): fundo cinza, sem cor, sem clique. Carregando quer dizer que a ação foi aceita e está trabalhando: o botão mantém a própria cor, um pouco esmaecido (80%), com o giro antes do texto; fica marcado como ocupado (aria-busy), não recebe clique e não muda de largura. Com \"menos movimento\", o giro fica parado e o texto continua dizendo que está carregando.",
+                "Two different states that never share a look. Disabled means the action is not available right now (something is missing, or there is no permission): grey background, no colour, no click. Loading means the action was accepted and is working: the button keeps its own colour, slightly faded (80%), with the spinner before the text; it is marked aria-busy, takes no clicks and keeps its width. With reduced motion the spinner stops and the text still says it is loading.",
+                "Dois estados diferentes, que nunca têm a mesma cara. Desabilitado quer dizer que a ação não está disponível agora (falta preencher algo ou não há permissão): fundo cinza, sem cor, sem clique. Carregando quer dizer que a ação foi aceita e está trabalhando: o botão mantém a própria cor, um pouco esmaecido (80%), com o giro antes do texto; fica marcado como ocupado (aria-busy), não recebe clique e não muda de largura. Com \"menos movimento\", o giro fica parado e o texto continua dizendo que está carregando.",
               )}
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -156,8 +156,8 @@ function FormShowcaseBase() {
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "variant=\"suave\" (owner's choice of 29/11/2026, \"Opção B\"): light pink background (--primary-muted) with the text in a darker red (--primary-text), no border. For an action of secondary importance that still needs colour, such as the launch notification of the home page (Field with button). Never for the main action of the page: that is the filled button. Hover one step stronger; disabled and loading follow the rules of every button.",
-                "variant=\"suave\" (escolha da dona do produto de 29/11/2026, \"Opção B\"): fundo rosa clarinho (--primary-muted) com o texto num vermelho mais escuro (--primary-text), sem borda. Para uma ação de importância secundária que ainda pede cor, como o aviso de lançamento da página inicial (Campo com botão). Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.",
+                "variant=\"suave\": light pink background (--primary-muted) with the text in a darker red (--primary-text), no border. For an action of secondary importance that still needs colour, such as the launch notification of the home page (Field with button). Never for the main action of the page: that is the filled button. Hover one step stronger; disabled and loading follow the rules of every button.",
+                "variant=\"suave\": fundo rosa clarinho (--primary-muted) com o texto num vermelho mais escuro (--primary-text), sem borda. Para uma ação de importância secundária que ainda pede cor, como o aviso de lançamento da página inicial (Campo com botão). Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.",
               )}
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -246,7 +246,7 @@ function FormShowcaseBase() {
 
         <SubSection title={t("Shape: pill by default, square as a rare exception", "Forma: pílula como padrão, quadrado como exceção rara")}>
           <ShowcaseCard>
-            <p className="mb-4 max-w-2xl text-body-sm text-muted-foreground">{t("Owner's decision (28/11/2026), the same in both design systems: \"Pill as the default in both projects\". Every button is a pill in every variant and size, and an icon-only button is a circle; components that draw buttons (dialogs, calendar, pagination, alert buttons, segmented control) follow the same rule. forma=\"quadrado\" (12 px corners) is a rare exception: a button glued to a field or inside a toolbar with straight corners. size=\"icon\" is 40 px with a mouse and 44 px on touch; size=\"icon-lg\" is always 44 px. Every button is 44 px tall on phones (below 640 px) and on touch screens.", "Decisão da dona do produto (28/11/2026), igual nos dois design systems: \"Pílula como padrão em ambos os projetos\". Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.")}</p>
+            <p className="mb-4 max-w-2xl text-body-sm text-muted-foreground">{t("The same in both design systems: the pill is the default shape. Every button is a pill in every variant and size, and an icon-only button is a circle; components that draw buttons (dialogs, calendar, pagination, alert buttons, segmented control) follow the same rule. forma=\"quadrado\" (12 px corners) is a rare exception: a button glued to a field or inside a toolbar with straight corners. size=\"icon\" is 40 px with a mouse and 44 px on touch; size=\"icon-lg\" is always 44 px. Every button is 44 px tall on phones (below 640 px) and on touch screens.", "Igual nos dois design systems: a pílula é a forma padrão. Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.")}</p>
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
               <Button variant="secondary">{t("Secondary", "Secundário")}</Button>
@@ -539,9 +539,9 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
   {
     group: t("Input & Form", "Input e formulário"),
     tokens: [
-      { name: "--input",            description: t("Outline of fields, outline buttons and chips. Owner's decision of 28/11/2026: 50% lighter than graphite 400 (2.0:1 on white, below the 3:1 adopted before; chosen knowingly)", "Contorno de campos, botões de contorno e chips. Decisão da dona do produto de 28/11/2026: 50% mais claro que o grafite 400 (2,0:1 no branco, abaixo dos 3:1 adotados antes; escolha consciente)"), light: "#B0B8C4",         dark: "var(--graphite-400)", isColor: true },
+      { name: "--input",            description: t("Outline of fields, outline buttons and chips. 50% lighter than graphite 400 (2.0:1 on white, below 3:1; a conscious design choice)", "Contorno de campos, botões de contorno e chips. 50% mais claro que o grafite 400 (2,0:1 no branco, abaixo de 3:1; escolha consciente de desenho)"), light: "#B0B8C4",         dark: "var(--graphite-400)", isColor: true },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(19,26,39,0.60)", isColor: true },
-      { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input; 28/11/2026)"), light: "#FFFFFF", dark: "rgba(19,26,39,0.60)", isColor: true },
+      { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(19,26,39,0.60)", isColor: true },
       { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(212,77,77,0.35)",dark: "rgba(212,77,77,0.40)", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(19,26,39,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(19,26,39,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
@@ -553,7 +553,7 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
     group: t("Shape", "Forma"),
     tokens: [
       { name: "--radius-sm", description: t("Small inputs / badges", "Inputs pequenos / badges"),     light: "calc(0.75rem - 4px)" },
-      { name: "--radius-md", description: t("Text inputs (buttons are pills since 28/11/2026)", "Campos de texto (botões são pílula desde 28/11/2026)"),      light: "0.75rem" },
+      { name: "--radius-md", description: t("Text inputs (buttons are pills)", "Campos de texto (botões são pílula)"),      light: "0.75rem" },
       { name: "--radius-lg", description: t("Large controls", "Controles grandes"),            light: "calc(0.75rem + 4px)" },
     ],
   },
@@ -568,7 +568,7 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 ];
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function FormShowcase() {
   return (
     <>

@@ -85,7 +85,7 @@ function TemplateFrame({ children, className = "" }: { children: React.ReactNode
    3. Login / Auth Template
 ───────────────────────────────────────────── */
 function AuthTemplate() {
-  // MolduraDeConta, Campo, SegmentedControl e EstadoFinal do DS (27/11/2026): o template é feito só de componentes.
+  // MolduraDeConta, Campo, SegmentedControl e EstadoFinal do DS: o template é feito só de componentes.
   const { t } = useI18n();
   const uid = React.useId();
   const pre = `auth${uid.replace(/:/g, "")}`;
@@ -174,7 +174,7 @@ const teamMembers = [
   { name: "Fernanda Paiva",   email: "fer@moscatelli.co",    role: "Viewer",    status: "Active",   avatar: "FP" },
 ];
 
-/* A função é uma categoria, não um estado: etiqueta de tema (cinza, 29/11/2026). O estado leva tom e ícone. */
+/* A função é uma categoria, não um estado: etiqueta de tema (cinza). O estado leva tom e ícone. */
 
 const roleLabel: Record<string, L> = {
   Admin:     { en: "Admin", pt: "Admin" },
@@ -742,7 +742,7 @@ export function TemplatesShowcase() {
         <PecasDoPainel />
       </section>
 
-      {/* Ícone com base: a regra dos três estados, no padrão de documentação de componente (29/11/2026). */}
+      {/* Ícone com base: a regra dos três estados, no padrão de documentação de componente. */}
       <RegraDoIconeComBase
         id="template-icone-com-base"
         medidas={t("Base and icon: sm 32 px with a 16 px icon · md (default) 40 px with a 20 px icon · lg 48 px with a 24 px icon.", "Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 40 px com ícone de 20 px · lg 48 px com ícone de 24 px.")}

@@ -6,7 +6,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { SectionBlock, ShowcaseCard, CodeBlock } from "./SectionBlock";
 import { DataTable, Mono } from "./Guidance";
 
-/* Documentação do CampoComBotao (29/11/2026, "Opção B" da dona do produto: o bloco "Em breve" da página inicial). */
+/* Documentação do CampoComBotao (veio do bloco "Em breve" da página inicial). */
 
 const SVG_SINO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>';
 
@@ -92,8 +92,8 @@ export function SecaoCampoComBotao() {
       id="campo-com-botao"
       titulo={t("Field with button (e-mail sign-up)", "Campo com botão (inscrição por e-mail)")}
       quando={t(
-        "One field and one action in a floating white capsule, like the launch notification of the home page (\"Notificar lançamento\") or a newsletter. On a computer the field and the button share one pill; on a phone the field is on top and the button below, full width. The button is the soft variant (light pink) by default: an action that matters but is not the main one of the page. Owner's choice of 29/11/2026: \"Opção B\".",
-        "Um campo e uma ação numa cápsula branca flutuante, como o aviso de lançamento da página inicial (\"Notificar lançamento\") ou uma lista de novidades. No computador, o campo e o botão dividem uma pílula; no celular, o campo fica em cima e o botão embaixo, na largura inteira. O botão é a variante suave (rosa clarinho) por padrão: uma ação que importa, mas não é a principal da página. Escolha da dona do produto de 29/11/2026: \"Opção B\".",
+        "One field and one action in a floating white capsule, like the launch notification of the home page (\"Notificar lançamento\") or a newsletter. On a computer the field and the button share one pill; on a phone the field is on top and the button below, full width. The button is the soft variant (light pink) by default: an action that matters but is not the main one of the page.",
+        "Um campo e uma ação numa cápsula branca flutuante, como o aviso de lançamento da página inicial (\"Notificar lançamento\") ou uma lista de novidades. No computador, o campo e o botão dividem uma pílula; no celular, o campo fica em cima e o botão embaixo, na largura inteira. O botão é a variante suave (rosa clarinho) por padrão: uma ação que importa, mas não é a principal da página.",
       )}
       arquivo="ui/campo-com-botao.tsx · ui/button.tsx · styles/theme.css (@ds-css-puro)"
       nomes={["CampoComBotao", "htmlDoCampoComBotao", 'Button variant="suave"', ".ds-campo-com-botao", ".ds-botao-suave"]}

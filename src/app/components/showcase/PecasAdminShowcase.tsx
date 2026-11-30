@@ -18,7 +18,7 @@ import { BotaoDeEnvio, type EstadoDoEnvio } from "../ui/botao-de-envio";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { SecaoQuadroComLinkEsticado } from "./shared/PecasDoProdutoDocs";
 
-/* Peças da área restrita (27/11/2026): caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro.
+/* Peças da área restrita: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro.
    Todos os nomes e mensagens são de exemplo. */
 
 function DemoCaixa() {
@@ -264,7 +264,7 @@ function PecasAdminShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function PecasAdminShowcase() {
   return (
     <>

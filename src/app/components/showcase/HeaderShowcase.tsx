@@ -248,12 +248,12 @@ function DemoHeader({ tela, modelo, fundo, menuCel, opcoes }: { tela: Tela; mode
   const superficie: Superficie = pilula
     ? (escuro ? "escura" : "clara")                                  // pílula: superfície do card
     : !transparente
-      ? (escuro ? "escura" : "clara") // no celular, a faixa do site continua clara ao rolar (decisão de 19/11/2026)
+      ? (escuro ? "escura" : "clara") // no celular, a faixa do site continua clara ao rolar
       : fundo === "foto" ? "imagem" : escuro ? "escura" : "clara";
   const sobreEscuro = superficie !== "clara";
 
   // Logo: a pílula usa sempre o ícone; no celular, qualquer modelo também; ao rolar, vira ícone se a opção estiver ligada
-  // Logo no celular (28/11/2026, pedido da dona do produto, regra igual nos dois DS): abaixo de 640 px, só o símbolo
+  // Logo no celular (regra igual nos dois DS): abaixo de 640 px, só o símbolo
   const soIcone = pilula || !desktop || (opcoes.iconeAoRolar && rolado);
   const corLink = sobreEscuro ? "text-white/90 hover:text-white" : "text-foreground hover:text-[var(--primary-text,var(--primary))]";
   const sombraTexto = superficie === "imagem" ? { textShadow: "0 1px 2px rgb(0 0 0 / .35)" } : undefined;

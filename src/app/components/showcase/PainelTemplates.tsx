@@ -255,7 +255,7 @@ export function PecasDoPainel() {
       </div>
 
       <div className="space-y-4">
-        <SubTitle>{t("2. Page header, Option A (ui/painel-cabecalho)", "2. Cabeçalho da página, Opção A (ui/painel-cabecalho)")}</SubTitle>
+        <SubTitle>{t("2. Page header (ui/painel-cabecalho)", "2. Cabeçalho da página (ui/painel-cabecalho)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
             "CabecalhoDaPagina: title (Heading \"page\", the **highlight** in --primary-text), description in --foreground (on the grey background --muted-foreground is below 4.5:1), actions on the right that move below the text when they do not fit, and optional tabs. It sits outside any card; the content comes below, in cards.",
@@ -340,8 +340,8 @@ export function PecasDoPainel() {
           <h4 className="text-body font-semibold text-foreground">{t("Live state: \"Online\" and \"Offline\" (ponto)", "Estado ao vivo: \"Online\" e \"Offline\" (ponto)")}</h4>
           <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
             {t(
-              "Wherever \"Online\" appears: a tag with the green dot lit and pulsing; \"Offline\": the grey dot, off (owner's decisions, 28 and 29/11/2026). ponto=\"aceso\" puts a dot in the chip's tone before the text, with a halo that pulses; with reduced motion the dot stays still. ponto=\"apagado\" puts a grey dot in the same size and place, still, with no halo. The dot is decorative: the text says the state.",
-              "Onde \"Online\" aparecer: etiqueta com a bolinha verde piscando; \"Offline\": bolinha cinza apagada (decisões da dona do produto, 28 e 29/11/2026). ponto=\"aceso\" põe uma bolinha na cor do tom antes do texto, com um halo que pulsa; com \"menos movimento\", a bolinha fica parada. ponto=\"apagado\" põe uma bolinha cinza no mesmo tamanho e lugar, parada e sem halo. A bolinha é decorativa: quem diz o estado é o texto.",
+              "Wherever \"Online\" appears: a tag with the green dot lit and pulsing; \"Offline\": the grey dot, off. ponto=\"aceso\" puts a dot in the chip's tone before the text, with a halo that pulses; with reduced motion the dot stays still. ponto=\"apagado\" puts a grey dot in the same size and place, still, with no halo. The dot is decorative: the text says the state.",
+              "Onde \"Online\" aparecer: etiqueta com a bolinha verde piscando; \"Offline\": bolinha cinza apagada. ponto=\"aceso\" põe uma bolinha na cor do tom antes do texto, com um halo que pulsa; com \"menos movimento\", a bolinha fica parada. ponto=\"apagado\" põe uma bolinha cinza no mesmo tamanho e lugar, parada e sem halo. A bolinha é decorativa: quem diz o estado é o texto.",
             )}
           </p>
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-5">

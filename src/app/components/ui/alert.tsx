@@ -5,7 +5,7 @@ import { CircleAlert, CircleCheck, Info, CircleX } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Alerta (padrão de todos os alertas, decisão da dona do produto de 23/11/2026)
+ * Alerta (padrão de todos os alertas)
  *
  * Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do
  * estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base
@@ -14,11 +14,11 @@ import { cn } from "./utils";
  * <AlertDescription>. Para pedir uma ação de quem lê, use o AlertaComAcao.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  *
- * Alerta só com descrição (sem AlertTitle, 27/11/2026): a frase é a informação principal, então fica na cor do texto
+ * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor do texto
  * principal (--foreground), ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
  * equilibrada (text-pretty). É automático: basta não usar o AlertTitle.
  * Texto de apoio sobre os fundos coloridos (info, sucesso, aviso, erro): --muted-foreground com 15% de --foreground,
- * para passar de 4,5:1 também no fundo rosado do erro (27/11/2026). No alerta neutro continua --muted-foreground.
+ * para passar de 4,5:1 também no fundo rosado do erro. No alerta neutro continua --muted-foreground.
  */
 const alertVariants = cva(
   [
@@ -49,9 +49,9 @@ const alertVariants = cva(
 );
 
 /**
- * tom (27/11/2026): o mesmo alerta em português e com o ícone do estado já colocado, para a mesma mensagem ter sempre
+ * tom: o mesmo alerta em português e com o ícone do estado já colocado, para a mesma mensagem ter sempre
  * o mesmo sinal (semiótica). "neutro" Info cinza · "info" Info · "sucesso" CircleCheck · "aviso" CircleAlert ("!" no círculo) ·
- * "erro" CircleX ("X" no círculo; mapa único dos dois DS, 27/11/2026). Se você passar um svg filho, ele vale no lugar do ícone padrão; `icone`
+ * "erro" CircleX ("X" no círculo; mapa único dos dois DS). Se você passar um svg filho, ele vale no lugar do ícone padrão; `icone`
  * troca o ícone (ou `icone={false}` tira), como no DS FindLook. Com `tom`, `variant` é ignorado.
  *   <Alert tom="erro"><AlertDescription>E-mail ou senha incorretos.</AlertDescription></Alert>
  */
