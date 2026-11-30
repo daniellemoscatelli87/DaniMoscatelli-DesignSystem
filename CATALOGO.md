@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 150 arquivos de componentes em `src/app/components/ui/` com 460 componentes exportados · 88 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 73 propostas de componente.
+**Resumo:** 150 arquivos de componentes em `src/app/components/ui/` com 468 componentes exportados · 88 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 74 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -82,7 +82,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/alerta-com-acao.tsx](src/app/components/ui/alerta-com-acao.tsx)
 - **Quando usar:** Alerta com ação (aprovado pela dona do produto em 23/11/2026): Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal de contorno (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, de contorno (sem preenchimento);
 - **Componentes:**
-  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `className`, `children`)
+  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `itens`, `rotulosDosItens`, `className`, `children`)
   - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: só contorno, na cor do estado; texto e ícone na cor de texto do estado.
   - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.
 - **Funções e constantes:** `variaveisDoAlerta`
@@ -826,6 +826,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `PontoDaCor` (props: `cor`, `className`): Ponto na cor da marca, antes de um valor escrito fora dela (liga o número à parte).
   - `TabelaDeDados` (props: `dados`, `legenda`, `className`): Tabela de dados (alternativa acessível ao gráfico e detalhamento para quem quer conferir).
   - `DescobertaVisual` (props: `tema`, `conclusao`, `contexto`, `children`, `porQueImporta`, `acao`, `dados`, `selo`, `numerar`, `rotulos`, `className`): Card de descoberta: conclusão, gráfico, por que importa, próximo passo e dados (recolhidos).
+  - `CardDeInsight` (props: `tema`, `destaque`, `titulo`, `contexto`, `base`, `periodo`, `indicadores`, `barras`, `notaDasBarras`, `interpretacao`, `proximoPasso`, `href`, `onClick`, `rotulos`, `className`)
+  - `EtiquetaDeNatureza` (props: `natureza`, `rotulo`, `className`): Etiqueta da natureza (sempre ícone + texto).
+  - `BlocoDoInsight` (props: `natureza`, `titulo`, `rotulo`, `aviso`, `contorno`, `children`, `className`): Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema; hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.
   - `LegendaDoGrafico` (props: `itens`, `className`): Legenda compacta (sempre junto de rótulos diretos, nunca sozinha)
   - `GraficoDeRosca` (props: `partes`, `centro`, `rotulo`, `formatarQuantidade`, `localidade`, `tamanho`, `className`): Rosca de participação, no traço fino do DS: as partes nos tons por importância (da maior para a menor; a maior no tom 1), "Outros" em cinza de contexto no fim, percentuais escritos junto de cada parte e lista com nome, quantidade e …
   - `BarrasOrdenadas` (props: `itens`, `destaques`, `destaque`, `ordenar`, `posicao`, `cores`, `rotulo`, `formatar`, `comoLink`, `className`): Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do …
@@ -1091,14 +1094,19 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### painel-dados
 
 - **Arquivo:** [src/app/components/ui/painel-dados.tsx](src/app/components/ui/painel-dados.tsx)
-- **Quando usar:** Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo". Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda, sem sombra parada, cantos do Card).
+- **Quando usar:** Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo"; desde 30/11/2026, também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (vindos da publicação conjunta do FindLook, com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS.
 - **Componentes:**
   - `IconeComBase` (props: `tom`, `tamanho`, `redonda`, `children`, `className`)
   - `Variacao` (props: `valor`, `comparacao`, `className`): Variação (seta + texto; nunca só cor)
   - `Explicacao` (props: `termo`, `children`): Explicação acessível (toque, teclado e mouse): a Dica longa do DS
-  - `CardIndicador` (props: `icone`, `valor`, `total`, `rotulo`, `formato`, `formatar`, `apoio`, `variacao`, `comparacao`, `explicacao`, `selo`, `acao`, `tom`, `href`, `as`, `compacto`, `soNumeroNoCelular`, `className`): Card de indicador: rótulo em cima à esquerda, ícone com base no canto superior direito e, logo abaixo, o número grande. A linha do rótulo tem a altura de duas linhas de texto (a do ícone), então numa linha de cards os números ficam …
+  - `CardIndicador` (props: `icone`, `valor`, `semValor`, `rodape`, `total`, `rotulo`, `formato`, `formatar`, `apoio`, `variacao`, `comparacao`, `explicacao`, `selo`, `acao`, `tom`, `href`, `as`, `compacto`, `soNumeroNoCelular`, `className`): Card de indicador: rótulo em cima à esquerda, ícone com base no canto superior direito e, logo abaixo, o número grande. A linha do rótulo tem a altura de duas linhas de texto (a do ícone), então numa linha de cards os números ficam …
   - `DivisorSuave` (props: `className`): Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
-  - `CardComCabecalho` (props: `icone`, `titulo`, `descricao`, `acao`, `tom`, `cabecalho`, `nivel`, `sangria`, `idDoTitulo`, `children`, `className`)
+  - `CardComCabecalho` (props: `icone`, `titulo`, `descricao`, `acao`, `tom`, `cabecalho`, `fundo`, `iconeGrande`, `rodape`, `nivel`, `sangria`, `idDoTitulo`, `children`, `className`)
+  - `CardDeResumo` (props: `partes`, `destaque`, `className`): Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).
+  - `CardDeNivel` (props: `icone`, `titulo`, `subtitulo`, `itens`, `situacao`, `atual`, `href`, `onClick`, `rotulos`, `className`): Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: "Conquistadas 3 de 3" ou "A conquistar").
+  - `AnelDeProgresso` (props: `valor`, `total`, `rotulo`, `tamanho`, `className`): Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: "1 de 4 requisitos cumpridos"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.
+  - `ListaDeCondicoes` (props: `itens`, `rotulos`, `className`): Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.
+  - `CardDeInformacao` (props: `icone`, `rotulo`, `valor`, `texto`, `tom`, `className`): Uma informação só, em destaque, com o ícone à esquerda (ex.: "Próxima avaliação · 1 de dezembro"). O card não se toca: ícone informativo (regra de 28/11/2026); tom="desabilitado" para uma informação indisponível.
   - `LinkVerTudo` (props: `children`, `href`, `rotulo`, `onClick`, `tom`, `icone`, `as`, `className`)
 - **Funções e constantes:** `resolverTomDoIcone`, `tomSemClique`, `formatarNumero`, `formatarVariacao`
 - **Onde ver:** Templates › Ícone com base (`templates#template-icone-com-base`) · Overlays › 2. Dica longa (`overlays#tooltip-longa`) · Templates › Painel (`templates#template-painel`) · e mais 5 seções (ver `catalogo.json`)
@@ -2074,6 +2082,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Campo com botão (inscrição por e-mail) e botão suave](propostas/2026-11-29-campo-com-botao.md) | — | aprovada (dona do produto, 29/11/2026: "Opção B" do modelo `notificar/campo-com-botao.png`) |
 | [Tipos de etiqueta](propostas/2026-11-29-tipos-de-etiqueta.md) | — | decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-dm.png` da pasta de trabalho |
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
+| [Sincronia com a publicação conjunta do FindLook (30/11/2026)](propostas/2026-11-30-sincronia-publicacao-conjunta.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 
 ## 6. Páginas e âncoras do site
