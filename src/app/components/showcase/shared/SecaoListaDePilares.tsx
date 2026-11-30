@@ -6,9 +6,8 @@ import { Callout, DataTable, Mono } from "./Guidance";
 import { ListaDePilares, type Pilar } from "../../ui/lista-de-pilares";
 
 /*
- * Documentação da ListaDePilares (30/11/2026): o modelo dos passos "Como funciona a parceria" do Projeto Piloto do
- * site, com a animação (decisão da dona do produto). Só no DS Dani Moscatelli. Segue o padrão de documentação de
- * componente do DS (SectionBlock, 29/11/2026).
+ * Documentação da ListaDePilares: os passos em sequência com a luz entre eles. Só no DS Dani Moscatelli. Segue o padrão
+ * de documentação de componente do DS (SectionBlock).
  */
 
 function Subtitulo({ children }: { children: React.ReactNode }) {
@@ -71,8 +70,8 @@ export function SecaoListaDePilares({ id }: { id: string }) {
       id={id}
       titulo={t("Pillars", "Pilares")}
       quando={t(
-        "The model of the \"How the partnership works\" steps of the site's Pilot Project, with its animation (product owner's decision, 30/11/2026). Use it for three to five ideas or steps in sequence, each with an icon, a short title and one sentence: the partnership steps, the \"Contact · Relationship · Referral\" pillars. Between the steps, a thin line with a node in the middle and a light travelling along it; when the light passes, the step's circle fills with pink and goes back to the outline. Don't use it for more than five items, for long texts, for clickable items (that is a navigation card) or for a timeline with dates (that is the Timeline).",
-        "O modelo dos passos \"Como funciona a parceria\" do Projeto Piloto do site, com a animação (decisão da dona do produto, 30/11/2026). Use para três a cinco ideias ou passos em sequência, cada um com ícone, título curto e uma frase: os passos da parceria, os pilares \"Contato · Relacionamento · Indicação\". Entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha; quando a luz passa, o círculo do passo fica com o fundo rosa e depois volta a ser só o contorno. Não use para mais de cinco itens, para textos longos, para itens clicáveis (isso é um card de navegação) nem para uma linha do tempo com datas (isso é a Linha do tempo).",
+        "Steps in sequence with a light running between them, as in the \"How the partnership works\" steps of the Pilot Project. Use it for three to five ideas or steps in sequence, each with an icon, a short title and one sentence: the partnership steps, the \"Contact · Relationship · Referral\" pillars. Between the steps, a thin line with a node in the middle and a light travelling along it; when the light passes, the step's circle fills with pink and goes back to the outline. Don't use it for more than five items, for long texts, for clickable items (that is a navigation card) or for a timeline with dates (that is the Timeline).",
+        "Passos em sequência com uma luz que corre entre eles, como nos passos \"Como funciona a parceria\" do Projeto Piloto. Use para três a cinco ideias ou passos em sequência, cada um com ícone, título curto e uma frase: os passos da parceria, os pilares \"Contato · Relacionamento · Indicação\". Entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha; quando a luz passa, o círculo do passo fica com o fundo rosa e depois volta a ser só o contorno. Não use para mais de cinco itens, para textos longos, para itens clicáveis (isso é um card de navegação) nem para uma linha do tempo com datas (isso é a Linha do tempo).",
       )}
       arquivo="ui/lista-de-pilares.tsx · styles/theme.css (.ds-pilares)"
       nomes={["ListaDePilares"]}
@@ -92,10 +91,10 @@ export function SecaoListaDePilares({ id }: { id: string }) {
         <ListaDePilares rotulo={rotulo} pilares={passos} />
       </ShowcaseCard>
 
-      <Callout title={t("Exception to the icon rule", "Exceção à regra do ícone")}>
+      <Callout title={t("Exception to the icon-with-base rule", "Exceção à regra do ícone com base")}>
         {t(
-          "Product owner's decisions (30/11/2026): this component is \"a component of its own\" and does not follow the icon-with-base rule (coloured base only when clickable). The icon sits in a circle with only a brand-coloured outline; when the light passes, the circle gets the light pink background (--primary-muted) and then goes back to the outline only (\"o ícone ficasse dentro de um círculo que só tem contorno... quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno\").",
-          "Decisões da dona do produto (30/11/2026): este componente é \"um componente à parte\" e não segue a regra do ícone com base (base colorida só quando dá para clicar). O ícone fica num círculo só com o contorno na cor da marca; quando a luz passa, o círculo ganha o fundo rosa claro (--primary-muted) e depois volta a ficar só com o contorno (\"o ícone ficasse dentro de um círculo que só tem contorno... quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno\").",
+          "In Pillars, the icon sits in a circle with only a brand-coloured outline, even though the steps cannot be clicked, and the circle fills with the light pink (--primary-muted) when the light passes, then goes back to the outline. The reason: here the icon marks each stage of a sequence and the light shows the passage from one stage to the next; a grey base would break that reading. Everywhere else, the icon-with-base rule still applies (coloured base only when it can be clicked).",
+          "Nos Pilares, o ícone fica num círculo só com o contorno na cor da marca, mesmo sem clique, e o círculo se preenche com o rosa claro (--primary-muted) quando a luz passa, voltando depois a ficar só com o contorno. O motivo: aqui o ícone marca cada etapa de uma sequência e a luz mostra a passagem de uma etapa para a outra; uma base cinza quebraria essa leitura. Em todo o resto, a regra do ícone com base continua valendo (base colorida só quando dá para clicar).",
         )}
       </Callout>
 

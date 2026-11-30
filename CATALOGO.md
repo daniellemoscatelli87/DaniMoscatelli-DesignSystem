@@ -976,7 +976,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### lista-de-pilares
 
 - **Arquivo:** [src/app/components/ui/lista-de-pilares.tsx](src/app/components/ui/lista-de-pilares.tsx)
-- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): O modelo dos passos "Como funciona a parceria" do Projeto Piloto do site (decisão da dona do produto, 30/11/2026), com a animação: cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha.
+- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): Passos em sequência com animação (o modelo dos passos "Como funciona a parceria" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha.
 - **Componentes:**
   - `ListaDePilares` (props: `pilares`, `rotulo`, `ordenada`, `linha`, `animar`, `tamanho`, `nivel`, `className`)
 - **Onde ver:** Seções do site › Pilares (`secoes-site#secoes-pilares`)
