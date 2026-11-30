@@ -6,13 +6,13 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 150,
-    "componentesExportados": 460,
+    "componentesExportados": 468,
     "templatesEPadroesSoEmDemonstracao": 88,
     "secoesComMarcacaoAMao": 49,
     "tokens": 173,
     "paginas": 34,
     "ancoras": 282,
-    "propostas": 73
+    "propostas": 74
   },
   "componentes": [
     {
@@ -516,7 +516,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 76,
+          "linha": 82,
           "descricao": "",
           "props": [
             "tom",
@@ -525,6 +525,9 @@
             "acoes",
             "onFechar",
             "rotuloFechar",
+            "destaque",
+            "itens",
+            "rotulosDosItens",
             "className",
             "children"
           ],
@@ -533,7 +536,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 160,
+          "linha": 196,
           "descricao": "Ação principal do alerta: só contorno, na cor do estado; texto e ícone na cor de texto do estado.",
           "props": [
             "tom",
@@ -545,7 +548,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 187,
+          "linha": 223,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
           "props": [
             "asChild",
@@ -1301,7 +1304,7 @@
         {
           "nome": "BotaoDeAcoes",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 57,
           "descricao": "",
           "props": [
             "opcoes",
@@ -9784,7 +9787,7 @@
         {
           "nome": "GradeDeMiniaturas",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 49,
           "descricao": "",
           "props": [
             "itens",
@@ -10609,9 +10612,61 @@
           "reexportaDe": null
         },
         {
+          "nome": "CardDeInsight",
+          "tipo": "componente",
+          "linha": 400,
+          "descricao": "",
+          "props": [
+            "tema",
+            "destaque",
+            "titulo",
+            "contexto",
+            "base",
+            "periodo",
+            "indicadores",
+            "barras",
+            "notaDasBarras",
+            "interpretacao",
+            "proximoPasso",
+            "href",
+            "onClick",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "EtiquetaDeNatureza",
+          "tipo": "componente",
+          "linha": 519,
+          "descricao": "Etiqueta da natureza (sempre ícone + texto).",
+          "props": [
+            "natureza",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BlocoDoInsight",
+          "tipo": "componente",
+          "linha": 536,
+          "descricao": "Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema; hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.",
+          "props": [
+            "natureza",
+            "titulo",
+            "rotulo",
+            "aviso",
+            "contorno",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "LegendaDoGrafico",
           "tipo": "componente",
-          "linha": 356,
+          "linha": 552,
           "descricao": "Legenda compacta (sempre junto de rótulos diretos, nunca sozinha)",
           "props": [
             "itens",
@@ -10622,7 +10677,7 @@
         {
           "nome": "arco",
           "tipo": "utilitário",
-          "linha": 388,
+          "linha": 584,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -10630,7 +10685,7 @@
         {
           "nome": "GraficoDeRosca",
           "tipo": "componente",
-          "linha": 400,
+          "linha": 596,
           "descricao": "Rosca de participação, no traço fino do DS: as partes nos tons por importância (da maior para a menor; a maior no tom 1), \"Outros\" em cinza de contexto no fim, percentuais escritos junto de cada parte e lista com nome, quantidade e …",
           "props": [
             "partes",
@@ -10646,7 +10701,7 @@
         {
           "nome": "BarrasOrdenadas",
           "tipo": "componente",
-          "linha": 520,
+          "linha": 716,
           "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do …",
           "props": [
             "itens",
@@ -10665,7 +10720,7 @@
         {
           "nome": "faixa",
           "tipo": "utilitário",
-          "linha": 602,
+          "linha": 798,
           "descricao": "Faixa da escala sequencial (0 a 3) para um valor.",
           "props": [],
           "reexportaDe": null
@@ -10673,7 +10728,7 @@
         {
           "nome": "LegendaSequencial",
           "tipo": "componente",
-          "linha": 607,
+          "linha": 803,
           "descricao": "",
           "props": [
             "menos",
@@ -10684,7 +10739,7 @@
         {
           "nome": "MapaDeCalorPorRegiao",
           "tipo": "componente",
-          "linha": 625,
+          "linha": 821,
           "descricao": "Mapa de calor esquemático: cada região é um bloco numa grade, na posição aproximada (não é mapa em escala). As posições vêm por props; nada de dados geográficos é buscado. O nome fica escrito acima de cada bloco, fora da cor;",
           "props": [
             "regioes",
@@ -10701,7 +10756,7 @@
         {
           "nome": "GraficoDeHalteres",
           "tipo": "componente",
-          "linha": 692,
+          "linha": 888,
           "descricao": "Halteres: para cada item, um ponto para cada medida ligados por uma linha; os valores ficam escritos nos pontos.",
           "props": [
             "itens",
@@ -10717,7 +10772,7 @@
         {
           "nome": "GraficoDeLinhas",
           "tipo": "componente",
-          "linha": 775,
+          "linha": 971,
           "descricao": "Linhas finas com o nome e o último valor escritos no fim de cada linha; passe o cursor para ler cada ponto. Cores: com uma série em `destaque`, ela fica no tom 1 e as outras no contexto (do tom 6 em diante);",
           "props": [
             "series",
@@ -10734,7 +10789,7 @@
         {
           "nome": "GraficoDeInclinacao",
           "tipo": "componente",
-          "linha": 896,
+          "linha": 1092,
           "descricao": "Duas colunas (antes e agora) ligadas por linhas: o destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10750,7 +10805,7 @@
         {
           "nome": "Mosaico",
           "tipo": "componente",
-          "linha": 987,
+          "linha": 1183,
           "descricao": "Mosaico (treemap): a área de cada bloco é a fatia do total. Tons por importância, do maior bloco (tom 1) ao menor; \"Outros\" em cinza de contexto.",
           "props": [
             "itens",
@@ -10764,7 +10819,7 @@
         {
           "nome": "BarrasEmpilhadas100",
           "tipo": "componente",
-          "linha": 1054,
+          "linha": 1250,
           "descricao": "Barras 100%: cada linha soma 100%; o percentual de cada parte fica escrito logo acima dela. Categorias em ordem de importância.",
           "props": [
             "categorias",
@@ -10779,7 +10834,7 @@
         {
           "nome": "GraficoDeBolhas",
           "tipo": "componente",
-          "linha": 1101,
+          "linha": 1297,
           "descricao": "Bolhas: posição em dois eixos e tamanho como terceira medida. O destaque no tom 1; o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10796,7 +10851,7 @@
         {
           "nome": "MapaDeCalorMatricial",
           "tipo": "componente",
-          "linha": 1180,
+          "linha": 1376,
           "descricao": "Matriz com a cor de cada célula pela escala sequencial. É uma tabela de verdade: as células não mostram o número (ele fica para leitores de tela, na dica ao passar o cursor e em Ver dados);",
           "props": [
             "linhas",
@@ -10814,7 +10869,7 @@
         {
           "nome": "GraficoDeRanking",
           "tipo": "componente",
-          "linha": 1243,
+          "linha": 1439,
           "descricao": "Bump chart: como a posição de cada item muda ao longo dos períodos. O destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "series",
@@ -10827,7 +10882,7 @@
         {
           "nome": "Funil",
           "tipo": "componente",
-          "linha": 1311,
+          "linha": 1507,
           "descricao": "Funil: etapas da jornada com o valor escrito e, entre elas, quanto seguiu para a próxima. A maior perda fica marcada: a etapa logo depois dela é o ponto de atenção (tom 1) e as outras ficam no cinza de contexto. Sem a marca, todas no tom 1.",
           "props": [
             "etapas",
@@ -10866,10 +10921,12 @@
         }
       ],
       "tipos": [
+        "BarraDoInsight",
         "BarrasEmpilhadas100Props",
         "BarrasOrdenadasProps",
         "BaseDoGrafico",
         "BolhaDoGrafico",
+        "CardDeInsightProps",
         "DadosDaTabela",
         "DescobertaVisualProps",
         "Formatador",
@@ -10884,9 +10941,11 @@
         "MapaDeCalorMatricialProps",
         "MapaDeCalorPorRegiaoProps",
         "MosaicoProps",
+        "NaturezaDoInsight",
         "ParteDaRosca",
         "RegiaoDoMapa",
-        "SerieDeLinha"
+        "SerieDeLinha",
+        "TomDoDestaqueDoInsight"
       ],
       "variantes": {},
       "ondeVer": [
@@ -13352,13 +13411,13 @@
     {
       "arquivo": "src/app/components/ui/painel-dados.tsx",
       "nome": "painel-dados",
-      "quandoUsar": "Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link \"ver tudo\". Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda, sem sombra parada, cantos do Card).",
+      "quandoUsar": "Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link \"ver tudo\"; desde 30/11/2026, também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (vindos da publicação conjunta do FindLook, com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 44,
+          "linha": 50,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -13366,7 +13425,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 49,
+          "linha": 55,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -13374,7 +13433,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 55,
+          "linha": 61,
           "descricao": "",
           "props": [
             "tom",
@@ -13388,7 +13447,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 77,
+          "linha": 83,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -13396,7 +13455,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 79,
+          "linha": 85,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -13404,7 +13463,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 85,
+          "linha": 91,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -13416,7 +13475,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 106,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -13427,11 +13486,13 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 163,
+          "linha": 173,
           "descricao": "Card de indicador: rótulo em cima à esquerda, ícone com base no canto superior direito e, logo abaixo, o número grande. A linha do rótulo tem a altura de duas linhas de texto (a do ícone), então numa linha de cards os números ficam …",
           "props": [
             "icone",
             "valor",
+            "semValor",
+            "rodape",
             "total",
             "rotulo",
             "formato",
@@ -13454,7 +13515,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 230,
+          "linha": 242,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
             "className"
@@ -13464,7 +13525,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 263,
+          "linha": 284,
           "descricao": "",
           "props": [
             "icone",
@@ -13473,6 +13534,9 @@
             "acao",
             "tom",
             "cabecalho",
+            "fundo",
+            "iconeGrande",
+            "rodape",
             "nivel",
             "sangria",
             "idDoTitulo",
@@ -13482,9 +13546,81 @@
           "reexportaDe": null
         },
         {
+          "nome": "CardDeResumo",
+          "tipo": "componente",
+          "linha": 321,
+          "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
+          "props": [
+            "partes",
+            "destaque",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeNivel",
+          "tipo": "componente",
+          "linha": 359,
+          "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
+          "props": [
+            "icone",
+            "titulo",
+            "subtitulo",
+            "itens",
+            "situacao",
+            "atual",
+            "href",
+            "onClick",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AnelDeProgresso",
+          "tipo": "componente",
+          "linha": 409,
+          "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
+          "props": [
+            "valor",
+            "total",
+            "rotulo",
+            "tamanho",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ListaDeCondicoes",
+          "tipo": "componente",
+          "linha": 433,
+          "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
+          "props": [
+            "itens",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeInformacao",
+          "tipo": "componente",
+          "linha": 451,
+          "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo (regra de 28/11/2026); tom=\"desabilitado\" para uma informação indisponível.",
+          "props": [
+            "icone",
+            "rotulo",
+            "valor",
+            "texto",
+            "tom",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 303,
+          "linha": 478,
           "descricao": "",
           "props": [
             "children",
@@ -23603,6 +23739,12 @@
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
+      "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-sincronia-publicacao-conjunta.md",
+      "titulo": "Sincronia com a publicação conjunta do FindLook (30/11/2026)",
+      "status": "sem status",
       "componente": null
     },
     {
