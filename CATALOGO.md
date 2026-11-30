@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 150 arquivos de componentes em `src/app/components/ui/` com 468 componentes exportados · 88 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 74 propostas de componente.
+**Resumo:** 150 arquivos de componentes em `src/app/components/ui/` com 468 componentes exportados · 88 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 75 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -975,9 +975,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### lista-de-pilares
 
 - **Arquivo:** [src/app/components/ui/lista-de-pilares.tsx](src/app/components/ui/lista-de-pilares.tsx)
-- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): Os pilares de uma seção institucional: "Contato · Relacionamento · Indicação" da Rede de Parceiros (`rx-pilares`, com o feixe que liga os ícones) e os passos de "Uma nova perspectiva" do Projeto Piloto. Cada pilar: ícone na base rosa (IconeComBase marca), título curto e uma frase.
+- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): O modelo dos passos "Como funciona a parceria" do Projeto Piloto do site (decisão da dona do produto, 30/11/2026), com a animação: cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha.
 - **Componentes:**
-  - `ListaDePilares` (props: `pilares`, `rotulo`, `ordenada`, `linha`, `nivel`, `className`)
+  - `ListaDePilares` (props: `pilares`, `rotulo`, `ordenada`, `linha`, `animar`, `tamanho`, `nivel`, `className`)
 - **Onde ver:** Seções do site › Pilares (`secoes-site#secoes-pilares`)
 
 ### logo
@@ -2082,6 +2082,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Campo com botão (inscrição por e-mail) e botão suave](propostas/2026-11-29-campo-com-botao.md) | — | aprovada (dona do produto, 29/11/2026: "Opção B" do modelo `notificar/campo-com-botao.png`) |
 | [Tipos de etiqueta](propostas/2026-11-29-tipos-de-etiqueta.md) | — | decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-dm.png` da pasta de trabalho |
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
+| [Pilares no modelo do site (só no DS Dani Moscatelli)](propostas/2026-11-30-pilares-modelo-do-site.md) | `ListaDePilares em src/app/components/ui/lista-de-pilares.tsx (refeito)` | decisão da dona do produto (30/11/2026): "no site ainda é diferente e eu quero que o modelo siga o do site que tem animação"; e, no mesmo dia: "Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno". Publicação com o "sim" dela. |
 | [Sincronia com a publicação conjunta do FindLook (30/11/2026)](propostas/2026-11-30-sincronia-publicacao-conjunta.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 
