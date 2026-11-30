@@ -24,6 +24,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
+import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -295,6 +296,9 @@ function OverlaysShowcaseBase() {
 
       {/* ── MENU DA CONTA ── */}
       <MenuDaContaDocs />
+
+      {/* ── CABEÇALHO DA PÁGINA ── */}
+      <SecaoCabecalhoDaPagina marca="dm" />
 
       <SecaoBotaoDeAcoes marca="dm" />
 
