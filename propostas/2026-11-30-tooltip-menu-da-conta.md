@@ -34,7 +34,7 @@ FindLook (o site e a área restrita do estúdio usam o mesmo MenuDaConta e receb
 
 <GlassCard finish="painel" tone="escura"><IconeComBase tom="vidro" tamanho="lg"><Icone /></IconeComBase>…</GlassCard>
 
-<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" alinhar="start" limite={blocoDoMapa} aberto … />
+<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" alinhar="start" aberto … />
 ```
 
 ## Variações e estados
