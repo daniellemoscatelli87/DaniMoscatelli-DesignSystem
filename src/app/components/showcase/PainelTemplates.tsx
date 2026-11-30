@@ -271,7 +271,7 @@ export function PecasDoPainel() {
             acoes={<><Button variant="outline">{t("Export", "Exportar")}</Button><Button>{t("New announcement", "Novo comunicado")}</Button></>}
             abas={
               <Tabs defaultValue="perfis">
-                <TabsList aria-label={t("Partner pages", "Páginas de parceiros")}>
+                <TabsList estilo="sublinhado" aria-label={t("Partner pages", "Páginas de parceiros")}>
                   <TabsTrigger value="perfis">{t("Profiles", "Perfis")}</TabsTrigger>
                   <TabsTrigger value="candidaturas">{t("Applications", "Candidaturas")}</TabsTrigger>
                   <TabsTrigger value="emails">E-mails</TabsTrigger>

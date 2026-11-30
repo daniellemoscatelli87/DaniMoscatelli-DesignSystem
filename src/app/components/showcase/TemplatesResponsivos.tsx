@@ -257,7 +257,7 @@ export function SettingsTemplate() {
           titulo={t("Settings", "Configurações")}
           descricao={t("Manage your account preferences.", "Gerencie as preferências da sua conta.")}
           abas={
-            <TabsList aria-label={t("Settings sections", "Seções das configurações")}>
+            <TabsList estilo="sublinhado" aria-label={t("Settings sections", "Seções das configurações")}>
               <TabsTrigger value="perfil">{t("Profile", "Perfil")}</TabsTrigger>
               <TabsTrigger value="notificacoes">{t("Notifications", "Notificações")}</TabsTrigger>
               <TabsTrigger value="aparencia">{t("Appearance", "Aparência")}</TabsTrigger>
