@@ -23,6 +23,7 @@ import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 import { SecaoListaDePilares } from "./shared/SecaoListaDePilares";
+import { SecaoCardDeConvite } from "./shared/SecaoCardDeConvite";
 
 /* Seções do site: peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
 
@@ -225,6 +226,8 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
   </div>
 </div>`}
       />
+
+      <SecaoCardDeConvite id="secoes-convite" />
 
       <SectionBlock
         id="secoes-flutuantes"
