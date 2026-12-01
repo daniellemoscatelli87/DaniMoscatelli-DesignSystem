@@ -7,6 +7,7 @@ import {
 } from "@/app/components/ui/side-panel";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
+import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
@@ -194,8 +195,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               </button>
             </SidePanelActions>
             <SidePanelFooter>
-              <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}</span>
-              <span className="font-medium text-foreground">Dani Moscatelli Studio</span>
+              <Lock aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}
             </SidePanelFooter>
           </>
         )}
@@ -212,9 +212,9 @@ export function SidePanelShowcase() {
       group: t("Side panel — surface", "Painel lateral — superfície"),
       tokens: [
         { name: "--card", description: t("Panel background", "Fundo do painel"), light: "#FFFFFF", dark: "rgba(19,26,39,.75)", isColor: true },
-        { name: "--border", description: t("Zone dividers", "Divisórias entre as zonas"), light: "rgba(19,26,39,.09)", dark: "rgba(255,255,255,.07)", isColor: true },
+        { name: "--painel-lateral-faixa", description: t("Header and action bar band (gradient into the content)", "Faixa do cabeçalho e da barra de ação (degradê no conteúdo)"), light: "#EDF0F5", dark: "#1C2333", isColor: true },
         { name: "--shadow-xl", description: t("Panel elevation", "Elevação do painel"), light: "0 16px 48px …" },
-        { name: "overlay", description: t("Backdrop: foreground at 40% + blur-sm", "Fundo escurecido: foreground a 40% + blur-sm"), light: "bg-foreground/40" },
+        { name: "--sobreposicao", description: t("Backdrop behind the panel", "Fundo escurecido atrás do painel"), light: "graphite-950 50%" },
         { name: "radius", description: t("Left corners from the tablet up", "Cantos esquerdos a partir do tablet"), light: "24px (rounded-l-xl)" },
       ],
     },
@@ -245,12 +245,13 @@ export function SidePanelShowcase() {
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-lg border border-border bg-card" style={{ boxShadow: "var(--shadow-lg)" }}>
               {[
-                ["1", t("Header", "Cabeçalho"), t("Eyebrow label, title, description and close button. Fixed.", "Rótulo pequeno, título, texto de apoio e botão fechar. Fixo."), "bg-card"],
+                ["1", t("Header", "Cabeçalho"), t("Eyebrow label, title, description and close button, on a band that fades into the body. Fixed.", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo."), "faixa-topo"],
                 ["2", t("Body", "Corpo"), t("Scrolls on its own. Holds the form or the content.", "Rola sozinho. Guarda o formulário ou o conteúdo."), "bg-muted/30 min-h-[120px]"],
-                ["3", t("Action bar", "Barra de ação"), t("One primary button, full width. Fixed.", "Um botão principal, largura total. Fixo."), "bg-card"],
-                ["4", t("Footer", "Rodapé"), t("Optional note: security, signature.", "Nota opcional: segurança, assinatura."), "bg-muted/60"],
-              ].map(([n, title, desc, bg], i) => (
-                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${i > 0 ? "border-t border-border" : ""} ${bg}`}>
+                ["3", t("Action bar", "Barra de ação"), t("One primary button, full width, on the mirrored band; the body scrolls under its gradient. Fixed.", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo."), "faixa-base"],
+                ["4", t("Security note", "Nota de segurança"), t("Optional: lock + \"Secure environment.\", centred, on the same band, with no line and no brand name.", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca."), "faixa-cheia"],
+              ].map(([n, title, desc, bg]) => (
+                // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
+                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground">{n}</span>
                   <div><p className="text-body-sm font-semibold text-foreground">{title}</p><p className="text-label text-muted-foreground">{desc}</p></div>
                 </div>
@@ -325,6 +326,10 @@ export function SidePanelShowcase() {
         </ShowcaseCard>
       </section>
 
+      <SecaoFaixasDoPainel id="sidepanel-faixas" />
+
+      <SecaoQualPainelUsar id="sidepanel-qual-usar" />
+
       <section id="sidepanel-a11y">
         <SectionHeader title={t("Accessibility checklist", "Checklist de acessibilidade")} />
         <ShowcaseCard>
@@ -356,7 +361,7 @@ export function SidePanelShowcase() {
     <SidePanelHeader eyebrow="Contato & Parcerias" title="Inicie uma conversa" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
     <SidePanelActions><button type="submit" form="contato">Solicitar reunião</button></SidePanelActions>
-    <SidePanelFooter><span>🔒 Ambiente seguro.</span><span>Dani Moscatelli Studio</span></SidePanelFooter>
+    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>

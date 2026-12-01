@@ -11,6 +11,8 @@ import {
   PanelRight, PanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
+import { BuscaDoSite } from "./BuscaDoSite";
+import { Button } from "./components/ui/button";
 import { FoundationShowcase } from "./components/showcase/FoundationShowcase";
 import { FormShowcase } from "./components/showcase/FormShowcase";
 import { DataShowcase } from "./components/showcase/DataShowcase";
@@ -318,6 +320,8 @@ const ptLabels: Record<string, string> = {
   "Anatomy": "Anatomia",
   "Behavior": "Comportamento",
   "Contact form": "Formulário de contato",
+  "Header and action bands": "Faixas do cabeçalho e da ação",
+  "Which panel to use": "Qual painel usar",
   "Accessibility checklist": "Checklist de acessibilidade",
   "Usage": "Uso",
 };
@@ -723,6 +727,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "sidepanel-anatomy",  label: "Anatomy",                 sectionId: "sidepanel" },
           { id: "sidepanel-behavior", label: "Behavior",                sectionId: "sidepanel" },
           { id: "sidepanel-contact",  label: "Contact form",            sectionId: "sidepanel" },
+          { id: "sidepanel-faixas",   label: "Header and action bands", sectionId: "sidepanel" },
+          { id: "sidepanel-qual-usar", label: "Which panel to use",     sectionId: "sidepanel" },
           { id: "sidepanel-a11y",     label: "Accessibility checklist", sectionId: "sidepanel" },
           { id: "sidepanel-usage",    label: "Usage",                   sectionId: "sidepanel" },
           { id: "sidepanel-tokens",   label: "Tokens",                  sectionId: "sidepanel" },
@@ -868,7 +874,6 @@ function AppShell() {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   // Menu lateral no computador: expandido ou recolhido pelo botão "Menu" no topo; a escolha fica no aparelho.
   // Expandido, ele empurra a coluna de conteúdo (nunca a cobre); só o celular usa a gaveta por cima.
   const [menuAberto, setMenuAberto] = useState<boolean>(() => {
@@ -878,7 +883,6 @@ function AppShell() {
     try { localStorage.setItem("ds-menu-recolhido", menuAberto ? "0" : "1"); } catch { /* armazenamento indisponível */ }
   }, [menuAberto]);
   const noComputador = () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const collapsed = !menuAberto;
   // Anchor to scroll to after a section switch
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
@@ -900,13 +904,6 @@ function AppShell() {
     document.addEventListener("keydown", handleSearchShortcut);
     return () => document.removeEventListener("keydown", handleSearchShortcut);
   }, []);
-
-  useEffect(() => {
-    if (!searchOpen) return;
-    setSearchQuery("");
-    const timer = window.setTimeout(() => searchInputRef.current?.focus(), 0);
-    return () => window.clearTimeout(timer);
-  }, [searchOpen]);
 
   // After activeSection changes and the new content renders, scroll to the pending anchor
   useEffect(() => {
@@ -969,42 +966,6 @@ function AppShell() {
     return () => window.removeEventListener("ds:navegar", ouvir);
   });
 
-  const selectSearchResult = (sectionId: string, anchor?: string) => {
-    navigateTo(sectionId, anchor);
-    setSearchOpen(false);
-  };
-
-  const normalizeSearch = (value: string) =>
-    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const normalizedQuery = normalizeSearch(searchQuery.trim());
-  const searchResults = navGroups.flatMap(group =>
-    group.items.flatMap(item => {
-      const itemKeywords = [group.group, ptLabels[group.group], item.label, ptLabels[item.label]]
-        .filter(Boolean)
-        .join(" ");
-      return [
-        {
-          key: item.id,
-          label: tl(item.label),
-          group: tl(group.group),
-          icon: item.icon,
-          sectionId: item.id,
-          anchor: undefined as string | undefined,
-          keywords: `${item.id} ${itemKeywords}`,
-        },
-        ...(item.items ?? []).map(sub => ({
-          key: sub.id,
-          label: tl(sub.label),
-          group: tl(item.label),
-          icon: item.icon,
-          sectionId: sub.sectionId,
-          anchor: sub.id,
-          keywords: `${sub.id} ${sub.label} ${ptLabels[sub.label] ?? ""} ${itemKeywords}`,
-        })),
-      ];
-    }),
-  ).filter(result => !normalizedQuery || normalizeSearch(result.keywords).includes(normalizedQuery));
-
   const currentContent =
     activeSection === "get-started"
       ? <GetStartedShowcase onNavigate={navigateTo} />
@@ -1064,6 +1025,8 @@ function AppShell() {
             background-image: linear-gradient(90deg, #495669 0%, #495669 30%, var(--primary) 50%, #495669 70%, #495669 100%);
           }
           @media (prefers-reduced-motion: reduce) { .ds-shimmer { animation: none; } }
+          /* Busca e menu (30/11/2026): a seção aberta por âncora para abaixo do cabeçalho e da trilha fixos (como o scroll-mt-32 das seções novas) */
+          main section[id] { scroll-margin-top: 8rem; }
         `}</style>
         <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 shrink-0 text-left">
           <img src={logoIconRed} alt="" className="h-[34px] w-[34px] object-contain shrink-0" />
@@ -1159,6 +1122,18 @@ function AppShell() {
                 </span>
                 <span aria-hidden="true" className={`text-xs font-medium uppercase tracking-wider whitespace-nowrap ${collapsed ? "lg:hidden" : ""}`}>{t("Menu", "Menu")}</span>
               </button>
+            </div>
+            {/* Celular (30/11/2026): abaixo de 768 px o cabeçalho não tem espaço para a busca; ela abre do topo do menu */}
+            <div className="md:hidden shrink-0 px-3 pt-4">
+              <Button
+                variant="secondary"
+                aria-label={t("Search the design system", "Buscar no design system")}
+                className="w-full justify-start font-medium text-muted-foreground"
+                onClick={() => { setMobileSidebarOpen(false); setSearchOpen(true); }}
+              >
+                <Search aria-hidden />
+                {t("Search", "Buscar")}
+              </Button>
             </div>
             <div className={`flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 ${collapsed ? "lg:px-2" : ""}`}>
               {navGroups.map(group => {
@@ -1292,85 +1267,15 @@ function AppShell() {
         </main>
       </div>
 
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-foreground/35 px-4 pt-[12vh] backdrop-blur-sm"
-          onMouseDown={event => {
-            if (event.target === event.currentTarget) setSearchOpen(false);
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="global-search-title"
-            aria-describedby="global-search-description"
-            className="w-full max-w-xl overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-[var(--shadow-xl)]"
-          >
-            <div className="sr-only">
-              <h2 id="global-search-title">{t("Search the design system", "Buscar no design system")}</h2>
-              <p id="global-search-description">
-                {t(
-                  "Search pages and sections, then choose a result to navigate.",
-                  "Busque páginas e seções e escolha um resultado para navegar.",
-                )}
-              </p>
-            </div>
-            <div className="flex h-12 items-center gap-3 border-b border-border px-4">
-              <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-              <input
-                ref={searchInputRef}
-                value={searchQuery}
-                onChange={event => setSearchQuery(event.target.value)}
-                placeholder={t("Search pages and sections...", "Buscar páginas e seções...")}
-                aria-label={t("Search pages and sections", "Buscar páginas e seções")}
-                className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-foreground outline-none placeholder:text-muted-foreground"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                aria-label={t("Close search", "Fechar busca")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="max-h-[min(60vh,28rem)] overflow-y-auto p-2">
-              {searchResults.length === 0 ? (
-                <div className="px-4 py-10 text-center">
-                  <Search className="mx-auto mb-3 h-6 w-6 text-muted-foreground/50" aria-hidden />
-                  <p className="text-body-sm font-medium text-foreground">{t("No results found", "Nenhum resultado encontrado")}</p>
-                  <p className="mt-1 text-label text-muted-foreground">{t("Try another page or section name.", "Tente outro nome de página ou seção.")}</p>
-                </div>
-              ) : (
-                searchResults.map(result => {
-                  const ResultIcon = result.icon;
-                  return (
-                    <button
-                      key={`${result.sectionId}-${result.key}`}
-                      type="button"
-                      onClick={() => selectSearchResult(result.sectionId, result.anchor)}
-                      className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]">
-                        <ResultIcon className="h-4 w-4" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body-sm font-medium text-foreground">{result.label}</span>
-                        <span className="block truncate text-caption text-muted-foreground">{result.group}</span>
-                      </span>
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
-                    </button>
-                  );
-                })
-              )}
-            </div>
-            <div className="flex items-center justify-between border-t border-border bg-muted/40 px-4 py-2 text-caption text-muted-foreground">
-              <span>{t(`${searchResults.length} results`, `${searchResults.length} resultados`)}</span>
-              <span>{t("Esc to close", "Esc para fechar")}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Busca do site (30/11/2026): mesma busca nos dois DS, em BuscaDoSite.tsx (janela e paleta de comandos do DS) */}
+      <BuscaDoSite
+        aberta={searchOpen}
+        aoMudar={setSearchOpen}
+        menu={navGroups}
+        tl={tl}
+        ptLabels={ptLabels}
+        aoEscolher={(secao, ancora) => navigateTo(secao, ancora)}
+      />
 
       {/* ── DARK MODE BG EFFECT ── */}
       {dark && (
