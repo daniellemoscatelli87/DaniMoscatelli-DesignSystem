@@ -1233,7 +1233,7 @@ function AppShell() {
         {/* ── MAIN CONTENT ── */}
         <main className={`flex-1 ${collapsed ? "lg:ml-16" : "lg:ml-60"} min-w-0 flex flex-col transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-snappy)] motion-reduce:transition-none`}>
           {/* Section header bar */}
-          <div className="sticky top-16 z-20 bg-background/80 backdrop-blur-xl border-b border-border px-6 md:px-10 py-3">
+          <div className="sticky top-16 z-20 bg-background border-b border-border px-6 md:px-10 py-3">
             <nav className="max-w-5xl mx-auto w-full flex items-center gap-1 text-body-sm">
               <img src={logoVermelho} alt="" className="h-4 w-4 object-contain opacity-70" />
               <span className="text-muted-foreground">Dani Moscatelli</span>
