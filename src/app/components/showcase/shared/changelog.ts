@@ -43,6 +43,11 @@ export const changelog: ChangeEntry[] = [
     page: "principles",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Hero with Learn more: two states on phones", pt: "Hero com Saiba mais: dois estados no celular" },
+    desc: { en: "At the fold, only the tab and the edge of the card. Learn more makes the card rise in one motion and stick 8 px below the header; tapping again, or pulling down at the start, brings the hero back.", pt: "Na dobra, só a aba e a borda do cartão. Saiba mais faz o cartão subir num movimento só e grudar 8 px abaixo do cabeçalho; tocar de novo, ou puxar para baixo no começo, devolve o hero." },
+    page: "navegacao-landing", anchor: "nav-hero-aba",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Logo and breadcrumb lead home", pt: "Logo e trilha levam à página inicial" },
     desc: { en: "The header logo and the breadcrumb brand are links to the DS home page: they go home, back to the top, and open in a new tab with Ctrl or Cmd.", pt: "O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd." },
   },
