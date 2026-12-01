@@ -6,12 +6,12 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 155,
-    "componentesExportados": 476,
+    "componentesExportados": 477,
     "templatesEPadroesSoEmDemonstracao": 94,
-    "secoesComMarcacaoAMao": 48,
+    "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 293,
+    "ancoras": 294,
     "propostas": 83
   },
   "componentes": [
@@ -1268,7 +1268,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 377,
+          "linha": 380,
           "uso": "direto",
           "exports": [
             "BarraDeNumeros"
@@ -1321,7 +1321,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 185,
+          "linha": 188,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -1422,7 +1422,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 399,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -2234,7 +2234,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 399,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2332,6 +2332,18 @@
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 60,
           "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
           ]
@@ -2690,7 +2702,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2702,7 +2714,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2714,7 +2726,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 379,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2726,7 +2750,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 446,
+          "linha": 450,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3186,7 +3210,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 414,
+          "linha": 418,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3210,7 +3234,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 345,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3368,7 +3392,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -3385,7 +3409,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 345,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3397,7 +3421,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 379,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MensagemDeErro"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -3447,7 +3483,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -3617,7 +3653,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "direto",
           "exports": [
             "CampoCopiavel"
@@ -3663,7 +3699,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3725,7 +3761,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "direto",
           "exports": [
             "CampoDeEmail"
@@ -3781,7 +3817,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 330,
+          "linha": 332,
           "uso": "direto",
           "exports": [
             "CampoDeEmails"
@@ -3856,7 +3892,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 428,
+          "linha": 432,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -3905,7 +3941,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 345,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "CampoDeHorario"
@@ -3957,7 +3993,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "direto",
           "exports": [
             "CampoEstadoCidade"
@@ -4725,7 +4761,7 @@
           "ancora": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 115,
+          "linha": 118,
           "uso": "direto",
           "exports": [
             "CardDeArtigo"
@@ -4793,7 +4829,7 @@
           "ancora": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 236,
+          "linha": 239,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeConvite"
@@ -4810,7 +4846,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 59,
           "descricao": "",
           "props": [
             "nome",
@@ -4821,7 +4857,8 @@
             "loja",
             "nota",
             "children",
-            "className"
+            "className",
+            "onPointerMove"
           ],
           "reexportaDe": null
         }
@@ -4892,7 +4929,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 377,
+          "linha": 380,
           "uso": "direto",
           "exports": [
             "CardDeNavegacao"
@@ -4904,7 +4941,7 @@
           "ancora": "home-explore",
           "titulo": "Tudo no sistema",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 161,
+          "linha": 123,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -5383,7 +5420,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 379,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5427,7 +5464,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 238,
+          "linha": 241,
           "uso": "direto",
           "exports": [
             "CartaoFlutuante"
@@ -5700,8 +5737,20 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "direto",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
           ]
@@ -5784,7 +5833,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 446,
+          "linha": 450,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -5891,7 +5940,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362,
+          "linha": 364,
           "uso": "direto",
           "exports": [
             "GrupoDeChipsFiltraveis"
@@ -5944,7 +5993,7 @@
           "ancora": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 160,
+          "linha": 163,
           "uso": "direto",
           "exports": [
             "Citacao"
@@ -6579,7 +6628,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -6724,7 +6773,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 326,
+          "linha": 329,
           "uso": "direto",
           "exports": [
             "DiagramaDeEcossistema"
@@ -7700,7 +7749,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoVazio"
@@ -7898,7 +7947,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 62,
+          "linha": 56,
           "uso": "na página, fora das seções",
           "exports": [
             "EtiquetaComMarcador"
@@ -7956,7 +8005,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "direto",
           "exports": [
             "FaixaDeLogos"
@@ -8749,7 +8798,7 @@
           "ancora": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 115,
+          "linha": 118,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8762,7 +8811,7 @@
           "ancora": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 160,
+          "linha": 163,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8775,7 +8824,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 377,
+          "linha": 380,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8788,7 +8837,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 397,
+          "linha": 400,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9539,7 +9588,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9551,7 +9600,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9563,7 +9612,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 330,
+          "linha": 332,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9575,7 +9624,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 345,
+          "linha": 347,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9587,7 +9636,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362,
+          "linha": 364,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9599,7 +9648,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 379,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9611,7 +9672,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 399,
+          "linha": 403,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9623,7 +9684,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 414,
+          "linha": 418,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9635,7 +9696,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 428,
+          "linha": 432,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9647,7 +9708,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 446,
+          "linha": 450,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9791,7 +9852,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9803,7 +9864,7 @@
           "ancora": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 182,
+          "linha": 185,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9815,7 +9876,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 185,
+          "linha": 188,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9827,7 +9888,7 @@
           "ancora": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 236,
+          "linha": 239,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9839,7 +9900,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 238,
+          "linha": 241,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9851,7 +9912,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9863,7 +9924,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 326,
+          "linha": 329,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12247,7 +12308,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "direto",
           "exports": [
             "Label"
@@ -12343,7 +12404,19 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 330,
+          "linha": 332,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -12542,7 +12615,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312,
+          "linha": 314,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -12698,7 +12771,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 397,
+          "linha": 400,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -12880,7 +12953,7 @@
           "ancora": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 182,
+          "linha": 185,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDePilares"
@@ -12934,7 +13007,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -12946,7 +13019,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13005,7 +13078,7 @@
         {
           "nome": "LuzDoCursor",
           "tipo": "componente",
-          "linha": 27,
+          "linha": 29,
           "descricao": "",
           "props": [
             "className"
@@ -13015,14 +13088,15 @@
         {
           "nome": "useLuzDoCursor",
           "tipo": "utilitário",
-          "linha": 32,
+          "linha": 39,
           "descricao": "Props do card que recebe a luz: a classe ds-com-luz e o onPointerMove. Passe o seu onPointerMove para somar.",
           "props": [],
           "reexportaDe": null
         }
       ],
       "tipos": [
-        "LuzDoCursorProps"
+        "LuzDoCursorProps",
+        "OpcoesDaLuz"
       ],
       "variantes": {},
       "ondeVer": [
@@ -13071,7 +13145,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 238,
+          "linha": 241,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -15349,7 +15423,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 397,
+          "linha": 400,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -15437,6 +15511,22 @@
             "className"
           ],
           "reexportaDe": null
+        },
+        {
+          "nome": "OpcaoDeRadio",
+          "tipo": "componente",
+          "linha": 60,
+          "descricao": "Opção de rádio com título e descrição (lista de opções simples): o rádio à esquerda, o título em seminegrito na linha do rádio e a descrição embaixo, em cinza; sem borda e sem cartão.",
+          "props": [
+            "valor",
+            "titulo",
+            "descricao",
+            "id",
+            "desabilitado",
+            "invalido",
+            "className"
+          ],
+          "reexportaDe": null
         }
       ],
       "tipos": [],
@@ -15453,6 +15543,19 @@
           "exports": [
             "RadioGroup",
             "RadioGroupItem"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "RadioGroup",
+            "OpcaoDeRadio"
           ]
         }
       ]
@@ -17051,7 +17154,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264,
+          "linha": 267,
           "uso": "direto",
           "exports": [
             "Simulacao",
@@ -17513,7 +17616,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 446,
+          "linha": 450,
           "uso": "direto",
           "exports": [
             "TabelaAdaptavel"
@@ -17838,7 +17941,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284,
+          "linha": 286,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -17918,6 +18021,18 @@
           "arquivo": "src/app/components/showcase/TimelineShowcase.tsx",
           "linha": 107,
           "uso": "direto",
+          "exports": [
+            "Timeline"
+          ]
+        },
+        {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Timeline"
           ]
@@ -21685,7 +21800,7 @@
       "nome": "DemoCampos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 43,
+      "linha": 44,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -21696,7 +21811,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284
+          "linha": 286
         }
       ],
       "usaComponentes": [
@@ -21716,7 +21831,7 @@
       "nome": "DemoCalendario",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 200,
+      "linha": 201,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -21727,7 +21842,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 414
+          "linha": 418
         }
       ],
       "usaComponentes": [
@@ -21802,7 +21917,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 185
+          "linha": 188
         }
       ],
       "usaComponentes": [
@@ -22092,16 +22207,6 @@
     }
   ],
   "secoesComMarcacaoAMao": [
-    {
-      "pagina": "overview",
-      "paginaRotulo": "Início",
-      "ancora": "whats-new",
-      "titulo": "Novidades",
-      "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-      "linha": 122,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": []
-    },
     {
       "pagina": "develop",
       "paginaRotulo": "Desenvolvimento",
@@ -24750,14 +24855,16 @@
         {
           "id": "whats-new",
           "titulo": "Novidades",
+          "tituloEn": "What's New",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 122
+          "linha": 112
         },
         {
           "id": "home-explore",
           "titulo": "Tudo no sistema",
+          "tituloEn": "Everything in the system",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 161
+          "linha": 123
         }
       ]
     },
@@ -24769,12 +24876,14 @@
         {
           "id": "gs-overview",
           "titulo": "O que é o Design System Dani Moscatelli?",
+          "tituloEn": "What's the Dani Moscatelli Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
           "linha": 178
         },
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
+          "tituloEn": "Using the system",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
           "linha": 202
         },
@@ -24787,6 +24896,7 @@
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
+          "tituloEn": "Develop",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
           "linha": 229
         }
@@ -24806,42 +24916,49 @@
         {
           "id": "dev-catalogo",
           "titulo": "Consulte o catálogo antes de montar qualquer peça",
+          "tituloEn": "Check the catalog before building anything",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 144
         },
         {
           "id": "dev-announcements",
           "titulo": "As últimas do desenvolvimento",
+          "tituloEn": "The latest in development",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 204
         },
         {
           "id": "dev-platforms",
           "titulo": "Plataformas",
+          "tituloEn": "Platforms",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 227
         },
         {
           "id": "dev-setup",
           "titulo": "Como os tokens são definidos no código",
+          "tituloEn": "How tokens are defined in code",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 266
         },
         {
           "id": "dev-reference",
           "titulo": "Referência de tokens",
+          "tituloEn": "Token reference",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 286
         },
         {
           "id": "dev-workflow",
           "titulo": "Mantendo design e código em sincronia",
+          "tituloEn": "Keeping design and code in sync",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 340
         },
         {
           "id": "dev-ai",
           "titulo": "Construindo com IA",
+          "tituloEn": "Building with AI",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 373
         }
@@ -25240,6 +25357,7 @@
         {
           "id": "section-backgrounds",
           "titulo": "Guia de composição",
+          "tituloEn": "Composition guide",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
           "linha": 1680
         },
@@ -25331,6 +25449,7 @@
         {
           "id": "wobble-card",
           "titulo": "Card com wobble",
+          "tituloEn": "Wobble Card",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
           "linha": 1921
         },
@@ -25491,6 +25610,7 @@
         {
           "id": "card-solido",
           "titulo": "Card sólido",
+          "tituloEn": "Solid card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 548
         },
@@ -25569,6 +25689,7 @@
         {
           "id": "card-vidro",
           "titulo": "Card de vidro",
+          "tituloEn": "Glass card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1165
         },
@@ -25593,6 +25714,7 @@
         {
           "id": "card-testar",
           "titulo": "Testar o vidro",
+          "tituloEn": "Test the glass",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1273
         },
@@ -25605,6 +25727,7 @@
         {
           "id": "card-evitar",
           "titulo": "O que evitar",
+          "tituloEn": "What to avoid",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1279
         },
@@ -25763,6 +25886,7 @@
         {
           "id": "kpi-cards",
           "titulo": "Cards de KPI",
+          "tituloEn": "KPI Cards",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
           "linha": 162
         },
@@ -26085,30 +26209,35 @@
         {
           "id": "tooltip-curta",
           "titulo": "1. Dica curta",
+          "tituloEn": "1. Short hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 318
         },
         {
           "id": "tooltip-longa",
           "titulo": "2. Dica longa",
+          "tituloEn": "2. Long hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 350
         },
         {
           "id": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
+          "tituloEn": "3. Information tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 380
         },
         {
           "id": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
+          "tituloEn": "4. Chart tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 412
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
+          "tituloEn": "5. Avatar tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 444
         },
@@ -26121,12 +26250,14 @@
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
+          "tituloEn": "Reason for the disabled button",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 492
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
+          "tituloEn": "Message below (validation)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 528
         },
@@ -26231,6 +26362,7 @@
         {
           "id": "molduras-links",
           "titulo": "Links de texto e pular para o conteúdo",
+          "tituloEn": "Text links and skip link",
           "arquivo": "src/app/components/showcase/MoldurasShowcase.tsx",
           "linha": 341
         }
@@ -26245,61 +26377,69 @@
           "id": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 284
+          "linha": 286
         },
         {
           "id": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 312
+          "linha": 314
         },
         {
           "id": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 330
+          "linha": 332
         },
         {
           "id": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 345
+          "linha": 347
         },
         {
           "id": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362
+          "linha": 364
         },
         {
           "id": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377
+          "linha": 379
+        },
+        {
+          "id": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 401
         },
         {
           "id": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 399
+          "linha": 403
         },
         {
           "id": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
+          "tituloEn": "Date picker (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 414
+          "linha": 418
         },
         {
           "id": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
+          "tituloEn": "Address with suggestions (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 428
+          "linha": 432
         },
         {
           "id": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 446
+          "linha": 450
         },
         {
           "id": "campo-com-prefixo",
@@ -26403,67 +26543,67 @@
           "id": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 115
+          "linha": 118
         },
         {
           "id": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 138
+          "linha": 141
         },
         {
           "id": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 160
+          "linha": 163
         },
         {
           "id": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 182
+          "linha": 185
         },
         {
           "id": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 185
+          "linha": 188
         },
         {
           "id": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 236
+          "linha": 239
         },
         {
           "id": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 238
+          "linha": 241
         },
         {
           "id": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 264
+          "linha": 267
         },
         {
           "id": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 326
+          "linha": 329
         },
         {
           "id": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 377
+          "linha": 380
         },
         {
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 397
+          "linha": 400
         },
         {
           "id": "secoes-redes-sociais",
