@@ -11,6 +11,7 @@ import {
   PanelRight, PanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
 import { BuscaDoSite } from "./BuscaDoSite";
 import { Button } from "./components/ui/button";
 import { FoundationShowcase } from "./components/showcase/FoundationShowcase";
@@ -135,6 +136,8 @@ const ptLabels: Record<string, string> = {
   "Dashboard": "Dashboard",
   "Panel": "Painel",
   "Panel pieces": "Peças do painel",
+  "Page header": "Cabeçalho da página",
+  "More actions": "Mais ações",
   "Icon with base": "Ícone com base",
   "Settings": "Configurações",
   "Auth": "Autenticação",
@@ -287,6 +290,7 @@ const ptLabels: Record<string, string> = {
   "Chart accessibility": "Acessibilidade dos gráficos",
   "Overlays": "Overlays",
   "Breadcrumb": "Breadcrumb",
+  "Breadcrumb trail": "Trilha (breadcrumb)",
   "Pagination": "Paginação",
   "Tooltips": "Tooltips",
   "Disabled button & errors": "Botão cinza e mensagem abaixo",
@@ -321,6 +325,7 @@ const ptLabels: Record<string, string> = {
   "Behavior": "Comportamento",
   "Contact form": "Formulário de contato",
   "Header and action bands": "Faixas do cabeçalho e da ação",
+  "Option list": "Lista de opções",
   "Which panel to use": "Qual painel usar",
   "Accessibility checklist": "Checklist de acessibilidade",
   "Usage": "Uso",
@@ -613,13 +618,15 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       },
       { id: "overlays", label: "Overlays", icon: Box,
         items: [
-          { id: "breadcrumb",       label: "Breadcrumb", sectionId: "overlays" },
+          { id: "breadcrumb",       label: "Breadcrumb trail", sectionId: "overlays" },
           { id: "pagination",       label: "Pagination", sectionId: "overlays" },
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
           { id: "menu-da-conta",    label: "Account menu", sectionId: "overlays" },
+          { id: "cabecalho-pagina", label: "Page header", sectionId: "overlays" },
           { id: "botao-de-acoes",   label: "Actions button", sectionId: "overlays" },
+          { id: "mais-acoes",       label: "More actions", sectionId: "overlays" },
           { id: "dialogs",          label: "Dialogs",    sectionId: "overlays" },
           { id: "accordion",        label: "Accordion",  sectionId: "overlays" },
           { id: "overlays-tokens",  label: "Tokens",     sectionId: "overlays" },
@@ -655,6 +662,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "campos-emails",  label: "Several e-mails",     sectionId: "campos" },
           { id: "campos-chips",   label: "Filter chips",        sectionId: "campos" },
           { id: "campos-escolha", label: "Choice cards",        sectionId: "campos" },
+          { id: "campos-lista-opcoes", label: "Option list",    sectionId: "campos" },
           { id: "campos-botoes",  label: "Send and delete buttons", sectionId: "campos" },
           { id: "campos-consentimento", label: "Consent box",   sectionId: "campos" },
           { id: "campo-com-botao", label: "Field with button", sectionId: "campos" },
@@ -956,6 +964,29 @@ function AppShell() {
     if (!anchor) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Trilha do topo. A marca: a página inicial do DS (Ctrl/Cmd + clique abre em outra aba, como um link comum).
+  // A página atual: volta ao topo dela. Nos dois casos o foco vai para o começo do conteúdo, para o teclado e o
+  // leitor de tela continuarem dali.
+  const conteudoRef = useRef<HTMLDivElement>(null);
+  const focarConteudo = () => setTimeout(() => conteudoRef.current?.focus({ preventScroll: true }), 0);
+  // Página inicial do DS, pelo logo do cabeçalho e pela marca da trilha: a mesma navegação do menu lateral (navigateTo,
+  // que troca a página, fecha a gaveta do celular e marca o item "Início"), volta ao topo e põe o foco no começo do
+  // conteúdo. São links de verdade (href da raiz do site): Ctrl/Cmd + clique, clique do meio e Shift abrem como um
+  // link comum, em outra aba ou janela.
+  const irParaInicio = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigateTo("overview");
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
+    focarConteudo();
+  };
+  const irAoTopo = () => {
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
+    focarConteudo();
+  };
+
   // Links entre páginas (ex.: "Ver em Cards"): os showcases pedem a navegação por evento
   useEffect(() => {
     const ouvir = (e: Event) => {
@@ -1028,7 +1059,14 @@ function AppShell() {
           /* Busca e menu (30/11/2026): a seção aberta por âncora para abaixo do cabeçalho e da trilha fixos (como o scroll-mt-32 das seções novas) */
           main section[id] { scroll-margin-top: 8rem; }
         `}</style>
-        <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 shrink-0 text-left">
+        {/* Logo do cabeçalho: link para a página inicial do DS (a mesma navegação da marca da trilha). 44 px de altura para o
+            toque, sem mudar o cabeçalho (64 px); anel de foco do DS. */}
+        <a
+          href={import.meta.env.BASE_URL}
+          onClick={irParaInicio}
+          aria-label={t("Dani Moscatelli Design System, home page", "Dani Moscatelli Design System, página inicial")}
+          className="flex min-h-11 items-center gap-2 min-w-0 shrink-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
           <img src={logoIconRed} alt="" className="h-[34px] w-[34px] object-contain shrink-0" />
           {/* Celular: só o símbolo abaixo de 640 px (os seletores de idioma e tema têm 44 px no toque); "| Design System" a partir de 1280 px (antes disso encostava na busca), para nunca encostar nos seletores */}
           <div className="hidden sm:flex items-center gap-0 min-w-0">
@@ -1052,7 +1090,7 @@ function AppShell() {
               <span className="ds-shimmer">Design System</span>
             </span>
           </div>
-        </button>
+        </a>
 
         <div className="flex-1" />
 
@@ -1233,17 +1271,33 @@ function AppShell() {
         {/* ── MAIN CONTENT ── */}
         <main className={`flex-1 ${collapsed ? "lg:ml-16" : "lg:ml-60"} min-w-0 flex flex-col transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-snappy)] motion-reduce:transition-none`}>
           {/* Section header bar */}
-          <div className="sticky top-16 z-20 bg-background border-b border-border px-6 md:px-10 py-3">
-            <nav className="max-w-5xl mx-auto w-full flex items-center gap-1 text-body-sm">
-              <img src={logoVermelho} alt="" className="h-4 w-4 object-contain opacity-70" />
-              <span className="text-muted-foreground">Dani Moscatelli</span>
-              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/50" />
-              <span className="font-medium text-foreground">{currentLabel}</span>
-            </nav>
+          <div className="sticky top-16 z-20 bg-background border-b border-border px-6 md:px-10 py-3 toque:py-0">
+            {/* Trilha do topo: a marca leva à página inicial do DS e a página atual volta ao topo dela. Peças do
+                Breadcrumb do DS; no toque, cada item tem 44 px de altura e a faixa mantém a mesma altura. */}
+            <Breadcrumb className="max-w-5xl mx-auto w-full">
+              <BreadcrumbList className="flex-nowrap">
+                <BreadcrumbItem className="shrink-0">
+                  <BreadcrumbLink asChild>
+                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                      <img src={logoVermelho} alt="" className="h-4 w-4 object-contain opacity-70" />
+                      Dani Moscatelli
+                    </a>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem className="min-w-0">
+                  <BreadcrumbLink asChild>
+                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Back to the top of this page", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                      <span className="block truncate">{currentLabel}</span>
+                    </button>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </div>
 
           <div className="px-6 md:px-10 py-10 w-full flex-1">
-            <div className="max-w-5xl mx-auto w-full">
+            <div ref={conteudoRef} tabIndex={-1} className="max-w-5xl mx-auto w-full outline-none">
               {currentContent}
             </div>
           </div>
