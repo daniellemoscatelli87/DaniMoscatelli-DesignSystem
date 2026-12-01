@@ -3,6 +3,7 @@ import { Building2, CircleCheck, Hourglass, Laptop, Send, Store, Trash2, User } 
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
 import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
+import { DataTable, Mono, SubTitle } from "./shared/Guidance";
 import { LinhaDeLista } from "../ui/linha-de-lista";
 import { Campo, CampoDeCnpj, CampoDeTelefone, GradeDeCampos, ResumoDeErros, cnpjValido } from "../ui/campo";
 import { CampoDeEmail } from "../ui/campo-de-email";
@@ -242,6 +243,41 @@ function DemoEndereco() {
   );
 }
 
+/* Borda do campo: o mesmo contorno suave em todo campo do DS (texto, área de texto, seleção, combobox, data, telefone,
+   e-mail, busca, campo com botão, código, opção e caixa de marcar). */
+function BordaDoCampo() {
+  const { t } = useI18n();
+  return (
+    <div className="space-y-4">
+      <SubTitle>{t("Field border", "Borda do campo")}</SubTitle>
+      <p className="text-body-sm text-muted-foreground">
+        {t(
+          "Every field has the same soft border: light grey, 2 px, on a white field. It is a token, so a change reaches every field at once.",
+          "Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez.",
+        )}
+      </p>
+      <DataTable
+        head={[t("Token or state", "Token ou estado"), t("Value", "Valor"), t("Where", "Onde")]}
+        rows={[
+          [<Mono>--input-borda</Mono>, t("#E9E9EC (light) · graphite 700 (dark)", "#E9E9EC (claro) · grafite 700 (escuro)"), t("Text field, text area, select, combobox, date, phone, e-mail, search, field with button, code, radio and checkbox. Class border-input-borda.", "Campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, campo com botão, código, opção e caixa de marcar. Classe border-input-borda.")],
+          [<Mono>--input-borda-largura</Mono>, "2 px", t("Width of the same fields. Class border-(length:--input-borda-largura); in plain CSS, var(--input-borda-largura).", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura).")],
+          [t("Focus", "Foco"), t("Border in --ring and 2 px ring outside", "Borda em --ring e anel de 2 px por fora"), t("Keyboard focus, unchanged.", "Foco pelo teclado, sem mudança.")],
+          [t("Error", "Erro"), t("2 px border in --error, error background and message", "Borda de 2 px em --error, fundo de erro e mensagem"), t("aria-invalid; the message says how to fix it.", "aria-invalid; a mensagem diz como corrigir.")],
+          [t("Disabled", "Desativado"), t("--border-strong border and 50% opacity", "Borda --border-strong e opacidade de 50%"), t("The field cannot be used.", "O campo não pode ser usado.")],
+          [<Mono>--input</Mono>, "#B0B8C4", t("Outline button, chip, toggle and the switch when off (they are not fields).", "Botão de contorno, chip, alternador e interruptor desligado (não são campos).")],
+        ]}
+      />
+      <p className="text-body-sm text-muted-foreground">
+        <span className="font-semibold text-foreground">{t("Accessibility. ", "Acessibilidade. ")}</span>
+        {t(
+          "The border contrast is 1.21:1 on white, below the 3:1 of WCAG 1.4.11 (non-text contrast), by design choice. That is why the field always has a visible label above it, the focus ring and the error state are strong, and the error never depends on colour alone (it has a message).",
+          "O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, o anel de foco e o estado de erro são fortes e o erro nunca depende só da cor (tem mensagem).",
+        )}
+      </p>
+    </div>
+  );
+}
+
 function CamposShowcaseBase() {
   const { t } = useI18n();
   return (
@@ -271,6 +307,7 @@ function CamposShowcaseBase() {
         ]}
       >
         <DemoCampos />
+        <BordaDoCampo />
       </SectionBlock>
 
       <SectionBlock
