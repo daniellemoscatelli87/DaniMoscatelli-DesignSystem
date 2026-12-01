@@ -257,6 +257,7 @@ const ptLabels: Record<string, string> = {
   "Reveal and back to top": "Surgir ao rolar e voltar ao topo",
   "Plain CSS classes": "Classes de CSS puro",
   "Testimonial card": "Card de depoimento",
+  "Testimonial carousel": "Carrossel de depoimentos",
   "Article card": "Card de artigo",
   "Logo strip": "Faixa de logos",
   "Quote": "Citação",
@@ -687,6 +688,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "secoes-site", label: "Site sections", icon: Newspaper,
         items: [
           { id: "secoes-depoimentos", label: "Testimonial card",  sectionId: "secoes-site" },
+          { id: "secoes-carrossel-depoimentos", label: "Testimonial carousel", sectionId: "secoes-site" },
           { id: "secoes-artigos",     label: "Article card",      sectionId: "secoes-site" },
           { id: "secoes-logos",       label: "Logo strip",        sectionId: "secoes-site" },
           { id: "secoes-citacao",     label: "Quote",             sectionId: "secoes-site" },
