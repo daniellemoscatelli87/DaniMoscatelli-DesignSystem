@@ -64,8 +64,8 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop. Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover with the mouse, or keyboard focus inside the card: the border gets stronger and the Shine Border glow runs along it (nothing on touch; with reduced motion, a still border in the brand color). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop. Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover: the same animation as the card with light (the \"Scope of work\" card of the Projeto Piloto): a soft brand-colour light follows the cursor inside the card, the outline lights up and the card rises 6 px with a shadow (mouse only; nothing on touch; keyboard focus on a link inside lights it up still; with reduced motion, the card does not rise and the light stays still). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
+          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o card do \"Escopo de atuação\" do Projeto Piloto): uma luz suave na cor da marca segue o cursor por dentro do card, o contorno acende e o card sobe 6 px com sombra (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
         )}
         arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
         nomes={["CardDeDepoimento"]}
@@ -77,7 +77,7 @@ export function SecoesDoSiteShowcase() {
       >
         <div data-demo="depoimentos-dm">
         <Carousel opts={{ align: "start" }} className="px-0">
-          <CarouselContent>
+          <CarouselContent className="pt-2 pb-6">
             {depoimentos.map(d => (
               <CarouselItem key={d.nome} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
                 <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
@@ -94,7 +94,8 @@ export function SecoesDoSiteShowcase() {
         </div>
         <div className="space-y-2">
           <h3 className="text-body-sm font-semibold text-foreground">{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</h3>
-          <CodeBlock>{`<figure class="ds-card-depoimento">
+          <CodeBlock>{`<figure class="ds-card-depoimento ds-com-luz">
+  <span class="ds-luz-cursor" aria-hidden="true"></span>
   <blockquote class="ds-card-depoimento__texto">
     <span class="ds-card-depoimento__topo"><svg class="ds-card-depoimento__aspas" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">(ícone Quote da Lucide)</svg></span>
     “Texto do depoimento com <strong>o trecho principal</strong>.”
@@ -107,7 +108,8 @@ export function SecoesDoSiteShowcase() {
       <span class="ds-card-depoimento__origem">Recomendação no LinkedIn</span>
     </span>
   </figcaption>
-</figure>`}</CodeBlock>
+</figure>
+<script type="module">import { ligarLuzDoCursor } from "…/ui/ligar-luz-do-cursor"; ligarLuzDoCursor();</script>`}</CodeBlock>
           <p className="m-0 text-body-sm text-muted-foreground">{t("Without a photo: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> in place of the img. The origin line is optional.", "Sem foto: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> no lugar do img. A linha da origem é opcional.")}</p>
         </div>
       </SectionBlock>
