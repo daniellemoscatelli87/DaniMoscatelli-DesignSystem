@@ -19,6 +19,19 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Top breadcrumb: now you can tap it", pt: "Trilha do topo: agora dá para tocar" },
+    desc: { en: "The brand takes you to the home page and the page name takes you back to the top, with keyboard and touch support.", pt: "A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado." },
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Site search: by component, in one list", pt: "Busca do site: por componente, numa lista só" },
+    desc: { en: "Search shows components and pages in one list, with no section groups; a section name leads to its component or page.", pt: "A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela." },
+    page: "catalogo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Breadcrumb bar: solid background", pt: "Faixa da trilha: fundo sólido" },
+    desc: { en: "The breadcrumb bar at the top of the DS site has a solid background: text scrolling under it no longer shows through.", pt: "A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela." },
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "What's New: short, on a timeline", pt: "Novidades: curtas, numa linha do tempo" },
     desc: { en: "Each item has a title, one plain sentence, the type, the date and a View button; older ones open with See more.", pt: "Cada novidade tem título, uma frase simples, o tipo, a data e o botão Visualizar; as mais antigas abrem em Ver mais." },
     page: "overview", anchor: "whats-new",
