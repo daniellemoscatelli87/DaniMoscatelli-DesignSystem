@@ -1,4 +1,5 @@
 import type { Bi } from "../../../i18n";
+import type { IconeDaNovidade } from "./Novidades";
 
 export type ChangeKind = "New" | "Updated" | "Removed";
 
@@ -12,12 +13,21 @@ export type ChangeEntry = {
   detalhes?: Bi;
   page?: string;
   anchor?: string;
+  /** O assunto da mudança, para o ícone da linha do tempo em Novidades. Opcional: sem ele, o ícone vem do título, da
+   *  seção ou da página (ver iconeDaNovidade em Novidades.tsx). */
+  icone?: IconeDaNovidade;
 };
 
 // Newest first. Every entry needs both en and pt. Add every new DS inclusion at the TOP of this list: a short title
 // (the component, rule or piece and what changed), one plain sentence in desc, page/anchor for the View button and,
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "What's New: the icon shows the subject", pt: "Novidades: o ícone mostra o assunto" }, icone: "novidades",
+    desc: { en: "Each item on the timeline shows the icon of what changed (tabs, field, search, testimonial…); the type stays in the label.", pt: "Cada item da linha do tempo mostra o ícone do que mudou (abas, campo, busca, depoimento…); o tipo fica na etiqueta." },
+    detalhes: { en: "Product owner's correction (01/12/2026): \"O ícone do timeline poderia ser de acordo com o assunto do ajuste.\" iconeDaNovidade (Novidades.tsx): the entry's icone field, then words of the title, then the section (anchor), then the page (same icon as the menu), then the type icon.", pt: "Correção da dona do produto (01/12/2026): \"O ícone do timeline poderia ser de acordo com o assunto do ajuste.\" iconeDaNovidade (Novidades.tsx): o campo icone da entrada, depois as palavras do título, a seção (anchor), a página (o mesmo ícone do menu) e, por fim, o ícone do tipo." },
+    page: "overview", anchor: "whats-new",
+  },
   {
     date: "Dec 2026", kind: "Updated", title: { en: "Top breadcrumb: now you can tap it", pt: "Trilha do topo: agora dá para tocar" },
     desc: { en: "The brand takes you to the home page and the page name takes you back to the top, with keyboard and touch support.", pt: "A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado." },
@@ -28,7 +38,7 @@ export const changelog: ChangeEntry[] = [
     page: "catalogo",
   },
   {
-    date: "Dec 2026", kind: "Updated", title: { en: "Breadcrumb bar: solid background", pt: "Faixa da trilha: fundo sólido" },
+    date: "Dec 2026", kind: "Updated", title: { en: "Breadcrumb bar: solid background", pt: "Faixa da trilha: fundo sólido" }, icone: "barra",
     desc: { en: "The breadcrumb bar at the top of the DS site has a solid background: text scrolling under it no longer shows through.", pt: "A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela." },
   },
   {
