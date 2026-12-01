@@ -7,6 +7,7 @@ import {
 } from "@/app/components/ui/side-panel";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
+import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
@@ -24,7 +25,7 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
 }
 
 const field =
-  "w-full rounded-md border border-input bg-muted/40 px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
+  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function maskPhone(v: string) {
@@ -117,7 +118,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               </div>
 
               {/* Acordeão "Meu negócio é..." */}
-              <div className={`overflow-hidden rounded-md border bg-muted/40 ${invalid.tipo ? "border-error" : "border-input"}`}>
+              <div className={`overflow-hidden rounded-md border-(length:--input-borda-largura) bg-input-background ${invalid.tipo ? "border-error" : "border-input-borda"}`}>
                 <button type="button" aria-expanded={bizOpen} aria-controls="ds-biz-body" onClick={() => setBizOpen(o => !o)} className="flex w-full items-center justify-between p-3 text-left text-body-sm font-medium text-foreground transition-colors hover:bg-accent/60">
                   <span>{values.tipo ? (values.tipo === "Outro" && values.outro ? values.outro : values.tipo) : t("My business is... *", "Meu negócio é... *")}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${bizOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -139,7 +140,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
                         <input type="radio" name="ds-tipo" className="h-4 w-4 accent-[var(--primary)]" checked={values.tipo === "Outro"} onChange={() => setValues(v => ({ ...v, tipo: "Outro" }))} />
                         <span className="text-body-sm font-medium text-foreground">{t("Other:", "Outro:")}</span>
                       </label>
-                      <input className="min-w-0 flex-1 rounded-sm border border-input bg-card px-2 py-1 text-body-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary" placeholder={t("Which? Describe briefly...", "Qual? Descreva brevemente...")} aria-label={t("Other business type", "Outro tipo de negócio")} value={values.outro} onFocus={() => setValues(v => ({ ...v, tipo: "Outro" }))} onChange={set("outro")} />
+                      <input className="min-w-0 flex-1 rounded-sm border-(length:--input-borda-largura) border-input-borda bg-card px-2 py-1 text-body-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary" placeholder={t("Which? Describe briefly...", "Qual? Descreva brevemente...")} aria-label={t("Other business type", "Outro tipo de negócio")} value={values.outro} onFocus={() => setValues(v => ({ ...v, tipo: "Outro" }))} onChange={set("outro")} />
                     </div>
                   </div>
                 )}
@@ -156,7 +157,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               <textarea className={`${field} h-[90px] resize-none`} aria-invalid={!!invalid.mensagem} rows={3} aria-label={t("Tell us about your challenge", "Conte um pouco sobre seu desafio")} placeholder={t("Tell us a bit about your challenge (which goals, pains or ideas would you like to work on with us?) *", "Conte um pouco sobre seu desafio (Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?) *")} value={values.mensagem} onChange={set("mensagem")} />
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className={`flex flex-col justify-center rounded-md border bg-muted/40 px-3 py-2 ${invalid.dias ? "border-error" : "border-input"}`}>
+                <div className={`flex flex-col justify-center rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-2 ${invalid.dias ? "border-error" : "border-input-borda"}`}>
                   <div className="mb-1 flex items-center justify-between">
                     <span className="text-label font-semibold text-foreground">{t("Best weekday *", "Melhor dia da semana *")}</span>
                     <span className="text-caption text-muted-foreground">{t("multiple", "múltiplos")}</span>
@@ -194,8 +195,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               </button>
             </SidePanelActions>
             <SidePanelFooter>
-              <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}</span>
-              <span className="font-medium text-foreground">Dani Moscatelli Studio</span>
+              <Lock aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}
             </SidePanelFooter>
           </>
         )}
@@ -212,9 +212,9 @@ export function SidePanelShowcase() {
       group: t("Side panel — surface", "Painel lateral — superfície"),
       tokens: [
         { name: "--card", description: t("Panel background", "Fundo do painel"), light: "#FFFFFF", dark: "rgba(19,26,39,.75)", isColor: true },
-        { name: "--border", description: t("Zone dividers", "Divisórias entre as zonas"), light: "rgba(19,26,39,.09)", dark: "rgba(255,255,255,.07)", isColor: true },
+        { name: "--painel-lateral-faixa", description: t("Header and action bar band (gradient into the content)", "Faixa do cabeçalho e da barra de ação (degradê no conteúdo)"), light: "#EDF0F5", dark: "#1C2333", isColor: true },
         { name: "--shadow-xl", description: t("Panel elevation", "Elevação do painel"), light: "0 16px 48px …" },
-        { name: "overlay", description: t("Backdrop: foreground at 40% + blur-sm", "Fundo escurecido: foreground a 40% + blur-sm"), light: "bg-foreground/40" },
+        { name: "--sobreposicao", description: t("Backdrop behind the panel", "Fundo escurecido atrás do painel"), light: "graphite-950 50%" },
         { name: "radius", description: t("Left corners from the tablet up", "Cantos esquerdos a partir do tablet"), light: "24px (rounded-l-xl)" },
       ],
     },
@@ -245,12 +245,13 @@ export function SidePanelShowcase() {
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-lg border border-border bg-card" style={{ boxShadow: "var(--shadow-lg)" }}>
               {[
-                ["1", t("Header", "Cabeçalho"), t("Eyebrow label, title, description and close button. Fixed.", "Rótulo pequeno, título, texto de apoio e botão fechar. Fixo."), "bg-card"],
+                ["1", t("Header", "Cabeçalho"), t("Eyebrow label, title, description and close button, on a band that fades into the body. Fixed.", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo."), "faixa-topo"],
                 ["2", t("Body", "Corpo"), t("Scrolls on its own. Holds the form or the content.", "Rola sozinho. Guarda o formulário ou o conteúdo."), "bg-muted/30 min-h-[120px]"],
-                ["3", t("Action bar", "Barra de ação"), t("One primary button, full width. Fixed.", "Um botão principal, largura total. Fixo."), "bg-card"],
-                ["4", t("Footer", "Rodapé"), t("Optional note: security, signature.", "Nota opcional: segurança, assinatura."), "bg-muted/60"],
-              ].map(([n, title, desc, bg], i) => (
-                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${i > 0 ? "border-t border-border" : ""} ${bg}`}>
+                ["3", t("Action bar", "Barra de ação"), t("One primary button, full width, on the mirrored band; the body scrolls under its gradient. Fixed.", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo."), "faixa-base"],
+                ["4", t("Security note", "Nota de segurança"), t("Optional: lock + \"Secure environment.\", centred, on the same band, with no line and no brand name.", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca."), "faixa-cheia"],
+              ].map(([n, title, desc, bg]) => (
+                // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
+                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground">{n}</span>
                   <div><p className="text-body-sm font-semibold text-foreground">{title}</p><p className="text-label text-muted-foreground">{desc}</p></div>
                 </div>
@@ -325,6 +326,10 @@ export function SidePanelShowcase() {
         </ShowcaseCard>
       </section>
 
+      <SecaoFaixasDoPainel id="sidepanel-faixas" />
+
+      <SecaoQualPainelUsar id="sidepanel-qual-usar" />
+
       <section id="sidepanel-a11y">
         <SectionHeader title={t("Accessibility checklist", "Checklist de acessibilidade")} />
         <ShowcaseCard>
@@ -356,7 +361,7 @@ export function SidePanelShowcase() {
     <SidePanelHeader eyebrow="Contato & Parcerias" title="Inicie uma conversa" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
     <SidePanelActions><button type="submit" form="contato">Solicitar reunião</button></SidePanelActions>
-    <SidePanelFooter><span>🔒 Ambiente seguro.</span><span>Dani Moscatelli Studio</span></SidePanelFooter>
+    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>
