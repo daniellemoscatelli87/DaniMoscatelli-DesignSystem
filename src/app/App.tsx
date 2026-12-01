@@ -8,7 +8,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home,
-  PanelRight, PanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
+  PanelRight, PanelTop, UploadCloud, Milestone, ListOrdered, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -38,6 +38,7 @@ import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
 import { HeaderShowcase } from "./components/showcase/HeaderShowcase";
 import { GridShowcase } from "./components/showcase/GridShowcase";
 import { TimelineShowcase } from "./components/showcase/TimelineShowcase";
+import { StepperShowcase } from "./components/showcase/StepperShowcase";
 import { UploadShowcase } from "./components/showcase/UploadShowcase";
 import { Toaster } from "./components/ui/sonner";
 import { AlternadorCompacto } from "./components/ui/alternador-compacto";
@@ -329,6 +330,11 @@ const ptLabels: Record<string, string> = {
   "Which panel to use": "Qual painel usar",
   "Accessibility checklist": "Checklist de acessibilidade",
   "Usage": "Uso",
+  "Steps (Stepper)": "Etapas (Stepper)",
+  "Step states": "Estados das etapas",
+  "Back and Continue": "Voltar e Continuar",
+  "Four models": "Quatro modelos",
+  "Content area": "Área de conteúdo",
 };
 
 /* ── Sidebar nav structure ── */
@@ -742,6 +748,18 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "sidepanel-tokens",   label: "Tokens",                  sectionId: "sidepanel" },
         ],
       },
+      { id: "stepper", label: "Steps (Stepper)", icon: ListOrdered,
+        items: [
+          { id: "stepper-demo",       label: "Demo",                sectionId: "stepper" },
+          { id: "stepper-estados",    label: "Step states",         sectionId: "stepper" },
+          { id: "stepper-controles",  label: "Back and Continue",   sectionId: "stepper" },
+          { id: "stepper-responsivo", label: "Responsiveness",      sectionId: "stepper" },
+          { id: "stepper-modelos",    label: "Four models",         sectionId: "stepper" },
+          { id: "stepper-conteudo",   label: "Content area",        sectionId: "stepper" },
+          { id: "stepper-a11y",       label: "Accessibility checklist", sectionId: "stepper" },
+          { id: "stepper-usage",      label: "Usage",               sectionId: "stepper" },
+        ],
+      },
       { id: "timeline", label: "Timeline", icon: Milestone,
         items: [
           { id: "timeline-demo",    label: "Demo",                   sectionId: "timeline" },
@@ -804,6 +822,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   "navegacao-landing": <NavegacaoLandingShowcase />,
   grid:      <GridShowcase />,
   sidepanel: <SidePanelShowcase />,
+  stepper:   <StepperShowcase />,
   timeline:  <TimelineShowcase />,
   upload:    <UploadShowcase />,
   motion:      <MotionShowcase />,
@@ -839,6 +858,7 @@ const sectionLabels: Record<string, string> = {
   "navegacao-landing": "Landing page navigation",
   grid:      "Grid & Spacing",
   sidepanel: "Side Panel",
+  stepper:   "Steps (Stepper)",
   timeline:  "Timeline",
   upload:    "Upload",
   motion:      "Motion Design",
@@ -875,6 +895,7 @@ function AppShell() {
     "secoes-site": false,
     grid:      false,
     sidepanel: false,
+    stepper:   false,
     upload:    false,
     motion:      false,
     backgrounds: false,

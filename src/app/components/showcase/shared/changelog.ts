@@ -23,6 +23,17 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: { en: "Stepper: four new models", pt: "Etapas (Stepper): quatro modelos novos" },
+    desc: { en: "Icon trail, progress bar, side list with summary and accordion: the same states and controls, to choose by space and form length.", pt: "Trilha com ícones, barra de progresso, lista lateral com resumo e acordeão: os mesmos estados e controles, para escolher pelo espaço." },
+    page: "stepper", anchor: "stepper-modelos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Stepper standardized and documented", pt: "Etapas (Stepper) padronizado e documentado" },
+    desc: { en: "Steps with equal widths, every state explained, Back and Continue together at the bottom right and fixed on long forms, and a defined responsive behaviour.", pt: "Etapas com a mesma largura, todos os estados explicados, Voltar e Continuar juntos à direita e presos em formulários longos, e responsividade definida." },
+    detalhes: { en: 'Stepper (ui/stepper.tsx, same file in both DS): equal-width steps; new "needs attention" state (comAtencao) and props variante, icone, resumo; new StepperAcordeao. MolduraDoCadastro: variante, comAtencao, tituloDaLista. BarraDaEtapa: both buttons bottom-right from 30rem, equal widths on phones, sticky at the foot with a shadow and the safe area. Old API kept. Stepper page rewritten.', pt: 'Stepper (ui/stepper.tsx, o mesmo arquivo nos dois DS): etapas com a mesma largura (grade de colunas iguais; a medida usa a etapa mais larga vezes o número de etapas); novos estado "precisa de atenção" (comAtencao, marcador âmbar com "!") e props variante ("abas" | "icones" | "barra" | "vertical"), icone e resumo em StepperEtapa; novo StepperAcordeao. MolduraDoCadastro ganhou variante, comAtencao e tituloDaLista (vertical: coluna de 18rem presa no topo a partir de 56rem; abaixo, barra de progresso). BarraDaEtapa: Voltar (secundário) e Continuar (principal) juntos à direita a partir de 30rem; no celular dividem a linha com a mesma largura; presa ao pé com sombra quando o formulário é mais alto que a tela (data-presa, observando a área que rola) e com a área segura do celular. Marcador da próxima no escuro com --muted-foreground. API antiga mantida. Página Etapas (Stepper) refeita: demonstração, estados, Voltar e Continuar, responsividade, quatro modelos e área de conteúdo.' },
+    page: "stepper", anchor: "stepper-estados",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Logo and breadcrumb lead home", pt: "Logo e trilha levam à página inicial" },
     desc: { en: "The header logo and the breadcrumb brand are links to the DS home page: they go home, back to the top, and open in a new tab with Ctrl or Cmd.", pt: "O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd." },
   },
