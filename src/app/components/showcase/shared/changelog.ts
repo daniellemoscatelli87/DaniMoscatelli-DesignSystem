@@ -23,6 +23,11 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Testimonial card: glass in the dark theme", pt: "Card de depoimento: vidro no tema escuro" },
+    desc: { en: "In the dark theme the testimonial card is the glass of the card with light, with the dark-theme light on hover; the light theme does not change.", pt: "No tema escuro, o card de depoimento é o vidro do card com luz, com a luz do tema escuro no hover; o tema claro não muda." },
+    page: "secoes-site", anchor: "secoes-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Option list: radio with title and description", pt: "Lista de opções: rádio com título e descrição" },
     desc: { en: "New option list: radio on the left, title on its line and a grey description, with no border or card.", pt: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão." },
     detalhes: { en: "Product owner's request (30/11/2026), for the business type in the contact form: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". New OpcaoDeRadio (ui/radio-group.tsx), used inside RadioGroup: radio on the left, semibold title on the radio's line, grey description below, no border and no card, whole 44 px row clickable, hover, focus, error and disabled states. New Option list section in Fields.", pt: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos." },

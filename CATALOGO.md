@@ -776,7 +776,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GlassCard` (props: `finish`, `intensity`, `tone`, `tint`, `interactive`, `opacity`, `blur`, `className`, `style`, `children`)
   - `GlassScene` (props: `dark`, `className`, `children`)
 - **Funções e constantes:** `glassSceneTexture`, `glassOpacityTable`, `glassTextContrast`
-- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Cards › Vidro: acabamentos (`cards#card-glass`) · Cards › Vidro por fundo (`cards#card-glass-fundos`) · e mais 1 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Seções do site › Card de depoimento (`secoes-site#secoes-depoimentos`) · Cards › Vidro: acabamentos (`cards#card-glass`) · e mais 2 seções (ver `catalogo.json`)
 
 ### grade-de-cards
 

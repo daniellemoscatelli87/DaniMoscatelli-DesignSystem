@@ -14,6 +14,7 @@ import { GradeDeCampos } from "../ui/campo";
 import { LinkSaibaMais } from "../ui/link-saiba-mais";
 import { Prosa } from "../ui/prosa";
 import { LuzesDifusas } from "../ui/luzes-difusas";
+import { GlassScene } from "../ui/glass-card";
 import { BarraDeNumeros } from "../ui/barra-de-numeros";
 import { CardDeNavegacao } from "../ui/card-de-navegacao";
 import { Conversa, BalaoDaConversa, IndicadorDeDigitacao } from "../ui/conversa";
@@ -92,6 +93,17 @@ export function SecoesDoSiteShowcase() {
             <CarouselNext className="static translate-y-0" />
           </div>
         </Carousel>
+        </div>
+        <div className="space-y-2" data-demo="depoimentos-dm-escuro">
+          <h3 className="text-body-sm font-semibold text-foreground">{t("In the dark theme: glass", "No tema escuro: vidro")}</h3>
+          <p className="m-0 text-body-sm text-muted-foreground">{t("In the dark theme the card is the glass of the card with light (the same as the Projeto Piloto scope cards), with the dark-theme light on hover. The light theme does not change.", "No tema escuro, o card é o vidro do card com luz (o mesmo dos cards do escopo do Projeto Piloto), com a luz do tema escuro no hover. O tema claro não muda.")}</p>
+          <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
+            {depoimentos.slice(0, 2).map(d => (
+              <CardDeDepoimento key={d.nome} nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
+                “{d.texto} <strong>{t("Key passage in bold.", "Trecho principal em negrito.")}</strong>”
+              </CardDeDepoimento>
+            ))}
+          </GlassScene>
         </div>
         <div className="space-y-2">
           <h3 className="text-body-sm font-semibold text-foreground">{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</h3>
