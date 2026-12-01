@@ -23,6 +23,11 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Informational tooltip: preview on hover", pt: "Tooltip informacional: prévia no hover" },
+    desc: { en: "With previa, the card opens on hover or focus without taking the pointer or the focus and without the X; a click pins it.", pt: "Com previa, o cartão abre no hover ou no foco sem receber o ponteiro nem o foco e sem o X; um clique o fixa." },
+    page: "overlays", anchor: "tooltip-informacional",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Testimonial carousel", pt: "Carrossel de depoimentos" },
     desc: { en: "Testimonial cards side by side with two arrows. It leaves room for the lift and the shadow on hover, in both themes.", pt: "Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas." },
     page: "secoes-site", anchor: "secoes-carrossel-depoimentos",
