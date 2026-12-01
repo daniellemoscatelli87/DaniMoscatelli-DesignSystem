@@ -14,6 +14,11 @@ export type ChangeEntry = {
 // Newest first. Every entry needs both en and pt. Add every new DS inclusion at the TOP of this list.
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Balloon arrow at the centre of the element (account menu: centre of the avatar)", pt: "Seta do balão no centro do elemento (menu da conta: centro do avatar)" },
+    desc: { en: "The owner's rule (01/12/2026), in both DS: \"The arrow must be aligned with the centre of the avatar, or the centre of the element it points to; this is a DS rule.\" In MenuDaConta, the arrow now points at the centre of the avatar, not at the centre of the whole button (avatar, name and the down chevron); a custom trigger marks the avatar with data-avatar. In the other balloons (Dica, TooltipInformacional, chart hints) the arrow already sits at the centre of the element; the rule is now in Overlays › Tooltips and in the Account menu.", pt: "Regra da dona do produto (01/12/2026), nos dois DS: \"A seta tem que estar alinhada ao centro do avatar, ou ao centro do elemento que ela aponta; isso é uma regra do DS.\" No MenuDaConta, a seta passa a apontar para o centro do avatar, e não para o centro do botão inteiro (avatar, nome e a seta para baixo); um gatilho próprio marca o avatar com data-avatar. Nos outros balões (Dica, TooltipInformacional, dicas de gráfico), a seta já fica no centro do elemento; a regra entrou em Sobreposições › Tooltips e no Menu da conta." },
+    page: "overlays", anchor: "tooltips",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Information tooltip follows a zooming map", pt: "Tooltip informacional acompanha o mapa com zoom" },
     desc: {
       en: "From the owner's corrections on the FindLook neighbourhood map (30/11/2026): the card opens over the map again, tied to the chosen area, and the map gained zoom. TooltipInformacional (same file in both DS) gains acompanhar (the card follows the area while the map zooms or pans) and manterAbertoEm (touching the map to move or zoom does not close the card). The tooltip documentation now says the card opens over the map, tied to the area.",

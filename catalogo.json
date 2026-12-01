@@ -879,7 +879,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 468,
+          "linha": 469,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -2082,7 +2082,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 529,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2094,7 +2094,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546,
+          "linha": 547,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2586,7 +2586,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340,
+          "linha": 341,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2598,7 +2598,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402,
+          "linha": 403,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2610,7 +2610,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582,
+          "linha": 583,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3377,7 +3377,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582,
+          "linha": 583,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -6875,7 +6875,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 436,
+          "linha": 437,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico",
@@ -9204,7 +9204,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340,
+          "linha": 341,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9216,7 +9216,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372,
+          "linha": 373,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9228,7 +9228,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402,
+          "linha": 403,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9240,7 +9240,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 436,
+          "linha": 437,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9252,7 +9252,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 468,
+          "linha": 469,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9264,7 +9264,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9276,7 +9276,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546,
+          "linha": 547,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9288,7 +9288,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582,
+          "linha": 583,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11381,7 +11381,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 436,
+          "linha": 437,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GraficoDeLinhas"
@@ -12224,7 +12224,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546,
+          "linha": 547,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -12981,7 +12981,7 @@
         {
           "nome": "MenuDaConta",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "",
           "props": [
             "nome",
@@ -13007,7 +13007,7 @@
         {
           "nome": "CabecalhoDaConta",
           "tipo": "componente",
-          "linha": 113,
+          "linha": 148,
           "descricao": "Nome e e-mail no topo do menu, num cabeçalho cinza claro (--muted): texto simples, nunca link (anula também os links que o Safari do iPhone cria).",
           "props": [
             "nome",
@@ -13020,7 +13020,7 @@
         {
           "nome": "ItemDaConta",
           "tipo": "componente",
-          "linha": 143,
+          "linha": 178,
           "descricao": "Uma ação da conta. Com asChild, o ícone entra dentro do link filho (ex.: o link do roteador do produto).",
           "props": [
             "icone",
@@ -13033,7 +13033,7 @@
         {
           "nome": "SeparadorDaConta",
           "tipo": "componente",
-          "linha": 161,
+          "linha": 196,
           "descricao": "Separa grupos de ações por espaço (8 px), sem linha: o leitor de tela continua ouvindo o separador.",
           "props": [
             "className"
@@ -13067,7 +13067,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -14007,7 +14007,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372,
+          "linha": 373,
           "uso": "direto",
           "exports": [
             "Explicacao"
@@ -17119,7 +17119,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546,
+          "linha": 547,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -17869,7 +17869,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340,
+          "linha": 341,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -17881,7 +17881,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372,
+          "linha": 373,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -17893,7 +17893,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -17905,7 +17905,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546,
+          "linha": 547,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -17917,7 +17917,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 529,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -17929,7 +17929,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582,
+          "linha": 583,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -18560,7 +18560,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -20944,7 +20944,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340
+          "linha": 341
         },
         {
           "pagina": "overlays",
@@ -20952,7 +20952,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372
+          "linha": 373
         },
         {
           "pagina": "overlays",
@@ -20960,7 +20960,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402
+          "linha": 403
         },
         {
           "pagina": "overlays",
@@ -20968,7 +20968,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 436
+          "linha": 437
         },
         {
           "pagina": "overlays",
@@ -20976,7 +20976,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 468
+          "linha": 469
         },
         {
           "pagina": "overlays",
@@ -20984,7 +20984,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498
+          "linha": 499
         },
         {
           "pagina": "overlays",
@@ -20992,7 +20992,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546
+          "linha": 547
         },
         {
           "pagina": "overlays",
@@ -21000,7 +21000,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582
+          "linha": 583
         }
       ],
       "usaComponentes": [],
@@ -21021,7 +21021,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340
+          "linha": 341
         },
         {
           "pagina": "overlays",
@@ -21029,7 +21029,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372
+          "linha": 373
         },
         {
           "pagina": "overlays",
@@ -21037,7 +21037,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402
+          "linha": 403
         },
         {
           "pagina": "overlays",
@@ -21045,7 +21045,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 468
+          "linha": 469
         },
         {
           "pagina": "overlays",
@@ -21053,7 +21053,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [],
@@ -21074,7 +21074,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340
+          "linha": 341
         }
       ],
       "usaComponentes": [
@@ -21098,7 +21098,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402
+          "linha": 403
         }
       ],
       "usaComponentes": [
@@ -21122,7 +21122,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -21146,7 +21146,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582
+          "linha": 583
         }
       ],
       "usaComponentes": [
@@ -25591,55 +25591,55 @@
           "id": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 340
+          "linha": 341
         },
         {
           "id": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 372
+          "linha": 373
         },
         {
           "id": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 402
+          "linha": 403
         },
         {
           "id": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 436
+          "linha": 437
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 468
+          "linha": 469
         },
         {
           "id": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 498
+          "linha": 499
         },
         {
           "id": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528
+          "linha": 529
         },
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 546
+          "linha": 547
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 582
+          "linha": 583
         }
       ]
     },
