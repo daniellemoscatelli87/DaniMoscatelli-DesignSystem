@@ -170,7 +170,7 @@ export function NavegacaoLandingShowcase() {
         >
           <div id="ex-topo" className="bg-card">
             <ProgressoDeLeitura raiz={caixaExemplo} posicao="grudado" className="-mb-1" />
-            <HeroComAba raiz={caixaExemplo} telaCheia={false} rotulo={t("Learn more", "Saiba mais")} alvo="#ex-sobre" classNamePainel="px-6 pt-10 sm:px-10 lg:px-12 lg:pt-12">
+            <HeroComAba raiz={caixaExemplo} rotulo={t("Learn more", "Saiba mais")} alvo="#ex-sobre" classNamePainel="flex flex-col justify-center px-6 pt-10 sm:px-10 lg:px-12 lg:pt-12">
               <ConteudoDoHero titulo={t("Example hero title", "Título do hero de exemplo")} />
             </HeroComAba>
             <MenuDeAncoras raiz={caixaExemplo} fixo noCelular="seletor" itens={itensExemplo} rotulo={t("On this page", "Nesta página")} className="px-6 sm:px-10" />
@@ -223,13 +223,10 @@ export function NavegacaoLandingShowcase() {
       <Bloco
         id="nav-hero-aba"
         titulo={t("Hero with the Learn more tab", "Hero com a aba Saiba mais")}
-        quando={t(
-          "The hero of the studio site's pages (home, Projeto Piloto, Rede de Parceiros), as it is live: a large rounded panel with a white tab cut out at the bottom centre, with Learn more and the arrow in a capsule. The tab has the colour of the next section, so the two become one piece. Tapping it scrolls smoothly to the next section (instantly with reduced motion) and moves the focus there.",
-          "O hero das páginas do site do estúdio (página inicial, Projeto Piloto, Rede de Parceiros), como está no ar: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.",
-        )}
+        quando={t("The hero of the studio site's pages (home, Projeto Piloto, Rede de Parceiros), as it is live: a large rounded panel with a white tab cut out at the bottom centre, with Learn more and the arrow in a capsule. The tab has the colour of the next section, so the two become one piece. At the top of the page, the hero fills the first screen and the tab sits at the fold, the bottom edge of the screen, never in the middle: it invites people to scroll. Tapping it scrolls smoothly to the next section (instantly with reduced motion) and moves the focus there.", "O hero das páginas do site do estúdio (página inicial, Projeto Piloto, Rede de Parceiros), como está no ar: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e a aba fica na dobra, a borda de baixo da tela, nunca no meio: ela convida a rolar. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.")}
         arquivo="ui/hero-com-aba.tsx"
         nomes={["HeroComAba", "AbaSaibaMais"]}
-        variacoes={t("Computer (from 1024 px): a rounded panel with 16 px of space around and the tab rising from its base; with telaCheia (default), it fills the first screen with the tab visible. Phone and tablet: edge to edge, with a smaller tab and the next section starting with rounded corners. The tab colour (corDaAba) and the panel colour (fundo) come from tokens; the text comes from rotulo. The two drawings are shown above.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base; com telaCheia (padrão), ocupa a primeira tela com a aba visível. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.")}
+        variacoes={t("Computer (from 1024 px): a rounded panel with 16 px of space around and the tab rising from its base. Phone and tablet: edge to edge, with a smaller tab and the next section starting with rounded corners. With telaCheia (default), in both drawings the hero fills the first screen and the tab sits at the fold; on phones and tablets, the height is the visible screen minus the site header. The tab colour (corDaAba) and the panel colour (fundo) come from tokens; the text comes from rotulo. The two drawings are shown above.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. Com telaCheia (padrão), nos dois desenhos o hero ocupa a primeira tela e a aba fica na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.")}
         estados={[
           [t("Hover", "Hover"), t("The arrow capsule turns light grey (--accent), never pink.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
           [t("Keyboard focus", "Foco pelo teclado"), t("2 px inner outline in --primary around the tab.", "Contorno interno de 2 px em --primary em volta da aba.")],
@@ -242,7 +239,8 @@ export function NavegacaoLandingShowcase() {
           [<Mono>rotulo</Mono>, t("Tab text. Default: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
           [<Mono>corDaAba</Mono>, t("Colour of the next section, by token. Default: var(--card) (white).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
           [<Mono>fundo</Mono>, t("Panel colour, by token. Default: the page grey.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
-          [<Mono>telaCheia</Mono>, t("On the computer, the panel fills the first screen with the tab visible (default: yes).", "No computador, o painel ocupa a primeira tela com a aba visível (padrão: sim).")],
+          [<Mono>telaCheia</Mono>, t("The hero fills the first screen and the tab sits at the fold (the bottom edge of the screen), never in the middle. On phones and tablets: the visible screen height minus the site header; in a box with its own scroll, the box height. Default: yes.", "O hero ocupa a primeira tela e a aba fica na dobra (a borda de baixo da tela), nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
+          [<Mono>topo</Mono>, t("Height of what sits above the hero on the first screen (the site header), so the tab lands on the fold. \"auto\" (default) measures it; 0 when the header floats over the hero. In plain CSS: the --altura-cabecalho variable.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
           [<Mono>deslocamento</Mono>, t("Height of the fixed header, so the section stops right below it. \"auto\" (default) reads the site header and the fixed anchor menu.", "Altura do cabeçalho fixo, para a seção parar logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site e o menu de âncoras fixo.")],
           [<Mono>tela</Mono>, t("\"celular\" or \"computador\" forces one drawing (demos). Default: by screen width, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
           [<Mono>raiz</Mono>, t("Container with its own scroll (demos).", "Contêiner com rolagem própria (demonstrações).")],
@@ -251,7 +249,8 @@ export function NavegacaoLandingShowcase() {
   {/* conteúdo do hero: selo, título, texto, ação, foto */}
 </HeroComAba>
 <section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`}
-        html={`<section class="ds-hero-com-aba" data-tela-cheia>
+        html={`<!-- data-tela-cheia: a aba na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho -->
+<section class="ds-hero-com-aba" data-tela-cheia>
   <div class="ds-hero-com-aba-painel">
     … conteúdo do hero …
     <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
@@ -261,10 +260,13 @@ export function NavegacaoLandingShowcase() {
         faca={[
           t("Make the next section the same colour as the tab (white by default), so they read as one piece.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
           t("Point the tab to the section that really comes next, with a real id.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
+          t("Keep telaCheia (default) on the hero that opens the page: on phones the tab sits at the fold and invites people to scroll.", "Mantenha telaCheia (padrão) no hero que abre a página: no celular, a aba fica na dobra e convida a rolar."),
+          t("Keep the hero content short enough to fit the first phone screen: label, title, one sentence and one action.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
         ]}
         naoFaca={[
           t("Don't paint the tab grey or any colour other than the next section's.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
           t("Don't put text or buttons where the tab sits (the bottom centre of the hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
+          t("Don't turn telaCheia off or set a shorter height on the opening hero: the tab ends up in the middle of the screen.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
         ]}
       >
         <div className="space-y-6">
@@ -283,9 +285,10 @@ export function NavegacaoLandingShowcase() {
           </div>
           <div className="space-y-2">
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Phone and tablet", "Celular e tablet")}</p>
+            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("The hero fills the first screen and the tab sits at the fold, at the bottom edge. Scroll inside the frame to see the next section.", "O hero ocupa a primeira tela e a aba fica na dobra, na borda de baixo. Role dentro do quadro para ver a seção seguinte.")}</p>
             <div className="mx-auto w-full max-w-[24.375rem]">
               <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero on the phone", "Hero no celular")} altura="h-140">
-                <HeroComAba raiz={caixaHeroCel} tela="celular" telaCheia={false} rotulo={t("Learn more", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="px-6 pt-8">
+                <HeroComAba raiz={caixaHeroCel} tela="celular" rotulo={t("Learn more", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
                   <ConteudoDoHero celular titulo={t("Example hero title", "Título do hero de exemplo")} />
                 </HeroComAba>
                 <div id="hero-cel-proxima" className="px-6 py-8">
@@ -299,6 +302,7 @@ export function NavegacaoLandingShowcase() {
           <DataTable
             head={[t("Measure", "Medida"), t("Computer", "Computador"), t("Phone and tablet", "Celular e tablet")]}
             rows={[
+              [t("Height (telaCheia)", "Altura (telaCheia)"), t("The first screen minus the 16 px around", "A primeira tela menos os 16 px de respiro"), t("The visible screen minus the site header: the tab at the fold", "A tela visível menos o cabeçalho do site: a aba na dobra")],
               [t("Panel", "Painel"), t("16 px of space around, corners of 32 px", "16 px de respiro em volta, cantos de 32 px"), t("Edge to edge; next section with corners of 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
               [t("Tab", "Aba"), t("320 × 56 px, top corners of 40 px, 12 px of padding", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, top corners of 20 px; touch area of 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
               [t("Text", "Texto"), t("16 px semibold, 16 px from the capsule", "16 px seminegrito, a 16 px da cápsula"), t("12 px semibold, 8 px from the capsule", "12 px seminegrito, a 8 px da cápsula")],
@@ -679,7 +683,7 @@ export function NavegacaoLandingShowcase() {
         <DataTable
           head={[t("Class", "Classe"), t("Piece", "Peça"), t("Variables and attributes", "Variáveis e atributos")]}
           rows={[
-            [<Mono>.ds-hero-com-aba</Mono>, "HeroComAba", <span><Mono>--hero-aba-cor</Mono> <Mono>--hero-fundo</Mono> <Mono>data-tela-cheia</Mono></span>],
+            [<Mono>.ds-hero-com-aba</Mono>, "HeroComAba", <span><Mono>--hero-aba-cor</Mono> <Mono>--hero-fundo</Mono> <Mono>data-tela-cheia</Mono> <Mono>--altura-cabecalho</Mono></span>],
             [<Mono>.ds-hero-com-aba-painel</Mono>, t("the rounded panel", "o painel arredondado"), "—"],
             [<Mono>.ds-aba-saiba-mais</Mono>, "AbaSaibaMais", <Mono>.ds-aba-saiba-mais-seta</Mono>],
             [<Mono>.ds-curva-secao</Mono>, "CurvaSecao", <Mono>data-posicao="topo|base"</Mono>],
