@@ -14,13 +14,15 @@ import { GradeDeCampos } from "../ui/campo";
 import { LinkSaibaMais } from "../ui/link-saiba-mais";
 import { Prosa } from "../ui/prosa";
 import { LuzesDifusas } from "../ui/luzes-difusas";
+import { GlassScene } from "../ui/glass-card";
 import { BarraDeNumeros } from "../ui/barra-de-numeros";
 import { CardDeNavegacao } from "../ui/card-de-navegacao";
 import { Conversa, BalaoDaConversa, IndicadorDeDigitacao } from "../ui/conversa";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { Logo } from "../ui/logo";
 import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
+import { CarrosselDeDepoimentos } from "../ui/carrossel-de-depoimentos";
+import { SecaoCarrosselDeDepoimentos } from "./shared/SecaoCarrosselDeDepoimentos";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 import { SecaoListaDePilares } from "./shared/SecaoListaDePilares";
 import { SecaoCardDeConvite } from "./shared/SecaoCardDeConvite";
@@ -64,37 +66,41 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop. Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover with the mouse, or keyboard focus inside the card: the border gets stronger and the Shine Border glow runs along it (nothing on touch; with reduced motion, a still border in the brand color). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. Side by side with arrows: the CarrosselDeDepoimentos (one per screen on phones, two from 640 px, three from 1024 px). Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover: the same animation as the card with light (the \"Scope of work\" card of the Projeto Piloto): a soft brand-colour light follows the cursor inside the card and the card rises 6 px with a shadow, with no lit border (mouse only; nothing on touch; keyboard focus on a link inside lights it up still; with reduced motion, the card does not rise and the light stays still). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
+          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. Lado a lado com setas: o CarrosselDeDepoimentos (um por tela no celular, dois a partir de 640 px, três a partir de 1024 px). Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o card do \"Escopo de atuação\" do Projeto Piloto): uma luz suave na cor da marca segue o cursor por dentro do card e o card sobe 6 px com sombra, sem contorno aceso (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
         )}
         arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
         nomes={["CardDeDepoimento"]}
         api={`<CardDeDepoimento nome="…" cargo="…" foto="/img/…webp" origem="Recomendação no LinkedIn">
   “Texto do depoimento com <strong>o trecho principal</strong>.”
 </CardDeDepoimento>`}
-        faca={[t("Only real testimonials, with permission.", "Só depoimentos reais, com autorização."), t("Put the cards straight in a grid, a flex track or a Carousel: they stretch to the tallest one. In a GradeDeCards, use layout=\"grade\".", "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\"."), t("In plain HTML pages, use the same classes (.ds-card-depoimento and its parts).", "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).")]}
-        naoFaca={[t("Don't put a resting shadow on the cards: border only.", "Não ponha sombra parada nos cards: só borda."), t("Don't set a fixed height or align the cards to the top: the tallest testimonial sets the height of all.", "Não fixe a altura nem alinhe os cards pelo topo: o maior depoimento define a altura de todos."), t("Don't show the full role in the browser's title balloon or in a tooltip: two lines are enough.", "Não mostre o cargo inteiro no balão do navegador (title) nem numa dica: duas linhas bastam."), t("Don't rebuild the card by hand in the page.", "Não refaça o card à mão na página.")]}
+        faca={[t("Only real testimonials, with permission.", "Só depoimentos reais, com autorização."), t("Put the cards straight in a grid or in the CarrosselDeDepoimentos: they stretch to the tallest one. In a GradeDeCards, use layout=\"grade\".", "Ponha os cards direto numa grade ou no CarrosselDeDepoimentos: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\"."), t("In plain HTML pages, use the same classes (.ds-card-depoimento and its parts).", "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes)."), t("With arrows, use the CarrosselDeDepoimentos: it already leaves the room for the lift and the shadow, in both themes.", "Com setas, use o CarrosselDeDepoimentos: ele já deixa o respiro da subida e da sombra, nos dois temas.")]}
+        naoFaca={[t("Don't put a resting shadow on the cards: border only.", "Não ponha sombra parada nos cards: só borda."), t("Don't light up the border on hover: only the light and the lift.", "Não acenda a borda no hover: só a luz e a subida."), t("Don't set a fixed height or align the cards to the top: the tallest testimonial sets the height of all.", "Não fixe a altura nem alinhe os cards pelo topo: o maior depoimento define a altura de todos."), t("Don't show the full role in the browser's title balloon or in a tooltip: two lines are enough.", "Não mostre o cargo inteiro no balão do navegador (title) nem numa dica: duas linhas bastam."), t("Don't rebuild the card by hand in the page.", "Não refaça o card à mão na página.")]}
       >
         <div data-demo="depoimentos-dm">
-        <Carousel opts={{ align: "start" }} className="px-0">
-          <CarouselContent>
-            {depoimentos.map(d => (
-              <CarouselItem key={d.nome} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
-                <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
-                  “{d.texto} <strong>{t("Key passage in bold.", "Trecho principal em negrito.")}</strong>”
-                </CardDeDepoimento>
-              </CarouselItem>
+        <CarrosselDeDepoimentos rotulo={t("Example testimonials", "Depoimentos de exemplo")}>
+          {depoimentos.map(d => (
+            <CardDeDepoimento key={d.nome} nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
+              “{d.texto} <strong>{t("Key passage in bold.", "Trecho principal em negrito.")}</strong>”
+            </CardDeDepoimento>
+          ))}
+        </CarrosselDeDepoimentos>
+        </div>
+        <div className="space-y-2" data-demo="depoimentos-dm-escuro">
+          <h3 className="text-body-sm font-semibold text-foreground">{t("In the dark theme: glass", "No tema escuro: vidro")}</h3>
+          <p className="m-0 text-body-sm text-muted-foreground">{t("In the dark theme the card is the glass of the card with light (the same as the Projeto Piloto scope cards), with the dark-theme light on hover. The light theme does not change.", "No tema escuro, o card é o vidro do card com luz (o mesmo dos cards do escopo do Projeto Piloto), com a luz do tema escuro no hover. O tema claro não muda.")}</p>
+          <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
+            {depoimentos.slice(0, 2).map(d => (
+              <CardDeDepoimento key={d.nome} nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
+                “{d.texto} <strong>{t("Key passage in bold.", "Trecho principal em negrito.")}</strong>”
+              </CardDeDepoimento>
             ))}
-          </CarouselContent>
-          <div className="mt-4 flex justify-center gap-3">
-            <CarouselPrevious className="static translate-y-0" />
-            <CarouselNext className="static translate-y-0" />
-          </div>
-        </Carousel>
+          </GlassScene>
         </div>
         <div className="space-y-2">
           <h3 className="text-body-sm font-semibold text-foreground">{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</h3>
-          <CodeBlock>{`<figure class="ds-card-depoimento">
+          <CodeBlock>{`<figure class="ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno">
+  <span class="ds-luz-cursor" aria-hidden="true"></span>
   <blockquote class="ds-card-depoimento__texto">
     <span class="ds-card-depoimento__topo"><svg class="ds-card-depoimento__aspas" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">(ícone Quote da Lucide)</svg></span>
     “Texto do depoimento com <strong>o trecho principal</strong>.”
@@ -107,10 +113,13 @@ export function SecoesDoSiteShowcase() {
       <span class="ds-card-depoimento__origem">Recomendação no LinkedIn</span>
     </span>
   </figcaption>
-</figure>`}</CodeBlock>
+</figure>
+<script type="module">import { ligarLuzDoCursor } from "…/ui/ligar-luz-do-cursor"; ligarLuzDoCursor();</script>`}</CodeBlock>
           <p className="m-0 text-body-sm text-muted-foreground">{t("Without a photo: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> in place of the img. The origin line is optional.", "Sem foto: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> no lugar do img. A linha da origem é opcional.")}</p>
         </div>
       </SectionBlock>
+
+      <SecaoCarrosselDeDepoimentos />
 
       <SectionBlock
         id="secoes-artigos"

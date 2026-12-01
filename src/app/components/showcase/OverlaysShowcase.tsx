@@ -7,7 +7,6 @@ import {
   ShieldCheck, CreditCard, Zap, MessageSquare, Globe,
 } from "lucide-react";
 import { useI18n } from "../../i18n";
-import { Breadcrumb as UiBreadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "../ui/breadcrumb";
 import { Pagination as UiPagination, PaginationContent, PaginationItem, PaginationLink, PaginationEllipsis } from "../ui/pagination";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "../ui/sheet";
 import { Button } from "../ui/button";
@@ -24,6 +23,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
+import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
+import { SecaoTrilha } from "./shared/TrilhaDocs";
+import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -47,34 +49,6 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
   );
 }
 
-/* ── Breadcrumb ── */
-const bc = (en: string, pt: string): Bi => ({ en, pt });
-const breadcrumbPaths: Bi[][] = [
-  [bc("Dashboard", "Painel"), bc("Projects", "Projetos"), bc("Graphite UI", "Graphite UI")],
-  [bc("Settings", "Configurações"), bc("Billing", "Cobrança"), bc("Subscription", "Assinatura")],
-  [bc("Analytics", "Análises"), bc("Reports", "Relatórios")],
-];
-
-// As demonstrações usam os componentes reais de ui/, os mesmos que o produto copia.
-function Breadcrumb({ path }: { path: Bi[] }) {
-  const { bi } = useI18n();
-  return (
-    <UiBreadcrumb>
-      <BreadcrumbList>
-        {path.map((item, i) => (
-          <React.Fragment key={item.en}>
-            {i > 0 && <BreadcrumbSeparator />}
-            <BreadcrumbItem>
-              {i === path.length - 1
-                ? <BreadcrumbPage>{bi(item)}</BreadcrumbPage>
-                : <BreadcrumbLink href="#" onClick={e => e.preventDefault()}>{bi(item)}</BreadcrumbLink>}
-            </BreadcrumbItem>
-          </React.Fragment>
-        ))}
-      </BreadcrumbList>
-    </UiBreadcrumb>
-  );
-}
 
 /* ── Pagination ── */
 function Pagination({ total = 12, current = 4, onChange }: { total?: number; current?: number; onChange?: (p: number) => void }) {
@@ -190,7 +164,7 @@ function DataNaJanela() {
             <label htmlFor="data-na-janela" className="text-body-sm font-semibold text-foreground">{t("Date", "Data")}</label>
             <Popover open={escolhendo} onOpenChange={setEscolhendo}>
               <PopoverTrigger asChild>
-                <Button id="data-na-janela" variant="outline" className="w-full justify-start font-normal" data-testid="campo-data">
+                <Button id="data-na-janela" variant="outline" className="w-full justify-start border-(length:--input-borda-largura) border-input-borda font-normal dark:border-input-borda" data-testid="campo-data">
                   <CalendarDays aria-hidden />{data ? fmt(data) : t("Choose a date", "Escolha uma data")}
                 </Button>
               </PopoverTrigger>
@@ -220,19 +194,8 @@ function OverlaysShowcaseBase() {
     <div className="space-y-16">
       <style>{accordionStyles}</style>
 
-      {/* ── BREADCRUMB ── */}
-      <section id="breadcrumb">
-        <SectionHeader title={t("Breadcrumb", "Breadcrumb")} description={t("Hierarchical navigation showing the current page location.", "Navegação hierárquica que mostra a localização da página atual.")} />
-        <SubSection title={t("Breadcrumb Variants", "Variantes de breadcrumb")}>
-          <ShowcaseCard>
-            <div className="space-y-4">
-              {breadcrumbPaths.map((path, i) => (
-                <Breadcrumb key={i} path={path} />
-              ))}
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      {/* ── TRILHA (BREADCRUMB) ── */}
+      <SecaoTrilha marca="dm" />
 
       {/* ── PAGINATION ── */}
       <section id="pagination">
@@ -302,7 +265,13 @@ function OverlaysShowcaseBase() {
       {/* ── MENU DA CONTA ── */}
       <MenuDaContaDocs />
 
+      {/* ── CABEÇALHO DA PÁGINA ── */}
+      <SecaoCabecalhoDaPagina marca="dm" />
+
       <SecaoBotaoDeAcoes marca="dm" />
+
+      {/* ── MAIS AÇÕES ── */}
+      <SecaoMaisAcoes marca="dm" />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">

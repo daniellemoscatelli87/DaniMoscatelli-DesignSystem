@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { rotuloVersao } from "../../versao";
 import { useI18n, type Bi } from "../../i18n";
-import { PageHeader, SectionLabel, useGo, type Navigate, type Target } from "./GetStartedShowcase";
+import { PageHeader, useGo, type Navigate, type Target } from "./GetStartedShowcase";
+import { Timeline } from "../ui/timeline";
+import { Button } from "../ui/button";
+import { Prosa } from "../ui/prosa";
 
-const display = "font-[family-name:var(--font-display)]";
 
 type PrincipleItem = {
   n: string;
@@ -96,45 +98,32 @@ const principles: PrincipleItem[] = [
 
 const anchorId = (p: PrincipleItem) => `principle-${p.n}`;
 
-function PrincipleCard({ p, onGo }: { p: PrincipleItem; onGo: (t: Target) => void }) {
-  const { t, bi } = useI18n();
-  return (
-    <article className="flex flex-col h-full bg-card border border-border rounded-md shadow-[var(--shadow-sm)] p-6">
-      <h3 className={`${display} text-h4 font-semibold tracking-[-0.015em] leading-tight text-foreground mb-2`}>
-        {bi(p.title)}
-      </h3>
-      <p className="text-body leading-relaxed text-foreground mb-5">{bi(p.statement)}</p>
-
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-2">
-        {t("In practice", "Na prática")}
-      </p>
-      <ul className="space-y-2 mb-6">
-        {p.practice.map(item => (
-          <li key={item.en} className="flex items-start gap-2 text-body-sm leading-relaxed text-muted-foreground">
-            <span aria-hidden className="mt-[0.5em] h-1 w-1 rounded-full bg-primary shrink-0" />
-            <span>{bi(item)}</span>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        type="button"
-        onClick={() => onGo(p.target)}
-        className="group mt-auto self-start inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-primary-text hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <span>
-          {t("Learn more", "Saiba mais")}
-          <span className="sr-only"> {t("about", "sobre")} {bi(p.linkLabel)}</span>
-        </span>
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />
-      </button>
-    </article>
-  );
-}
-
+/* Princípios de design: só peças do DS. O topo é o PageHeader (EtiquetaComMarcador + Heading); os princípios ficam
+   na Timeline do DS (número no marcador, título, frase, "Na prática" com a lista e o botão de link "Saiba mais"). */
 export function PrinciplesShowcase({ onNavigate }: { onNavigate: Navigate }) {
   const go = useGo(onNavigate);
-  const { t } = useI18n();
+  const { t, bi } = useI18n();
+
+  const etapas = principles.map((p) => ({
+    icone: <span className="text-body-sm font-semibold tabular-nums">{p.n}</span>,
+    titulo: <span id={anchorId(p)} className="scroll-mt-32">{bi(p.title)}</span>,
+    descricao: (
+      <>
+        <span className="block text-foreground">{bi(p.statement)}</span>
+        <Prosa tamanho="sm" className="mt-4">
+          <p><strong>{t("In practice", "Na prática")}</strong></p>
+          <ul>
+            {p.practice.map((item) => <li key={item.en}>{bi(item)}</li>)}
+          </ul>
+        </Prosa>
+        <Button variant="link" className="mt-3 px-0 has-[>svg]:px-0" onClick={() => go(p.target)}>
+          {t("Learn more", "Saiba mais")}
+          <span className="sr-only"> {t("about", "sobre")} {bi(p.linkLabel)}</span>
+          <ArrowRight aria-hidden />
+        </Button>
+      </>
+    ),
+  }));
 
   return (
     <div className="space-y-10 min-w-0">
@@ -143,44 +132,10 @@ export function PrinciplesShowcase({ onNavigate }: { onNavigate: Navigate }) {
         title={t("Design **principles**", "Princípios de **design**")}
         description={t("The decisions behind every screen, token and component in this system.", "As decisões por trás de cada tela, token e componente deste sistema.")}
       />
-
-      <section>
-        <SectionLabel>{t("Principles", "Princípios")}</SectionLabel>
-        <ol className="relative list-none p-0 m-0">
-          <span
-            aria-hidden
-            className="absolute top-2 bottom-2 left-[1.125rem] md:left-1/2 w-px -translate-x-1/2 bg-border"
-          />
-          {principles.map((p, i) => {
-            const left = i % 2 === 0;
-            return (
-              <li
-                key={p.n}
-                id={anchorId(p)}
-                className="relative scroll-mt-32 pl-14 pb-8 last:pb-0 md:pl-0 md:grid md:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] md:items-start"
-              >
-                <span
-                  aria-hidden
-                  className={`${display} absolute left-0 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-primary bg-background text-body-sm font-semibold tabular-nums text-primary-text md:static md:col-start-2 md:row-start-1 md:mt-5 md:justify-self-center`}
-                >
-                  {p.n}
-                </span>
-                <div
-                  className={`md:row-start-1 ${
-                    left ? "md:col-start-1 md:pr-3" : "md:col-start-3 md:pl-3"
-                  }`}
-                >
-                  <PrincipleCard p={p} onGo={go} />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+      <section aria-label={t("Principles", "Princípios")}>
+        <Timeline etapas={etapas} nivel={2} />
       </section>
-
-      <p className="text-label text-muted-foreground uppercase tracking-[0.08em] pt-2">
-        {rotuloVersao(t)}
-      </p>
+      <p className="text-label text-muted-foreground">{rotuloVersao(t)}</p>
     </div>
   );
 }
