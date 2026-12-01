@@ -6,12 +6,12 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 152,
-    "componentesExportados": 470,
+    "componentesExportados": 471,
     "templatesEPadroesSoEmDemonstracao": 90,
     "secoesComMarcacaoAMao": 48,
     "tokens": 174,
     "paginas": 34,
-    "ancoras": 284,
+    "ancoras": 285,
     "propostas": 77
   },
   "componentes": [
@@ -1367,7 +1367,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362,
+          "linha": 365,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -2165,7 +2165,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362,
+          "linha": 365,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2633,7 +2633,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2645,7 +2645,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2657,7 +2657,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 340,
+          "linha": 341,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2669,7 +2681,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 409,
+          "linha": 412,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3129,7 +3141,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 380,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3153,7 +3165,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 308,
+          "linha": 309,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3311,7 +3323,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -3328,7 +3340,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 308,
+          "linha": 309,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3340,7 +3352,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 340,
+          "linha": 341,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MensagemDeErro"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -3560,7 +3584,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "CampoCopiavel"
@@ -3606,7 +3630,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3668,7 +3692,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "CampoDeEmail"
@@ -3724,7 +3748,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 293,
+          "linha": 294,
           "uso": "direto",
           "exports": [
             "CampoDeEmails"
@@ -3799,7 +3823,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 391,
+          "linha": 394,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -3848,7 +3872,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 308,
+          "linha": 309,
           "uso": "direto",
           "exports": [
             "CampoDeHorario"
@@ -3900,7 +3924,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "CampoEstadoCidade"
@@ -5242,7 +5266,7 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 340,
+          "linha": 341,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5643,7 +5667,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 409,
+          "linha": 412,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -5750,7 +5774,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 325,
+          "linha": 326,
           "uso": "direto",
           "exports": [
             "GrupoDeChipsFiltraveis"
@@ -7559,7 +7583,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoVazio"
@@ -9338,7 +9362,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9350,7 +9374,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9362,7 +9386,7 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 293,
+          "linha": 294,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9374,7 +9398,7 @@
           "ancora": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 308,
+          "linha": 309,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9386,7 +9410,7 @@
           "ancora": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 325,
+          "linha": 326,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9398,7 +9422,19 @@
           "ancora": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 340,
+          "linha": 341,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9410,7 +9446,7 @@
           "ancora": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362,
+          "linha": 365,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9422,7 +9458,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377,
+          "linha": 380,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9434,7 +9470,7 @@
           "ancora": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 391,
+          "linha": 394,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9446,7 +9482,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 409,
+          "linha": 412,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12046,7 +12082,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "Label"
@@ -12142,7 +12178,19 @@
           "ancora": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 293,
+          "linha": 294,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -12341,7 +12389,7 @@
           "ancora": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -15003,6 +15051,22 @@
             "className"
           ],
           "reexportaDe": null
+        },
+        {
+          "nome": "OpcaoDeRadio",
+          "tipo": "componente",
+          "linha": 59,
+          "descricao": "Opção de rádio com título e descrição (lista de opções simples): o rádio à esquerda, o título em seminegrito na linha do rádio e a descrição embaixo, em cinza; sem borda e sem cartão.",
+          "props": [
+            "valor",
+            "titulo",
+            "descricao",
+            "id",
+            "desabilitado",
+            "invalido",
+            "className"
+          ],
+          "reexportaDe": null
         }
       ],
       "tipos": [],
@@ -15019,6 +15083,19 @@
           "exports": [
             "RadioGroup",
             "RadioGroupItem"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos",
+          "ancora": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "RadioGroup",
+            "OpcaoDeRadio"
           ]
         }
       ]
@@ -17079,7 +17156,7 @@
           "ancora": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 409,
+          "linha": 412,
           "uso": "direto",
           "exports": [
             "TabelaAdaptavel"
@@ -17420,7 +17497,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -21044,7 +21121,7 @@
       "nome": "DemoCampos",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 42,
+      "linha": 43,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -21055,7 +21132,7 @@
           "ancora": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248
+          "linha": 249
         }
       ],
       "usaComponentes": [
@@ -21075,7 +21152,7 @@
       "nome": "DemoCalendario",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-      "linha": 199,
+      "linha": 200,
       "descricao": "",
       "pagina": "campos",
       "paginaRotulo": "Campos",
@@ -21086,7 +21163,7 @@
           "ancora": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377
+          "linha": 380
         }
       ],
       "usaComponentes": [
@@ -25506,61 +25583,67 @@
           "id": "campos-campo",
           "titulo": "Campo e máscaras",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 248
+          "linha": 249
         },
         {
           "id": "campos-busca",
           "titulo": "Busca e copiar",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 275
+          "linha": 276
         },
         {
           "id": "campos-emails",
           "titulo": "Vários e-mails",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 293
+          "linha": 294
         },
         {
           "id": "campos-horario",
           "titulo": "Campo de horário",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 308
+          "linha": 309
         },
         {
           "id": "campos-chips",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 325
+          "linha": 326
         },
         {
           "id": "campos-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 340
+          "linha": 341
+        },
+        {
+          "id": "campos-lista-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 363
         },
         {
           "id": "campos-botoes",
           "titulo": "Botões de envio e exclusão",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 362
+          "linha": 365
         },
         {
           "id": "campos-calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 377
+          "linha": 380
         },
         {
           "id": "campos-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 391
+          "linha": 394
         },
         {
           "id": "campos-tabela",
           "titulo": "Tabela adaptável",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 409
+          "linha": 412
         },
         {
           "id": "campo-com-prefixo",
