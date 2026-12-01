@@ -243,7 +243,8 @@ function DemoEndereco() {
 }
 
 /* Borda do campo: o mesmo contorno suave em todo campo do DS (texto, área de texto, seleção, combobox, data, telefone,
-   e-mail, busca, campo com botão, código, opção e caixa de marcar). */
+   e-mail, busca, senha, código, caixa de marcar, opção e o campo do campo com botão). Só campos: cards, menus,
+   botões, a cápsula do campo com botão, caixas de opções e chips continuam com o próprio contorno. */
 function BordaDoCampo() {
   const { t } = useI18n();
   return (
@@ -258,12 +259,12 @@ function BordaDoCampo() {
       <DataTable
         head={[t("Token or state", "Token ou estado"), t("Value", "Valor"), t("Where", "Onde")]}
         rows={[
-          [<Mono>--input-borda</Mono>, t("#E9E9EC (light) · graphite 700 (dark)", "#E9E9EC (claro) · grafite 700 (escuro)"), t("Text field, text area, select, combobox, date, phone, e-mail, search, field with button, code, radio and checkbox. Class border-input-borda.", "Campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, campo com botão, código, opção e caixa de marcar. Classe border-input-borda.")],
+          [<Mono>--input-borda</Mono>, t("#E9E9EC (light) · graphite 700 (dark)", "#E9E9EC (claro) · grafite 700 (escuro)"), t("Form fields only: text field, text area, select, combobox, date, phone, e-mail, search, password, code, checkbox, radio and the field of the field with button. Class border-input-borda.", "Só campos de formulário: campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, código, caixa de marcar, opção (radio) e o campo do campo com botão. Classe border-input-borda.")],
           [<Mono>--input-borda-largura</Mono>, "2 px", t("Width of the same fields. Class border-(length:--input-borda-largura); in plain CSS, var(--input-borda-largura).", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura).")],
           [t("Focus", "Foco"), t("Border in --ring and 2 px ring outside", "Borda em --ring e anel de 2 px por fora"), t("Keyboard focus, unchanged.", "Foco pelo teclado, sem mudança.")],
           [t("Error", "Erro"), t("2 px border in --error, error background and message", "Borda de 2 px em --error, fundo de erro e mensagem"), t("aria-invalid; the message says how to fix it.", "aria-invalid; a mensagem diz como corrigir.")],
           [t("Disabled", "Desativado"), t("--border-strong border and 50% opacity", "Borda --border-strong e opacidade de 50%"), t("The field cannot be used.", "O campo não pode ser usado.")],
-          [<Mono>--input</Mono>, "#B0B8C4", t("Outline button, chip, toggle and the switch when off (they are not fields).", "Botão de contorno, chip, alternador e interruptor desligado (não são campos).")],
+          [<Mono>--input</Mono>, "#B0B8C4", t("Outline button, chip, toggle and the switch when off (they are not fields). Cards, menus, buttons, option boxes (rating scale, ordered choice) and the field-with-button capsule keep their own outline.", "Botão de contorno, chip, alternador e interruptor desligado (não são campos). Cards, menus, botões, caixas de opções (escala de notas, escolha ordenada) e a cápsula do campo com botão continuam com o próprio contorno.")],
         ]}
       />
       <p className="text-body-sm text-muted-foreground">
