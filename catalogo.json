@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 153,
     "componentesExportados": 472,
-    "templatesEPadroesSoEmDemonstracao": 91,
+    "templatesEPadroesSoEmDemonstracao": 90,
     "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
@@ -2770,6 +2770,18 @@
           "exports": [
             "Button"
           ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 103,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "Button"
+          ]
         }
       ]
     },
@@ -4868,7 +4880,7 @@
           "ancora": "gs-overview",
           "titulo": "O que é o Design System Dani Moscatelli?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 178,
+          "linha": 181,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4880,7 +4892,7 @@
           "ancora": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 202,
+          "linha": 205,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4892,7 +4904,7 @@
           "ancora": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218,
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -4904,7 +4916,7 @@
           "ancora": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 229,
+          "linha": 232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -7864,6 +7876,90 @@
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 56,
           "uso": "na página, fora das seções",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 164,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 103,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 129,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 267,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "voice",
+          "paginaRotulo": "Tom de voz e UX writing",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
+          "linha": 11,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 418,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "catalogo",
+          "paginaRotulo": "Catálogo de componentes",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
+          "linha": 133,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
           ]
@@ -11546,10 +11642,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 161,
+          "linha": 164,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11558,10 +11654,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-          "linha": 135,
+          "linha": 103,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11573,7 +11669,7 @@
           "linha": 129,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11585,7 +11681,7 @@
           "linha": 267,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11597,7 +11693,7 @@
           "linha": 11,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11609,7 +11705,7 @@
           "linha": 418,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11621,7 +11717,7 @@
           "linha": 133,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11633,7 +11729,7 @@
           "linha": 672,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         }
       ]
@@ -15062,6 +15158,18 @@
           "exports": [
             "Prosa"
           ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 103,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "Prosa"
+          ]
         }
       ]
     },
@@ -17632,7 +17740,7 @@
         {
           "nome": "Timeline",
           "tipo": "componente",
-          "linha": 49,
+          "linha": 51,
           "descricao": "",
           "props": [
             "etapas",
@@ -17640,6 +17748,7 @@
             "limite",
             "checkNasFeitas",
             "animar",
+            "nivel",
             "className"
           ],
           "reexportaDe": null
@@ -17695,6 +17804,18 @@
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 795,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Timeline"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 103,
+          "uso": "na página, fora das seções",
           "exports": [
             "Timeline"
           ]
@@ -18002,7 +18123,7 @@
           "ancora": "gs-overview",
           "titulo": "O que é o Design System Dani Moscatelli?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 178,
+          "linha": 181,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -18014,7 +18135,7 @@
           "ancora": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 202,
+          "linha": 205,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -18026,7 +18147,7 @@
           "ancora": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218,
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -18038,7 +18159,7 @@
           "ancora": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 229,
+          "linha": 232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19006,18 +19127,6 @@
     }
   ],
   "padroesSoEmDemonstracao": [
-    {
-      "nome": "PrincipleCard",
-      "tipo": "demonstração de conceito",
-      "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-      "linha": 99,
-      "descricao": "",
-      "pagina": "principles",
-      "paginaRotulo": "Princípios de design",
-      "onde": [],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 3
-    },
     {
       "nome": "LogoCard",
       "tipo": "demonstração de conceito",
@@ -24319,27 +24428,27 @@
           "titulo": "O que é o Design System Dani Moscatelli?",
           "tituloEn": "What's the Dani Moscatelli Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 178
+          "linha": 181
         },
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
           "tituloEn": "Using the system",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 202
+          "linha": 205
         },
         {
           "id": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218
+          "linha": 221
         },
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
           "tituloEn": "Develop",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 229
+          "linha": 232
         }
       ]
     },
