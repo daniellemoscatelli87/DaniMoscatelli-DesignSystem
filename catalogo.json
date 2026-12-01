@@ -4638,17 +4638,18 @@
     {
       "arquivo": "src/app/components/ui/card-de-convite.tsx",
       "nome": "card-de-convite",
-      "quandoUsar": "CardDeConvite (convite assinado que fecha uma página): O convite principal de uma página de apresentação, assinado por quem convida: foto redonda, título, texto, assinatura e a ação. O modelo é o card \"Vamos construir juntos?\" da Rede de Parceiros.",
+      "quandoUsar": "CardDeConvite (convite que fecha uma página): O convite principal de uma página de apresentação: mídia redonda (foto de quem convida ou um ícone), título, texto, assinatura opcional e a ação. O modelo é o card \"Vamos construir juntos?\" da Rede de Parceiros.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CardDeConvite",
           "tipo": "componente",
-          "linha": 82,
+          "linha": 94,
           "descricao": "",
           "props": [
             "foto",
             "fotoAlt",
+            "icone",
             "selo",
             "titulo",
             "texto",
@@ -4664,8 +4665,8 @@
         {
           "nome": "htmlDoCardDeConvite",
           "tipo": "utilitário",
-          "linha": 148,
-          "descricao": "HTML do card para páginas em HTML puro (as mesmas classes do componente). `textoHtml` é HTML confiável (aceita <strong>); os outros textos são escapados. `classe`: classes a mais no card (por exemplo a de entrada da página).",
+          "linha": 169,
+          "descricao": "HTML do card para páginas em HTML puro (as mesmas classes do componente). Mídia: `foto` ou `svgDoIcone` (o <svg> do ícone). `textoHtml` é HTML confiável (aceita <strong>);",
           "props": [],
           "reexportaDe": null
         }

@@ -41,3 +41,11 @@ Ver o relatório da entrega (30/11/2026): build do DS, `catalogo:check`, axe na 
 
 ## Capturas
 Na pasta de trabalho `card-tipo/` (antes e depois do Projeto Piloto, Rede de Parceiros no ar e local, resumo).
+
+## Revisão (01/12/2026): ícone, assinatura opcional e destaque no título
+Correção da dona do produto: "Eu pedi que o tipo do card 'Programa Projeto Piloto' tem que ser o mesmo tipo do card 'Seja Parceiro', mas não pedi para alterar o conteúdo e nem levar minha foto para o card. Onde tem a minha foto entraria o ícone da empresa. É muito mais sobre ser o mesmo tipo de card (cor/diagramação)."
+- **Mídia:** `foto` ou `icone` (React) / `svgDoIcone` (HTML puro). O ícone fica no mesmo círculo da foto (96 px no celular, 160 px a partir de 768 px), com a mesma borda branca e o mesmo anel rosa suave; por dentro, a base cinza (`--muted`) com o ícone em `--primary-text` (ícone informativo, regra do ícone com base: o card não é clicável), de 40 e 64 px, traço 1,75. Contraste do ícone na base: 5,3:1.
+- **Assinatura opcional:** sem ela, o rodapé (depois do divisor) tem só as ações, na ponta direita; no celular, centralizadas.
+- **Destaque no título:** um trecho entre `**asteriscos**` (`.ds-card-convite__destaque`). Com destaque, o título fica em `--foreground` e só o destaque na cor da marca (`--primary`; `--primary-text` no escuro), como os títulos com destaque do site; sem destaque, o título continua todo na cor da marca, como o modelo.
+- O Projeto Piloto usa a variação com ícone (o prédio do card antigo), sem assinatura, com o título e os textos de antes; a Rede de Parceiros não muda.
+

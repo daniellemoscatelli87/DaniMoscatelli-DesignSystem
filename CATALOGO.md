@@ -398,9 +398,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-convite
 
 - **Arquivo:** [src/app/components/ui/card-de-convite.tsx](src/app/components/ui/card-de-convite.tsx)
-- **Quando usar:** CardDeConvite (convite assinado que fecha uma página): O convite principal de uma página de apresentação, assinado por quem convida: foto redonda, título, texto, assinatura e a ação. O modelo é o card "Vamos construir juntos?" da Rede de Parceiros.
+- **Quando usar:** CardDeConvite (convite que fecha uma página): O convite principal de uma página de apresentação: mídia redonda (foto de quem convida ou um ícone), título, texto, assinatura opcional e a ação. O modelo é o card "Vamos construir juntos?" da Rede de Parceiros.
 - **Componentes:**
-  - `CardDeConvite` (props: `foto`, `fotoAlt`, `selo`, `titulo`, `texto`, `assinatura`, `acao`, `secundaria`, `nivelTitulo`, `className`, `id`)
+  - `CardDeConvite` (props: `foto`, `fotoAlt`, `icone`, `selo`, `titulo`, `texto`, `assinatura`, `acao`, `secundaria`, `nivelTitulo`, `className`, `id`)
 - **Funções e constantes:** `htmlDoCardDeConvite`
 - **Onde ver:** Seções do site › Card de convite (`secoes-site#secoes-convite`)
 

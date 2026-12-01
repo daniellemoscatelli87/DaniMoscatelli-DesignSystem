@@ -1,4 +1,5 @@
 import React from "react";
+import { Building } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard, CodeBlock } from "./SectionBlock";
 import { Callout, DataTable, Mono } from "./Guidance";
@@ -35,7 +36,11 @@ const HTML = `<article class="ds-card-convite" aria-labelledby="convite-titulo">
     </div>
   </div>
 </article>
-<!-- htmlDoCardDeConvite({ id, foto, selo, titulo, textoHtml, assinatura, acao, secundaria }) monta este HTML. -->
+<!-- Variação com ícone e sem assinatura: no lugar da foto,
+     <div class="ds-card-convite__icone" aria-hidden="true"><svg>…</svg></div>;
+     título com destaque: Sua empresa pode ser o <span class="ds-card-convite__destaque">próximo projeto piloto</span>.;
+     o rodapé fica só com .ds-card-convite__acoes. -->
+<!-- htmlDoCardDeConvite({ id, foto | svgDoIcone, selo, titulo, textoHtml, assinatura?, acao, secundaria }) monta este HTML. -->
 <!-- Ação sem endereço vira <button type="button" class="ds-card-convite__botao">. -->`;
 
 const API = `<CardDeConvite
@@ -48,13 +53,12 @@ const API = `<CardDeConvite
   acao={{ rotulo: "Quero ser parceiro", href: "/rede-parceiros/cadastro/" }}
 />
 
-// Com um link secundário e uma ação que abre uma gaveta (botão):
+// Com ícone no lugar da foto, sem assinatura, título com destaque, link secundário e uma ação que abre uma gaveta:
 <CardDeConvite
-  foto="/dani-assinatura.webp"
+  icone={<Building />}
   selo="Programa Projeto Piloto"
-  titulo="Sua empresa pode ser o próximo projeto piloto."
+  titulo="Sua empresa pode ser o **próximo projeto piloto**."
   texto="Conte qual experiência você quer melhorar…"
-  assinatura={{ nome: "Dani Moscatelli", descricao: "Experience Design Studio" }}
   acao={{ rotulo: "Cadastrar minha empresa", onClick: abrirCadastro }}
   secundaria={{ rotulo: "Tirar dúvidas no Guia", href: "#guia" }}
 />`;
@@ -74,14 +78,13 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
   );
   const piloto = (
     <CardDeConvite
-      foto={FOTO}
+      icone={<Building />}
       selo={t("Pilot Project Programme", "Programa Projeto Piloto")}
-      titulo={t("Your company could be the next pilot project.", "Sua empresa pode ser o próximo projeto piloto.")}
+      titulo={t("Your company could be the **next pilot project**.", "Sua empresa pode ser o **próximo projeto piloto**.")}
       texto={t(
         "Tell us which experience you want to improve. If the challenge fits the programme, the Studio gets in touch to agree on scope, access and conditions, with no professional fees.",
         "Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais.",
       )}
-      assinatura={assinatura}
       acao={{ rotulo: t("Register my company", "Cadastrar minha empresa"), onClick: () => {} }}
       secundaria={{ rotulo: t("Ask questions in the Guide", "Tirar dúvidas no Guia"), href: "#secoes-convite" }}
     />
@@ -91,42 +94,44 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
       id={id}
       titulo={t("Invitation card", "Card de convite")}
       quando={t(
-        "The signed invitation that closes a presentation page, like \"Shall we build it together?\" on the Partner Network and the call to register on the Pilot Project. Large white card with generous rounding: on the left, the round photo of who invites, with a soft pink ring; on the right, the section tag, the title in the brand colour, the text (with a passage in bold, if you like), a thin divider and, at the bottom, the signature (name and one line) on the left and the action on the right: the filled pill in the brand colour and, optionally, a secondary link before it. One per page, for its main invitation. For an invitation without a person (an icon or symbol instead of the photo), use the PartnerCard.",
-        "O convite assinado que fecha uma página de apresentação, como o \"Vamos construir juntos?\" da Rede de Parceiros e o chamado para o cadastro do Projeto Piloto. Card branco grande e bem arredondado: à esquerda, a foto redonda de quem convida, com um anel rosa suave; à direita, a etiqueta de seção, o título na cor da marca, o texto (com um trecho em negrito, se quiser), um divisor fino e, embaixo, a assinatura (nome e uma linha) à esquerda e a ação à direita: a pílula cheia na cor da marca e, se houver, um link secundário antes dela. Um por página, para o convite principal dela. Para um convite sem pessoa (ícone ou símbolo no lugar da foto), use o PartnerCard.",
+        "The invitation that closes a presentation page, like \"Shall we build it together?\" on the Partner Network and the call to register on the Pilot Project. Large white card with generous rounding: on the left, the media in a circle with a soft pink ring (the photo of who invites, or an icon); on the right, the section tag, the title, the text (with a passage in bold, if you like), a thin divider and, at the bottom, the optional signature (name and one line) on the left and the action on the right: the filled pill in the brand colour and, optionally, a secondary link before it. One per page, for its main invitation.",
+        "O convite que fecha uma página de apresentação, como o \"Vamos construir juntos?\" da Rede de Parceiros e o chamado para o cadastro do Projeto Piloto. Card branco grande e bem arredondado: à esquerda, a mídia num círculo com um anel rosa suave (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula cheia na cor da marca e, se houver, um link secundário antes dela. Um por página, para o convite principal dela.",
       )}
       arquivo="ui/card-de-convite.tsx · styles/theme.css (.ds-card-convite)"
       nomes={["CardDeConvite"]}
       api={API}
       faca={[
-        t("The person in the photo and the one who signs are the same: who makes the invitation.", "A pessoa da foto e a da assinatura são a mesma: quem faz o convite."),
+        t("Photo and signature when a person invites (the same person in both); icon and no signature when the invitation comes from a programme or service.", "Foto e assinatura quando uma pessoa convida (a mesma pessoa nas duas); ícone e sem assinatura quando o convite é de um programa ou serviço."),
+        t("Title without a highlight: all in the brand colour. With a highlight (**asterisks**): the title in the text colour and only the highlight in the brand colour.", "Título sem destaque: todo na cor da marca. Com destaque (**asteriscos**): o título na cor do texto e só o destaque na cor da marca."),
         t("A short title (one or two lines) and a text of two to four lines, with at most one passage in bold.", "Título curto (uma ou duas linhas) e texto de duas a quatro linhas, com no máximo um trecho em negrito."),
         t("One main action. The secondary link is optional and always goes before it.", "Uma ação principal. O link secundário é opcional e sempre vem antes dela."),
       ]}
       naoFaca={[
         t("Don't use more than one per page or put it in the middle of a list of cards.", "Não use mais de um por página nem no meio de uma lista de cards."),
-        t("Don't swap the photo for an icon or a logo: that is the PartnerCard.", "Não troque a foto por um ícone ou um logo: isso é o PartnerCard."),
+        t("Don't use a photo without a signature, or a signature next to an icon: the photo says who signs.", "Não use foto sem assinatura nem assinatura ao lado de um ícone: a foto diz quem assina."),
+        t("Don't put it in a grid of cards: in grids, use the PartnerCard.", "Não use numa grade de cards: em grades, use o PartnerCard."),
         t("Don't put a resting shadow on it: border only; the diffuse shadow appears on hover.", "Não ponha sombra parada: só a borda; a sombra difusa aparece com o mouse em cima."),
       ]}
     >
       <ShowcaseCard rotulo={t("Live example · the site's real texts (Partner Network), example photo", "Exemplo ao vivo · textos reais do site (Rede de Parceiros), foto de exemplo")}>
         {rede}
       </ShowcaseCard>
-      <ShowcaseCard rotulo={t("With the secondary link and an action that opens a drawer (Pilot Project)", "Com o link secundário e uma ação que abre uma gaveta (Projeto Piloto)")}>
+      <ShowcaseCard rotulo={t("Icon variation · no signature, title with a highlight, secondary link and an action that opens a drawer (Pilot Project)", "Variação com ícone · sem assinatura, título com destaque, link secundário e uma ação que abre uma gaveta (Projeto Piloto)")}>
         {piloto}
       </ShowcaseCard>
 
       <div className="space-y-2">
         <Subtitulo>{t("Layout by screen width", "Desenho por largura de tela")}</Subtitulo>
         <Apoio>{t(
-          "Phone (up to 767 px): one column, everything centred, 96 px photo, the signature above and the action below. From 768 px: 160 px photo on the left and the content on the right, aligned left; signature and action on the same line, the action at the right end. With the secondary link, when the footer is narrow (less than 40rem), the button and the link take the full width, one under the other, the button on top. Radius of 36 px, 48 px from 640 px and 56 px from 1024 px. Title of 24 px, 36 px from 640 px, in the brand colour; text of 14 px, 16 px from 768 px. Sizes measured on the site: 13 px for the signature line and 15 px for the button text.",
-          "Celular (até 767 px): uma coluna, tudo centralizado, foto de 96 px, a assinatura em cima e a ação embaixo. A partir de 768 px: foto de 160 px à esquerda e o conteúdo à direita, alinhado à esquerda; assinatura e ação na mesma linha, a ação na ponta direita. Com o link secundário, quando o rodapé é estreito (menos de 40rem), o botão e o link ocupam a largura toda, um embaixo do outro, o botão em cima. Raio de 36 px, 48 px a partir de 640 px e 56 px a partir de 1024 px. Título de 24 px, 36 px a partir de 640 px, na cor da marca; texto de 14 px, 16 px a partir de 768 px. Medidas do site: 13 px na linha da assinatura e 15 px no texto do botão.",
+          "Phone (up to 767 px): one column, everything centred, 96 px media, the signature above and the action below. From 768 px: 160 px media on the left and the content on the right, aligned left; signature and action on the same line, the action at the right end. With the secondary link, when the footer is narrow (less than 40rem), the button and the link take the full width, one under the other, the button on top. Radius of 36 px, 48 px from 640 px and 56 px from 1024 px. Title of 24 px, 36 px from 640 px; icon of 40 px, 64 px from 768 px; text of 14 px, 16 px from 768 px. Sizes measured on the site: 13 px for the signature line and 15 px for the button text.",
+          "Celular (até 767 px): uma coluna, tudo centralizado, mídia de 96 px, a assinatura em cima e a ação embaixo. A partir de 768 px: mídia de 160 px à esquerda e o conteúdo à direita, alinhado à esquerda; assinatura e ação na mesma linha, a ação na ponta direita. Com o link secundário, quando o rodapé é estreito (menos de 40rem), o botão e o link ocupam a largura toda, um embaixo do outro, o botão em cima. Raio de 36 px, 48 px a partir de 640 px e 56 px a partir de 1024 px. Título de 24 px, 36 px a partir de 640 px; ícone de 40 px, 64 px a partir de 768 px; texto de 14 px, 16 px a partir de 768 px. Medidas do site: 13 px na linha da assinatura e 15 px no texto do botão.",
         )}</Apoio>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <ShowcaseCard rotulo={t("Phone (390 px)", "Celular (390 px)")}>
           <div data-tela="celular" className="mx-auto w-full max-w-[22.5rem]">{rede}</div>
         </ShowcaseCard>
-        <ShowcaseCard rotulo={t("Phone (390 px) · with the secondary link", "Celular (390 px) · com o link secundário")}>
+        <ShowcaseCard rotulo={t("Phone (390 px) · icon variation", "Celular (390 px) · variação com ícone")}>
           <div data-tela="celular" className="mx-auto w-full max-w-[22.5rem]">{piloto}</div>
         </ShowcaseCard>
       </div>
@@ -150,12 +155,13 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
       <DataTable
         head={[t("Prop", "Prop"), t("What it does", "O que faz")]}
         rows={[
-          [<Mono>foto</Mono>, t("Address of the photo of who invites (square; shown round).", "Endereço da foto de quem convida (quadrada; aparece redonda).")],
+          [<Mono>foto</Mono>, t("Media, option 1: address of the photo of who invites (square; shown round).", "Mídia, opção 1: endereço da foto de quem convida (quadrada; aparece redonda).")],
+          [<Mono>icone</Mono>, t("Media, option 2, in place of the photo: an icon (Lucide), on the grey base, in the brand colour, inside the same ring.", "Mídia, opção 2, no lugar da foto: um ícone (Lucide), na base cinza, na cor da marca, dentro do mesmo anel.")],
           [<Mono>fotoAlt</Mono>, t("Alternative text of the photo. Empty (default) because the signature already says the name.", "Texto alternativo da foto. Vazio (padrão), porque a assinatura já diz o nome.")],
           [<Mono>selo</Mono>, t("Text of the section tag above the title (EtiquetaDeSecao).", "Texto da etiqueta de seção acima do título (EtiquetaDeSecao).")],
-          [<Mono>titulo</Mono>, t("The title, all in the brand colour.", "O título, todo na cor da marca.")],
+          [<Mono>titulo</Mono>, t("The title. Without a highlight, all in the brand colour; a highlight between **asterisks** stays in the brand colour and the rest in the text colour.", "O título. Sem destaque, todo na cor da marca; um destaque entre **asteriscos** fica na cor da marca e o resto, na cor do texto.")],
           [<Mono>texto</Mono>, t("The text of the invitation; accepts <strong> for the main passage.", "O texto do convite; aceita <strong> para o trecho principal.")],
-          [<Mono>assinatura</Mono>, t("{ nome, descricao }: who signs and one line below.", "{ nome, descricao }: quem assina e uma linha embaixo.")],
+          [<Mono>assinatura</Mono>, t("Optional { nome, descricao }: who signs and one line below. Without it, the footer holds only the actions, at the right end.", "Opcional, { nome, descricao }: quem assina e uma linha embaixo. Sem ela, o rodapé tem só as ações, na ponta direita.")],
           [<Mono>acao</Mono>, t("{ rotulo, href } (link) or { rotulo, onClick } (button): the filled pill with the arrow.", "{ rotulo, href } (link) ou { rotulo, onClick } (botão): a pílula cheia com a seta.")],
           [<Mono>secundaria</Mono>, t("Optional discreet link before the main action, in the same format.", "Link discreto opcional antes da ação principal, no mesmo formato.")],
           [<Mono>nivelTitulo</Mono>, t("\"h2\" (default) or \"h3\".", "\"h2\" (padrão) ou \"h3\".")],
@@ -173,8 +179,8 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
 
       <Callout title={t("Accessibility", "Acessibilidade")}>
         {t(
-          "An <article> named by its title (aria-labelledby). The photo is decorative (empty alt) because the signature says who invites; the glow and the arrow are aria-hidden. The action is a real link (with an address) or a real button (that opens something on the page), 48 px tall; the secondary link has a 44 px touch area. Contrast on white: title (--primary) 4.7:1 at 24 px or more in bold; text (--graphite-500) 7.4:1; signature line 7.4:1; button text 4.7:1; link (--primary-text) 6.2:1. Visible focus ring on the button and the link.",
-          "Um <article> com o nome do título (aria-labelledby). A foto é decorativa (alt vazio), porque a assinatura diz quem convida; o brilho e a seta ficam com aria-hidden. A ação é um link de verdade (com endereço) ou um botão de verdade (que abre algo na página), com 48 px de altura; o link secundário tem área de toque de 44 px. Contraste no branco: título (--primary) 4,7:1 em 24 px ou mais, negrito; texto (--graphite-500) 7,4:1; linha da assinatura 7,4:1; texto do botão 4,7:1; link (--primary-text) 6,2:1. Anel de foco visível no botão e no link.",
+          "An <article> named by its title (aria-labelledby). The photo is decorative (empty alt) because the signature says who invites; the icon, the glow and the arrow are aria-hidden. The action is a real link (with an address) or a real button (that opens something on the page), 48 px tall; the secondary link has a 44 px touch area. Contrast on white: title (--primary) 4.7:1 at 24 px or more in bold, or --foreground 17.4:1 with the highlight in --primary; icon (--primary-text) 5.3:1 on the grey base; text (--graphite-500) 7.4:1; signature line 7.4:1; button text 4.7:1; link (--primary-text) 6.2:1. Visible focus ring on the button and the link.",
+          "Um <article> com o nome do título (aria-labelledby). A foto é decorativa (alt vazio), porque a assinatura diz quem convida; o ícone, o brilho e a seta ficam com aria-hidden. A ação é um link de verdade (com endereço) ou um botão de verdade (que abre algo na página), com 48 px de altura; o link secundário tem área de toque de 44 px. Contraste no branco: título (--primary) 4,7:1 em 24 px ou mais, negrito, ou --foreground 17,4:1 com o destaque em --primary; ícone (--primary-text) 5,3:1 na base cinza; texto (--graphite-500) 7,4:1; linha da assinatura 7,4:1; texto do botão 4,7:1; link (--primary-text) 6,2:1. Anel de foco visível no botão e no link.",
         )}
       </Callout>
     </SectionBlock>
