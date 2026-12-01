@@ -239,8 +239,8 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "The text of every alert takes the colour of its tone, in the title and in the description: error --error-text, warning --warning-text, info --info-text, success --success-text (the neutral alert keeps --foreground and --muted-foreground). The weight is the same in every alert: regular, with or without a title; the title is only slightly larger (15 px against 14 px). Only a <strong> inside the text is emphasised.",
-                "O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O peso é o mesmo em todos os alertas: regular, com ou sem título; o título só é um pouco maior (15 px contra 14 px). Só um <strong> dentro do texto ganha destaque.",
+                "The text of every alert takes the colour of its tone, in the title and in the description: error --error-text, warning --warning-text, info --info-text, success --success-text (the neutral alert keeps --foreground and --muted-foreground). The title is bold, so it stands apart from the description, which is regular; a <strong> inside the description is bold too. The same in every alert and in the alert with action. The icon base mixes the tone with the card in sRGB, so it keeps the hue of the tone.",
+                "O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um <strong> dentro da descrição também vai em negrito. Igual em todos os alertas e no alerta com ação. A base do ícone mistura o tom com o card em sRGB, para manter a matiz do tom.",
               )}
             </p>
             <DataTable
@@ -259,11 +259,11 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <DoDont
             dos={[
               t("Write the alert text in its tone colour (the component does it).", "Escreva o texto do alerta na cor do tom (o componente já faz)."),
-              t("Keep the same weight in every alert: regular.", "Mantenha o mesmo peso em todos os alertas: regular."),
+              t("Title in bold, description regular, in every alert.", "Título em negrito e descrição em peso regular, em todos os alertas."),
             ]}
             donts={[
               t("Don't write an alert text in black or grey on a coloured alert.", "Não escreva o texto de um alerta colorido em preto ou cinza."),
-              t("Don't mix alerts with a bold title and alerts without bold.", "Não misture alertas com título em negrito e alertas sem negrito."),
+              t("Don't write the title and the description with the same weight.", "Não escreva o título e a descrição com o mesmo peso."),
             ]}
           />
         </SubSection>
