@@ -23,6 +23,16 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: { en: "Testimonial carousel", pt: "Carrossel de depoimentos" },
+    desc: { en: "Testimonial cards side by side with two arrows. It leaves room for the lift and the shadow on hover, in both themes.", pt: "Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas." },
+    page: "secoes-site", anchor: "secoes-carrossel-depoimentos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Testimonial card: glass in the dark theme", pt: "Card de depoimento: vidro no tema escuro" },
+    desc: { en: "In the dark theme the testimonial card is the glass of the card with light, with the dark-theme light on hover; the light theme does not change.", pt: "No tema escuro, o card de depoimento é o vidro do card com luz, com a luz do tema escuro no hover; o tema claro não muda." },
+    page: "secoes-site", anchor: "secoes-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Timeline: opaque circles", pt: "Timeline: círculos sem transparência" },
     desc: { en: "The timeline circles are fully opaque in every state and theme: the line never shows through them.", pt: "Os círculos da linha do tempo ficam opacos em todos os estados e temas: a linha nunca aparece através deles." },
     page: "timeline", anchor: "timeline-demo",
