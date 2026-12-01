@@ -23,6 +23,11 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Site search: component names as the docs write them", pt: "Busca do site: nomes dos componentes como na documentação" },
+    desc: { en: "Results show the component's name with spaces, as the docs write it (Testimonial card); the code name stays searchable.", pt: "Os resultados mostram o nome do componente com espaços, como na documentação (Card de depoimento, Número animado); o nome de código continua na busca." },
+    page: "catalogo",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Option list: radio with title and description", pt: "Lista de opções: rádio com título e descrição" },
     desc: { en: "New option list: radio on the left, title on its line and a grey description, with no border or card.", pt: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão." },
     detalhes: { en: "Product owner's request (30/11/2026), for the business type in the contact form: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". New OpcaoDeRadio (ui/radio-group.tsx), used inside RadioGroup: radio on the left, semibold title on the radio's line, grey description below, no border and no card, whole 44 px row clickable, hover, focus, error and disabled states. New Option list section in Fields.", pt: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos." },
