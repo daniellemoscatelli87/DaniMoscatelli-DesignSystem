@@ -14,6 +14,11 @@ export type ChangeEntry = {
 // Newest first. Every entry needs both en and pt. Add every new DS inclusion at the TOP of this list.
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Hero: the next section slides over it", pt: "Hero: a seção seguinte sobe por cima" },
+    desc: { en: "On phones and tablets the hero stays still behind and the Learn more section slides up over it, as on the site.", pt: "No celular e no tablet, o hero fica parado atrás e a seção do Saiba mais sobe por cima dele ao rolar, como no site." },
+    page: "navegacao-landing", anchor: "nav-hero-aba",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Learn more tab: always at the fold", pt: "Aba Saiba mais: sempre na dobra" },
     desc: { en: "On phones and tablets, the hero fills the first screen, so the Learn more tab sits at its bottom edge, never in the middle.", pt: "No celular e no tablet, o hero ocupa a primeira tela, e a aba Saiba mais fica na borda de baixo, nunca no meio." },
     page: "navegacao-landing", anchor: "nav-hero-aba",
