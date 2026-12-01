@@ -21,6 +21,7 @@ import {
   ResponsiveContainer, Tooltip as ReTooltip,
 } from "recharts";
 import { useI18n } from "../../i18n";
+import { CabecalhoDaPagina } from "../ui/painel-cabecalho";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { PainelTemplate, PecasDoPainel } from "./PainelTemplates";
@@ -62,7 +63,8 @@ function TemplateLabel({ icon: Icon, label }: { icon: React.ElementType; label: 
 /* Wraps each template in a browser-chrome frame */
 function TemplateFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-border overflow-hidden ${className}`} style={{ boxShadow: "var(--shadow-lg)" }}>
+    // data-destino-da-barra e contain: layout: a barra de ações do celular (CabecalhoDaPagina) fica no pé da moldura.
+    <div data-destino-da-barra className={`rounded-lg border border-border overflow-hidden [contain:layout] ${className}`} style={{ boxShadow: "var(--shadow-lg)" }}>
       {/* Browser chrome */}
       <div className="h-9 bg-muted/60 border-b border-border flex items-center px-4 gap-2 shrink-0">
         <div className="flex gap-1">
@@ -216,16 +218,18 @@ function TeamTemplate() {
   return (
     <TemplateFrame>
       <div className="@container/equipe flex h-[520px] flex-col overflow-hidden bg-background">
-        {/* Cabeçalho: título e ações; no celular, as ações descem para baixo do título, na mesma borda */}
-        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-3 border-b border-border px-4 py-4 @2xl/equipe:px-6">
-          <div className="min-w-48 flex-1">
-            <h3 className="text-body font-bold text-foreground text-balance">{t("Team Members", "Membros da equipe")}</h3>
-            <p className="text-label text-muted-foreground">{teamMembers.length} {t("members in your workspace", "membros no seu espaço de trabalho")}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm"><Download aria-hidden /> {t("Export", "Exportar")}</Button>
-            <Button size="sm"><UserPlus aria-hidden /> {t("Invite", "Convidar")}</Button>
-          </div>
+        {/* Cabeçalho da página do DS: trilha, título, descrição e as ações (principal e secundária); abaixo de 1280 px,
+            as ações vão para a barra flutuante no pé da moldura. */}
+        <div className="shrink-0 border-b border-border px-4 py-4 @2xl/equipe:px-6">
+          <CabecalhoDaPagina
+            nivel={2}
+            trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Team", "Equipe") }]}
+            titulo={t("Team members", "Membros da equipe")}
+            descricao={`${teamMembers.length} ${t("members in your workspace.", "membros no seu espaço de trabalho.")}`}
+            acaoSecundaria={{ rotulo: t("Export", "Exportar"), icone: <Download /> }}
+            acaoPrincipal={{ rotulo: t("Invite", "Convidar"), icone: <UserPlus /> }}
+            textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Team template)", "Ações da página (template Equipe)"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (Team template)", "Trilha (template Equipe)") }}
+          />
         </div>
 
         {/* Busca e filtro */}
@@ -399,10 +403,13 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
   return (
     <TemplateFrame>
       <div className="bg-background min-h-[480px] p-4 sm:p-6">
-        <div className="text-center mb-8">
-          <h2 className="text-h4 font-bold text-foreground mb-1">{t("Plans & Pricing", "Planos e preços")}</h2>
-          <p className="text-body-sm text-muted-foreground mb-4">{t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}</p>
-          {/* Toggle */}
+        <div className="mb-8 space-y-6">
+          <CabecalhoDaPagina
+            nivel={2}
+            titulo={t("Plans & Pricing", "Planos e preços")}
+            descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
+          />
+          {/* Mensal ou anual: um controle do conteúdo (muda os preços dos cards), fora do cabeçalho, logo acima dos planos */}
           <div className="inline-flex items-center gap-3">
             <span className={`text-label font-medium ${!annual ? "text-foreground" : "text-muted-foreground"}`}>{t("Monthly", "Mensal")}</span>
             <Switch checked={annual} onCheckedChange={setAnnual} aria-label={t("Yearly billing", "Cobrança anual")} />
