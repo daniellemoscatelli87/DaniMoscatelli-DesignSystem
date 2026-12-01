@@ -11,7 +11,7 @@
     "secoesComMarcacaoAMao": 48,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 292,
+    "ancoras": 293,
     "propostas": 83
   },
   "componentes": [
@@ -1663,7 +1663,7 @@
         {
           "nome": "Breadcrumb",
           "tipo": "componente",
-          "linha": 8,
+          "linha": 10,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1671,7 +1671,7 @@
         {
           "nome": "BreadcrumbList",
           "tipo": "componente",
-          "linha": 12,
+          "linha": 14,
           "descricao": "",
           "props": [
             "className"
@@ -1681,7 +1681,7 @@
         {
           "nome": "BreadcrumbItem",
           "tipo": "componente",
-          "linha": 25,
+          "linha": 27,
           "descricao": "",
           "props": [
             "className"
@@ -1691,7 +1691,7 @@
         {
           "nome": "BreadcrumbLink",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 37,
           "descricao": "",
           "props": [
             "asChild",
@@ -1702,7 +1702,7 @@
         {
           "nome": "BreadcrumbPage",
           "tipo": "componente",
-          "linha": 53,
+          "linha": 55,
           "descricao": "",
           "props": [
             "className"
@@ -1712,7 +1712,7 @@
         {
           "nome": "BreadcrumbSeparator",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 68,
           "descricao": "",
           "props": [
             "children",
@@ -1723,7 +1723,7 @@
         {
           "nome": "BreadcrumbEllipsis",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 86,
           "descricao": "",
           "props": [
             "className"
@@ -1733,13 +1733,14 @@
         {
           "nome": "Trilha",
           "tipo": "componente",
-          "linha": 157,
+          "linha": 163,
           "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
           "props": [
             "itens",
             "modo",
             "componenteDeLink",
             "rotulo",
+            "maximo",
             "textos",
             "className"
           ],
@@ -1758,7 +1759,7 @@
           "ancora": "breadcrumb",
           "titulo": "Trilha (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29,
+          "linha": 32,
           "uso": "direto",
           "exports": [
             "Trilha"
@@ -9394,7 +9395,7 @@
           "ancora": "breadcrumb",
           "titulo": "Trilha (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29,
+          "linha": 32,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13824,7 +13825,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 159,
+          "linha": 166,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -13850,7 +13851,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 331,
+          "linha": 369,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -13907,7 +13908,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189,
+          "linha": 190,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -13919,7 +13920,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195,
+          "linha": 196,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -13931,7 +13932,19 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201,
+          "linha": 202,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDaPagina"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -13943,7 +13956,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210,
+          "linha": 231,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -13955,7 +13968,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216,
+          "linha": 237,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -19242,7 +19255,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189,
+          "linha": 190,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19254,7 +19267,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195,
+          "linha": 196,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19266,7 +19279,19 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201,
+          "linha": 202,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19278,7 +19303,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210,
+          "linha": 231,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19290,7 +19315,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216,
+          "linha": 237,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21289,7 +21314,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189
+          "linha": 190
         },
         {
           "pagina": "overlays",
@@ -21297,7 +21322,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195
+          "linha": 196
         },
         {
           "pagina": "overlays",
@@ -21305,7 +21330,15 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201
+          "linha": 202
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211
         },
         {
           "pagina": "overlays",
@@ -21313,7 +21346,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210
+          "linha": 231
         },
         {
           "pagina": "overlays",
@@ -21321,7 +21354,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216
+          "linha": 237
         }
       ],
       "usaComponentes": [],
@@ -25993,31 +26026,37 @@
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189
+          "linha": 190
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195
+          "linha": 196
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201
+          "linha": 202
+        },
+        {
+          "id": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210
+          "linha": 231
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216
+          "linha": 237
         },
         {
           "id": "mais-acoes",
@@ -26095,7 +26134,7 @@
           "id": "breadcrumb",
           "titulo": "Trilha (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29
+          "linha": 32
         }
       ]
     },
