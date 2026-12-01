@@ -23,13 +23,8 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dec 2026", kind: "Updated", title: { en: "Hero: the next section rises and sticks below the header", pt: "Hero: a seção seguinte sobe e gruda abaixo do cabeçalho" },
-    desc: { en: "On phones and tablets, the next section slides up over the still hero and sticks right below the header, with its rounded corners. Learn more takes it there in one motion.", pt: "No celular e no tablet, a seção seguinte sobe por cima do hero parado e gruda logo abaixo do cabeçalho, com os cantos arredondados. Saiba mais leva até lá num movimento só." },
-    page: "navegacao-landing", anchor: "nav-hero-aba",
-  },
-  {
-    date: "Dec 2026", kind: "Updated", title: { en: "Learn more tab: at the fold, with the next section", pt: "Aba Saiba mais: na dobra, com a seção seguinte" },
-    desc: { en: "On phones and tablets the hero leaves 96 px at the end of the first screen: the tab and the next section's title show at the fold.", pt: "No celular e no tablet, o hero deixa 96 px no fim da primeira tela: a aba e o título da seção seguinte aparecem na dobra." },
+    date: "Dec 2026", kind: "Updated", title: { en: "Hero with Learn more: two states on phones", pt: "Hero com Saiba mais: dois estados no celular" },
+    desc: { en: "At the fold, only the tab and the edge of the card. Learn more makes the card rise in one motion and stick 8 px below the header; tapping again, or pulling down at the start, brings the hero back.", pt: "Na dobra, só a aba e a borda do cartão. Saiba mais faz o cartão subir num movimento só e grudar 8 px abaixo do cabeçalho; tocar de novo, ou puxar para baixo no começo, devolve o hero." },
     page: "navegacao-landing", anchor: "nav-hero-aba",
   },
   {
