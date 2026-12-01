@@ -25,7 +25,7 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
 }
 
 const field =
-  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-muted/40 px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
+  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function maskPhone(v: string) {
@@ -118,7 +118,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               </div>
 
               {/* Acordeão "Meu negócio é..." */}
-              <div className={`overflow-hidden rounded-md border-(length:--input-borda-largura) bg-muted/40 ${invalid.tipo ? "border-error" : "border-input-borda"}`}>
+              <div className={`overflow-hidden rounded-md border-(length:--input-borda-largura) bg-input-background ${invalid.tipo ? "border-error" : "border-input-borda"}`}>
                 <button type="button" aria-expanded={bizOpen} aria-controls="ds-biz-body" onClick={() => setBizOpen(o => !o)} className="flex w-full items-center justify-between p-3 text-left text-body-sm font-medium text-foreground transition-colors hover:bg-accent/60">
                   <span>{values.tipo ? (values.tipo === "Outro" && values.outro ? values.outro : values.tipo) : t("My business is... *", "Meu negócio é... *")}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${bizOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -157,7 +157,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               <textarea className={`${field} h-[90px] resize-none`} aria-invalid={!!invalid.mensagem} rows={3} aria-label={t("Tell us about your challenge", "Conte um pouco sobre seu desafio")} placeholder={t("Tell us a bit about your challenge (which goals, pains or ideas would you like to work on with us?) *", "Conte um pouco sobre seu desafio (Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?) *")} value={values.mensagem} onChange={set("mensagem")} />
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className={`flex flex-col justify-center rounded-md border-(length:--input-borda-largura) bg-muted/40 px-3 py-2 ${invalid.dias ? "border-error" : "border-input-borda"}`}>
+                <div className={`flex flex-col justify-center rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-2 ${invalid.dias ? "border-error" : "border-input-borda"}`}>
                   <div className="mb-1 flex items-center justify-between">
                     <span className="text-label font-semibold text-foreground">{t("Best weekday *", "Melhor dia da semana *")}</span>
                     <span className="text-caption text-muted-foreground">{t("multiple", "múltiplos")}</span>
