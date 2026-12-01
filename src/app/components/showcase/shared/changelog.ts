@@ -33,6 +33,16 @@ export const changelog: ChangeEntry[] = [
     page: "secoes-site", anchor: "secoes-depoimentos",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Timeline: opaque circles", pt: "Timeline: círculos sem transparência" },
+    desc: { en: "The timeline circles are fully opaque in every state and theme: the line never shows through them.", pt: "Os círculos da linha do tempo ficam opacos em todos os estados e temas: a linha nunca aparece através deles." },
+    page: "timeline", anchor: "timeline-demo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Design principles: only DS pieces", pt: "Princípios de design: só peças do DS" },
+    desc: { en: "The page uses the DS tag, heading, Timeline, text block and link button; the page tag at the top is now the DS tag on every start page. The Timeline gains a title level and blocks in the description, and the marker of a step not yet reached uses --muted-foreground (readable numbers).", pt: "A página usa a etiqueta, o título, a Timeline, o bloco de texto e o botão de link do DS; a etiqueta do topo virou a do DS em todas as páginas de início. A Timeline ganha o nível do título e blocos na descrição, e o marcador da etapa ainda não alcançada usa --muted-foreground (números legíveis)." },
+    page: "principles",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Logo and breadcrumb lead home", pt: "Logo e trilha levam à página inicial" },
     desc: { en: "The header logo and the breadcrumb brand are links to the DS home page: they go home, back to the top, and open in a new tab with Ctrl or Cmd.", pt: "O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd." },
   },
