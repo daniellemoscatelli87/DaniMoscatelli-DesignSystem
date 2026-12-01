@@ -13,6 +13,7 @@ import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
 import { SectionHeader } from "./shared/SectionHeader";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
+import { DoDont } from "./shared/Guidance";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { EstadoVazio } from "../ui/estado-vazio";
@@ -73,7 +74,7 @@ const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: 
     icon: XCircle, title: { en: "Deployment failed", pt: "Falha no deploy" },
     msg: { en: "Build #1042 failed due to a type error in src/app/App.tsx.", pt: "O build #1042 falhou por um erro de tipo em src/app/App.tsx." },
     bg: "bg-[var(--error-muted,rgba(140,27,27,0.07))]",
-    border: "border-error/20", iconColor: "text-error-text", titleColor: "text-foreground",
+    border: "border-error/20", iconColor: "text-error-text", titleColor: "text-error-text",
   },
 };
 
@@ -271,7 +272,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              {t("When the message fits in one sentence, use the Alert without AlertTitle. The sentence becomes the main information: it takes the main text colour, sits centred on the icon and wraps evenly. It is automatic: just leave out the title.", "Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor do texto principal, centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.")}
+              {t("When the message fits in one sentence, use the Alert without AlertTitle. The sentence becomes the main information: it takes the main message colour (the error red in the error alert), sits centred on the icon and wraps evenly. It is automatic: just leave out the title.", "Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor da mensagem principal (o vermelho de erro no alerta de erro), centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.")}
             </p>
             <div className="space-y-3">
               <UiAlert variant="error"><XCircle aria-hidden /><AlertDescription>{t("Wrong email or password. Check them and try again.", "E-mail ou senha incorretos. Confira e tente de novo.")}</AlertDescription></UiAlert>
@@ -279,6 +280,37 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               <UiAlert variant="info"><Info aria-hidden /><AlertDescription>{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</AlertDescription></UiAlert>
             </div>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Form error", "Erro no formulário")}>
+          <div id="erro-no-formulario" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "When a form cannot be sent (required fields missing, an invalid e-mail, a failure when sending), the message goes in an error Alert (tom=\"erro\": the X in a circle) near the send button. In the error, the main message is in --error-text, the same red as the field's MensagemDeErro, so the error always has red text. With 2 errors or more, use ResumoDeErros, which lists each field with a link to it. Each field still shows its own message.",
+                "Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom=\"erro\": o X no círculo) perto do botão de envio. No erro, a mensagem principal fica em --error-text, o mesmo vermelho da MensagemDeErro do campo, para o erro ter sempre o texto vermelho. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.",
+              )}
+            </p>
+            <div className="space-y-3">
+              <UiAlert tom="erro"><AlertDescription>{t("Fill in the required fields (*) and check the e-mail and phone.", "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.")}</AlertDescription></UiAlert>
+            </div>
+            <p className="mt-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Contrast of the red text on the error alert background: about 5.6:1 in the light theme and 6.0:1 in the dark one (AA asks for 4.5:1).",
+                "Contraste do texto vermelho no fundo do alerta de erro: cerca de 5,6:1 no tema claro e 6,0:1 no escuro (o AA pede 4,5:1).",
+              )}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Use the error Alert (tom=\"erro\") for the form-level message, with the text in the error red.", "Use o Alert de erro (tom=\"erro\") para a mensagem do formulário, com o texto no vermelho de erro."),
+              t("Say what to do (\"Fill in the required fields (*)\").", "Diga o que fazer (\"Preencha os campos obrigatórios (*)\")."),
+            ]}
+            donts={[
+              t("Don't write the error message in black or in a hand-made box.", "Não escreva a mensagem de erro em preto nem numa caixa feita à mão."),
+              t("Don't use the warning Alert (yellow, \"!\" in a circle) for an error.", "Não use o Alert de aviso (amarelo, \"!\" no círculo) para um erro."),
+            ]}
+          />
         </SubSection>
 
         <div id="alerta-com-acao" className="scroll-mt-32">
