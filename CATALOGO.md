@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 153 arquivos de componentes em `src/app/components/ui/` com 471 componentes exportados · 91 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 176 tokens · 34 páginas e 285 âncoras no site (https://designsystem.danimoscatelli.com.br) · 80 propostas de componente.
+**Resumo:** 153 arquivos de componentes em `src/app/components/ui/` com 471 componentes exportados · 91 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 285 âncoras no site (https://designsystem.danimoscatelli.com.br) · 80 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -239,7 +239,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `exclusao-contorno` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 78 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 79 seções (ver `catalogo.json`)
 
 ### cabecalho-do-site
 
@@ -512,7 +512,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Chip de estado (a etiqueta de estado): o estado de um item (mensagem, candidatura, pedido) sempre em texto e com um ícone, no tom do estado. Regra: estado nunca só por cor ou forma; o texto é obrigatório. Vai na coluna do fim de uma LinhaDeLista (tags e ações), que no celular desce para uma linha própria embaixo do texto.
 - **Componentes:**
   - `ChipDeEstado` (props: `tom`, `icone`, `tamanho`, `ponto`, `className`, `children`)
-- **Onde ver:** Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos › Item marcável (`campos#item-marcavel`) · e mais 12 seções (ver `catalogo.json`)
+- **Onde ver:** Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos › Item marcável (`campos#item-marcavel`) · e mais 13 seções (ver `catalogo.json`)
 
 ### chip-filtravel
 
@@ -1539,7 +1539,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Timeline (linha do tempo) — portada da seção "Como funciona" do site do estúdio.
 - **Componentes:**
   - `Timeline` (props: `etapas`, `alternar`, `limite`, `checkNasFeitas`, `animar`, `className`)
-- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Templates › Landing page (`templates#template-landing`)
+- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Início › Novidades (`overview#whats-new`) · e mais 1 seções (ver `catalogo.json`)
 
 ### toggle
 
@@ -1730,13 +1730,12 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `OrbitCanvas` | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1411](src/app/components/showcase/MotionShowcase.tsx#L1411) |  | 1 |
 | `AvatarOrbitCanvas` | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1554](src/app/components/showcase/MotionShowcase.tsx#L1554) | `DicaDeAvatar` | 1 |
 
-### 2.4 Seções com marcação feita à mão no próprio corpo (48)
+### 2.4 Seções com marcação feita à mão no próprio corpo (47)
 
 Seções que montam peças direto na página, sem componente local, com 3 ou mais elementos de estilo próprio. Antes de copiar uma delas, confira se a peça já existe na seção 1.
 
 | Seção | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|
-| Início › Novidades (`overview#whats-new`) | [src/app/components/showcase/HomeShowcase.tsx:122](src/app/components/showcase/HomeShowcase.tsx#L122) |  | 3 |
 | Desenvolvimento › Plataformas (`develop#dev-platforms`) | [src/app/components/showcase/DevelopShowcase.tsx:227](src/app/components/showcase/DevelopShowcase.tsx#L227) |  | 3 |
 | Identidade de marca › Uso do símbolo (`brand#brand-symbol-usage`) | [src/app/components/showcase/BrandShowcase.tsx:323](src/app/components/showcase/BrandShowcase.tsx#L323) |  | 3 |
 | Identidade de marca › Responsividade (`brand#brand-responsive`) | [src/app/components/showcase/BrandShowcase.tsx:445](src/app/components/showcase/BrandShowcase.tsx#L445) |  | 17 |
