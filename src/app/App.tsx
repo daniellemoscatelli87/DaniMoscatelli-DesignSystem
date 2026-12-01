@@ -238,6 +238,7 @@ const ptLabels: Record<string, string> = {
   "Choice cards": "Cartões de escolha",
   "Send and delete buttons": "Botões de envio e exclusão",
   "Adaptive table": "Tabela adaptável",
+  "Master table": "Tabela mestre",
   "Restricted area pieces": "Peças da área restrita",
   "Conversation": "Conversa",
   "Month agenda": "Agenda do mês",
@@ -568,6 +569,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "data", label: "Data Display", icon: TableProperties,
         items: [
           { id: "charts",      label: "Charts",    sectionId: "data" },
+          { id: "tabela-mestre", label: "Master table", sectionId: "data" },
           { id: "table",       label: "Table",     sectionId: "data" },
           { id: "linhas-colunas", label: "Rows with tags and actions", sectionId: "data" },
           { id: "data-tokens", label: "Tokens",    sectionId: "data" },

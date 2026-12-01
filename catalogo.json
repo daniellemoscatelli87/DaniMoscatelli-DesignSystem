@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 153,
-    "componentesExportados": 471,
-    "templatesEPadroesSoEmDemonstracao": 90,
+    "arquivosDeComponentes": 155,
+    "componentesExportados": 473,
+    "templatesEPadroesSoEmDemonstracao": 91,
     "secoesComMarcacaoAMao": 48,
     "tokens": 174,
     "paginas": 34,
-    "ancoras": 285,
-    "propostas": 80
+    "ancoras": 286,
+    "propostas": 81
   },
   "componentes": [
     {
@@ -1123,7 +1123,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357,
+          "linha": 361,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1142,6 +1142,39 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "src/app/components/ui/barra-de-acoes-em-lote.tsx",
+      "nome": "barra-de-acoes-em-lote",
+      "quandoUsar": "BarraDeAcoesEmLote (ações para os itens selecionados): a mesma barra e a mesma API do DS FindLook (ui/painel-produtos.tsx), trazida para cá com a Tabela mestre. Aparece só quando há itens selecionados: a contagem (\"3 registros selecionados\"), as ações (a destrutiva em vermelho) e o X que limpa a seleção. Fundo rosa claro (--primary-muted) com borda suave, numa linha;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "BarraDeAcoesEmLote",
+          "tipo": "componente",
+          "linha": 33,
+          "descricao": "",
+          "props": [
+            "selecionados",
+            "onLimpar",
+            "acoes",
+            "className",
+            "itemNoSingular",
+            "itemNoPlural",
+            "selecionadaNoFeminino",
+            "textoDaContagem",
+            "rotuloDaRegiao",
+            "rotuloLimpar",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "TextosDoLote"
+      ],
+      "variantes": {},
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/barra-de-composicao.tsx",
@@ -1985,7 +2018,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 261,
+          "linha": 265,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2537,7 +2570,7 @@
           "ancora": "kpi-cards",
           "titulo": "Cards de KPI",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 162,
+          "linha": 163,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2549,7 +2582,19 @@
           "ancora": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 168,
+          "linha": 169,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3403,6 +3448,18 @@
           "titulo": "Autenticação",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 765,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -5525,7 +5582,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357,
+          "linha": 361,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5567,7 +5624,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 261,
+          "linha": 265,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6862,7 +6919,7 @@
           "ancora": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 168,
+          "linha": 169,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -9041,7 +9098,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357,
+          "linha": 361,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9054,6 +9111,18 @@
           "titulo": "Grade de miniaturas",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 265,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12193,6 +12262,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
           "pagina": "overlays",
           "paginaRotulo": "Overlays",
           "ancora": "botao-com-motivo",
@@ -12313,7 +12394,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 261,
+          "linha": 265,
           "uso": "direto",
           "exports": [
             "LinhaDeLista"
@@ -12397,7 +12478,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357,
+          "linha": 361,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -13593,7 +13674,7 @@
           "ancora": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 261,
+          "linha": 265,
           "uso": "direto",
           "exports": [
             "Pagination",
@@ -14040,6 +14121,18 @@
             "IconeComBase",
             "CardIndicador",
             "CardComCabecalho"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "LinkVerTudo"
           ]
         }
       ]
@@ -15608,6 +15701,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
           "pagina": "molduras",
           "paginaRotulo": "Molduras e estados",
           "ancora": "molduras-cabecalho",
@@ -15829,6 +15934,22 @@
           "titulo": "Landing page",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 795,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Select",
+            "SelectValue",
+            "SelectTrigger",
+            "SelectContent",
+            "SelectItem"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -17060,6 +17181,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Switch"
+          ]
+        },
+        {
           "pagina": "overlays",
           "paginaRotulo": "Overlays",
           "ancora": "botao-com-motivo",
@@ -17094,7 +17227,7 @@
         {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 120,
+          "linha": 202,
           "descricao": "",
           "props": [
             "colunas",
@@ -17115,6 +17248,11 @@
             "moldura",
             "larguraDaLista",
             "vazio",
+            "distribuir",
+            "expandir",
+            "expandidas",
+            "onExpandidasChange",
+            "densidade",
             "className"
           ],
           "reexportaDe": null
@@ -17122,7 +17260,7 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 315,
+          "linha": 487,
           "descricao": "Barra de ferramentas",
           "props": [
             "busca",
@@ -17187,6 +17325,88 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/tabela-mestre.tsx",
+      "nome": "tabela-mestre",
+      "quandoUsar": "Tabela mestre (datagrid): a tabela de onde partem todas as outras, num card só: título, abas com a busca e os filtros dentro, o total antes e depois dos filtros, seleção com ações em lote, editar e excluir pela linha, linhas que abrem, somente leitura com botões no rodapé, por página e paginação. Mesma API nos dois DS (Dani Moscatelli e FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "TEXTOS_DA_TABELA_MESTRE",
+          "tipo": "utilitário",
+          "linha": 125,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "TabelaMestre",
+          "tipo": "componente",
+          "linha": 304,
+          "descricao": "",
+          "props": [
+            "linhas",
+            "colunas",
+            "chave",
+            "rotuloDaLinha",
+            "item",
+            "titulo",
+            "descricao",
+            "nivel",
+            "acaoDoCabecalho",
+            "legenda",
+            "abas",
+            "abaInicial",
+            "buscarEm",
+            "textoDaBusca",
+            "filtros",
+            "escolherColunas",
+            "selecionavel",
+            "acoesEmLote",
+            "acoesDaLinha",
+            "edicao",
+            "exclusao",
+            "expandir",
+            "somenteLeitura",
+            "rodape",
+            "paginar",
+            "porPagina",
+            "opcoesPorPagina",
+            "carregando",
+            "vazio",
+            "densidade",
+            "larguraDaLista",
+            "ordemInicial",
+            "textos",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "AbaDaTabelaMestre",
+        "AcaoEmLoteDaTabela",
+        "ColunaDaTabelaMestre",
+        "FiltroDaTabelaMestre",
+        "TabelaMestreProps",
+        "TextosDaTabelaMestre"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411,
+          "uso": "direto",
+          "exports": [
+            "TabelaMestre"
           ]
         }
       ]
@@ -18367,7 +18587,7 @@
           "ancora": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 369,
+          "linha": 373,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20279,7 +20499,7 @@
       "nome": "CardsDeKpi",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 427,
+      "linha": 431,
       "descricao": "Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -20576,7 +20796,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         }
       ],
       "usaComponentes": [
@@ -20599,7 +20819,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         }
       ],
       "usaComponentes": [],
@@ -20620,7 +20840,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         }
       ],
       "usaComponentes": [
@@ -20645,7 +20865,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         }
       ],
       "usaComponentes": [
@@ -20668,7 +20888,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         }
       ],
       "usaComponentes": [
@@ -20676,6 +20896,39 @@
         "LinhaDeLista"
       ],
       "elementosFeitosAMao": 2
+    },
+    {
+      "nome": "DemoInterativa",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+      "linha": 211,
+      "descricao": "",
+      "pagina": "data",
+      "paginaRotulo": "Exibição de dados",
+      "onde": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Campo",
+        "Label",
+        "LinkVerTudo",
+        "SegmentedControl",
+        "Select",
+        "SelectContent",
+        "SelectItem",
+        "SelectTrigger",
+        "SelectValue",
+        "Switch"
+      ],
+      "elementosFeitosAMao": 1
     },
     {
       "nome": "DemoInfoFechavel",
@@ -21904,7 +22157,7 @@
       "ancora": "charts",
       "titulo": "Gráficos",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 168,
+      "linha": 169,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "ConteudoDaDicaDeGrafico"
@@ -21916,7 +22169,7 @@
       "ancora": "table",
       "titulo": "Tabela",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 261,
+      "linha": 265,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Button",
@@ -24134,6 +24387,12 @@
       "titulo": "Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo",
       "status": "aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-01-tabela-mestre.md",
+      "titulo": "Tabela mestre (datagrid)",
+      "status": "proposta",
+      "componente": "TabelaMestre em src/app/components/ui/tabela-mestre.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx) e BarraDeAcoesEmLote em src/app/components/ui/barra-de-acoes-em-lote.tsx (a mesma do DS FindLook)"
     }
   ],
   "paginas": [
@@ -25159,37 +25418,43 @@
           "id": "kpi-cards",
           "titulo": "Cards de KPI",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 162
+          "linha": 163
         },
         {
           "id": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 168
+          "linha": 169
         },
         {
           "id": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 261
+          "linha": 265
         },
         {
           "id": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 357
+          "linha": 361
         },
         {
           "id": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 369
+          "linha": 373
         },
         {
           "id": "grade-de-miniaturas",
           "titulo": "Grade de miniaturas",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 265
+        },
+        {
+          "id": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 411
         }
       ]
     },

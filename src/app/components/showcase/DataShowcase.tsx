@@ -22,6 +22,7 @@ import { ChipDeEstado } from "../ui/chip-de-estado";
 import { LinhaDeLista } from "../ui/linha-de-lista";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "../ui/pagination";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
+import { SecaoTabelaMestre } from "./shared/TabelaMestreDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -256,6 +257,9 @@ function DataShowcaseBase() {
           </ResponsiveContainer>
         </ShowcaseCard>
       </section>
+
+      {/* ── TABELA MESTRE ── */}
+      <SecaoTabelaMestre />
 
       {/* ── TABLE ── */}
       <section id="table">
