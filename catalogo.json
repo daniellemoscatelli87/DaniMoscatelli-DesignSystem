@@ -8,7 +8,7 @@
     "arquivosDeComponentes": 152,
     "componentesExportados": 470,
     "templatesEPadroesSoEmDemonstracao": 90,
-    "secoesComMarcacaoAMao": 48,
+    "secoesComMarcacaoAMao": 47,
     "tokens": 174,
     "paginas": 34,
     "ancoras": 284,
@@ -2263,6 +2263,18 @@
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 60,
           "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
           ]
@@ -4763,7 +4775,7 @@
           "ancora": "home-explore",
           "titulo": "Tudo no sistema",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 161,
+          "linha": 123,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNavegacao"
@@ -5561,6 +5573,18 @@
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
           "linha": 255,
           "uso": "direto",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
           ]
@@ -7757,7 +7781,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 62,
+          "linha": 56,
           "uso": "na página, fora das seções",
           "exports": [
             "EtiquetaComMarcador"
@@ -17505,6 +17529,18 @@
           ]
         },
         {
+          "pagina": "overview",
+          "paginaRotulo": "Início",
+          "ancora": "whats-new",
+          "titulo": "Novidades",
+          "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
+          "linha": 112,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Timeline"
+          ]
+        },
+        {
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
@@ -21452,16 +21488,6 @@
   ],
   "secoesComMarcacaoAMao": [
     {
-      "pagina": "overview",
-      "paginaRotulo": "Início",
-      "ancora": "whats-new",
-      "titulo": "Novidades",
-      "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-      "linha": 122,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": []
-    },
-    {
       "pagina": "develop",
       "paginaRotulo": "Desenvolvimento",
       "ancora": "dev-platforms",
@@ -24066,13 +24092,13 @@
           "id": "whats-new",
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 122
+          "linha": 112
         },
         {
           "id": "home-explore",
           "titulo": "Tudo no sistema",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 161
+          "linha": 123
         }
       ]
     },
