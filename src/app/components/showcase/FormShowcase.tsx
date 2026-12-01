@@ -495,7 +495,7 @@ const [confirmacao, setConfirmacao] = useState("");
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   placeholder={t("Search anything...", "Busque qualquer coisa...")}
-                  className="w-full bg-card border border-border text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
+                  className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
                   style={{ boxShadow: "var(--shadow-sm)" }}
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -539,7 +539,9 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
   {
     group: t("Input & Form", "Input e formulário"),
     tokens: [
-      { name: "--input",            description: t("Outline of fields, outline buttons and chips. 50% lighter than graphite 400 (2.0:1 on white, below 3:1; a conscious design choice)", "Contorno de campos, botões de contorno e chips. 50% mais claro que o grafite 400 (2,0:1 no branco, abaixo de 3:1; escolha consciente de desenho)"), light: "#B0B8C4",         dark: "var(--graphite-400)", isColor: true },
+      { name: "--input",            description: t("Outline of outline buttons, chips, toggles and the switch when off (fields use --input-borda). 50% lighter than graphite 400 (2.0:1 on white, below 3:1; a conscious design choice)", "Contorno de botões de contorno, chips, alternadores e do interruptor desligado (os campos usam o --input-borda). 50% mais claro que o grafite 400 (2,0:1 no branco, abaixo de 3:1; escolha consciente de desenho)"), light: "#B0B8C4",         dark: "var(--graphite-400)", isColor: true },
+      { name: "--input-borda",      description: t("Border of every field (text, select, radio, checkbox…): soft grey, 1.21:1 on white", "Borda de todos os campos (texto, seleção, opção, caixa de marcar…): cinza suave, 1,21:1 no branco"), light: "#E9E9EC", dark: "var(--graphite-700)", isColor: true },
+      { name: "--input-borda-largura", description: t("Width of the field border", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(19,26,39,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(19,26,39,0.60)", isColor: true },
       { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(212,77,77,0.35)",dark: "rgba(212,77,77,0.40)", isColor: true },
