@@ -6,12 +6,12 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 159,
-    "componentesExportados": 480,
-    "templatesEPadroesSoEmDemonstracao": 95,
+    "componentesExportados": 483,
+    "templatesEPadroesSoEmDemonstracao": 94,
     "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 295,
+    "ancoras": 299,
     "propostas": 84
   },
   "componentes": [
@@ -1199,37 +1199,53 @@
       ]
     },
     {
-      "arquivo": "src/app/components/ui/barra-de-acoes-em-lote.tsx",
-      "nome": "barra-de-acoes-em-lote",
-      "quandoUsar": "BarraDeAcoesEmLote (ações para os itens selecionados): a mesma barra e a mesma API do DS FindLook (ui/painel-produtos.tsx), trazida para cá com a Tabela mestre. Aparece só quando há itens selecionados: a contagem (\"3 registros selecionados\"), as ações (a destrutiva em vermelho) e o X que limpa a seleção. Fundo rosa claro (--primary-muted) com borda suave, numa linha;",
+      "arquivo": "src/app/components/ui/balao-de-acoes-em-lote.tsx",
+      "nome": "balao-de-acoes-em-lote",
+      "quandoUsar": "BalaoDeAcoesEmLote (as ações para os itens selecionados, num balão): igual nos dois DS (Dani Moscatelli e FindLook).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
-          "nome": "BarraDeAcoesEmLote",
+          "nome": "BalaoDeAcoesEmLote",
           "tipo": "componente",
-          "linha": 33,
+          "linha": 53,
           "descricao": "",
           "props": [
             "selecionados",
             "onLimpar",
             "acoes",
-            "className",
+            "tom",
+            "seta",
             "itemNoSingular",
             "itemNoPlural",
             "selecionadaNoFeminino",
             "textoDaContagem",
             "rotuloDaRegiao",
             "rotuloLimpar",
-            "children"
+            "children",
+            "className"
           ],
           "reexportaDe": null
         }
       ],
       "tipos": [
-        "TextosDoLote"
+        "AcaoDoBalao",
+        "BalaoDeAcoesEmLoteProps"
       ],
       "variantes": {},
-      "ondeVer": []
+      "ondeVer": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 579,
+          "uso": "direto",
+          "exports": [
+            "BalaoDeAcoesEmLote"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/barra-de-composicao.tsx",
@@ -2094,6 +2110,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
           "ancora": "toasts",
@@ -2675,7 +2703,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3585,10 +3613,22 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -9422,7 +9462,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12642,7 +12682,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -14657,6 +14697,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "direto",
+          "exports": [
+            "LinkVerTudo"
+          ]
+        },
+        {
           "pagina": "overlays",
           "paginaRotulo": "Overlays",
           "ancora": "tooltip-longa",
@@ -14757,9 +14809,10 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
+            "Variacao",
             "LinkVerTudo"
           ]
         }
@@ -15607,7 +15660,20 @@
       ],
       "tipos": [],
       "variantes": {},
-      "ondeVer": []
+      "ondeVer": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 579,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Progress"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/progresso-de-leitura.tsx",
@@ -16372,10 +16438,58 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-toque",
+          "titulo": "Ao tocar na linha",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 266,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-lote",
+          "titulo": "Balão das ações em lote",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 268,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-estado",
+          "titulo": "Estado",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 270,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -16615,10 +16729,26 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Select",
+            "SelectValue",
+            "SelectTrigger",
+            "SelectContent",
+            "SelectItem"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -17867,7 +17997,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -17906,9 +18036,19 @@
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "TextoCortado",
+          "tipo": "componente",
+          "linha": 165,
+          "descricao": "Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).",
+          "props": [
+            "children"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 202,
+          "linha": 220,
           "descricao": "",
           "props": [
             "colunas",
@@ -17934,6 +18074,10 @@
             "expandidas",
             "onExpandidasChange",
             "densidade",
+            "umaLinha",
+            "onLinhaClick",
+            "linhaDeTotal",
+            "ultimaLinha",
             "className"
           ],
           "reexportaDe": null
@@ -17941,12 +18085,24 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 487,
-          "descricao": "Barra de ferramentas",
+          "linha": 558,
+          "descricao": "`inicio` (opcional): o que fica à esquerda (por exemplo, o total \"48 registros\"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.",
           "props": [
             "busca",
             "children",
             "filtrosAtivos",
+            "inicio",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "DetalhesDaLinha",
+          "tipo": "componente",
+          "linha": 587,
+          "descricao": "DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta, em pares rótulo e valor alinhados (os rótulos numa coluna, os valores na outra). Vai dentro da base cinza que a tabela desenha.",
+          "props": [
+            "itens",
             "className"
           ],
           "reexportaDe": null
@@ -17970,6 +18126,18 @@
           "uso": "direto",
           "exports": [
             "TabelaAdaptavel"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 579,
+          "uso": "direto",
+          "exports": [
+            "DetalhesDaLinha"
           ]
         },
         {
@@ -18007,6 +18175,18 @@
           "exports": [
             "TabelaAdaptavel"
           ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "DetalhesDaLinha"
+          ]
         }
       ]
     },
@@ -18019,7 +18199,7 @@
         {
           "nome": "TEXTOS_DA_TABELA_MESTRE",
           "tipo": "utilitário",
-          "linha": 125,
+          "linha": 134,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -18027,7 +18207,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 304,
+          "linha": 335,
           "descricao": "",
           "props": [
             "linhas",
@@ -18052,6 +18232,12 @@
             "edicao",
             "exclusao",
             "expandir",
+            "abrirLinha",
+            "linhaDeTotal",
+            "ultimaLinha",
+            "tomDasAcoesEmLote",
+            "umaLinha",
+            "mostrarTotal",
             "somenteLeitura",
             "rodape",
             "paginar",
@@ -18063,6 +18249,19 @@
             "larguraDaLista",
             "ordemInicial",
             "textos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CelulaCopiavel",
+          "tipo": "componente",
+          "linha": 905,
+          "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
+          "props": [
+            "valor",
+            "rotulo",
+            "copiado",
             "className"
           ],
           "reexportaDe": null
@@ -18084,10 +18283,11 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411,
+          "linha": 579,
           "uso": "direto",
           "exports": [
-            "TabelaMestre"
+            "TabelaMestre",
+            "CelulaCopiavel"
           ]
         }
       ]
@@ -21642,39 +21842,6 @@
         "LinhaDeLista"
       ],
       "elementosFeitosAMao": 2
-    },
-    {
-      "nome": "DemoInterativa",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-      "linha": 211,
-      "descricao": "",
-      "pagina": "data",
-      "paginaRotulo": "Exibição de dados",
-      "onde": [
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
-          "ancora": "tabela-mestre",
-          "titulo": "Tabela mestre",
-          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411
-        }
-      ],
-      "usaComponentes": [
-        "Button",
-        "Campo",
-        "Label",
-        "LinkVerTudo",
-        "SegmentedControl",
-        "Select",
-        "SelectContent",
-        "SelectItem",
-        "SelectTrigger",
-        "SelectValue",
-        "Switch"
-      ],
-      "elementosFeitosAMao": 1
     },
     {
       "nome": "DemoInfoFechavel",
@@ -25312,8 +25479,8 @@
     {
       "arquivo": "propostas/2026-12-01-tabela-mestre.md",
       "titulo": "Tabela mestre (datagrid)",
-      "status": "proposta",
-      "componente": "TabelaMestre em src/app/components/ui/tabela-mestre.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx) e BarraDeAcoesEmLote em src/app/components/ui/barra-de-acoes-em-lote.tsx (a mesma do DS FindLook)"
+      "status": "em revisão",
+      "componente": "TabelaMestre e CelulaCopiavel em src/app/components/ui/tabela-mestre.tsx, BalaoDeAcoesEmLote em src/app/components/ui/balao-de-acoes-em-lote.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx)"
     },
     {
       "arquivo": "propostas/2026-12-01-trilha.md",
@@ -26397,10 +26564,38 @@
           "linha": 265
         },
         {
+          "id": "tm-toque",
+          "titulo": "Ao tocar na linha",
+          "tituloEn": "Tapping the row",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 266
+        },
+        {
+          "id": "tm-lote",
+          "titulo": "Balão das ações em lote",
+          "tituloEn": "Bulk actions balloon",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 268
+        },
+        {
+          "id": "tm-estado",
+          "titulo": "Estado",
+          "tituloEn": "State",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 270
+        },
+        {
+          "id": "tm-largura",
+          "titulo": "Largura da tabela",
+          "tituloEn": "Table width",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 272
+        },
+        {
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 411
+          "linha": 579
         }
       ]
     },

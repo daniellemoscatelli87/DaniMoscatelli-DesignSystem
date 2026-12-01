@@ -24,7 +24,7 @@ Regras aplicadas em todo o DS, nos componentes, nas demonstrações e nos templa
 - **Raios só por token:** `rounded-sm` (8), `rounded-md` (12), `rounded-lg` (16), `rounded-xl` (24) e `rounded-full`. Os cards de vidro passaram de 20 para 16 px.
 - **Espaçamento no ritmo de 4/8 px:** nada de `*-0.5`, `*-1.5`, `*-2.5`, `*-3.5` nem `[Npx]` em padding, margem e espaço entre itens (2 → 4, 6 → 4, 10 → 8, 14 → 12). Margens negativas que compensam uma área de toque ficam.
 - **Títulos** quebram as linhas com `text-wrap: pretty`: nenhuma palavra sozinha na última linha e nenhuma primeira linha curta demais.
-- **Abas** nunca rolam para o lado: quebram de linha; no celular viram uma grade de colunas iguais. Exceção: as abas sublinhadas do cabeçalho da página (AbasDaPagina) rolam para o lado quando não cabem, com a aba ativa sempre à vista e o canto esmaecido mostrando que há mais.
+- **Abas** nunca rolam para o lado: quebram de linha; no celular viram uma grade de colunas iguais. Exceção: as abas sublinhadas do cabeçalho da página (AbasDaPagina) rolam para o lado quando não cabem, com a aba ativa sempre à vista e o canto esmaecido mostrando que há mais. Na tabela mestre, as abas são sublinhadas mesmo dentro do card (exceção à regra da pílula dentro de cards).
 - **Paginação** fica numa linha só; no celular, "4 de 12" entre as setas.
 - **Tabelas dentro de card** nunca rolam para o lado: mostram as colunas que cabem, com aviso, ou viram lista abaixo de 768 px (`DataTable` da documentação faz isso sozinha). Blocos de código quebram a linha.
 - **Ação no cabeçalho de card** (`CardComCabecalho`): na linha do título, à direita; em card estreito, embaixo do texto, na mesma borda esquerda dele, nunca na borda do ícone.

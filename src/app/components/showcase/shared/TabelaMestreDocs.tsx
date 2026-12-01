@@ -1,9 +1,13 @@
 import React from "react";
-import { CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag } from "lucide-react";
+import { CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus } from "lucide-react";
+import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 import { SubTitle, DoDont, Callout } from "./Guidance";
-import { TabelaMestre, type ColunaDaTabelaMestre, type TextosDaTabelaMestre } from "../../ui/tabela-mestre";
+import { TabelaMestre, CelulaCopiavel, type ColunaDaTabelaMestre, type TextosDaTabelaMestre } from "../../ui/tabela-mestre";
+import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
+import { BalaoDeAcoesEmLote } from "../../ui/balao-de-acoes-em-lote";
+import { Progress } from "../../ui/progress";
 import { ChipDeEstado } from "../../ui/chip-de-estado";
 import { Button } from "../../ui/button";
 import { Switch } from "../../ui/switch";
@@ -11,7 +15,7 @@ import { Label } from "../../ui/label";
 import { SegmentedControl } from "../../ui/segmented-control";
 import { Campo } from "../../ui/campo";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select";
-import { LinkVerTudo } from "../../ui/painel-dados";
+import { LinkVerTudo, Variacao } from "../../ui/painel-dados";
 
 /*
  * Tabela mestre: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português).
@@ -30,6 +34,8 @@ export type RegistroDeExemplo = {
   valor: number;
   cadastro: string; // AAAA-MM-DD
   observacao: string;
+  telefone: string;
+  atualizado: string;
 };
 
 const NOMES = ["Ana", "Bruno", "Carla", "Daniel", "Elisa", "Fábio", "Gabriela", "Hugo", "Isabela", "João", "Karina", "Lucas", "Mariana", "Nelson", "Olívia", "Paulo"];
@@ -54,7 +60,9 @@ export function registrosDeExemplo(): RegistroDeExemplo[] {
       situacao,
       valor: (((i * 37) % 90) + 10) * 25,
       cadastro: `2026-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`,
-      observacao: i % 3 === 0 ? "Pediu retorno por e-mail na próxima semana." : "Sem observações.",
+      observacao: i % 3 === 0 ? "Pediu retorno por e-mail na próxima semana, depois das 14h, para combinar os próximos passos." : "Sem observações.",
+      telefone: `(00) 9${String(1000 + i * 37).padStart(4, "0")}-${String(2000 + i * 53).slice(-4)}`,
+      atualizado: `${String(((i * 5) % 27) + 1).padStart(2, "0")}/11/2026 às ${String(8 + (i % 10)).padStart(2, "0")}h${String((i * 7) % 60).padStart(2, "0")}`,
     };
   });
 }
@@ -74,7 +82,7 @@ function ChipDaSituacao({ s, t }: { s: Situacao; t: T }) {
 function colunasDeExemplo(t: T): ColunaDaTabelaMestre<RegistroDeExemplo>[] {
   return [
     { id: "nome", titulo: t("Name", "Nome"), principal: true, celula: (r) => r.nome, largura: 180, ordenavel: true, valorParaOrdenar: (r) => r.nome },
-    { id: "email", titulo: t("E-mail", "E-mail"), celula: (r) => <span className="font-normal text-muted-foreground">{r.email}</span>, truncar: true, prioridade: 4, largura: 170, larguraMaxima: 260 },
+    { id: "email", titulo: t("E-mail", "E-mail"), celula: (r) => <span className="font-normal text-muted-foreground"><CelulaCopiavel valor={r.email} rotulo={t("Copy e-mail", "Copiar e-mail")} copiado={t("E-mail copied", "E-mail copiado")} /></span>, valorParaOrdenar: (r) => r.email, truncar: false, prioridade: 4, largura: 190, larguraMaxima: 280 },
     { id: "cidade", titulo: t("City", "Cidade"), celula: (r) => r.cidade, truncar: true, prioridade: 5, largura: 128, larguraMaxima: 180, ordenavel: true, valorParaOrdenar: (r) => r.cidade },
     { id: "categoria", titulo: t("Category", "Categoria"), celula: (r) => <span className="ds-etiqueta-tema">{r.categoria}</span>, prioridade: 6, largura: 140, larguraMaxima: 170 },
     { id: "situacao", titulo: t("Status", "Situação"), celula: (r) => <ChipDaSituacao s={r.situacao} t={t} />, prioridade: 1, largura: 136, larguraMaxima: 150 },
@@ -140,19 +148,21 @@ function textosDaDemo(t: T): Partial<TextosDaTabelaMestre> {
     detalhes: t("Details", "Detalhes"),
     foraDaTela: t("Left out at this width:", "Nesta largura ficam de fora:"),
     limparSelecao: t("Clear selection", "Limpar seleção"),
+    acoesEmLote: t("Actions for the selected", "Ações para os selecionados"),
   };
 }
 
-function Detalhes({ r, t }: { r: RegistroDeExemplo; t: T }) {
+/** Detalhes da linha aberta: só o que não está na linha (as colunas que ficaram de fora e informações a mais). */
+function Detalhes({ r, t, ocultas }: { r: RegistroDeExemplo; t: T; ocultas: ColunaDaTabelaMestre<RegistroDeExemplo>[] }) {
   return (
-    <dl className="m-0 grid gap-x-6 gap-y-2 text-body-sm sm:grid-cols-[auto_minmax(0,1fr)]">
-      <dt className="text-muted-foreground">{t("E-mail", "E-mail")}</dt>
-      <dd className="m-0 min-w-0 text-foreground [overflow-wrap:anywhere]">{r.email}</dd>
-      <dt className="text-muted-foreground">{t("Added", "Cadastro")}</dt>
-      <dd className="m-0 text-foreground tabular-nums">{data(r.cadastro)}</dd>
-      <dt className="text-muted-foreground">{t("Note", "Observação")}</dt>
-      <dd className="m-0 text-foreground">{r.observacao}</dd>
-    </dl>
+    <DetalhesDaLinha
+      itens={[
+        ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(r) })),
+        { rotulo: t("Phone", "Telefone"), valor: <span className="tabular-nums">{r.telefone}</span> },
+        { rotulo: t("Updated", "Atualizado em"), valor: <span className="tabular-nums">{r.atualizado}</span> },
+        { rotulo: t("Note", "Observação"), valor: r.observacao },
+      ]}
+    />
   );
 }
 
@@ -196,7 +206,7 @@ function useRegistros() {
 
 type Recursos = {
   titulo: boolean; abas: boolean; busca: boolean; filtros: boolean; colunas: boolean; selecao: boolean;
-  editarExcluir: boolean; acordeao: boolean; somenteLeitura: boolean; porPagina: boolean; paginacao: boolean; compacta: boolean;
+  editarExcluir: boolean; somenteLeitura: boolean; porPagina: boolean; paginacao: boolean; compacta: boolean;
 };
 
 function Interruptor({ id, rotulo, ligado, onChange }: { id: string; rotulo: string; ligado: boolean; onChange: (v: boolean) => void }) {
@@ -208,15 +218,29 @@ function Interruptor({ id, rotulo, ligado, onChange }: { id: string; rotulo: str
   );
 }
 
+/** Uma escolha da demonstração: o título em cima e o Controle segmentado na largura toda. */
+function Escolha({ id, titulo, valor, onChange, opcoes }: { id: string; titulo: string; valor: string; onChange: (v: string) => void; opcoes: { value: string; label: string }[] }) {
+  return (
+    <div className="space-y-2">
+      <p className="m-0 text-body-sm font-semibold text-foreground" id={id}>{titulo}</p>
+      <SegmentedControl aria-labelledby={id} value={valor} onValueChange={onChange} fullWidth options={opcoes} />
+    </div>
+  );
+}
+
+const abrirPagina = (t: T) => (x: RegistroDeExemplo) => toast(t(`Here the item page of "${x.nome}" would open.`, `Aqui abriria a página de "${x.nome}".`));
+
 function DemoInterativa() {
   const { t } = useI18n();
   const { registros, excluir, desfazer, salvar, arquivar } = useRegistros();
   const [r, setR] = React.useState<Recursos>({
     titulo: true, abas: true, busca: true, filtros: true, colunas: true, selecao: true,
-    editarExcluir: true, acordeao: true, somenteLeitura: false, porPagina: true, paginacao: true, compacta: false,
+    editarExcluir: true, somenteLeitura: false, porPagina: true, paginacao: true, compacta: false,
   });
   const [estado, setEstado] = React.useState("dados");
   const [largura, setLargura] = React.useState("toda");
+  const [toque, setToque] = React.useState("expandir");
+  const [tomDoLote, setTomDoLote] = React.useState<"cinza" | "rosa">("cinza");
   const liga = (k: keyof Recursos) => (v: boolean) => setR((x) => ({ ...x, [k]: v }));
   const itens: [keyof Recursos, string][] = [
     ["titulo", t("Title and main action", "Título e ação principal")],
@@ -226,7 +250,6 @@ function DemoInterativa() {
     ["colunas", t("Choose columns", "Escolher colunas")],
     ["selecao", t("Selection and bulk actions", "Seleção e ações em lote")],
     ["editarExcluir", t("Edit and delete on the row", "Editar e excluir na linha")],
-    ["acordeao", t("Rows that open (accordion)", "Linhas que abrem (acordeão)")],
     ["somenteLeitura", t("Read-only, buttons in the footer", "Somente leitura, botões no rodapé")],
     ["porPagina", t("Per page", "Por página")],
     ["paginacao", t("Pagination", "Paginação")],
@@ -240,32 +263,20 @@ function DemoInterativa() {
           {itens.map(([k, rotulo]) => <Interruptor key={k} id={`tm-${k}`} rotulo={rotulo} ligado={r[k]} onChange={liga(k)} />)}
         </div>
         <div className="mt-6 grid gap-6 border-t border-border pt-6 md:grid-cols-2">
-          <div className="space-y-2">
-            <p className="m-0 text-body-sm font-semibold text-foreground" id="tm-estado">{t("State", "Estado")}</p>
-            <SegmentedControl
-              aria-labelledby="tm-estado"
-              value={estado}
-              onValueChange={setEstado}
-              fullWidth
-              options={[{ value: "dados", label: t("Data", "Dados") }, { value: "carregando", label: t("Loading", "Carregando") }, { value: "vazio", label: t("Empty", "Vazio") }]}
-            />
-          </div>
-          <div className="space-y-2">
-            <p className="m-0 text-body-sm font-semibold text-foreground" id="tm-largura">{t("Table width", "Largura da tabela")}</p>
-            <SegmentedControl
-              aria-labelledby="tm-largura"
-              value={largura}
-              onValueChange={setLargura}
-              fullWidth
-              options={[{ value: "390", label: t("Phone", "Celular") }, { value: "768", label: "Tablet" }, { value: "toda", label: t("Full", "Toda") }]}
-            />
-          </div>
+          <Escolha id="tm-toque" titulo={t("Tapping the row", "Ao tocar na linha")} valor={toque} onChange={setToque}
+            opcoes={[{ value: "expandir", label: t("Opens details", "Abre os detalhes") }, { value: "abrir", label: t("Goes to the page", "Vai para a página") }]} />
+          <Escolha id="tm-lote" titulo={t("Bulk actions balloon", "Balão das ações em lote")} valor={tomDoLote} onChange={(v) => setTomDoLote(v as "cinza" | "rosa")}
+            opcoes={[{ value: "cinza", label: t("Light grey", "Cinza claro") }, { value: "rosa", label: t("Light pink", "Rosa claro") }]} />
+          <Escolha id="tm-estado" titulo={t("State", "Estado")} valor={estado} onChange={setEstado}
+            opcoes={[{ value: "dados", label: t("Data", "Dados") }, { value: "carregando", label: t("Loading", "Carregando") }, { value: "vazio", label: t("Empty", "Vazio") }]} />
+          <Escolha id="tm-largura" titulo={t("Table width", "Largura da tabela")} valor={largura} onChange={setLargura}
+            opcoes={[{ value: "390", label: t("Phone", "Celular") }, { value: "768", label: "Tablet" }, { value: "toda", label: t("Full", "Toda") }]} />
         </div>
       </ShowcaseCard>
 
       <div className="mx-auto w-full transition-[max-width] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none" style={{ maxWidth: largura === "toda" ? "100%" : Number(largura) }} data-demo-tabela>
         <TabelaMestre<RegistroDeExemplo>
-          key={`${r.somenteLeitura}-${r.paginacao}`}
+          key={`${r.somenteLeitura}-${r.paginacao}-${toque}`}
           linhas={linhas}
           colunas={colunasDeExemplo(t)}
           chave={(x) => x.id}
@@ -281,6 +292,7 @@ function DemoInterativa() {
           filtros={r.filtros ? filtrosDeExemplo(t) : undefined}
           escolherColunas={r.colunas}
           selecionavel={r.selecao}
+          tomDasAcoesEmLote={tomDoLote}
           acoesEmLote={[
             { rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined },
             { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: arquivar },
@@ -297,7 +309,8 @@ function DemoInterativa() {
             onSalvar: salvar,
           } : undefined}
           exclusao={r.editarExcluir ? { onExcluir: excluir, onDesfazer: desfazer } : undefined}
-          expandir={r.acordeao ? (x) => <Detalhes r={x} t={t} /> : undefined}
+          expandir={toque === "expandir" ? (x, { ocultas }) => <Detalhes r={x} t={t} ocultas={ocultas} /> : undefined}
+          abrirLinha={toque === "abrir" ? abrirPagina(t) : undefined}
           somenteLeitura={r.somenteLeitura}
           rodape={r.somenteLeitura
             ? <><Button variant="outline"><Printer aria-hidden /> {t("Print", "Imprimir")}</Button><Button><Download aria-hidden /> {t("Download spreadsheet", "Baixar planilha")}</Button></>
@@ -315,6 +328,61 @@ function DemoInterativa() {
   );
 }
 
+/** As duas versões do balão das ações em lote, lado a lado, para a escolha. */
+function VersoesDoBalao() {
+  const { t } = useI18n();
+  const acoes = [
+    { rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden /> },
+    { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden /> },
+    { rotulo: t("Delete", "Excluir"), destrutiva: true },
+  ];
+  return (
+    <div className="grid gap-6 lg:grid-cols-2" data-versoes-do-balao>
+      {(["cinza", "rosa"] as const).map((tom) => (
+        <ShowcaseCard key={tom} rotulo={tom === "cinza" ? t("Light grey", "Cinza claro") : t("Light pink (lighter than a selected row)", "Rosa claro (mais claro que a linha selecionada)")} className="pb-8">
+          <BalaoDeAcoesEmLote
+            tom={tom}
+            selecionados={3}
+            onLimpar={() => undefined}
+            itemNoSingular={t("record", "registro")}
+            itemNoPlural={t("records", "registros")}
+            rotuloLimpar={t("Clear selection", "Limpar seleção")}
+            rotuloDaRegiao={tom === "cinza" ? t("Example: grey balloon", "Exemplo: balão cinza") : t("Example: pink balloon", "Exemplo: balão rosa")}
+            acoes={acoes}
+          />
+        </ShowcaseCard>
+      ))}
+    </div>
+  );
+}
+
+/* ── Dados dos modelos ── */
+type Resumo = { id: string; categoria: string; registros: number; valor: number; participacao: number; variacao: number };
+function resumoPorCategoria(dados: RegistroDeExemplo[]): Resumo[] {
+  const total = dados.reduce((a, r) => a + r.valor, 0);
+  return CATEGORIAS.map((c, i) => {
+    const doGrupo = dados.filter((r) => r.categoria === c);
+    const valor = doGrupo.reduce((a, r) => a + r.valor, 0);
+    return { id: c, categoria: c, registros: doGrupo.length, valor, participacao: total ? (valor / total) * 100 : 0, variacao: [12.4, -3.1, 6.8, 0.9, -8.2][i]! };
+  });
+}
+type Recurso = { id: string; recurso: string; inclui: [boolean, boolean, boolean] };
+function recursosDeExemplo(t: T): Recurso[] {
+  return [
+    [t("Public profile", "Perfil público"), true, true, true],
+    [t("Unlimited records", "Registros sem limite"), true, true, true],
+    [t("Spreadsheet import", "Importar planilha"), false, true, true],
+    [t("Monthly reports", "Relatórios do mês"), false, true, true],
+    [t("Shared access for a team", "Acesso para a equipe"), false, false, true],
+  ].map(([recurso, a, b, c], i) => ({ id: `rc${i}`, recurso: recurso as string, inclui: [a, b, c] as [boolean, boolean, boolean] }));
+}
+
+function Inclui({ sim, t }: { sim: boolean; t: T }) {
+  return sim
+    ? <span className="inline-flex"><Check aria-hidden className="size-4 text-primary-text" strokeWidth={2.5} /><span className="sr-only">{t("Included", "Incluído")}</span></span>
+    : <span className="inline-flex"><Minus aria-hidden className="size-4 text-muted-foreground" /><span className="sr-only">{t("Not included", "Não incluído")}</span></span>;
+}
+
 /** Os modelos que partem da tabela mestre: a mesma peça, com partes ligadas ou desligadas. */
 function Derivadas() {
   const { t } = useI18n();
@@ -323,14 +391,18 @@ function Derivadas() {
   const so = (...ids: string[]) => cols.filter((c) => ids.includes(c.id));
   const comuns = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("record", "registro"), plural: t("records", "registros") }, textos: textosDaDemo(t), nivel: 4 as const };
   const lista = useRegistros();
+  const resumo = resumoPorCategoria(dados);
+  const [novos, setNovos] = React.useState(0);
+  const comNovos = React.useMemo(() => [...dados.slice(0, 4), ...Array.from({ length: novos }, (_, i) => ({ ...dados[10 + i]!, id: `novo${i}`, nome: t(`New record ${i + 1}`, `Registro novo ${i + 1}`) }))], [dados, novos, t]);
+  const opcoes = [t("Essential", "Essencial"), t("Professional", "Profissional"), t("Team", "Equipe")];
   return (
     <div className="space-y-10">
-      <div className="space-y-3">
-        <SubTitle>{t("1. Admin list: tabs, search, filters, bulk actions, edit and delete", "1. Lista administrativa: abas, busca, filtros, ações em lote, editar e excluir")}</SubTitle>
+      <div className="space-y-3" data-modelo="admin">
+        <SubTitle>{t("1. Admin list: tabs, search, filters, bulk actions; tapping the row goes to the item page", "1. Lista administrativa: abas, busca, filtros, ações em lote; tocar na linha leva à página do item")}</SubTitle>
         <TabelaMestre<RegistroDeExemplo>
           {...comuns}
           linhas={lista.registros}
-          colunas={so("nome", "cidade", "situacao", "valor", "cadastro")}
+          colunas={so("nome", "email", "cidade", "situacao", "cadastro")}
           titulo={t("People", "Pessoas")}
           acaoDoCabecalho={<Button size="sm"><Plus aria-hidden /> {t("New", "Novo")}</Button>}
           abas={abasDeExemplo(t)}
@@ -340,66 +412,162 @@ function Derivadas() {
           selecionavel
           acoesEmLote={[{ rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: lista.arquivar }]}
           exclusao={{ onExcluir: lista.excluir, onDesfazer: lista.desfazer }}
+          abrirLinha={abrirPagina(t)}
           porPagina={5}
           opcoesPorPagina={[5, 10, 25]}
         />
       </div>
-      <div className="space-y-10">
-        <div className="min-w-0 space-y-3">
-          <SubTitle>{t("2. Read-only report with footer buttons", "2. Relatório somente leitura, com botões no rodapé")}</SubTitle>
-          <TabelaMestre<RegistroDeExemplo>
-            {...comuns}
-            linhas={dados.slice(0, 6)}
-            colunas={so("nome", "categoria", "valor")}
-            titulo={t("Summary for the month", "Resumo do mês")}
-            descricao={t("Highest amounts first.", "Maiores valores primeiro.")}
-            ordemInicial={{ coluna: "valor", direcao: "desc" }}
-            somenteLeitura
-            paginar={false}
-            porPagina={6}
-            rodape={<><Button variant="outline"><Printer aria-hidden /> {t("Print", "Imprimir")}</Button><Button><Download aria-hidden /> {t("Download", "Baixar")}</Button></>}
-          />
-        </div>
-        <div className="min-w-0 space-y-3">
-          <SubTitle>{t("3. Simple list: search and pages", "3. Lista simples: busca e páginas")}</SubTitle>
-          <TabelaMestre<RegistroDeExemplo>
-            {...comuns}
-            linhas={dados}
-            colunas={so("nome", "cidade")}
-            titulo={t("Contacts", "Contatos")}
-            buscarEm={(x) => `${x.nome} ${x.cidade}`}
-            textoDaBusca={t("Name or city", "Nome ou cidade")}
-            porPagina={5}
-            opcoesPorPagina={[]}
-          />
-        </div>
-        <div className="min-w-0 space-y-3">
-          <SubTitle>{t("4. Preview in a panel: first rows and See all", "4. Prévia no painel: primeiras linhas e Ver todos")}</SubTitle>
-          <TabelaMestre<RegistroDeExemplo>
-            {...comuns}
-            linhas={dados}
-            colunas={so("nome", "situacao")}
-            titulo={t("Latest records", "Últimos registros")}
-            paginar={false}
-            porPagina={4}
-            somenteLeitura
-            rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>}
-          />
-        </div>
-        <div className="min-w-0 space-y-3">
-          <SubTitle>{t("5. List with rows that open", "5. Lista com linhas que abrem")}</SubTitle>
-          <TabelaMestre<RegistroDeExemplo>
-            {...comuns}
-            linhas={dados.slice(0, 12)}
-            colunas={so("nome", "situacao")}
-            titulo={t("Requests", "Solicitações")}
-            expandir={(x) => <Detalhes r={x} t={t} />}
-            somenteLeitura
-            porPagina={4}
-            opcoesPorPagina={[]}
-            densidade="compacta"
-          />
-        </div>
+
+      <div className="space-y-3" data-modelo="dados">
+        <SubTitle>{t("2. Data view: numbers, share bar, trend and a total row", "2. Visualização de dados: números, barra de participação, tendência e linha de total")}</SubTitle>
+        <TabelaMestre<Resumo>
+          chave={(x) => x.id}
+          rotuloDaLinha={(x) => x.categoria}
+          item={{ singular: t("category", "categoria"), plural: t("categories", "categorias") }}
+          textos={textosDaDemo(t)}
+          nivel={4}
+          linhas={resumo}
+          titulo={t("Amount by category", "Valor por categoria")}
+          mostrarTotal={false}
+          descricao={t("Fictional data. The trend compares with the previous month.", "Dados fictícios. A tendência compara com o mês anterior.")}
+          somenteLeitura
+          paginar={false}
+          porPagina={10}
+          ordemInicial={{ coluna: "valor", direcao: "desc" }}
+          colunas={[
+            { id: "categoria", titulo: t("Category", "Categoria"), principal: true, celula: (x) => x.categoria, largura: 150, ordenavel: true },
+            { id: "registros", titulo: t("Records", "Registros"), celula: (x) => <span className="tabular-nums">{x.registros}</span>, valorParaOrdenar: (x) => x.registros, alinhar: "fim", prioridade: 3, largura: 110, larguraMaxima: 130, ordenavel: true },
+            { id: "participacao", titulo: t("Share", "Participação"), truncar: false, prioridade: 2, largura: 180, larguraMaxima: 260, valorParaOrdenar: (x) => x.participacao, ordenavel: true,
+              celula: (x) => (
+                <span className="flex items-center gap-3">
+                  <Progress value={x.participacao} aria-label={t(`Share of ${x.categoria}`, `Participação de ${x.categoria}`)} className="h-2 flex-1" />
+                  <span className="w-12 shrink-0 text-right tabular-nums text-foreground">{x.participacao.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span>
+                </span>
+              ) },
+            { id: "valor", titulo: t("Amount", "Valor"), celula: (x) => <span className="tabular-nums">{moeda(x.valor)}</span>, valorParaOrdenar: (x) => x.valor, alinhar: "fim", prioridade: 1, largura: 130, larguraMaxima: 160, ordenavel: true },
+            { id: "variacao", titulo: t("Trend", "Tendência"), celula: (x) => <Variacao valor={x.variacao} />, valorParaOrdenar: (x) => x.variacao, truncar: false, alinhar: "fim", prioridade: 4, largura: 120, larguraMaxima: 140, ordenavel: true },
+          ]}
+          linhaDeTotal={{
+            rotulo: t("Total", "Total"),
+            celulas: {
+              registros: resumo.reduce((a, x) => a + x.registros, 0),
+              participacao: <span className="block text-right tabular-nums">100%</span>,
+              valor: moeda(resumo.reduce((a, x) => a + x.valor, 0)),
+            },
+          }}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="comparacao">
+        <SubTitle>{t("3. Comparison: highlighted column and a button in the last row", "3. Comparação: coluna em destaque e botão na última linha")}</SubTitle>
+        <TabelaMestre<Recurso>
+          chave={(x) => x.id}
+          rotuloDaLinha={(x) => x.recurso}
+          item={{ singular: t("feature", "recurso"), plural: t("features", "recursos") }}
+          textos={textosDaDemo(t)}
+          nivel={4}
+          linhas={recursosDeExemplo(t)}
+          titulo={t("Compare the options", "Compare as opções")}
+          descricao={t("Fictional options for the example.", "Opções fictícias para o exemplo.")}
+          somenteLeitura
+          mostrarTotal={false}
+          paginar={false}
+          porPagina={10}
+          colunas={[
+            { id: "recurso", titulo: t("Feature", "Recurso"), principal: true, celula: (x) => <span className="font-normal">{x.recurso}</span>, largura: 200 },
+            ...opcoes.map((o, i) => ({ id: `o${i}`, titulo: o, celula: (x: Recurso) => <Inclui sim={x.inclui[i]!} t={t} />, truncar: false, alinhar: "centro" as const, destaque: i === 1, prioridade: 1, largura: 120, larguraMaxima: 180 })),
+          ]}
+          linhaDeTotal={{
+            rotulo: "",
+            celulas: Object.fromEntries(opcoes.map((o, i) => [`o${i}`, <span key={o} className="flex justify-center"><Button size="sm" variant={i === 1 ? "default" : "outline"} aria-label={t(`Choose ${o}`, `Escolher ${o}`)}>{t("Choose", "Escolher")}</Button></span>])),
+          }}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="mais">
+        <SubTitle>{t("4. Button in the last row: Show more", "4. Botão na última linha: Mostrar mais")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={dados}
+          colunas={so("nome", "cidade", "situacao")}
+          titulo={t("Activity", "Atividade")}
+          paginar="mais"
+          porPagina={5}
+          somenteLeitura
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="adicionar">
+        <SubTitle>{t("5. Button in the last row: Add", "5. Botão na última linha: Adicionar")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={comNovos}
+          colunas={so("nome", "email", "situacao")}
+          titulo={t("Team", "Equipe")}
+          paginar={false}
+          porPagina={20}
+          exclusao={{ onExcluir: () => undefined }}
+          ultimaLinha={<Button type="button" variant="ghost" size="sm" onClick={() => setNovos((n) => n + 1)}><Plus aria-hidden /> {t("Add record", "Adicionar registro")}</Button>}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="relatorio">
+        <SubTitle>{t("6. Read-only report with footer buttons", "6. Relatório somente leitura, com botões no rodapé")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={dados.slice(0, 6)}
+          colunas={so("nome", "categoria", "valor")}
+          titulo={t("Summary for the month", "Resumo do mês")}
+          descricao={t("Highest amounts first.", "Maiores valores primeiro.")}
+          ordemInicial={{ coluna: "valor", direcao: "desc" }}
+          somenteLeitura
+          paginar={false}
+          porPagina={6}
+          rodape={<><Button variant="outline"><Printer aria-hidden /> {t("Print", "Imprimir")}</Button><Button><Download aria-hidden /> {t("Download", "Baixar")}</Button></>}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="previa">
+        <SubTitle>{t("7. Preview in a panel: first rows and See all", "7. Prévia no painel: primeiras linhas e Ver todos")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={dados}
+          colunas={so("nome", "situacao")}
+          titulo={t("Latest records", "Últimos registros")}
+          paginar={false}
+          porPagina={4}
+          somenteLeitura
+          rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="acordeao">
+        <SubTitle>{t("8. Rows that open (tapping the row opens the details)", "8. Linhas que abrem (tocar na linha abre os detalhes)")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={dados.slice(0, 12)}
+          colunas={so("nome", "situacao")}
+          titulo={t("Requests", "Solicitações")}
+          expandir={(x, { ocultas }) => <Detalhes r={x} t={t} ocultas={ocultas} />}
+          somenteLeitura
+          porPagina={4}
+          opcoesPorPagina={[]}
+          densidade="compacta"
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="simples">
+        <SubTitle>{t("9. Simple list: search and pages", "9. Lista simples: busca e páginas")}</SubTitle>
+        <TabelaMestre<RegistroDeExemplo>
+          {...comuns}
+          linhas={dados}
+          colunas={so("nome", "cidade")}
+          titulo={t("Contacts", "Contatos")}
+          buscarEm={(x) => `${x.nome} ${x.cidade}`}
+          textoDaBusca={t("Name or city", "Nome ou cidade")}
+          porPagina={5}
+          opcoesPorPagina={[]}
+        />
       </div>
     </div>
   );
@@ -412,44 +580,60 @@ export function SecaoTabelaMestre() {
       id="tabela-mestre"
       titulo={t("Master table", "Tabela mestre")}
       quando={t(
-        "The table every other table comes from. One card with title, tabs (search and filters inside the tab), the total before and after filters, selection with bulk actions, edit and delete from the row, rows that open, read-only mode with footer buttons, per page and pagination. Columns never overlap and share the space: a column never keeps spare room while another squeezes its text. Turn each part on and off below.",
-        "A tabela de onde partem todas as outras. Um card com título, abas (a busca e os filtros ficam dentro da aba), o total antes e depois dos filtros, seleção com ações em lote, editar e excluir pela linha, linhas que abrem, modo somente leitura com botões no rodapé, por página e paginação. As colunas nunca se sobrepõem e dividem o espaço: nenhuma coluna fica com espaço sobrando enquanto outra aperta o texto. Ligue e desligue cada parte abaixo.",
+        "The table every other table comes from. One card with title, underlined tabs (search and filters inside the tab), the total before and after filters, selection with a balloon of bulk actions, edit and delete from the row, rows that open or rows that go to the item page, read-only mode with footer buttons, per page, pagination, a total row and a button in the last row. One line per cell: long text ends in an ellipsis with a tooltip. Turn each part on and off below.",
+        "A tabela de onde partem todas as outras. Um card com título, abas sublinhadas (a busca e os filtros ficam dentro da aba), o total antes e depois dos filtros, seleção com o balão das ações em lote, editar e excluir pela linha, linhas que abrem ou linhas que levam à página do item, modo somente leitura com botões no rodapé, por página, paginação, linha de total e botão na última linha. Uma linha só por célula: o texto longo termina em reticências, com dica. Ligue e desligue cada parte abaixo.",
       )}
-      arquivo="ui/tabela-mestre.tsx · ui/tabela-adaptavel.tsx"
-      nomes={["TabelaMestre", "TabelaAdaptavel", "BarraDeAcoesEmLote"]}
+      arquivo="ui/tabela-mestre.tsx · ui/tabela-adaptavel.tsx · ui/balao-de-acoes-em-lote.tsx"
+      nomes={["TabelaMestre", "CelulaCopiavel", "TabelaAdaptavel", "DetalhesDaLinha", "BalaoDeAcoesEmLote"]}
       api={`<TabelaMestre
   linhas={registros} chave={r => r.id} rotuloDaLinha={r => r.nome}
   item={{ singular: "registro", plural: "registros" }}
   titulo="Registros" acaoDoCabecalho={<Button size="sm">Novo registro</Button>}
   colunas={[
     { id: "nome", titulo: "Nome", celula: r => r.nome, principal: true, ordenavel: true },
-    { id: "email", titulo: "E-mail", celula: r => r.email, truncar: true, prioridade: 4, largura: 170, larguraMaxima: 260 },
+    { id: "email", titulo: "E-mail", celula: r => <CelulaCopiavel valor={r.email} rotulo="Copiar e-mail" />, truncar: false, prioridade: 4, largura: 190 },
     { id: "situacao", titulo: "Situação", celula: r => <ChipDeEstado …/>, prioridade: 1, largura: 136 },
   ]}
   abas={[{ valor: "todos", rotulo: "Todos" }, { valor: "ativo", rotulo: "Ativos", filtro: r => r.ativo }]}
   buscarEm={r => r.nome + " " + r.email}
   filtros={[{ id: "cidade", rotulo: "Cidade", opcoes, valorDe: r => r.cidade }]}
-  escolherColunas selecionavel
+  escolherColunas selecionavel tomDasAcoesEmLote="cinza"
   acoesEmLote={[{ rotulo: "Arquivar", icone: <Archive />, onAcionar: arquivar }]}
   edicao={{ formulario: ({ rascunho, mudar, erros }) => …, validar, onSalvar }}
   exclusao={{ onExcluir: excluir, onDesfazer: desfazer }}
-  expandir={r => <Detalhes registro={r} />}
-  porPagina={10} opcoesPorPagina={[10, 25, 50]}
+  /* Tocar na linha: UM dos dois */
+  expandir={(r, { ocultas }) => <DetalhesDaLinha itens={[...ocultas.map(c => ({ rotulo: c.titulo, valor: c.celula(r) })), …]} />}
+  // abrirLinha={r => navegar("/registros/" + r.id)}
+  porPagina={10} opcoesPorPagina={[10, 25, 50]}   // ou paginar="mais"
+  linhaDeTotal={{ rotulo: "Total", celulas: { valor: "R$ 48.000,00" } }}
+  ultimaLinha={<Button variant="ghost" size="sm">Adicionar registro</Button>}
 />`}
       faca={[
-        t("Put search and filters inside the tab they belong to", "Ponha a busca e os filtros dentro da aba a que pertencem"),
+        t("Put search and filters inside the tab they belong to; in the table, tabs are underlined", "Ponha a busca e os filtros dentro da aba a que pertencem; na tabela, as abas são sublinhadas"),
         t("Always show the total, and the total after filters when there are filters", "Mostre sempre o total e, com filtros, o total depois deles"),
-        t("Give each column a minimum and a maximum width; truncate long single-line text", "Dê a cada coluna uma largura mínima e uma máxima; corte o texto longo de uma linha"),
-        t("Ask before deleting and offer Undo right after", "Pergunte antes de excluir e ofereça Desfazer logo depois"),
+        t("Keep every cell on one line: long text ends in an ellipsis and the tooltip shows it whole", "Deixe cada célula numa linha só: o texto longo termina em reticências e a dica mostra ele inteiro"),
+        t("Choose one thing for tapping the row: open the details or go to the item page", "Escolha uma coisa para o toque na linha: abrir os detalhes ou ir para a página do item"),
+        t("In the opened details, show only what is not in the row yet", "Nos detalhes abertos, mostre só o que ainda não está na linha"),
       ]}
       naoFaca={[
         t("Don't put search or filters above the tabs, outside the tab", "Não ponha a busca ou os filtros acima das abas, fora da aba"),
-        t("Don't let one column take all the spare room while others wrap word by word", "Não deixe uma coluna ficar com todo o espaço enquanto outras quebram palavra por palavra"),
-        t("Don't scroll the card sideways or let a cell pass into the next column", "Não role o card para o lado nem deixe uma célula passar para a coluna vizinha"),
+        t("Don't wrap a cell onto two lines when the columns are tight", "Não quebre uma célula em duas linhas quando as colunas estão apertadas"),
+        t("Don't make the row open details and also go to another page", "Não faça a linha abrir detalhes e também levar para outra página"),
+        t("Don't repeat in the details what the row already shows", "Não repita nos detalhes o que a linha já mostra"),
         t("Don't use more than one filled button in the same area", "Não use mais de um botão cheio na mesma área"),
       ]}
     >
       <DemoInterativa />
+      <div className="space-y-4">
+        <SubTitle>{t("Bulk actions: the two versions of the balloon", "Ações em lote: as duas versões do balão")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">
+          {t(
+            "When rows are selected, a balloon opens above the table with the actions for them; its arrow points to the select-all box. The buttons inside are outlined (border and text only). Two colours to compare: light grey, and a pink lighter than the selected rows.",
+            "Quando há linhas selecionadas, um balão abre acima da tabela com as ações para elas; a seta aponta para a caixa de selecionar todas. Os botões de dentro são de contorno (só borda e texto). Duas cores para comparar: cinza claro e um rosa mais claro que o das linhas selecionadas.",
+          )}
+        </p>
+        <VersoesDoBalao />
+      </div>
       <div className="space-y-4">
         <SubTitle>{t("Every other table comes from the master table", "Da tabela mestre partem todas as outras")}</SubTitle>
         <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">
@@ -461,16 +645,28 @@ export function SecaoTabelaMestre() {
         <Derivadas />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Callout title={t("Columns", "Colunas")}>
+        <Callout title={t("Tapping the row", "Tocar na linha")}>
           {t(
-            "Each column starts at its minimum width and gets a share of the spare room (by weight) up to its maximum; what is left goes to the main column. When the columns do not fit, the less important ones leave first and a note says which; below 480 px of table width, each row becomes a block with label and value. Truncated text shows in full in a tooltip.",
-            "Cada coluna começa na largura mínima e recebe uma parte do espaço que sobra (pelo peso) até a largura máxima; o que ainda sobrar vai para a coluna principal. Quando as colunas não cabem, as menos importantes saem primeiro e um aviso diz quais; abaixo de 480 px de largura da tabela, cada linha vira um bloco com rótulo e valor. O texto cortado aparece inteiro numa dica.",
+            "Tapping a row does one of two things, never both: it opens the details right below (expandir), or it goes to the item page (abrirLinha), with an arrow at the end of the row for the keyboard. The checkbox, the copy button and the menu keep their own action.",
+            "Tocar numa linha faz uma de duas coisas, nunca as duas: abre os detalhes logo abaixo (expandir) ou leva à página do item (abrirLinha), com uma seta no fim da linha para o teclado. A caixa de seleção, o botão de copiar e o menu continuam com a ação deles.",
+          )}
+        </Callout>
+        <Callout title={t("Columns and one line per cell", "Colunas e uma linha por célula")}>
+          {t(
+            "Each column starts at its minimum width and gets a share of the spare room up to its maximum. Every cell stays on one line: what does not fit ends in an ellipsis and the full text shows in a tooltip. When the columns do not fit, the less important ones leave first and a note says which; on narrow widths, each row becomes a block with label and value.",
+            "Cada coluna começa na largura mínima e recebe uma parte do espaço que sobra até a largura máxima. Toda célula fica numa linha só: o que não cabe termina em reticências e o texto inteiro aparece numa dica. Quando as colunas não cabem, as menos importantes saem primeiro e um aviso diz quais; em larguras estreitas, cada linha vira um bloco com rótulo e valor.",
+          )}
+        </Callout>
+        <Callout title={t("Tabs in the table", "Abas na tabela")}>
+          {t(
+            "Exception to the tabs rule: in the master table the tabs are underlined, even inside the card. Their line closes the top of the table and reads better above the columns than a pill rail.",
+            "Exceção da regra das abas: na tabela mestre, as abas são sublinhadas, mesmo dentro do card. A linha delas fecha o topo da tabela e fica mais harmoniosa sobre as colunas do que o trilho em pílula.",
           )}
         </Callout>
         <Callout title={t("Accessibility", "Acessibilidade")}>
           {t(
-            "Real table with caption and column headers; sortable headers say the order (aria-sort). The totals are announced as they change. Every checkbox, arrow and menu has the row name. Delete confirms in a dialog that traps focus, then focus returns to the total. Edit opens a side panel that traps focus and closes with Esc. 44 px touch targets; reduced motion turns off the opening and sliding animations.",
-            "Tabela de verdade, com legenda e títulos de coluna; os títulos que ordenam dizem a ordem (aria-sort). Os totais são anunciados quando mudam. Cada caixa, seta e menu tem o nome da linha. Excluir confirma numa janela que prende o foco; depois, o foco volta para o total. Editar abre um painel lateral que prende o foco e fecha com Esc. Alvos de toque de 44 px; com menos movimento, as animações de abrir e deslizar ficam desligadas.",
+            "Real table with caption and column headers; sortable headers say the order (aria-sort). The totals are announced as they change. Every checkbox, arrow, copy button and menu has the row name. Delete confirms in a dialog that traps focus, then focus returns to the total. Edit opens a side panel that traps focus and closes with Esc. 44 px touch targets; reduced motion turns off the opening and sliding animations.",
+            "Tabela de verdade, com legenda e títulos de coluna; os títulos que ordenam dizem a ordem (aria-sort). Os totais são anunciados quando mudam. Cada caixa, seta, botão de copiar e menu tem o nome da linha. Excluir confirma numa janela que prende o foco; depois, o foco volta para o total. Editar abre um painel lateral que prende o foco e fecha com Esc. Alvos de toque de 44 px; com menos movimento, as animações de abrir e deslizar ficam desligadas.",
           )}
         </Callout>
       </div>
