@@ -140,11 +140,11 @@ export function DashboardTemplate() {
   return (
     <CascaDoTemplate itens={MENU_DASHBOARD(t)} ativo="dashboard" chave="dm-ds:template-dashboard:menu-recolhido">
       <div className="space-y-6">
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: "Dashboard" }]}
           titulo="Dashboard"
           descricao={t("July 29, 2026", "29 de julho de 2026")}
           acaoPrincipal={{ rotulo: t("New report", "Novo relatório"), icone: <Plus /> }}
-          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Dashboard template)", "Ações da página (template Dashboard)"), cancelar: t("Cancel", "Cancelar") }}
+          textos={{ trilha: t("Trail (Dashboard template)", "Trilha (template Dashboard)"), maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Dashboard template)", "Ações da página (template Dashboard)"), cancelar: t("Cancel", "Cancelar") }}
         />
         <section aria-label={t("Summary", "Resumo")}>
           {/* 2 × 2 até um conteúdo de 44rem, 4 lado a lado a partir dele; no celular, só rótulo e número */}

@@ -404,7 +404,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
     <TemplateFrame>
       <div className="bg-background min-h-[480px] p-4 sm:p-6">
         <div className="mb-8 space-y-6">
-          <CabecalhoDaPagina
+          <CabecalhoDaPagina trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e preços") }]} textos={{ trilha: t("Trail (Pricing template)", "Trilha (template Planos e preços)") }}
             nivel={2}
             titulo={t("Plans & Pricing", "Planos e preços")}
             descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
