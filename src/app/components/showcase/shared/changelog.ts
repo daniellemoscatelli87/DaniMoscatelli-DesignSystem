@@ -24,6 +24,10 @@ export const changelog: ChangeEntry[] = [
     page: "navegacao-landing", anchor: "nav-hero-aba",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Top breadcrumb: now you can tap it", pt: "Trilha do topo: agora dá para tocar" },
+    desc: { en: "The brand takes you to the home page and the page name takes you back to the top, with keyboard and touch support.", pt: "A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado." },
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Site search: by component, in one list", pt: "Busca do site: por componente, numa lista só" },
     desc: { en: "Search shows components and pages in one list, with no section groups; a section name leads to its component or page.", pt: "A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela." },
     page: "catalogo",
