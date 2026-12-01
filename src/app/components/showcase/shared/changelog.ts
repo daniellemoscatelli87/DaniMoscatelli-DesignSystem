@@ -23,6 +23,16 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: { en: "Testimonial carousel", pt: "Carrossel de depoimentos" },
+    desc: { en: "Testimonial cards side by side with two arrows. It leaves room for the lift and the shadow on hover, in both themes.", pt: "Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas." },
+    page: "secoes-site", anchor: "secoes-carrossel-depoimentos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Testimonial card: glass in the dark theme", pt: "Card de depoimento: vidro no tema escuro" },
+    desc: { en: "In the dark theme the testimonial card is the glass of the card with light, with the dark-theme light on hover; the light theme does not change.", pt: "No tema escuro, o card de depoimento é o vidro do card com luz, com a luz do tema escuro no hover; o tema claro não muda." },
+    page: "secoes-site", anchor: "secoes-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Logo and breadcrumb lead home", pt: "Logo e trilha levam à página inicial" },
     desc: { en: "The header logo and the breadcrumb brand are links to the DS home page: they go home, back to the top, and open in a new tab with Ctrl or Cmd.", pt: "O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd." },
   },
