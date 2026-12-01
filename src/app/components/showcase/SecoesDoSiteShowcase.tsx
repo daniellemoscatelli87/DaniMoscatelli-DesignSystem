@@ -42,7 +42,7 @@ function logoBrancoDeExemplo(texto: string) {
 
 export function SecoesDoSiteShowcase() {
   const { t } = useI18n();
-  // Textos e cargos de tamanhos diferentes, para mostrar a regra da mesma altura e o cargo em uma linha.
+  // Textos e cargos de tamanhos diferentes, para mostrar a regra da mesma altura e o cargo em até duas linhas.
   const textoCurto = t(
     "Example testimonial: on the site this text comes from the public recommendation, with permission from who wrote it.",
     "Depoimento de exemplo: no site, este texto vem da recomendação pública, com a autorização de quem escreveu.",
@@ -53,7 +53,7 @@ export function SecoesDoSiteShowcase() {
   );
   const depoimentos = [
     { i: 1, texto: textoLongo, cargo: t("Role at an example company", "Cargo numa empresa de exemplo") },
-    { i: 2, texto: textoCurto, cargo: t("Example role | Product | Innovation | Operations | Leadership | 15 years in business", "Cargo de exemplo | Produto | Inovação | Operações | Liderança | 15 anos em negócios") },
+    { i: 2, texto: textoCurto, cargo: t("Example role | Product | Innovation | Operations | Leadership | Automation | Artificial intelligence | Customer loyalty | 25 years in IT | 15 years in business", "Cargo de exemplo | Produto | Inovação | Operações | Liderança | Automação | Inteligência artificial | Fidelização | 25 anos de TI | 15 anos em negócios") },
     { i: 3, texto: textoCurto, cargo: t("Example role", "Cargo de exemplo") },
     { i: 4, texto: textoLongo, cargo: t("Role at an example company", "Cargo numa empresa de exemplo") },
   ].map(({ i, texto, cargo }) => ({ nome: t(`Example person ${i}`, `Pessoa de exemplo ${i}`), cargo, foto: `${BASE}avatares/avatar-${i}.svg`, texto }));
@@ -63,16 +63,16 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop. Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most one line, with an ellipsis, and when it is cut the full text appears in the DS short tooltip (mouse, keyboard and touch). Hover with the mouse, or keyboard focus inside the card: the border gets stronger and the Shine Border glow runs along it (nothing on touch; with reduced motion, a still border in the brand color). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo uma linha, com reticências, e quando é cortado o texto inteiro aparece na dica curta do DS (mouse, teclado e toque). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. In a Carousel: one at a time on phones, two on tablets, three on desktop. Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover with the mouse, or keyboard focus inside the card: the border gets stronger and the Shine Border glow runs along it (nothing on touch; with reduced motion, a still border in the brand color). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
+          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. No Carousel: um por vez no celular, dois no tablet, três no computador. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
         )}
-        arquivo="ui/card-de-depoimento.tsx · ui/ligar-cargo-do-depoimento.ts · styles/theme.css (.ds-card-depoimento)"
-        nomes={["CardDeDepoimento", "ligarCargoDoDepoimento"]}
+        arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
+        nomes={["CardDeDepoimento"]}
         api={`<CardDeDepoimento nome="…" cargo="…" foto="/img/…webp" origem="Recomendação no LinkedIn">
   “Texto do depoimento com <strong>o trecho principal</strong>.”
 </CardDeDepoimento>`}
-        faca={[t("Only real testimonials, with permission.", "Só depoimentos reais, com autorização."), t("Put the cards straight in a grid, a flex track or a Carousel: they stretch to the tallest one. In a GradeDeCards, use layout=\"grade\".", "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\"."), t("In plain HTML pages, use the same classes (.ds-card-depoimento and its parts) and call ligarCargoDoDepoimento().", "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes) e chame ligarCargoDoDepoimento().")]}
-        naoFaca={[t("Don't put a resting shadow on the cards: border only.", "Não ponha sombra parada nos cards: só borda."), t("Don't set a fixed height or align the cards to the top: the tallest testimonial sets the height of all.", "Não fixe a altura nem alinhe os cards pelo topo: o maior depoimento define a altura de todos."), t("Don't show the full role in the browser's title balloon: it does not open on touch or keyboard.", "Não mostre o cargo inteiro no balão do navegador (title): ele não abre no toque nem no teclado."), t("Don't rebuild the card by hand in the page.", "Não refaça o card à mão na página.")]}
+        faca={[t("Only real testimonials, with permission.", "Só depoimentos reais, com autorização."), t("Put the cards straight in a grid, a flex track or a Carousel: they stretch to the tallest one. In a GradeDeCards, use layout=\"grade\".", "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\"."), t("In plain HTML pages, use the same classes (.ds-card-depoimento and its parts).", "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).")]}
+        naoFaca={[t("Don't put a resting shadow on the cards: border only.", "Não ponha sombra parada nos cards: só borda."), t("Don't set a fixed height or align the cards to the top: the tallest testimonial sets the height of all.", "Não fixe a altura nem alinhe os cards pelo topo: o maior depoimento define a altura de todos."), t("Don't show the full role in the browser's title balloon or in a tooltip: two lines are enough.", "Não mostre o cargo inteiro no balão do navegador (title) nem numa dica: duas linhas bastam."), t("Don't rebuild the card by hand in the page.", "Não refaça o card à mão na página.")]}
       >
         <div data-demo="depoimentos-dm">
         <Carousel opts={{ align: "start" }} className="px-0">
@@ -106,11 +106,7 @@ export function SecoesDoSiteShowcase() {
       <span class="ds-card-depoimento__origem">Recomendação no LinkedIn</span>
     </span>
   </figcaption>
-</figure>
-<script type="module">
-  import { ligarCargoDoDepoimento } from "…/ui/ligar-cargo-do-depoimento";
-  ligarCargoDoDepoimento(); // cargo cortado: data-ds-dica e tabindex="0"
-</script>`}</CodeBlock>
+</figure>`}</CodeBlock>
           <p className="m-0 text-body-sm text-muted-foreground">{t("Without a photo: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> in place of the img. The origin line is optional.", "Sem foto: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> no lugar do img. A linha da origem é opcional.")}</p>
         </div>
       </SectionBlock>
