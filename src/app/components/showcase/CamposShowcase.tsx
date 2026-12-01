@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Building2, CircleCheck, Hourglass, Laptop, Send, Store, Trash2, User } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
+import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
 import { DataTable, Mono, SubTitle } from "./shared/Guidance";
 import { LinhaDeLista } from "../ui/linha-de-lista";
 import { Campo, CampoDeCnpj, CampoDeTelefone, GradeDeCampos, ResumoDeErros, cnpjValido } from "../ui/campo";
@@ -395,6 +396,8 @@ function CamposShowcaseBase() {
           <EscolhaObrigatoriaDemo pergunta={t("My business is…", "Meu negócio é…")} opcoes={opcoesDeExemplo("DM")} />
         </ShowcaseCard>
       </SectionBlock>
+
+      <SecaoListaDeOpcoes id="campos-lista-opcoes" />
 
       <SectionBlock
         id="campos-botoes"
