@@ -25,7 +25,7 @@ import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
 import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
-import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
+import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -266,7 +266,14 @@ function OverlaysShowcaseBase() {
       <MenuDaContaDocs />
 
       {/* ── CABEÇALHO DA PÁGINA ── */}
-      <SecaoCabecalhoDaPagina marca="dm" />
+      {/* O Cabeçalho da página tem página própria no menu Componentes. */}
+      <VejaEm
+        secao="cabecalho-da-pagina"
+        ancora="cabecalho-pagina"
+        titulo={t("The Page header has a page of its own", "O Cabeçalho da página tem página própria")}
+        texto={t("The opening of the panel screens (trail, title, actions and tabs) is in Components › Page header.", "A abertura das telas do painel (trilha, título, ações e abas) fica em Componentes › Cabeçalho da página.")}
+        rotuloBotao={t("See Page header", "Ver Cabeçalho da página")}
+      />
 
       <SecaoBotaoDeAcoes marca="dm" />
 

@@ -8,7 +8,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home,
-  PanelRight, PanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
+  PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -36,6 +36,7 @@ import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowca
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
 import { HeaderShowcase } from "./components/showcase/HeaderShowcase";
+import { CabecalhoDaPaginaShowcase } from "./components/showcase/CabecalhoDaPaginaShowcase";
 import { GridShowcase } from "./components/showcase/GridShowcase";
 import { TimelineShowcase } from "./components/showcase/TimelineShowcase";
 import { UploadShowcase } from "./components/showcase/UploadShowcase";
@@ -167,6 +168,10 @@ const ptLabels: Record<string, string> = {
   "Soft button": "Botão suave",
   "Error page (404)": "Página de erro (404)",
   "How to use": "Como usar",
+  "Variations": "Variações",
+  "Complete example": "Exemplo completo",
+  "Phone and tablet": "Celular e tablet",
+  "How it adjusts to the width": "Como ele se ajusta à largura",
   "How to choose": "Como escolher",
   "By background": "Por fundo",
   "Border, shadow and radius": "Borda, sombra e raio",
@@ -625,7 +630,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
           { id: "menu-da-conta",    label: "Account menu", sectionId: "overlays" },
-          { id: "cabecalho-pagina", label: "Page header", sectionId: "overlays" },
           { id: "botao-de-acoes",   label: "Actions button", sectionId: "overlays" },
           { id: "mais-acoes",       label: "More actions", sectionId: "overlays" },
           { id: "dialogs",          label: "Dialogs",    sectionId: "overlays" },
@@ -719,6 +723,16 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "nav-classes",       label: "Plain CSS classes",            sectionId: "navegacao-landing" },
         ],
       },
+      { id: "cabecalho-da-pagina", label: "Page header", icon: LayoutPanelTop,
+        items: [
+          { id: "cabecalho-pagina",           label: "How to use",                  sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-ajuste",           label: "How it adjusts to the width", sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-exemplo-completo", label: "Complete example",            sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-variacoes",        label: "Variations",                  sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-celular-tablet",   label: "Phone and tablet",            sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-mais-acoes",       label: "More actions",                sectionId: "cabecalho-da-pagina" },
+        ],
+      },
       { id: "header", label: "Header & Menus", icon: PanelTop,
         items: [
           { id: "header-demo",        label: "Demo",                          sectionId: "header" },
@@ -798,6 +812,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
   header:    <HeaderShowcase />,
+  "cabecalho-da-pagina": <CabecalhoDaPaginaShowcase />,
   site:      <SitePatternsShowcase />,
   molduras:  <MoldurasShowcase />,
   campos:    <CamposShowcase />,
@@ -833,6 +848,7 @@ const sectionLabels: Record<string, string> = {
   icons:     "Icons",
   overlays:  "Overlays & Navigation",
   header:    "Header & Menus",
+  "cabecalho-da-pagina": "Page header",
   site:      "Site patterns",
   molduras:  "Frames & states",
   campos:    "Fields",
@@ -847,6 +863,15 @@ const sectionLabels: Record<string, string> = {
   backgrounds: "Backgrounds",
   templates:   "Templates",
 };
+
+/**
+ * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. O Cabeçalho da página
+ * saiu de Overlays e ganhou página própria em Componentes, com as mesmas âncoras.
+ */
+function paginaAtualDaAncora(pagina: string, ancora?: string) {
+  if (pagina === "overlays" && ancora && /^cabecalho-(pagina|variacao|exemplo|ajuste|celular|mais-acoes)/.test(ancora)) return "cabecalho-da-pagina";
+  return pagina;
+}
 
 function AppShell() {
   const { lang, setLang, t } = useI18n();
@@ -870,6 +895,7 @@ function AppShell() {
     icons:     false,
     overlays:  false,
     header:    false,
+    "cabecalho-da-pagina": false,
     site:      false,
     molduras:  false,
     campos:    false,
@@ -942,7 +968,8 @@ function AppShell() {
   };
 
   // Click on a sub-item: switch to its parent section then scroll to anchor
-  const handleSubItemClick = (sectionId: string, anchorId: string) => {
+  const handleSubItemClick = (secaoPedida: string, anchorId: string) => {
+    const sectionId = paginaAtualDaAncora(secaoPedida, anchorId);
     setMobileSidebarOpen(false);
     if (activeSection !== sectionId) {
       // Section needs to switch first; scroll happens via useEffect
@@ -955,7 +982,8 @@ function AppShell() {
     }
   };
 
-  const navigateTo = (id: string, anchor?: string) => {
+  const navigateTo = (idPedido: string, anchor?: string) => {
+    const id = paginaAtualDaAncora(idPedido, anchor);
     const owner = navGroups.find(g => g.items.some(i => i.id === id));
     const target = owner?.items.find(i => i.id === id);
     setOpenGroups(owner && owner.items.length > 1 ? { [owner.group]: true } : {});

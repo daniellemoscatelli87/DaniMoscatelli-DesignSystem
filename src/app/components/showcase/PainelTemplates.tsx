@@ -258,14 +258,14 @@ export function PecasDoPainel() {
         <SubTitle>{t("2. Page header (ui/painel-cabecalho)", "2. Cabeçalho da página (ui/painel-cabecalho)")}</SubTitle>
         <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
-            "CabecalhoDaPagina: trail and page actions in the first line, pre-title in the brand colour, title (Heading \"page\", the **highlight** in --primary-text), description in the secondary text colour and the underlined tabs (AbasDaPagina). It sits outside any card; the content comes below, in cards. Below 1280 px of screen the trail becomes \"back\" and the actions go to a floating bar. Full documentation: Overlays › Page header.",
-            "CabecalhoDaPagina: trilha e ações da página na primeira linha, pré-título na cor da marca, título (Heading \"page\", o **destaque** em --primary-text), descrição na cor de texto secundário e as abas sublinhadas (AbasDaPagina). Fica fora de qualquer card; o conteúdo vem embaixo, em cards. Abaixo de 1280 px de tela, a trilha vira \"voltar\" e as ações vão para uma barra flutuante. Documentação completa: Sobreposições › Cabeçalho da página.",
+            "CabecalhoDaPagina: trail and page actions in the first line, pre-title in the brand colour, title (Heading \"page\", the **highlight** in --primary-text), description in the secondary text colour and the underlined tabs (AbasDaPagina). It sits outside any card; the content comes below, in cards. Below 1280 px of screen the trail becomes \"back\" and the actions go to a floating bar. Full documentation: Components › Page header.",
+            "CabecalhoDaPagina: trilha e ações da página na primeira linha, pré-título na cor da marca, título (Heading \"page\", o **destaque** em --primary-text), descrição na cor de texto secundário e as abas sublinhadas (AbasDaPagina). Fica fora de qualquer card; o conteúdo vem embaixo, em cards. Abaixo de 1280 px de tela, a trilha vira \"voltar\" e as ações vão para uma barra flutuante. Documentação completa: Componentes › Cabeçalho da página.",
           )}
         </p>
-        <div className="rounded-xl border border-border bg-background p-5 sm:p-6">
+        {/* Moldura com o lugar da barra do pé: abaixo de 1280 px (ou sem espaço), "voltar" e as ações na barra. */}
+        <div data-destino-da-barra className="relative isolate overflow-hidden rounded-xl border border-border bg-background p-5 [transform:translateZ(0)] sm:p-6">
           <CabecalhoDaPagina
             nivel={3}
-            modo="computador"
             trilha={[{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros") }]}
             preTitulo={t("Hello, Ana! 👋", "Olá, Ana! 👋")}
             titulo={t("Partner **network**", "Rede de **parceiros**")}
