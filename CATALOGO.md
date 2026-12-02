@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 161 arquivos de componentes em `src/app/components/ui/` com 485 componentes exportados · 95 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 300 âncoras no site (https://designsystem.danimoscatelli.com.br) · 86 propostas de componente.
+**Resumo:** 162 arquivos de componentes em `src/app/components/ui/` com 486 componentes exportados · 95 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 300 âncoras no site (https://designsystem.danimoscatelli.com.br) · 87 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1401,6 +1401,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Selo` (props: `dot`, `icon`, `tone`, `size`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
+### selo-de-destaque
+
+- **Arquivo:** [src/app/components/ui/selo-de-destaque.tsx](src/app/components/ui/selo-de-destaque.tsx)
+- **Quando usar:** SeloDeDestaque: o selo que marca a opção em destaque numa escolha ("Recomendado", "Mais escolhido"). Pílula com a estrela, texto em maiúsculas no vermelho do texto da marca (--primary-text), fundo no rosa de destaque (--primary-muted, o das faixas de apoio e dos selos) e borda rosa sutil.
+- **Componentes:**
+  - `SeloDeDestaque` (props: `children`, `icone`, `className`)
+- **Onde ver:** Templates › Preços (`templates#template-pricing`)
+
 ### selo-secao
 
 - **Arquivo:** [src/app/components/ui/selo-secao.tsx](src/app/components/ui/selo-secao.tsx)
@@ -1702,10 +1710,10 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `SettingsTemplate` | Templates › Configurações (`templates#template-settings`) | [src/app/components/showcase/TemplatesResponsivos.tsx:228](src/app/components/showcase/TemplatesResponsivos.tsx#L228) | `AbasDaPagina`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `Card`, `CardComCabecalho`, `CardContent` +18 | 1 |
 | `InboxTemplate`<br>Caixa de entrada: a CaixaDeEntrada do DS. Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida. | Templates › Caixa de entrada (`templates#template-inbox`) | [src/app/components/showcase/TemplatesResponsivos.tsx:386](src/app/components/showcase/TemplatesResponsivos.tsx#L386) | `Button`, `CaixaDeEntrada`, `ContadorDoPainel`, `EstadoVazio`, `IconeComBase`, `Select` | 2 |
 | `LandingTemplate` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:512](src/app/components/showcase/TemplatesResponsivos.tsx#L512) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `BarraDeNumeros`, `Button`, `Card`, `CardComCabecalho` +32 | 14 |
-| `AuthTemplate`<br>3. Login / Auth Template | Templates › Autenticação (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:89](src/app/components/showcase/TemplatesShowcase.tsx#L89) | `Button`, `Campo`, `EstadoFinal`, `MolduraDeConta` | 0 |
-| `TeamTemplate`<br>Equipe: card nunca rola para o lado. Abaixo de 40rem de largura, a tabela vira lista (LinhaDeLista, com função, situação e ações embaixo do texto); a partir dela, a tabela, com a coluna Entrada só a partir de 48rem. | Templates › Equipe (`templates#template-team`) | [src/app/components/showcase/TemplatesShowcase.tsx:201](src/app/components/showcase/TemplatesShowcase.tsx#L201) | `Button`, `CabecalhoDaPagina`, `ChipDeEstado`, `Input`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem` +1 | 6 |
-| `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:396](src/app/components/showcase/TemplatesShowcase.tsx#L396) | `CabecalhoDaPagina`, `GradeDeCards`, `Select`, `Switch` | 8 |
-| `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:574](src/app/components/showcase/TemplatesShowcase.tsx#L574) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
+| `AuthTemplate`<br>3. Login / Auth Template | Templates › Autenticação (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:90](src/app/components/showcase/TemplatesShowcase.tsx#L90) | `Button`, `Campo`, `EstadoFinal`, `MolduraDeConta` | 0 |
+| `TeamTemplate`<br>Equipe: card nunca rola para o lado. Abaixo de 40rem de largura, a tabela vira lista (LinhaDeLista, com função, situação e ações embaixo do texto); a partir dela, a tabela, com a coluna Entrada só a partir de 48rem. | Templates › Equipe (`templates#template-team`) | [src/app/components/showcase/TemplatesShowcase.tsx:202](src/app/components/showcase/TemplatesShowcase.tsx#L202) | `Button`, `CabecalhoDaPagina`, `ChipDeEstado`, `Input`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem` +1 | 6 |
+| `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:397](src/app/components/showcase/TemplatesShowcase.tsx#L397) | `CabecalhoDaPagina`, `GradeDeCards`, `Select`, `SeloDeDestaque`, `Switch` | 7 |
+| `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:572](src/app/components/showcase/TemplatesShowcase.tsx#L572) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
 ### 2.2 Padrões nas páginas de componentes (55)
 
@@ -2203,6 +2211,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 | [Card com barra lateral](propostas/2026-12-02-card-com-barra-lateral.md) | `CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx` | proposta |
 | [Folha de opções](propostas/2026-12-02-folha-de-opcoes.md) | `FolhaDeOpcoes em src/app/components/ui/folha-de-opcoes.tsx` | proposta |
+| [Tabela mestre: nome, preço e selo no título da coluna (comparação de planos)](propostas/2026-12-02-tabela-colunas-planos.md) | `opção cabecalho da coluna em TabelaAdaptavel (src/app/components/ui/tabela-adaptavel.tsx), que a TabelaMestre repassa; novo SeloDeDestaque em src/app/components/ui/selo-de-destaque.tsx` | proposta |
 
 ## 6. Páginas e âncoras do site
 

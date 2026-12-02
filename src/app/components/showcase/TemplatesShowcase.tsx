@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { SeloDeDestaque } from "../ui/selo-de-destaque";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
   LayoutDashboard, Settings, LogIn, Bell, Users,
@@ -443,10 +444,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
                     <Icon aria-hidden className="h-4 w-4 text-[var(--primary-text,var(--primary))]" />
                   </div>
                   {plan.highlight && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-[var(--primary-muted)] px-2 py-1 text-caption font-bold uppercase tracking-[0.06em] text-[var(--primary-text,var(--primary))] whitespace-nowrap">
-                      <Star aria-hidden className="h-3 w-3 fill-current" />
-                      {t("Recommended", "Recomendado")}
-                    </span>
+                    <SeloDeDestaque>{t("Recommended", "Recomendado")}</SeloDeDestaque>
                   )}
                 </div>
 
