@@ -23,6 +23,7 @@ import { Logo } from "../ui/logo";
 import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 import { CarrosselDeDepoimentos } from "../ui/carrossel-de-depoimentos";
 import { SecaoCarrosselDeDepoimentos } from "./shared/SecaoCarrosselDeDepoimentos";
+import { SecaoDepoimentoHorizontal } from "./shared/SecaoDepoimentoHorizontal";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 import { SecaoListaDePilares } from "./shared/SecaoListaDePilares";
 import { SecaoCardDeConvite } from "./shared/SecaoCardDeConvite";
@@ -118,6 +119,8 @@ export function SecoesDoSiteShowcase() {
           <p className="m-0 text-body-sm text-muted-foreground">{t("Without a photo: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> in place of the img. The origin line is optional.", "Sem foto: <span class=\"ds-card-depoimento__iniciais\" aria-hidden=\"true\">DM</span> no lugar do img. A linha da origem é opcional.")}</p>
         </div>
       </SectionBlock>
+
+      <SecaoDepoimentoHorizontal />
 
       <SecaoCarrosselDeDepoimentos />
 

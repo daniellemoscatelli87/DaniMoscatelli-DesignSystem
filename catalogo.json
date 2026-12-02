@@ -11,8 +11,8 @@
     "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 300,
-    "propostas": 86
+    "ancoras": 301,
+    "propostas": 87
   },
   "componentes": [
     {
@@ -1317,7 +1317,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 386,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "BarraDeNumeros"
@@ -1370,7 +1370,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 194,
+          "linha": 197,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -3605,7 +3605,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -4964,7 +4964,7 @@
           "ancora": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 124,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "CardDeArtigo"
@@ -5032,7 +5032,7 @@
           "ancora": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 245,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeConvite"
@@ -5049,7 +5049,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 59,
+          "linha": 71,
           "descricao": "",
           "props": [
             "nome",
@@ -5059,6 +5059,7 @@
             "perfil",
             "loja",
             "nota",
+            "orientacao",
             "children",
             "className",
             "onPointerMove"
@@ -5078,7 +5079,19 @@
           "ancora": "secoes-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
+          "uso": "direto",
+          "exports": [
+            "CardDeDepoimento"
+          ]
+        },
+        {
+          "pagina": "secoes-site",
+          "paginaRotulo": "Seções do site",
+          "ancora": "secoes-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecaoDepoimentoHorizontal.tsx",
+          "linha": 36,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -5132,7 +5145,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 386,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "CardDeNavegacao"
@@ -5596,7 +5609,7 @@
           "ancora": "secoes-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "direto",
           "exports": [
             "CarrosselDeDepoimentos"
@@ -5701,7 +5714,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 247,
+          "linha": 250,
           "uso": "direto",
           "exports": [
             "CartaoFlutuante"
@@ -5974,7 +5987,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6230,7 +6243,7 @@
           "ancora": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 169,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "Citacao"
@@ -6865,7 +6878,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -7010,7 +7023,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 335,
+          "linha": 338,
           "uso": "direto",
           "exports": [
             "DiagramaDeEcossistema"
@@ -8326,7 +8339,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 147,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "FaixaDeLogos"
@@ -8551,7 +8564,7 @@
           "ancora": "secoes-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "direto",
           "exports": [
             "GlassScene"
@@ -9164,7 +9177,7 @@
           "ancora": "secoes-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9176,7 +9189,7 @@
           "ancora": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 124,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9189,7 +9202,7 @@
           "ancora": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 169,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9202,7 +9215,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 386,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9215,7 +9228,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 409,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -10290,7 +10303,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 147,
+          "linha": 150,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10302,7 +10315,7 @@
           "ancora": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 191,
+          "linha": 194,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10314,7 +10327,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 194,
+          "linha": 197,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10326,7 +10339,7 @@
           "ancora": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 245,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10338,7 +10351,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 247,
+          "linha": 250,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10350,7 +10363,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10362,7 +10375,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 335,
+          "linha": 338,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10375,6 +10388,18 @@
           "titulo": "Carrossel de depoimentos",
           "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
           "linha": 21,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "secoes-site",
+          "paginaRotulo": "Seções do site",
+          "ancora": "secoes-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecaoDepoimentoHorizontal.tsx",
+          "linha": 36,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13255,7 +13280,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 409,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -13437,7 +13462,7 @@
           "ancora": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 191,
+          "linha": 194,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDePilares"
@@ -13491,7 +13516,7 @@
           "ancora": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 147,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13503,7 +13528,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13629,7 +13654,7 @@
           "ancora": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 247,
+          "linha": 250,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -15933,7 +15958,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 409,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -17756,7 +17781,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "Simulacao",
@@ -22757,7 +22782,7 @@
           "ancora": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 194
+          "linha": 197
         }
       ],
       "usaComponentes": [
@@ -25699,6 +25724,12 @@
       "componente": "CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx"
     },
     {
+      "arquivo": "propostas/2026-12-02-depoimento-horizontal.md",
+      "titulo": "Card de depoimento horizontal",
+      "status": "proposta",
+      "componente": "CardDeDepoimento com orientacao=\"horizontal\" em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento--horizontal e .ds-card-depoimento__corpo no bloco @ds-css-puro do theme.css (igual nos dois DS)"
+    },
+    {
       "arquivo": "propostas/2026-12-02-folha-de-opcoes.md",
       "titulo": "Folha de opções",
       "status": "proposta",
@@ -27429,79 +27460,85 @@
           "id": "secoes-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 65
+          "linha": 66
         },
         {
           "id": "secoes-artigos",
           "titulo": "Card de artigo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 124
+          "linha": 127
         },
         {
           "id": "secoes-logos",
           "titulo": "Faixa de logos",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 147
+          "linha": 150
         },
         {
           "id": "secoes-citacao",
           "titulo": "Citação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 169
+          "linha": 172
         },
         {
           "id": "secoes-pilares",
           "titulo": "Pilares",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 191
+          "linha": 194
         },
         {
           "id": "secoes-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 194
+          "linha": 197
         },
         {
           "id": "secoes-convite",
           "titulo": "Card de convite",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 245
+          "linha": 248
         },
         {
           "id": "secoes-flutuantes",
           "titulo": "Cartão flutuante e luzes",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 247
+          "linha": 250
         },
         {
           "id": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 273
+          "linha": 276
         },
         {
           "id": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 335
+          "linha": 338
         },
         {
           "id": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 386
+          "linha": 389
         },
         {
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406
+          "linha": 409
         },
         {
           "id": "secoes-carrossel-depoimentos",
           "titulo": "Carrossel de depoimentos",
           "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
           "linha": 21
+        },
+        {
+          "id": "secoes-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecaoDepoimentoHorizontal.tsx",
+          "linha": 36
         },
         {
           "id": "secoes-redes-sociais",
