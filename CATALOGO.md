@@ -1342,7 +1342,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
-- **Onde ver:** Templates › Painel (`templates#template-painel`) · Botões › Controle segmentado (`buttons#segmented`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · e mais 17 seções (ver `catalogo.json`)
+- **Onde ver:** Templates › Painel (`templates#template-painel`) · Botões › Controle segmentado (`buttons#segmented`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · e mais 19 seções (ver `catalogo.json`)
 
 ### select
 
@@ -1489,7 +1489,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Controle deslizante para escolher um valor ou intervalo.
 - **Componentes:**
   - `Slider` (props: `className`, `defaultValue`, `value`, `min`, `max`)
-- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`) · Etapas (Stepper) › Modelos (`stepper#stepper-modelos`)
+- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`)
 
 ### sonner
 
@@ -1825,7 +1825,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:355](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L355) | `CurvaSecao` | 4 |
 | Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:461](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L461) | `CabecalhoDoSite`, `MenuDeAncoras` | 4 |
 | Header e menus › Logo no celular (`header#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
-| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:529](src/app/components/showcase/StepperShowcase.tsx#L529) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
+| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:537](src/app/components/showcase/StepperShowcase.tsx#L537) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
 
 ## 3. Tokens
 
