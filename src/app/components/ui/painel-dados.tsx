@@ -137,6 +137,8 @@ type CardIndicadorProps = Omit<React.ComponentProps<"div">, "children"> & {
   variacao?: number;
   comparacao?: string;
   explicacao?: React.ReactNode;
+  /** Minigráfico opcional (o MiniGrafico do DS: linha, área ou barras), entre o número e a variação. */
+  grafico?: React.ReactNode;
   /** Selo de estado embaixo do número (Badge do DS: "3 não respondidas"). */
   selo?: React.ReactNode;
   /** Ação no rodapé do card (LinkVerTudo), separada por um DivisorSuave, à direita (regra da ação nos cards). */
@@ -170,7 +172,7 @@ type CardIndicadorProps = Omit<React.ComponentProps<"div">, "children"> & {
  * Use numa GradeDeCards com colunas pelo contêiner (não aperte: 4 lado a lado só com um contêiner de 66rem, cada card com
  * ~15,75rem e o rótulo numa linha; senão 2 × 2, e 1 no celular).
  */
-function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, selo, acao, tom = "informativo", href, as, compacto = false, soNumeroNoCelular = false, className, ...props }: CardIndicadorProps) {
+function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, grafico, selo, acao, tom = "informativo", href, as, compacto = false, soNumeroNoCelular = false, className, ...props }: CardIndicadorProps) {
   const mostrar = (n: number) => (formatar ? formatar(n) : formato === "percentual" ? `${formatarNumero(n)}%` : formatarNumero(n));
   const extra = soNumeroNoCelular ? "max-sm:hidden" : undefined;
   const palavras = rotulo.split(" ");
@@ -214,6 +216,7 @@ function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato 
         </p>
         {valor == null && semValor && <p className="mt-2 text-label leading-snug text-muted-foreground">{semValor}</p>}
         {apoio && <p className={cn("mt-2 text-body-sm leading-snug text-muted-foreground", extra)}>{apoio}</p>}
+        {grafico && <div aria-hidden className={cn("mt-4 h-12", extra)}>{grafico}</div>}
         {variacao !== undefined && <div className={cn("mt-2", extra)}><Variacao valor={variacao} comparacao={comparacao} /></div>}
         {selo && <div className={cn("mt-3 flex flex-wrap gap-2", extra)}>{selo}</div>}
         {rodape && <p className={cn("mt-2 text-label leading-snug text-muted-foreground", extra)}>{rodape}</p>}
@@ -244,7 +247,7 @@ function DivisorSuave({ className }: { className?: string }) {
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]", className)}
+      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]", className)}
     />
   );
 }

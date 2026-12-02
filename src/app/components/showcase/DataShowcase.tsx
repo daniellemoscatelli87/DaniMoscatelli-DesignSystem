@@ -19,6 +19,8 @@ import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Button } from "../ui/button";
 import { ChipDeEstado } from "../ui/chip-de-estado";
+import { MiniGrafico } from "../ui/mini-grafico";
+import { CardIndicador } from "../ui/painel-dados";
 import { LinhaDeLista } from "../ui/linha-de-lista";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "../ui/pagination";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
@@ -423,45 +425,28 @@ function getDataTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 ];
 }
 
-/** Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards). */
+/** Os três tipos do MiniGrafico, um por card, para mostrar as tipologias (linha, área, barras). */
+const TIPOS_DO_MINIGRAFICO = ["linha", "area", "barras", "linha"] as const;
+
+/** Cards de KPI: o CardIndicador do DS com o minigráfico oficial (MiniGrafico) e a tendência (usados na página Cards). */
 export function CardsDeKpi() {
   const { t } = useI18n();
+  const numero = (v: string) => Number(v.replace(/[^0-9.,-]/g, "").replace(/,/g, ""));
   return (
     <GradeDeCards className="sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {kpis.map((kpi) => {
+      {kpis.map((kpi, i) => {
         const Icon = kpi.icon;
-        const TrendIcon = kpi.trend === "up" ? ArrowUpRight : ArrowDownRight;
-        const trendColor = kpi.trend === "up" ? "text-success-text" : "text-primary-text";
         return (
-          <div key={kpi.label} className="bg-card rounded-lg border border-border p-5 flex flex-col gap-4" style={{ boxShadow: "var(--shadow)" }}>
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-body-sm font-medium text-muted-foreground mb-1">{t(kpi.label, kpi.pt)}</p>
-                <p className="text-h3 font-bold text-foreground tracking-[-0.025em] leading-none">{kpi.value}</p>
-              </div>
-              <div className="h-9 w-9 rounded-md bg-muted flex items-center justify-center">
-                <Icon className="h-4.5 w-4.5 text-[var(--primary-text,var(--primary))]" style={{ height: "18px", width: "18px" }} />
-              </div>
-            </div>
-            <div className="h-12">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={kpi.sparkData.map((v, i) => ({ v, i }))}>
-                  <Line
-                    type="monotone"
-                    dataKey="v"
-                    stroke={kpi.trend === "up" ? "var(--chart-1)" : "var(--chart-6)"}
-                    strokeWidth={1.5}
-                    dot={false}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-            <div className={`flex items-center gap-1 text-body-sm font-semibold ${trendColor}`}>
-              <TrendIcon className="h-3.5 w-3.5" />
-              {kpi.delta}
-              <span className="text-muted-foreground font-normal ml-1">{t("vs last month", "vs mês passado")}</span>
-            </div>
-          </div>
+          <CardIndicador
+            key={kpi.label}
+            icone={<Icon />}
+            valor={numero(kpi.value)}
+            formatar={() => kpi.value}
+            rotulo={t(kpi.label, kpi.pt)}
+            variacao={numero(kpi.delta)}
+            comparacao={t("vs last month", "vs. mês passado")}
+            grafico={<MiniGrafico valores={kpi.sparkData} tipo={TIPOS_DO_MINIGRAFICO[i % TIPOS_DO_MINIGRAFICO.length]} tom={kpi.trend === "up" ? "destaque" : "contexto"} />}
+          />
         );
       })}
     </GradeDeCards>
