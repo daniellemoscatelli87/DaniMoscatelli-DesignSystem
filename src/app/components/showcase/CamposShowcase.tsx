@@ -194,6 +194,7 @@ function DemoTabela() {
         { id: "estado", titulo: "Status", celula: p => <ChipDeEstado tom={p.estado === "ativo" ? "sucesso" : "aviso"} icone={p.estado === "ativo" ? <CircleCheck /> : <Hourglass />}>{p.estado === "ativo" ? t("Active", "Ativo") : t("In review", "Em análise")}</ChipDeEstado> },
       ]}
       acoes={() => <Button variant="outline" size="sm">{t("Open", "Abrir")}</Button>}
+      larguraDasAcoes={96}
     />
   );
 }
@@ -459,7 +460,7 @@ function CamposShowcaseBase() {
         api={`<TabelaAdaptavel legenda="Parceiros" linhas={parceiros} chave={p => p.id}
   colunas={[{ id: "nome", titulo: "Nome", celula: p => p.nome, principal: true },
             { id: "cidade", titulo: "Cidade", celula: p => p.cidade, prioridade: 3 }]}
-  acoes={p => <Button size="sm" variant="outline">Abrir</Button>} />`}
+  acoes={p => <Button size="sm" variant="outline">Abrir</Button>} larguraDasAcoes={96} />`}
       >
         <DemoTabela />
       </SectionBlock>
