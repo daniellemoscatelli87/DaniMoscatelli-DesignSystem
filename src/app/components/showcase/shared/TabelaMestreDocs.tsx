@@ -299,6 +299,7 @@ function DemoInterativa() {
           key={`${r.somenteLeitura}-${r.paginacao}-${toque}`}
           linhas={linhas}
           colunas={colunasDeExemplo(t)}
+          ordemInicial={{ coluna: "nome", direcao: "asc" }}
           chave={(x) => x.id}
           rotuloDaLinha={(x) => x.nome}
           item={{ singular: t("record", "registro"), plural: t("records", "registros") }}
@@ -673,6 +674,54 @@ function LigarEDesligar() {
 }
 
 /* ── Cenários em estudo (para decisão; não são o padrão) ── */
+/** Responsividade: como a tabela fica no celular (a lista com "Ver detalhes" em sanfona e o botão Ordenar). */
+function Responsividade() {
+  const { t } = useI18n();
+  const dados = React.useMemo(() => registrosDeExemplo(), []);
+  const cols = colunasDeExemplo(t).filter((c) => ["nome", "situacao", "valor"].includes(c.id));
+  return (
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]" data-responsividade>
+      <ul className="m-0 list-none space-y-2 p-0 text-body-sm text-muted-foreground">
+        <li>• {t("On phones, each row becomes a record: the name on top and the other columns below, as label and value.", "No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.")}</li>
+        <li>• {t("Show details is an accordion inside the record itself: the information opens right below what is already shown, on the same label and value ruler, with no card around it. The button moves down and becomes Hide details; the arrow turns.", "Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.")}</li>
+        <li>• {t("On computers, the opened row stays as it is: the details in a card with the brand bar, right below the row.", "No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.")}</li>
+        <li>• {t("Sort opens the options sheet from the bottom of the screen, with the current order marked; choosing sorts and closes it.", "Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.")}</li>
+        <li>• {t("The card with a side bar with the bar on top on phones applies to standalone cards (such as notices), not to the table.", "O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.")}</li>
+        <li>• {t("Movement: the accordion opens and closes with the DS height animation; with reduced motion, it appears without sliding.", "Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.")}</li>
+      </ul>
+      <div className="mx-auto w-full max-w-[390px]" data-demo-celular-sanfona>
+        <Rotulo>{t("Phone: tap Show details", "Celular: toque em Ver detalhes")}</Rotulo>
+        <TabelaMestre<RegistroDeExemplo>
+          chave={(x) => x.id}
+          rotuloDaLinha={(x) => x.nome}
+          item={{ singular: t("record", "registro"), plural: t("records", "registros") }}
+          textos={textosDaDemo(t)}
+          nivel={4}
+          linhas={dados}
+          colunas={cols}
+          titulo={t("Records on the phone", "Registros no celular")}
+          opcoesDeOrdem={ordensDeExemplo(t).filter((o) => o.ordem.coluna !== "cadastro")}
+          ordemInicial={{ coluna: "nome", direcao: "asc" }}
+          paginar={false}
+          porPagina={3}
+          expandir={(x) => (
+            <DetalhesDaLinha
+              variante="blocos"
+              itens={[
+                { rotulo: t("E-mail", "E-mail"), valor: <CelulaCopiavel valor={x.email} rotulo={t("Copy e-mail", "Copiar e-mail")} copiado={t("E-mail copied", "E-mail copiado")} />, icone: <Mail /> },
+                { rotulo: t("City", "Cidade"), valor: x.cidade, icone: <MapPin /> },
+                { rotulo: t("Category", "Categoria"), valor: <span className="ds-etiqueta-tema">{x.categoria}</span>, icone: <Tag /> },
+                { rotulo: t("Added", "Cadastro"), valor: <span className="tabular-nums">{data(x.cadastro)}</span>, icone: <CalendarDays /> },
+              ]}
+            />
+          )}
+          rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="m-0 mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
 }
@@ -777,6 +826,10 @@ export function SecaoTabelaMestre() {
       ]}
     >
       <DemoInterativa />
+      <div className="space-y-4">
+        <SubTitle>{t("Responsiveness: on phones", "Responsividade: no celular")}</SubTitle>
+        <Responsividade />
+      </div>
       <div className="space-y-4">
         <SubTitle>{t("Bulk actions: the balloon", "Ações em lote: o balão")}</SubTitle>
         <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">

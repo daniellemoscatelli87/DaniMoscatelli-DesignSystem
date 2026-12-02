@@ -71,8 +71,9 @@ export function SecaoCardComBarraLateral() {
       </div>
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">
         <li>• {t("Accessibility: the bar is decorative; the tone also shows in the words. Background --card, thin --border on the other three sides.", "Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.")}</li>
+        <li>• {t("Icon of a notice that only informs: brand-coloured icon on the stronger grey base (--secondary), so the base shows on the white card.", "Ícone do aviso que só informa: ícone na cor da marca sobre o cinza um tom mais forte (--secondary), para a base aparecer no branco do card.")}</li>
         <li>• {t("States: no hover or click of its own; inside a clickable area, the area takes the hover.", "Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.")}</li>
-        <li>• {t("Phones (below 640 px): the bar moves to the top of the card, across the whole width; the top side is straight and the rounded corners go to the bottom. The icon of a notice stays beside the title.", "Celular (abaixo de 640 px): a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo. O ícone do aviso continua ao lado do título.")}</li>
+        <li>• {t("Phones (below 640 px): the bar moves to the top of the card, across the whole width; the top side is straight and the rounded corners go to the bottom. The icon of a notice stays beside the title. This applies to standalone cards; in the master table on phones, the opened row details do not use this card: they open in an accordion inside the record itself.", "Celular (abaixo de 640 px): a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo. O ícone do aviso continua ao lado do título. Vale para os cards soltos; na tabela mestre, no celular, os detalhes da linha aberta não usam este card: abrem numa sanfona dentro do próprio registro.")}</li>
       </ul>
     </SectionBlock>
   );
