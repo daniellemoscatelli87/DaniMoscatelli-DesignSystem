@@ -123,7 +123,7 @@ function SecaoRodape() {
   const variantes = [
     { v: "claro" as const, logo: logoSobreClaro, titulo: t("Light", "Claro"), desc: t("Graphite 100 surface, dark-text logo. Used on Home, Seja Parceiro and its sign-up page.", "Superfície Graphite 100, logo de texto escuro. Usado na Home, no Seja Parceiro e no cadastro dele.") },
     { v: "escuro" as const, logo: logoSobreEscuro, titulo: t("Dark", "Escuro"), desc: t("Graphite 950 surface, light-text logo. Used on Projeto Piloto, after the dark sections.", "Superfície Graphite 950, logo de texto claro. Usado no Projeto Piloto, depois das seções escuras.") },
-    { v: "compacto" as const, logo: undefined, titulo: t("Compact", "Compacto"), desc: t("No logo and no navigation (they are already in the header). It exists in the site code for the “Em breve” page, which no longer uses it.", "Sem logo e sem navegação (já estão no header). Existe no código do site para a página “Em breve”, que hoje não o usa mais.") },
+    { v: "compacto" as const, logo: undefined, titulo: t("Compact", "Compacto"), desc: t("No logo and no navigation (they are already in the header). It exists in the site code for the “Em breve” page, which no longer uses it.", "Sem logo e sem navegação (já estão no cabeçalho). Existe no código do site para a página “Em breve”, que hoje não o usa mais.") },
   ];
   return (
     <section id="site-rodape" className="scroll-mt-24 space-y-6">
@@ -148,7 +148,7 @@ function SecaoRodape() {
         quando={[
           t("Light: pages whose last section is light.", "Claro: páginas cuja última seção é clara."),
           t("Dark: pages that end in a dark section, so the footer continues it.", "Escuro: páginas que terminam numa seção escura, para o rodapé continuar o tom."),
-          t("Compact: single-purpose pages (for example, “coming soon”), where the header already has the navigation.", "Compacto: páginas de um assunto só (por exemplo, “em breve”), em que o header já tem a navegação."),
+          t("Compact: single-purpose pages (for example, “coming soon”), where the header already has the navigation.", "Compacto: páginas de um assunto só (por exemplo, “em breve”), em que o cabeçalho já tem a navegação."),
           t("With the WhatsApp button on the page, turn on espacoFlutuante so the button does not cover the last links.", "Com o botão do WhatsApp na página, ligue espacoFlutuante para o botão não cobrir os últimos links."),
         ]}
         a11y={[

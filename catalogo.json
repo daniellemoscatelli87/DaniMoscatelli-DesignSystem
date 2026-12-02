@@ -232,7 +232,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 760,
           "uso": "dentro de outro exemplo",
@@ -22329,7 +22329,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 760
         }
@@ -27017,7 +27017,7 @@
         },
         {
           "id": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "tituloEn": "Backgrounds behind the header",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 760
@@ -27112,7 +27112,7 @@
           "id": "cabecalhos-area-logada",
           "titulo": "Área logada (painéis)",
           "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
-          "linha": 76
+          "linha": 75
         },
         {
           "id": "header-logo-celular",
