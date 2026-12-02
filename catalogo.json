@@ -4867,11 +4867,16 @@
         {
           "nome": "CardComBarraLateral",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 52,
           "descricao": "",
           "props": [
             "tom",
             "as",
+            "icone",
+            "tomDoIcone",
+            "titulo",
+            "descricao",
+            "nivelDoTitulo",
             "className",
             "children"
           ],
@@ -4890,7 +4895,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "direto",
           "exports": [
             "CardComBarraLateral"
@@ -5903,18 +5908,6 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-barra-lateral",
-          "titulo": "Card com barra lateral",
-          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
-          "uso": "direto",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
           "ancora": "table",
@@ -6041,18 +6034,6 @@
           "titulo": "Landing page",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 802,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-evitar",
-          "titulo": "O que evitar",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1280,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -9447,7 +9428,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -17013,32 +16994,7 @@
       ],
       "tipos": [],
       "variantes": {},
-      "ondeVer": [
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-barra-lateral",
-          "titulo": "Card com barra lateral",
-          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
-          "uso": "direto",
-          "exports": [
-            "Separator"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-evitar",
-          "titulo": "O que evitar",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1280,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Separator"
-          ]
-        }
-      ]
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/sheet.tsx",
@@ -18279,7 +18235,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -26608,7 +26564,7 @@
           "id": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22
+          "linha": 20
         }
       ]
     },

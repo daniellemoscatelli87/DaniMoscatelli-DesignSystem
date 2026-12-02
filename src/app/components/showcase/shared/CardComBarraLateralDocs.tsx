@@ -4,8 +4,6 @@ import { useI18n } from "../../../i18n";
 import { SectionBlock } from "./SectionBlock";
 import { CardComBarraLateral } from "../../ui/card-com-barra-lateral";
 import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
-import { ChipDeEstado } from "../../ui/chip-de-estado";
-import { Separator } from "../../ui/separator";
 
 /* Card com barra lateral: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português). */
 export function SecaoCardComBarraLateral() {
@@ -31,14 +29,19 @@ export function SecaoCardComBarraLateral() {
       api={`<CardComBarraLateral tom="marca" className="p-4">
   <DetalhesDaLinha variante="blocos" itens={[{ rotulo: "Cidade", valor: "Recife", icone: <MapPin /> }]} />
 </CardComBarraLateral>
-/* tom: "marca" (padrão) | "neutro" | "sucesso" | "aviso" | "erro" | "info"; as: o elemento (padrão div). */`}
+/* tom: "marca" (padrão) | "neutro" | "sucesso" | "aviso" | "erro" | "info"; as: o elemento (padrão div). */
+
+/* Aviso com ícone: ícone grande à esquerda, alinhado ao topo do título; título e texto à direita, sem divisória */
+<CardComBarraLateral icone={<Building2 />} titulo="Base de dados de exemplo" descricao="1.234 registros vieram de uma fonte pública." />`}
       faca={[
         t("Use it for content that hangs from something above it, like an open row.", "Use para um conteúdo que pende de algo acima dele, como uma linha aberta."),
         t("Write what the card is: the colour of the bar only adds to the words.", "Escreva o que o card é: a cor da barra só soma às palavras."),
+        t("For a notice, use the icon option (icone, titulo, descricao): the icon at the size of the title block, no divider.", "Para um aviso, use a opção com ícone (icone, titulo, descricao): o ícone na altura do bloco do título, sem divisória."),
       ]}
       naoFaca={[
         t("Round the left corners or add a border on the left: the bar takes that side.", "Arredondar os cantos da esquerda ou pôr borda à esquerda: a barra ocupa esse lado."),
         t("Use it as a status alert: for that, use the Alert.", "Usar como alerta de estado: para isso, use o Alerta."),
+        t("Put a tag and a vertical divider before the title of a notice: the icon already says what it is.", "Pôr etiqueta e divisória vertical antes do título de um aviso: o ícone já diz o que é."),
       ]}
     >
       <div className="grid gap-4 md:grid-cols-2" data-demo-card-barra>
@@ -58,16 +61,13 @@ export function SecaoCardComBarraLateral() {
           ]}
         />
       </CardComBarraLateral>
-      <div className="space-y-2">
-        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("A notice about where the data comes from", "Um aviso de onde vêm os dados")}</p>
-        <CardComBarraLateral className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
-          <ChipDeEstado tom="info" icone={<Building2 />}>{t("Public source", "Fonte pública")}</ChipDeEstado>
-          <Separator orientation="vertical" className="hidden h-10 sm:block data-[orientation=vertical]:h-10" />
-          <div className="min-w-0">
-            <p className="m-0 text-body font-bold text-foreground">{t("Example data base", "Base de dados de exemplo")}</p>
-            <p className="m-0 mt-1 text-body-sm text-muted-foreground">{t("1,234 fictional records came from a public source. The base is updated every month.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}</p>
-          </div>
-        </CardComBarraLateral>
+      <div className="space-y-2" data-demo-aviso-com-icone>
+        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Notice with an icon: where the data comes from", "Aviso com ícone: de onde vêm os dados")}</p>
+        <CardComBarraLateral
+          icone={<Building2 />}
+          titulo={t("Example data base", "Base de dados de exemplo")}
+          descricao={t("1,234 fictional records came from a public source. The base is updated every month.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}
+        />
       </div>
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">
         <li>• {t("Accessibility: the bar is decorative; the tone also shows in the words. Background --card, thin --border on the other three sides.", "Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.")}</li>

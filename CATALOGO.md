@@ -408,7 +408,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/card-com-barra-lateral.tsx](src/app/components/ui/card-com-barra-lateral.tsx)
 - **Quando usar:** CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).
 - **Componentes:**
-  - `CardComBarraLateral` (props: `tom`, `as`, `className`, `children`)
+  - `CardComBarraLateral` (props: `tom`, `as`, `icone`, `tomDoIcone`, `titulo`, `descricao`, `nivelDoTitulo`, `className`, `children`)
 - **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Cards › O que evitar (`cards#card-evitar`)
 
 ### card-de-artigo
@@ -545,7 +545,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Chip de estado (a etiqueta de estado): o estado de um item (mensagem, candidatura, pedido) sempre em texto e com um ícone, no tom do estado. Regra: estado nunca só por cor ou forma; o texto é obrigatório. Vai na coluna do fim de uma LinhaDeLista (tags e ações), que no celular desce para uma linha própria embaixo do texto.
 - **Componentes:**
   - `ChipDeEstado` (props: `tom`, `icone`, `tamanho`, `ponto`, `className`, `children`)
-- **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · e mais 15 seções (ver `catalogo.json`)
+- **Onde ver:** Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos › Item marcável (`campos#item-marcavel`) · e mais 13 seções (ver `catalogo.json`)
 
 ### chip-filtravel
 
@@ -1407,7 +1407,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Linha divisória horizontal ou vertical.
 - **Componentes:**
   - `Separator` (props: `className`, `orientation`, `decorative`)
-- **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Cards › O que evitar (`cards#card-evitar`)
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
 ### sheet
 
