@@ -23,6 +23,18 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Phone buttons: side by side when they fit", pt: "Botões no celular: lado a lado quando cabem" },
+    desc: { en: "On phones and in small cards, two buttons share the whole width when both labels fit; they only go one below the other when they do not.", pt: "No celular e em cards pequenos, dois botões dividem a largura toda quando os dois rótulos cabem; só ficam um embaixo do outro quando não cabem." },
+    detalhes: { en: "Revisão dos cards, respostas da dona do produto (02/12/2026). Regra no theme.css (bloco cards-acao): flex 1 1 0 com min-width fit-content e quebra de baixo para cima; o CardFooter deixa a quebra para o theme.css.", pt: "Revisão dos cards, respostas da dona do produto (02/12/2026). Regra no theme.css (bloco cards-acao): flex 1 1 0 com min-width fit-content e quebra de baixo para cima; o CardFooter deixa a quebra para o theme.css." },
+    page: "cards", anchor: "card-acao", icone: "acao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "View in every publication and article card", pt: "Visualizar em todos os cards de publicação e de artigo" },
+    desc: { en: "The publication card and the article card now say View.", pt: "O card de publicação e o card de artigo agora dizem Visualizar." },
+    detalhes: { en: "Revisão dos cards, respostas da dona do produto (02/12/2026). CardDeArtigo passa a usar \"Visualizar\" (antes \"Ler artigo\").", pt: "Revisão dos cards, respostas da dona do produto (02/12/2026). CardDeArtigo passa a usar \"Visualizar\" (antes \"Ler artigo\")." },
+    page: "cards", anchor: "card-publicacao", icone: "documentacao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Cards page reorganised", pt: "Página Cards reorganizada" },
     desc: { en: "The page now separates foundations, visual models, card types, states, behaviours and animations, with a map at the top.", pt: "A página agora separa fundamentos, modelos visuais, tipos de card, estados, comportamentos e animações, com um mapa no topo." },
     detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },

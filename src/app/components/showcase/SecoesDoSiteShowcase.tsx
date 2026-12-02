@@ -125,8 +125,8 @@ export function SecoesDoSiteShowcase() {
         id="secoes-artigos"
         titulo={t("Article card", "Card de artigo")}
         quando={t(
-          "Articles and insights: photo, category and date, title, summary, reading time and “Read article” at the bottom right. One highlight per section, horizontal or vertical for the rest.",
-          "Artigos e insights: foto, categoria e data, título, resumo, tempo de leitura e “Ler artigo” no canto inferior direito. Um destaque por seção; horizontal ou vertical para os outros.",
+          "Articles and insights: photo, category and date, title, summary, reading time and “View” at the bottom right. One highlight per section, horizontal or vertical for the rest.",
+          "Artigos e insights: foto, categoria e data, título, resumo, tempo de leitura e “Visualizar” no canto inferior direito. Um destaque por seção; horizontal ou vertical para os outros.",
         )}
         arquivo="ui/card-de-artigo.tsx"
         nomes={["CardDeArtigo"]}

@@ -392,13 +392,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardDescription` (props: `className`)
   - `CardAction` (props: `className`)
   - `CardContent` (props: `className`)
-  - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).
+  - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os rótulos cabem, e só quando não cabem um fica …
 - **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Anatomia do card (`cards#card-anatomy`) · Cards › Botões em cards (`cards#card-actions`) · e mais 48 seções (ver `catalogo.json`)
 
 ### card-de-artigo
 
 - **Arquivo:** [src/app/components/ui/card-de-artigo.tsx](src/app/components/ui/card-de-artigo.tsx)
-- **Quando usar:** CardDeArtigo (artigo, insight ou notícia): É o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com "Ler artigo" como convite. Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className). O tempo de leitura fica à esquerda e "Ler artigo →" à direita da linha da ação, depois do divisor (regra da ação nos cards).
+- **Quando usar:** CardDeArtigo (artigo, insight ou notícia): É o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com o mesmo convite "Visualizar". Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className).
 - **Componentes:**
   - `CardDeArtigo` (props: `textos`)
 - **Funções e constantes:** `htmlDoCardDeArtigo`

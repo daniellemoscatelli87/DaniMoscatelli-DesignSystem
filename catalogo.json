@@ -1413,7 +1413,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -4218,8 +4218,8 @@
         {
           "nome": "CardFooter",
           "tipo": "componente",
-          "linha": 154,
-          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).",
+          "linha": 155,
+          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os rótulos cabem, e só quando não cabem um fica …",
           "props": [
             "className",
             "children"
@@ -4954,7 +4954,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-artigo.tsx",
       "nome": "card-de-artigo",
-      "quandoUsar": "CardDeArtigo (artigo, insight ou notícia): É o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com \"Ler artigo\" como convite. Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className). O tempo de leitura fica à esquerda e \"Ler artigo →\" à direita da linha da ação, depois do divisor (regra da ação nos cards).",
+      "quandoUsar": "CardDeArtigo (artigo, insight ou notícia): É o CardDePublicacao (ui/card-de-publicacao.tsx), o card de publicação do DS, com o mesmo convite \"Visualizar\". Mesmas props de antes (titulo, href, resumo, imagem, alt, categoria, data, tempoDeLeitura, selo, formato, novaAba, nivel, textos, className).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4971,7 +4971,7 @@
           "nome": "htmlDoCardDeArtigo",
           "tipo": "utilitário",
           "linha": 19,
-          "descricao": "HTML puro do CardDeArtigo (o CardDePublicacao com \"Ler artigo\").",
+          "descricao": "HTML puro do CardDeArtigo (o CardDePublicacao, com \"Visualizar\").",
           "props": [],
           "reexportaDe": null
         }
@@ -5344,7 +5344,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -9053,7 +9053,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -26591,7 +26591,7 @@
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427
+          "linha": 435
         },
         {
           "id": "card-mapa",
