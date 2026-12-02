@@ -685,6 +685,9 @@ function Responsividade() {
         <li>• {t("On phones, each row becomes a record: the name on top and the other columns below, as label and value.", "No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.")}</li>
         <li>• {t("Show details is an accordion inside the record itself: the information opens right below what is already shown, on the same label and value ruler, with no card around it. The button moves down and becomes Hide details; the arrow turns.", "Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.")}</li>
         <li>• {t("On computers, the opened row stays as it is: the details in a card with the brand bar, right below the row.", "No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.")}</li>
+        <li>• {t("The tabs slide sideways like a carousel when they do not fit: they never wrap, the faded edge shows there are more and the chosen tab is always in view.", "As abas deslizam para o lado como um carrossel quando não cabem: nunca quebram de linha, o canto esmaecido mostra que há mais e a aba escolhida fica sempre à vista.")}</li>
+        <li>• {t("Filters, Columns and Sort are DS link buttons, separated by thin vertical dividers, on computers and phones.", "Filtros, Colunas e Ordenar são botões link do DS, separados por divisórias verticais finas, no computador e no celular.")}</li>
+        <li>• {t("The menu of each record is the vertical three dots, always on the first line of the record, in the right corner (on phones, at the top of the record, to the right of the name).", "O menu de cada registro é o de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (no celular, no topo do registro, à direita do nome).")}</li>
         <li>• {t("Sort opens the options sheet from the bottom of the screen, with the current order marked; choosing sorts and closes it.", "Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.")}</li>
         <li>• {t("The card with a side bar with the bar on top on phones applies to standalone cards (such as notices), not to the table.", "O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.")}</li>
         <li>• {t("Movement: the accordion opens and closes with the DS height animation; with reduced motion, it appears without sliding.", "Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.")}</li>
@@ -877,8 +880,8 @@ export function SecaoTabelaMestre() {
         </Callout>
         <Callout title={t("Tabs in the table", "Abas na tabela")}>
           {t(
-            "Exception to the tabs rule: in the master table the tabs are underlined, even inside the card. Their line closes the top of the table and reads better above the columns than a pill rail.",
-            "Exceção da regra das abas: na tabela mestre, as abas são sublinhadas, mesmo dentro do card. A linha delas fecha o topo da tabela e fica mais harmoniosa sobre as colunas do que o trilho em pílula.",
+            "Exception to the tabs rule: in the master table the tabs are underlined, even inside the card (AbasDaPagina). Their line closes the top of the table and reads better above the columns than a pill rail. When they do not fit (on phones), they slide sideways like a carousel, with a faded edge and the chosen tab always in view; they never wrap.",
+            "Exceção da regra das abas: na tabela mestre, as abas são sublinhadas, mesmo dentro do card (AbasDaPagina). A linha delas fecha o topo da tabela e fica mais harmoniosa sobre as colunas do que o trilho em pílula. Quando não cabem (no celular), deslizam para o lado como um carrossel, com o canto esmaecido e a aba escolhida sempre à vista; nunca quebram de linha.",
           )}
         </Callout>
         <Callout title={t("Accessibility", "Acessibilidade")}>
