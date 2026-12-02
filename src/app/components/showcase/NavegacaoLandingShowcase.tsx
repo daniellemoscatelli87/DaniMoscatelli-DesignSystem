@@ -156,8 +156,11 @@ export function useSecoesDoHeroComAba() {
   const html = `<!-- data-tela-cheia: o hero termina na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
      data-sobe: no celular e no tablet, o hero fica parado e o cartão da seção seguinte sobe por cima, a partir da tampa,
      que gruda com o topo da aba 8 px abaixo do cabeçalho (--altura-cabecalho + --hero-folga). Os dois estados (a
-     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) vêm do script do
-     componente; sem ele, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
+     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) e a rolagem suave da
+     aba do computador vêm de ligarHeroComAba() (ui/ligar-hero-com-aba.ts), a mesma função do componente React:
+       import { ligarHeroComAba } from "./ui/ligar-hero-com-aba";
+       ligarHeroComAba(document.querySelector(".ds-hero-com-aba"));
+     Sem JavaScript, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
      data-espiada: exceção, só quando a página pede (96 px da seção seguinte na dobra). -->
 <section class="ds-hero-com-aba" data-tela-cheia data-sobe>
   <div class="ds-hero-com-aba-painel">

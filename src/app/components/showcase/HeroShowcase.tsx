@@ -129,7 +129,7 @@ export function HeroShowcase() {
                   "The hero is the first thing a person sees on a landing page or site page. It sits right below the global header and fills the first screen: a large rounded panel with a label, the title, one sentence, the main action and, on the computer, an image. At the bottom centre, the Learn more tab, cut out in the colour of the next section, invites the person to keep reading.",
                   "O hero é a primeira coisa que a pessoa vê numa landing page ou numa página de site. Fica logo abaixo do header global e ocupa a primeira tela: um painel grande e arredondado com selo, título, uma frase, a ação principal e, no computador, uma imagem. No centro da base, a aba Saiba mais, recortada na cor da seção seguinte, convida a continuar a leitura.",
                 )}</p>
-                <p>{t("Main component:", "Componente principal:")} <Mono>ui/hero-com-aba.tsx</Mono> (HeroComAba, AbaSaibaMais).</p>
+                <p>{t("Main component:", "Componente principal:")} <Mono>ui/hero-com-aba.tsx</Mono> (HeroComAba, AbaSaibaMais). {t("In plain HTML pages:", "Em páginas de HTML puro:")} <Mono>ui/ligar-hero-com-aba.ts</Mono> (ligarHeroComAba).</p>
               </TextoDaParte>
               <ExemploDeHero comCabecalho prefixo="hero-visao" />
             </>
