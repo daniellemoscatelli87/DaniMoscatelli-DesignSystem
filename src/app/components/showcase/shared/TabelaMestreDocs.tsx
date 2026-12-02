@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpDown, Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
+import { Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -16,7 +16,6 @@ import { SegmentedControl } from "../../ui/segmented-control";
 import { Campo } from "../../ui/campo";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select";
 import { LinkVerTudo, Variacao } from "../../ui/painel-dados";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "../../ui/dropdown-menu";
 
 /*
  * Tabela mestre: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português).
@@ -92,6 +91,18 @@ function colunasDeExemplo(t: T): ColunaDaTabelaMestre<RegistroDeExemplo>[] {
   ];
 }
 
+/** As ordens do botão Ordenar do celular, com rótulos claros. */
+function ordensDeExemplo(t: T) {
+  return [
+    { id: "nome-asc", rotulo: t("Name (A to Z)", "Nome (A a Z)"), ordem: { coluna: "nome", direcao: "asc" as const } },
+    { id: "nome-desc", rotulo: t("Name (Z to A)", "Nome (Z a A)"), ordem: { coluna: "nome", direcao: "desc" as const } },
+    { id: "valor-desc", rotulo: t("Amount (highest first)", "Valor (maior primeiro)"), ordem: { coluna: "valor", direcao: "desc" as const } },
+    { id: "valor-asc", rotulo: t("Amount (lowest first)", "Valor (menor primeiro)"), ordem: { coluna: "valor", direcao: "asc" as const } },
+    { id: "cadastro-desc", rotulo: t("Added (newest first)", "Cadastro (mais recente)"), ordem: { coluna: "cadastro", direcao: "desc" as const } },
+    { id: "cadastro-asc", rotulo: t("Added (oldest first)", "Cadastro (mais antigo)"), ordem: { coluna: "cadastro", direcao: "asc" as const } },
+  ];
+}
+
 function abasDeExemplo(t: T) {
   return [
     { valor: "todos", rotulo: t("All", "Todos") },
@@ -151,6 +162,10 @@ function textosDaDemo(t: T): Partial<TextosDaTabelaMestre> {
     limparSelecao: t("Clear selection", "Limpar seleção"),
     acoesEmLote: t("Actions for the selected", "Ações para os selecionados"),
     linhasDe: t("Rows of", "Linhas de"),
+    ordenar: t("Sort", "Ordenar"),
+    ordenarPor: t("Sort by", "Ordenar por"),
+    crescente: t("ascending", "crescente"),
+    decrescente: t("descending", "decrescente"),
   };
 }
 
@@ -324,6 +339,7 @@ function DemoInterativa() {
           vazio={{ acao: !r.somenteLeitura ? <Button variant="outline"><Plus aria-hidden /> {t("New record", "Novo registro")}</Button> : undefined }}
           densidade={r.compacta ? "compacta" : "confortavel"}
           textos={textosDaDemo(t)}
+          opcoesDeOrdem={ordensDeExemplo(t)}
         />
       </div>
     </div>
@@ -580,25 +596,6 @@ function CenariosEmEstudo() {
   const cols = colunasDeExemplo(t);
   const so = (...ids: string[]) => cols.filter((c) => ids.includes(c.id));
   const comuns = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("record", "registro"), plural: t("records", "registros") }, textos: textosDaDemo(t), nivel: 4 as const };
-  const ordens = {
-    nome: { rotulo: t("Name (A to Z)", "Nome (A a Z)"), ordem: { coluna: "nome", direcao: "asc" as const } },
-    valor: { rotulo: t("Amount (highest first)", "Valor (maior primeiro)"), ordem: { coluna: "valor", direcao: "desc" as const } },
-    cadastro: { rotulo: t("Added (newest first)", "Cadastro (mais recente)"), ordem: { coluna: "cadastro", direcao: "desc" as const } },
-  };
-  const [ordem, setOrdem] = React.useState<keyof typeof ordens>("nome");
-  const ordenar = (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm"><ArrowUpDown aria-hidden /> {t("Sort", "Ordenar")}</Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel>{t("Sort by", "Ordenar por")}</DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={ordem} onValueChange={(v) => setOrdem(v as keyof typeof ordens)}>
-          {Object.entries(ordens).map(([k, o]) => <DropdownMenuRadioItem key={k} value={k} className="toque:min-h-11">{o.rotulo}</DropdownMenuRadioItem>)}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
   return (
     <div className="space-y-12" data-cenarios-em-estudo>
       <div className="space-y-4">
@@ -606,18 +603,17 @@ function CenariosEmEstudo() {
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-hoje">
             <Rotulo>{t("Today: every record shows all its information; no way to sort", "Hoje: cada registro mostra todas as informações; não dá para ordenar")}</Rotulo>
-            <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={cols} titulo={t("Records today", "Registros hoje")} selecionavel paginar={false} porPagina={3} rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>} />
+            <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={cols.map((c) => ({ ...c, ordenavel: false }))} titulo={t("Records today", "Registros hoje")} selecionavel paginar={false} porPagina={3} rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>} />
           </div>
           <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-sugestao">
             <Rotulo>{t("Suggestion: 3 main pieces of information, the rest in Show details, and a Sort button", "Sugestão: 3 informações principais, o resto em Ver detalhes, e o botão Ordenar")}</Rotulo>
             <TabelaMestre<RegistroDeExemplo>
-              key={ordem}
               {...comuns}
               linhas={dados}
               colunas={so("nome", "situacao", "valor")}
               titulo={t("Records with the suggestion", "Registros com a sugestão")}
-              acaoDoCabecalho={ordenar}
-              ordemInicial={ordens[ordem].ordem}
+              opcoesDeOrdem={ordensDeExemplo(t).filter((o) => o.ordem.coluna !== "cadastro")}
+              ordemInicial={{ coluna: "nome", direcao: "asc" }}
               selecionavel
               paginar={false}
               porPagina={3}
@@ -698,6 +694,7 @@ export function SecaoTabelaMestre() {
         t("Keep every cell on one line: long text ends in an ellipsis and the tooltip shows it whole", "Deixe cada célula numa linha só: o texto longo termina em reticências e a dica mostra ele inteiro"),
         t("Choose one thing for tapping the row: open the details or go to the item page", "Escolha uma coisa para o toque na linha: abrir os detalhes ou ir para a página do item"),
         t("In the opened details, show only what is not in the row yet", "Nos detalhes abertos, mostre só o que ainda não está na linha"),
+        t("On phones, sort with the Sort button: it opens the options sheet from the bottom, with the current order marked", "No celular, ordene pelo botão Ordenar: ele abre a folha de opções que sobe da base, com a ordem atual marcada"),
       ]}
       naoFaca={[
         t("Don't put search or filters above the tabs, outside the tab", "Não ponha a busca ou os filtros acima das abas, fora da aba"),

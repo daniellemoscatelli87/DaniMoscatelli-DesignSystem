@@ -243,6 +243,7 @@ const ptLabels: Record<string, string> = {
   "Adaptive table": "Tabela adaptável",
   "Master table": "Tabela mestre",
   "Card with a side bar": "Card com barra lateral",
+  "Options sheet": "Folha de opções",
   "Restricted area pieces": "Peças da área restrita",
   "Conversation": "Conversa",
   "Month agenda": "Agenda do mês",
@@ -624,6 +625,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "overlays", label: "Overlays", icon: Box,
         items: [
           { id: "breadcrumb",       label: "Breadcrumb trail", sectionId: "overlays" },
+          { id: "folha-de-opcoes",  label: "Options sheet", sectionId: "overlays" },
           { id: "pagination",       label: "Pagination", sectionId: "overlays" },
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },

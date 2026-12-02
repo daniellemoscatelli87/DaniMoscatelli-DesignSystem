@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 160,
-    "componentesExportados": 484,
+    "arquivosDeComponentes": 161,
+    "componentesExportados": 485,
     "templatesEPadroesSoEmDemonstracao": 95,
     "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 299,
-    "propostas": 85
+    "ancoras": 300,
+    "propostas": 86
   },
   "componentes": [
     {
@@ -129,7 +129,7 @@
           "ancora": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 345,
+          "linha": 348,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -541,7 +541,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 578,
+          "linha": 581,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertDialog",
@@ -1238,7 +1238,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "direto",
           "exports": [
             "BalaoDeAcoesEmLote"
@@ -2114,7 +2114,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2186,7 +2186,19 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277,
+          "linha": 280,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "folha-de-opcoes",
+          "titulo": "Folha de opções",
+          "arquivo": "src/app/components/showcase/shared/FolhaDeOpcoesDocs.tsx",
+          "linha": 19,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2702,7 +2714,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3331,7 +3343,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277,
+          "linha": 280,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3616,7 +3628,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3628,7 +3640,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4867,7 +4879,7 @@
         {
           "nome": "CardComBarraLateral",
           "tipo": "componente",
-          "linha": 52,
+          "linha": 55,
           "descricao": "",
           "props": [
             "tom",
@@ -7114,7 +7126,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277,
+          "linha": 280,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -7669,7 +7681,7 @@
           "ancora": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 218,
+          "linha": 221,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -7677,23 +7689,6 @@
             "DropdownMenuContent",
             "DropdownMenuItem",
             "DropdownMenuSeparator"
-          ]
-        },
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
-          "ancora": "tabela-mestre",
-          "titulo": "Tabela mestre",
-          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "DropdownMenu",
-            "DropdownMenuTrigger",
-            "DropdownMenuContent",
-            "DropdownMenuRadioGroup",
-            "DropdownMenuRadioItem",
-            "DropdownMenuLabel"
           ]
         }
       ]
@@ -8334,6 +8329,51 @@
           "uso": "direto",
           "exports": [
             "FaixaDeLogos"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/folha-de-opcoes.tsx",
+      "nome": "folha-de-opcoes",
+      "quandoUsar": "FolhaDeOpcoes (a folha que sobe da base com uma lista de opções): igual nos dois DS (Dani Moscatelli e FindLook).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "FolhaDeOpcoes",
+          "tipo": "componente",
+          "linha": 75,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "opcoes",
+            "aberta",
+            "onFechar",
+            "onEscolher",
+            "selecionada",
+            "moldura",
+            "descricao",
+            "textos"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "FolhaDeOpcoesProps",
+        "OpcaoDaFolha"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "folha-de-opcoes",
+          "titulo": "Folha de opções",
+          "arquivo": "src/app/components/showcase/shared/FolhaDeOpcoesDocs.tsx",
+          "linha": 19,
+          "uso": "direto",
+          "exports": [
+            "FolhaDeOpcoes"
           ]
         }
       ]
@@ -9560,7 +9600,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9710,6 +9750,18 @@
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
           "linha": 162,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Overlays",
+          "ancora": "folha-de-opcoes",
+          "titulo": "Folha de opções",
+          "arquivo": "src/app/components/showcase/shared/FolhaDeOpcoesDocs.tsx",
+          "linha": 19,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12565,7 +12617,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 578,
+          "linha": 581,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Input"
@@ -12792,7 +12844,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -14279,7 +14331,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 201,
+          "linha": 204,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -14812,7 +14864,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "LinkVerTudo"
@@ -14919,7 +14971,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Variacao",
@@ -15740,7 +15792,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277,
+          "linha": 280,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -15777,7 +15829,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Progress"
@@ -16551,7 +16603,7 @@
           "ancora": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 271,
+          "linha": 286,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -16563,7 +16615,7 @@
           "ancora": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 288,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -16575,7 +16627,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -16587,7 +16639,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -16830,7 +16882,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -16846,7 +16898,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -17088,7 +17140,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 578,
+          "linha": 581,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -18095,7 +18147,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -18247,7 +18299,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -18307,7 +18359,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DetalhesDaLinha"
@@ -18324,7 +18376,7 @@
         {
           "nome": "TEXTOS_DA_TABELA_MESTRE",
           "tipo": "utilitário",
-          "linha": 135,
+          "linha": 142,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -18332,7 +18384,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 350,
+          "linha": 366,
           "descricao": "",
           "props": [
             "linhas",
@@ -18362,6 +18414,7 @@
             "ultimaLinha",
             "umaLinha",
             "mostrarTotal",
+            "opcoesDeOrdem",
             "balaoDasAcoes",
             "distanciaDoTopo",
             "alturaMaxima",
@@ -18383,7 +18436,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 941,
+          "linha": 990,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",
@@ -18410,7 +18463,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663,
+          "linha": 659,
           "uso": "direto",
           "exports": [
             "TabelaMestre",
@@ -18724,7 +18777,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 578,
+          "linha": 581,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -19652,7 +19705,7 @@
           "ancora": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 423,
+          "linha": 426,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21974,7 +22027,7 @@
       "nome": "BalaoSozinho",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-      "linha": 334,
+      "linha": 350,
       "descricao": "O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias.",
       "pagina": "data",
       "paginaRotulo": "Exibição de dados",
@@ -21985,7 +22038,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663
+          "linha": 659
         }
       ],
       "usaComponentes": [
@@ -22137,7 +22190,7 @@
       "nome": "DrawerDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 101,
+      "linha": 102,
       "descricao": "Drawer",
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
@@ -22157,7 +22210,7 @@
       "nome": "DataNaJanela",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 150,
+      "linha": 151,
       "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
@@ -22168,7 +22221,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277
+          "linha": 280
         }
       ],
       "usaComponentes": [
@@ -23455,7 +23508,7 @@
       "ancora": "dropdown",
       "titulo": "Dropdown",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 218,
+      "linha": 221,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -23471,7 +23524,7 @@
       "ancora": "accordion",
       "titulo": "Accordion",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 345,
+      "linha": 348,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -25643,6 +25696,12 @@
       "titulo": "Card com barra lateral",
       "status": "proposta",
       "componente": "CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-folha-de-opcoes.md",
+      "titulo": "Folha de opções",
+      "status": "proposta",
+      "componente": "FolhaDeOpcoes em src/app/components/ui/folha-de-opcoes.tsx"
     }
   ],
   "paginas": [
@@ -26730,27 +26789,27 @@
           "titulo": "Ao tocar na linha",
           "tituloEn": "Tapping the row",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 271
+          "linha": 286
         },
         {
           "id": "tm-estado",
           "titulo": "Estado",
           "tituloEn": "State",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273
+          "linha": 288
         },
         {
           "id": "tm-largura",
           "titulo": "Largura da tabela",
           "tituloEn": "Table width",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 275
+          "linha": 290
         },
         {
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 663
+          "linha": 659
         }
       ]
     },
@@ -26946,31 +27005,31 @@
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 201
+          "linha": 204
         },
         {
           "id": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 218
+          "linha": 221
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 277
+          "linha": 280
         },
         {
           "id": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 345
+          "linha": 348
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 423
+          "linha": 426
         },
         {
           "id": "cabecalho-pagina",
@@ -27007,6 +27066,12 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
           "linha": 276
+        },
+        {
+          "id": "folha-de-opcoes",
+          "titulo": "Folha de opções",
+          "arquivo": "src/app/components/showcase/shared/FolhaDeOpcoesDocs.tsx",
+          "linha": 19
         },
         {
           "id": "mais-acoes",
