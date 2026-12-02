@@ -8,7 +8,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home,
-  PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
+  PanelRight, PanelTop, UploadCloud, Milestone, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -35,8 +35,8 @@ import { VoiceShowcase } from "./components/showcase/VoiceShowcase";
 import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowcase";
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
-import { HeaderShowcase } from "./components/showcase/HeaderShowcase";
-import { CabecalhoDaPaginaShowcase } from "./components/showcase/CabecalhoDaPaginaShowcase";
+import { CabecalhosEMenusShowcase } from "./components/showcase/CabecalhosEMenusShowcase";
+import { ancoraDeCabecalhosEMenus } from "./components/showcase/shared/CabecalhosEMenus";
 import { GridShowcase } from "./components/showcase/GridShowcase";
 import { TimelineShowcase } from "./components/showcase/TimelineShowcase";
 import { UploadShowcase } from "./components/showcase/UploadShowcase";
@@ -172,6 +172,13 @@ const ptLabels: Record<string, string> = {
   "Complete example": "Exemplo completo",
   "Phone and tablet": "Celular e tablet",
   "How it adjusts to the width": "Como ele se ajusta à largura",
+  "Headers & menus": "Cabeçalhos e menus",
+  "Logged-in area (panels)": "Área logada (painéis)",
+  "Models and scroll": "Modelos e rolagem",
+  "Logo on phones": "Logo no celular",
+  "Header without items": "Cabeçalho sem itens",
+  "Top bar and side menu": "Barra superior e menu lateral",
+  "Adjusting to the width": "Ajuste à largura",
   "How to choose": "Como escolher",
   "By background": "Por fundo",
   "Border, shadow and radius": "Borda, sombra e raio",
@@ -629,13 +636,12 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
-          { id: "menu-da-conta",    label: "Account menu", sectionId: "overlays" },
           { id: "botao-de-acoes",   label: "Actions button", sectionId: "overlays" },
           { id: "mais-acoes",       label: "More actions", sectionId: "overlays" },
           { id: "dialogs",          label: "Dialogs",    sectionId: "overlays" },
           { id: "accordion",        label: "Accordion",  sectionId: "overlays" },
           { id: "overlays-tokens",  label: "Tokens",     sectionId: "overlays" },
-          { id: "janelas-e-cabecalho", label: "Janela, busca e cabeçalho sem itens", sectionId: "overlays" },
+          { id: "janelas-e-cabecalho", label: "Janela e busca de comandos", sectionId: "overlays" },
         ],
       },
       { id: "site", label: "Site patterns", icon: Globe,
@@ -650,7 +656,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       },
       { id: "molduras", label: "Frames & states", icon: Frame,
         items: [
-          { id: "molduras-cabecalho",  label: "Site header",       sectionId: "molduras" },
           { id: "molduras-rodape",     label: "Site footer",       sectionId: "molduras" },
           { id: "molduras-conta",      label: "Account frame",     sectionId: "molduras" },
           { id: "molduras-estados",    label: "Empty, final and error", sectionId: "molduras" },
@@ -716,34 +721,26 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "nav-hero-aba",      label: "Hero with the Learn more tab", sectionId: "navegacao-landing" },
           { id: "nav-curva",         label: "Curve between sections",       sectionId: "navegacao-landing" },
           { id: "nav-parallax",      label: "Parallax",                     sectionId: "navegacao-landing" },
-          { id: "nav-menu-ancoras",  label: "Anchor menu",                  sectionId: "navegacao-landing" },
           { id: "nav-progresso",     label: "Reading progress",             sectionId: "navegacao-landing" },
           { id: "nav-secao-fixa",    label: "Sticky section",               sectionId: "navegacao-landing" },
           { id: "nav-surgir",        label: "Reveal and back to top",       sectionId: "navegacao-landing" },
           { id: "nav-classes",       label: "Plain CSS classes",            sectionId: "navegacao-landing" },
         ],
       },
-      { id: "cabecalho-da-pagina", label: "Page header", icon: LayoutPanelTop,
+      { id: "cabecalhos-e-menus", label: "Headers & menus", icon: PanelTop,
         items: [
-          { id: "cabecalho-pagina",           label: "How to use",                  sectionId: "cabecalho-da-pagina" },
-          { id: "cabecalho-ajuste",           label: "How it adjusts to the width", sectionId: "cabecalho-da-pagina" },
-          { id: "cabecalho-exemplo-completo", label: "Complete example",            sectionId: "cabecalho-da-pagina" },
-          { id: "cabecalho-variacoes",        label: "Variations",                  sectionId: "cabecalho-da-pagina" },
-          { id: "cabecalho-celular-tablet",   label: "Phone and tablet",            sectionId: "cabecalho-da-pagina" },
-          { id: "cabecalho-mais-acoes",       label: "More actions",                sectionId: "cabecalho-da-pagina" },
-        ],
-      },
-      { id: "header", label: "Header & Menus", icon: PanelTop,
-        items: [
-          { id: "header-demo",        label: "Demo",                          sectionId: "header" },
-          { id: "header-models",      label: "Models",                        sectionId: "header" },
-          { id: "header-scroll",      label: "Scroll behaviours",             sectionId: "header" },
-          { id: "header-mobile",      label: "Phone menus",                   sectionId: "header" },
-          { id: "header-logo-celular", label: "Logo on phones",            sectionId: "header" },
-          { id: "header-backgrounds", label: "Backgrounds behind the header", sectionId: "header" },
-          { id: "header-a11y",        label: "Accessibility checklist",       sectionId: "header" },
-          { id: "header-usage",       label: "Usage",                         sectionId: "header" },
-          { id: "header-tokens",      label: "Tokens",                        sectionId: "header" },
+          { id: "cabecalhos-site",        label: "Site (landing pages)",       sectionId: "cabecalhos-e-menus" },
+          { id: "molduras-cabecalho",     label: "Site header",                sectionId: "cabecalhos-e-menus" },
+          { id: "header-demo",            label: "Models and scroll",          sectionId: "cabecalhos-e-menus" },
+          { id: "header-mobile",          label: "Phone menus",                sectionId: "cabecalhos-e-menus" },
+          { id: "header-logo-celular",    label: "Logo on phones",             sectionId: "cabecalhos-e-menus" },
+          { id: "cabecalho-sem-itens",    label: "Header without items",       sectionId: "cabecalhos-e-menus" },
+          { id: "nav-menu-ancoras",       label: "Anchor menu",                sectionId: "cabecalhos-e-menus" },
+          { id: "cabecalhos-area-logada", label: "Logged-in area (panels)",    sectionId: "cabecalhos-e-menus" },
+          { id: "casca-do-painel",        label: "Top bar and side menu",      sectionId: "cabecalhos-e-menus" },
+          { id: "menu-da-conta",          label: "Account menu",               sectionId: "cabecalhos-e-menus" },
+          { id: "cabecalho-pagina",       label: "Page header",                sectionId: "cabecalhos-e-menus" },
+          { id: "cabecalho-ajuste",       label: "Adjusting to the width",     sectionId: "cabecalhos-e-menus" },
         ],
       },
       { id: "sidepanel", label: "Side Panel", icon: PanelRight,
@@ -811,8 +808,6 @@ const sectionComponents: Record<string, React.ReactNode> = {
   badges:    <FeedbackShowcase parte="rotulos" />,
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
-  header:    <HeaderShowcase />,
-  "cabecalho-da-pagina": <CabecalhoDaPaginaShowcase />,
   site:      <SitePatternsShowcase />,
   molduras:  <MoldurasShowcase />,
   campos:    <CamposShowcase />,
@@ -847,8 +842,7 @@ const sectionLabels: Record<string, string> = {
   badges:    "Tags & labels",
   icons:     "Icons",
   overlays:  "Overlays & Navigation",
-  header:    "Header & Menus",
-  "cabecalho-da-pagina": "Page header",
+  "cabecalhos-e-menus": "Headers & menus",
   site:      "Site patterns",
   molduras:  "Frames & states",
   campos:    "Fields",
@@ -865,12 +859,14 @@ const sectionLabels: Record<string, string> = {
 };
 
 /**
- * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. O Cabeçalho da página
- * saiu de Overlays e ganhou página própria em Componentes, com as mesmas âncoras.
+ * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. Os cabeçalhos e os
+ * menus ficam todos em Cabeçalhos e menus (Site e Área logada), com as mesmas âncoras.
  */
-function paginaAtualDaAncora(pagina: string, ancora?: string) {
-  if (pagina === "overlays" && ancora && /^cabecalho-(pagina|variacao|exemplo|ajuste|celular|mais-acoes)/.test(ancora)) return "cabecalho-da-pagina";
-  return pagina;
+function destinoAtual(pagina: string, ancora?: string): { pagina: string; ancora?: string } {
+  if (pagina === "header") return { pagina: "cabecalhos-e-menus", ancora: ancora ?? "cabecalhos-site" };
+  if (pagina === "cabecalho-da-pagina") return { pagina: "cabecalhos-e-menus", ancora: ancora ?? "cabecalho-pagina" };
+  if (pagina !== "cabecalhos-e-menus" && ancoraDeCabecalhosEMenus(ancora)) return { pagina: "cabecalhos-e-menus", ancora };
+  return { pagina, ancora };
 }
 
 function AppShell() {
@@ -894,8 +890,7 @@ function AppShell() {
     badges:    false,
     icons:     false,
     overlays:  false,
-    header:    false,
-    "cabecalho-da-pagina": false,
+    "cabecalhos-e-menus": false,
     site:      false,
     molduras:  false,
     campos:    false,
@@ -968,22 +963,23 @@ function AppShell() {
   };
 
   // Click on a sub-item: switch to its parent section then scroll to anchor
-  const handleSubItemClick = (secaoPedida: string, anchorId: string) => {
-    const sectionId = paginaAtualDaAncora(secaoPedida, anchorId);
+  const handleSubItemClick = (secaoPedida: string, ancoraPedida: string) => {
+    const { pagina: sectionId, ancora } = destinoAtual(secaoPedida, ancoraPedida);
+    const anchorId = ancora ?? ancoraPedida;
     setMobileSidebarOpen(false);
     if (activeSection !== sectionId) {
       // Section needs to switch first; scroll happens via useEffect
       setActiveSection(sectionId);
       setPendingAnchor(anchorId);
     } else {
-      // Already on the right section — scroll immediately
-      const el = document.getElementById(anchorId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Already on the right section: the page may need to show the part first (Cabeçalhos e menus), so the scroll
+      // also goes through the pending anchor.
+      setPendingAnchor(anchorId);
     }
   };
 
-  const navigateTo = (idPedido: string, anchor?: string) => {
-    const id = paginaAtualDaAncora(idPedido, anchor);
+  const navigateTo = (idPedido: string, ancoraPedida?: string) => {
+    const { pagina: id, ancora: anchor } = destinoAtual(idPedido, ancoraPedida);
     const owner = navGroups.find(g => g.items.some(i => i.id === id));
     const target = owner?.items.find(i => i.id === id);
     setOpenGroups(owner && owner.items.length > 1 ? { [owner.group]: true } : {});
@@ -1036,6 +1032,8 @@ function AppShell() {
       ? <DevelopShowcase onNavigate={navigateTo} />
       : activeSection === "overview"
         ? <HomeShowcase onNavigate={navigateTo} />
+      : activeSection === "cabecalhos-e-menus"
+        ? <CabecalhosEMenusShowcase ancora={pendingAnchor} />
         : sectionComponents[activeSection];
   const currentLabel = tl(sectionLabels[activeSection]);
 

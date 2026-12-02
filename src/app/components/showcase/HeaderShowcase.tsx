@@ -18,7 +18,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { LogoNoCelularDocs } from "./shared/LogoNoCelularDocs";
 
 /* ─────────────────────────────────────────────────────────────
-   Header e menus
+   Modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
    Modelo atual: cabeçalho compartilhado do site (src/compartilhado/
    partes.ts, menu.ts e menu.css): pílula clara flutuando no desktop,
    faixa clara no celular (também ao rolar), logo que vira ícone,
@@ -704,10 +704,10 @@ export function HeaderShowcase() {
     <div className="space-y-16">
       <section id="header-demo" ref={demoRef} className="scroll-mt-24">
         <SectionHeader
-          title={t("Header & menus", "Header e menus")}
+          title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
           description={t(
             "Site header pattern. The default is the current header of the studio site (Home, Projeto Piloto and Rede de Parceiros). Scroll inside the window and combine the options.",
-            "Padrão de header de site. O padrão é o header atual do site do estúdio (Home, Projeto Piloto e Rede de Parceiros). Role dentro da janela e combine as opções.",
+            "Padrão do cabeçalho do site. O padrão é o cabeçalho atual do site do estúdio (Home, Projeto Piloto e Rede de Parceiros). Role dentro da janela e combine as opções.",
           )}
         />
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-4">

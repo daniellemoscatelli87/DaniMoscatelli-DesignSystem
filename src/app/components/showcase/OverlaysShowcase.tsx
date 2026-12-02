@@ -263,16 +263,13 @@ function OverlaysShowcaseBase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      <MenuDaContaDocs />
-
-      {/* ── CABEÇALHO DA PÁGINA ── */}
-      {/* O Cabeçalho da página tem página própria no menu Componentes. */}
+      {/* Menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Área logada. */}
       <VejaEm
-        secao="cabecalho-da-pagina"
-        ancora="cabecalho-pagina"
-        titulo={t("The Page header has a page of its own", "O Cabeçalho da página tem página própria")}
-        texto={t("The opening of the panel screens (trail, title, actions and tabs) is in Components › Page header.", "A abertura das telas do painel (trilha, título, ações e abas) fica em Componentes › Cabeçalho da página.")}
-        rotuloBotao={t("See Page header", "Ver Cabeçalho da página")}
+        secao="cabecalhos-e-menus"
+        ancora="cabecalhos-area-logada"
+        titulo={t("Account menu and page header", "Menu da conta e cabeçalho da página")}
+        texto={t("They are in Components › Headers & menus, in the Logged-in area (panels) part.", "Ficam em Componentes › Cabeçalhos e menus, na parte Área logada (painéis).")}
+        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
       />
 
       <SecaoBotaoDeAcoes marca="dm" />

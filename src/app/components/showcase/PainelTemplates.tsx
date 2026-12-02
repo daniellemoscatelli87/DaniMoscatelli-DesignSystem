@@ -1,3 +1,5 @@
+import { SectionHeader } from "./shared/SectionHeader";
+import { VejaEm } from "./shared/VejaEm";
 import React, { useState } from "react";
 import {
   House, Mail, MailCheck, CalendarCheck, CalendarClock, CircleCheck, CircleX, Hourglass, Users, ClipboardList, Rocket, Settings, LogOut, Menu, Info, Download, Send,
@@ -217,66 +219,14 @@ export function PecasDoPainel() {
   const [abaPecas, setAbaPecas] = useState("perfis");
   return (
     <div className="space-y-10">
-      <div className="space-y-4">
-        <SubTitle>{t("1. Panel shell (ui/painel-shell)", "1. Casca do painel (ui/painel-shell)")}</SubTitle>
-        <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
-          {t(
-            "White full-width top bar (BarraSuperiorDoPainel) with the logo on the left and the bell and account on the right; below it, the white side menu (MenuLateral) on the grey page background. The ≡ MENU button at the top (TopoDoMenu) collapses it from 240 px to 64 px (icons with a tooltip), from 1024 px up; the menu pushes the content and the choice is saved per panel (MenuLateralProvider chave). Below 1024 px the same items go in a SidePanel side=\"left\". On a page that scrolls as a whole, use grudarAbaixoDe={64}: the menu becomes a white column as tall as the page and the items stick right under the header.",
-            "Barra superior branca na largura toda (BarraSuperiorDoPainel), com o logo à esquerda e o sino e a conta à direita; embaixo, o menu lateral branco (MenuLateral) sobre o fundo cinza da página. O botão ≡ MENU no topo (TopoDoMenu) recolhe de 240 px para 64 px (ícones com dica), a partir de 1024 px; o menu empurra o conteúdo e a escolha fica guardada por painel (chave do MenuLateralProvider). Abaixo de 1024 px, os mesmos itens vão num SidePanel side=\"left\". Em página que rola inteira, use grudarAbaixoDe={64}: o menu vira uma coluna branca da altura da página toda e os itens ficam grudados logo abaixo do cabeçalho.",
-          )}
-        </p>
-        <GradeDeCards className="gap-4 md:grid-cols-2">
-          <Exemplo titulo={t("Menu items and states", "Itens do menu e estados")} descricao={t("Default, active (bg-primary/10 + --primary-text), with counter, and a group. Hover: --accent. Focus: ring.", "Padrão, ativo (bg-primary/10 + --primary-text), com contador e grupo. Hover: --accent. Foco: anel.")}>
-            <nav aria-label={t("Example menu", "Menu de exemplo")} className="max-w-[240px] space-y-1">
-              <ItemDoMenu href="#" icone={<House />} ativo onClick={e => e.preventDefault()}>{t("Home (active)", "Início (ativo)")}</ItemDoMenu>
-              <ItemDoMenu href="#" icone={<Mail />} contador={3} rotuloContador={t("unread", "não lidas")} onClick={e => e.preventDefault()}>{t("Contact", "Contato")}</ItemDoMenu>
-              <GrupoDoMenu expansivel padraoAberto titulo={t("Partners", "Parceiros")} icone={<Users />} contador={12} rotuloContador={t("not seen", "não vistas")}>
-                <ItemDoMenu href="#" onClick={e => e.preventDefault()}>{t("Applications", "Candidaturas")}</ItemDoMenu>
-              </GrupoDoMenu>
-            </nav>
-          </Exemplo>
-          <Exemplo titulo={t("Counter and bell", "Contador e sino")} descricao={t("ContadorDoPainel: round, red (--primary, 4.66:1 with white) with white bold tabular numbers; two digits become a round-ended pill; above 99, 99+. On the bell it sits above and to the right of the icon, covering only the tip of its top-right corner, with a 2 px ring; longer numbers grow to the right, never over the bell.", "ContadorDoPainel: redondo, vermelho (--primary, 4,66:1 com o branco) com número branco em negrito e tabular; com dois algarismos vira pílula de pontas redondas; acima de 99, 99+. No sino, fica acima e à direita do ícone, cobrindo só a ponta do canto superior direito, com anel de 2 px; números maiores crescem para a direita, nunca por cima do sino.")}>
-            <div className="flex flex-wrap items-center gap-4">
-              <ContadorDoPainel valor={3} />
-              <ContadorDoPainel valor={12} />
-              <ContadorDoPainel valor={240} />
-              <span className="inline-flex rounded-md bg-card">
-                <BotaoDeNotificacoes naoLidas={0} aria-label={t("Notifications", "Notificações")} />
-                <BotaoDeNotificacoes naoLidas={7} aria-label={t("Notifications, 7 unread", "Notificações, 7 não lidas")} />
-                <BotaoDeNotificacoes naoLidas={18} aria-label={t("Notifications, 18 unread", "Notificações, 18 não lidas")} />
-                <BotaoDeNotificacoes naoLidas={4} indicador="ponto" aria-label={t("Notifications, 4 unread", "Notificações, 4 não lidas")} />
-              </span>
-            </div>
-            <div className="mt-4">
-              <CampoDeBuscaGlobal placeholder={t("Search the panel", "Buscar no painel")} />
-            </div>
-          </Exemplo>
-        </GradeDeCards>
-      </div>
-
-      <div className="space-y-4">
-        <SubTitle>{t("2. Page header (ui/painel-cabecalho)", "2. Cabeçalho da página (ui/painel-cabecalho)")}</SubTitle>
-        <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
-          {t(
-            "CabecalhoDaPagina: trail and page actions in the first line, pre-title in the brand colour, title (Heading \"page\", the **highlight** in --primary-text), description in the secondary text colour and the underlined tabs (AbasDaPagina). It sits outside any card; the content comes below, in cards. Below 1280 px of screen the trail becomes \"back\" and the actions go to a floating bar. Full documentation: Components › Page header.",
-            "CabecalhoDaPagina: trilha e ações da página na primeira linha, pré-título na cor da marca, título (Heading \"page\", o **destaque** em --primary-text), descrição na cor de texto secundário e as abas sublinhadas (AbasDaPagina). Fica fora de qualquer card; o conteúdo vem embaixo, em cards. Abaixo de 1280 px de tela, a trilha vira \"voltar\" e as ações vão para uma barra flutuante. Documentação completa: Componentes › Cabeçalho da página.",
-          )}
-        </p>
-        {/* Moldura com o lugar da barra do pé: abaixo de 1280 px (ou sem espaço), "voltar" e as ações na barra. */}
-        <div data-destino-da-barra className="relative isolate overflow-hidden rounded-xl border border-border bg-background p-5 [transform:translateZ(0)] sm:p-6">
-          <CabecalhoDaPagina
-            nivel={3}
-            trilha={[{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros") }]}
-            preTitulo={t("Hello, Ana! 👋", "Olá, Ana! 👋")}
-            titulo={t("Partner **network**", "Rede de **parceiros**")}
-            descricao={t("Profiles, applications and the emails sent to partners.", "Perfis, candidaturas e os e-mails enviados aos parceiros.")}
-            acaoSecundaria={{ rotulo: t("Export", "Exportar"), icone: <Download /> }}
-            acaoPrincipal={{ rotulo: t("New announcement", "Novo comunicado"), icone: <Send /> }}
-            textos={{ maisAcoes: t("More actions", "Mais ações"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (panel pieces)", "Trilha (peças do painel)") }}
-            abas={<AbasDaPagina rotulo={t("Partner pages", "Páginas de parceiros")} valor={abaPecas} onChange={setAbaPecas} abas={[{ valor: "perfis", rotulo: t("Profiles", "Perfis") }, { valor: "candidaturas", rotulo: t("Applications", "Candidaturas") }, { valor: "emails", rotulo: "E-mails" }]} />}
-          />
-        </div>
-      </div>
+      {/* 1 e 2. Casca do painel (barra superior e menu lateral) e cabeçalho da página: ficam em Cabeçalhos e menus › Área logada. */}
+      <VejaEm
+        secao="cabecalhos-e-menus"
+        ancora="cabecalhos-area-logada"
+        titulo={t("1 and 2. Panel shell and page header", "1 e 2. Casca do painel e cabeçalho da página")}
+        texto={t("The top bar, the side menu, the account menu and the page header are in Components › Headers & menus, in the Logged-in area (panels) part.", "A barra superior, o menu lateral, o menu da conta e o cabeçalho da página ficam em Componentes › Cabeçalhos e menus, na parte Área logada (painéis).")}
+        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
+      />
 
       <div className="space-y-4">
         <SubTitle>{t("3. Indicator card (ui/painel-dados › CardIndicador)", "3. Card de indicador (ui/painel-dados › CardIndicador)")}</SubTitle>
@@ -398,5 +348,48 @@ export function PecasDoPainel() {
         </p>
       </div>
     </div>
+  );
+}
+
+/** Barra superior e menu lateral do painel (mostrados em Cabeçalhos e menus › Área logada). */
+export function SecaoCascaDoPainel() {
+  const { t } = useI18n();
+  return (
+        <div id="casca-do-painel" className="scroll-mt-32 space-y-4">
+          <SectionHeader
+            title={t("Top bar and side menu", "Barra superior e menu lateral")}
+            description={t(
+              "White full-width top bar (BarraSuperiorDoPainel) with the logo on the left and the bell and account on the right; below it, the white side menu (MenuLateral) on the grey page background. The ≡ MENU button at the top (TopoDoMenu) collapses it from 240 px to 64 px (icons with a tooltip), from 1024 px up; the menu pushes the content and the choice is saved per panel (MenuLateralProvider chave). Below 1024 px the same items go in a SidePanel side=\"left\". On a page that scrolls as a whole, use grudarAbaixoDe={64}: the menu becomes a white column as tall as the page and the items stick right under the header.",
+              "Barra superior branca na largura toda (BarraSuperiorDoPainel), com o logo à esquerda e o sino e a conta à direita; embaixo, o menu lateral branco (MenuLateral) sobre o fundo cinza da página. O botão ≡ MENU no topo (TopoDoMenu) recolhe de 240 px para 64 px (ícones com dica), a partir de 1024 px; o menu empurra o conteúdo e a escolha fica guardada por painel (chave do MenuLateralProvider). Abaixo de 1024 px, os mesmos itens vão num SidePanel side=\"left\". Em página que rola inteira, use grudarAbaixoDe={64}: o menu vira uma coluna branca da altura da página toda e os itens ficam grudados logo abaixo do cabeçalho.",
+            )}
+          />
+          <GradeDeCards className="gap-4 md:grid-cols-2">
+            <Exemplo titulo={t("Menu items and states", "Itens do menu e estados")} descricao={t("Default, active (bg-primary/10 + --primary-text), with counter, and a group. Hover: --accent. Focus: ring.", "Padrão, ativo (bg-primary/10 + --primary-text), com contador e grupo. Hover: --accent. Foco: anel.")}>
+              <nav aria-label={t("Example menu", "Menu de exemplo")} className="max-w-[240px] space-y-1">
+                <ItemDoMenu href="#" icone={<House />} ativo onClick={e => e.preventDefault()}>{t("Home (active)", "Início (ativo)")}</ItemDoMenu>
+                <ItemDoMenu href="#" icone={<Mail />} contador={3} rotuloContador={t("unread", "não lidas")} onClick={e => e.preventDefault()}>{t("Contact", "Contato")}</ItemDoMenu>
+                <GrupoDoMenu expansivel padraoAberto titulo={t("Partners", "Parceiros")} icone={<Users />} contador={12} rotuloContador={t("not seen", "não vistas")}>
+                  <ItemDoMenu href="#" onClick={e => e.preventDefault()}>{t("Applications", "Candidaturas")}</ItemDoMenu>
+                </GrupoDoMenu>
+              </nav>
+            </Exemplo>
+            <Exemplo titulo={t("Counter and bell", "Contador e sino")} descricao={t("ContadorDoPainel: round, red (--primary, 4.66:1 with white) with white bold tabular numbers; two digits become a round-ended pill; above 99, 99+. On the bell it sits above and to the right of the icon, covering only the tip of its top-right corner, with a 2 px ring; longer numbers grow to the right, never over the bell.", "ContadorDoPainel: redondo, vermelho (--primary, 4,66:1 com o branco) com número branco em negrito e tabular; com dois algarismos vira pílula de pontas redondas; acima de 99, 99+. No sino, fica acima e à direita do ícone, cobrindo só a ponta do canto superior direito, com anel de 2 px; números maiores crescem para a direita, nunca por cima do sino.")}>
+              <div className="flex flex-wrap items-center gap-4">
+                <ContadorDoPainel valor={3} />
+                <ContadorDoPainel valor={12} />
+                <ContadorDoPainel valor={240} />
+                <span className="inline-flex rounded-md bg-card">
+                  <BotaoDeNotificacoes naoLidas={0} aria-label={t("Notifications", "Notificações")} />
+                  <BotaoDeNotificacoes naoLidas={7} aria-label={t("Notifications, 7 unread", "Notificações, 7 não lidas")} />
+                  <BotaoDeNotificacoes naoLidas={18} aria-label={t("Notifications, 18 unread", "Notificações, 18 não lidas")} />
+                  <BotaoDeNotificacoes naoLidas={4} indicador="ponto" aria-label={t("Notifications, 4 unread", "Notificações, 4 não lidas")} />
+                </span>
+              </div>
+              <div className="mt-4">
+                <CampoDeBuscaGlobal placeholder={t("Search the panel", "Buscar no painel")} />
+              </div>
+            </Exemplo>
+          </GradeDeCards>
+        </div>
   );
 }

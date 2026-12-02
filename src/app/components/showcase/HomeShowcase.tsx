@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper } from "lucide-react";
+import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper, PanelTop } from "lucide-react";
 import { Mouse } from "lucide-react";
 import { useI18n, type Bi } from "../../i18n";
 import { EtiquetaComMarcador } from "../ui/etiqueta";
@@ -41,11 +41,12 @@ const explore: { label: Bi; items: CardItem[] }[] = [
       { icon: Wind, title: { en: "Motion Design", pt: "Motion Design" }, desc: { en: "Presets, easing, spring physics and motion tokens.", pt: "Presets, easing, física de spring e tokens de movimento." }, target: { page: "motion" } },
       { icon: Component, title: { en: "Components", pt: "Componentes" }, desc: { en: "Buttons, cards, data display, feedback, labels, icons and overlays.", pt: "Botões, cards, exibição de dados, feedback, labels, ícones e overlays." }, target: { page: "buttons" } },
       { icon: LayoutTemplate, title: { en: "Templates", pt: "Templates" }, desc: { en: "Dashboard, auth, pricing, landing page and more.", pt: "Dashboard, login, preços, landing page e mais." }, target: { page: "templates" } },
-      { icon: Frame, title: { en: "Frames & states", pt: "Molduras e estados" }, desc: { en: "Site header and footer, account frame, empty, final and error states, logo.", pt: "Cabeçalho e rodapé do site, moldura de conta, estados vazio, final e de erro, logo." }, target: { page: "molduras" } },
+      { icon: PanelTop, title: { en: "Headers & menus", pt: "Cabeçalhos e menus" }, desc: { en: "Site (landing pages): site header, phone menu and anchor menu. Logged-in area (panels): top bar, side menu, account menu and page header.", pt: "Site (landing pages): cabeçalho do site, menu do celular e menu de âncoras. Área logada (painéis): barra superior, menu lateral, menu da conta e cabeçalho da página." }, target: { page: "cabecalhos-e-menus" } },
+      { icon: Frame, title: { en: "Frames & states", pt: "Molduras e estados" }, desc: { en: "Site footer, account frame, empty, final and error states, logo.", pt: "Rodapé do site, moldura de conta, estados vazio, final e de erro, logo." }, target: { page: "molduras" } },
       { icon: TextCursorInput, title: { en: "Fields", pt: "Campos" }, desc: { en: "Standard field, e-mail, state and city, masks, search, chips and the adaptive table.", pt: "Campo padrão, e-mail, estado e cidade, máscaras, busca, chips e a tabela adaptável." }, target: { page: "campos" } },
       { icon: Inbox, title: { en: "Restricted area pieces", pt: "Peças da área restrita" }, desc: { en: "Inbox, conversation, month agenda, step-by-step sign-up and board.", pt: "Caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro." }, target: { page: "pecas-admin" } },
       { icon: Newspaper, title: { en: "Site sections", pt: "Seções do site" }, desc: { en: "Testimonials, articles, logos, quotes, pillars, simulation, long text, social media links and highlight pills.", pt: "Depoimentos, artigos, logos, citações, pilares, simulação, texto longo, links de redes sociais e pílulas de destaque." }, target: { page: "secoes-site" } },
-      { icon: Mouse, title: { en: "Landing page navigation", pt: "Navegação de landing page" }, desc: { en: "Hero with the Learn more tab, curves, parallax, anchor menu, reading bar and sticky section.", pt: "Hero com a aba Saiba mais, curvas, parallax, menu de âncoras, barra de leitura e seção fixa." }, target: { page: "navegacao-landing" } },
+      { icon: Mouse, title: { en: "Landing page navigation", pt: "Navegação de landing page" }, desc: { en: "Hero with the Learn more tab, curves, parallax, reading bar and sticky section.", pt: "Hero com a aba Saiba mais, curvas, parallax, barra de leitura e seção fixa." }, target: { page: "navegacao-landing" } },
     ],
   },
 ];

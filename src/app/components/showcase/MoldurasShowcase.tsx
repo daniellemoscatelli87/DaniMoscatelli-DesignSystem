@@ -1,3 +1,4 @@
+import { VejaEm } from "./shared/VejaEm";
 import React, { useRef, useState } from "react";
 import { FolderOpen, Mail, Monitor, Plus, SearchX, Smartphone } from "lucide-react";
 import { useI18n } from "../../i18n";
@@ -99,33 +100,14 @@ export function MoldurasShowcase() {
   const { t } = useI18n();
   return (
     <div className="space-y-20">
-      <SectionBlock
-        id="molduras-cabecalho"
+      {/* O cabeçalho do site fica em Cabeçalhos e menus › Site (landing pages). */}
+      <VejaEm
+        secao="cabecalhos-e-menus"
+        ancora="molduras-cabecalho"
         titulo={t("Site header", "Cabeçalho do site")}
-        quando={t(
-          "The header of every page of the studio site: logo, the pages, one action (Contact) and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
-          "O cabeçalho de todas as páginas do site do estúdio: logo, as páginas, uma ação (Contato) e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
-        )}
-        arquivo="ui/cabecalho-do-site.tsx"
-        nomes={["CabecalhoDoSite"]}
-        api={`<CabecalhoDoSite
-  itens={[{ id: "inicio", rotulo: "Home", href: "/" }, { id: "projeto", rotulo: "Projeto Piloto", href: "/projeto-piloto/" }]}
-  atual="projeto"
-  acao={{ rotulo: "Contato", onClick: abrirContato, icone: <Mail /> }}
-  modelo="pilula"            // ou "faixa"
-  superficie="clara"         // "escura" sobre foto no topo
-/>`}
-        faca={[
-          t("Mark the current page (aria-current): underline and colour, never colour alone.", "Marque a página atual (aria-current): sublinhado e cor, nunca só cor."),
-          t("Keep one action in the header; the rest goes in the page.", "Mantenha uma ação só no cabeçalho; o resto fica na página."),
-        ]}
-        naoFaca={[
-          t("Don't build the header by hand in each page.", "Não monte o cabeçalho à mão em cada página."),
-          t("Don't put more than 5 links: the phone sheet gets long.", "Não ponha mais de 5 links: a folha do celular fica longa."),
-        ]}
-      >
-        <DemoCabecalho />
-      </SectionBlock>
+        texto={t("It is in Components › Headers & menus, in the Site (landing pages) part.", "Fica em Componentes › Cabeçalhos e menus, na parte Site (landing pages).")}
+        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
+      />
 
       <SectionBlock
         id="molduras-rodape"
@@ -362,5 +344,39 @@ export function MoldurasShowcase() {
         </ShowcaseCard>
       </SectionBlock>
     </div>
+  );
+}
+
+/** Cabeçalho do site (mostrado em Cabeçalhos e menus › Site). */
+export function SecaoCabecalhoDoSite() {
+  const { t } = useI18n();
+  return (
+        <SectionBlock
+          id="molduras-cabecalho"
+          titulo={t("Site header", "Cabeçalho do site")}
+          quando={t(
+            "The header of every page of the studio site: logo, the pages, one action (Contact) and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
+            "O cabeçalho de todas as páginas do site do estúdio: logo, as páginas, uma ação (Contato) e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
+          )}
+          arquivo="ui/cabecalho-do-site.tsx"
+          nomes={["CabecalhoDoSite"]}
+          api={`<CabecalhoDoSite
+    itens={[{ id: "inicio", rotulo: "Home", href: "/" }, { id: "projeto", rotulo: "Projeto Piloto", href: "/projeto-piloto/" }]}
+    atual="projeto"
+    acao={{ rotulo: "Contato", onClick: abrirContato, icone: <Mail /> }}
+    modelo="pilula"            // ou "faixa"
+    superficie="clara"         // "escura" sobre foto no topo
+  />`}
+          faca={[
+            t("Mark the current page (aria-current): underline and colour, never colour alone.", "Marque a página atual (aria-current): sublinhado e cor, nunca só cor."),
+            t("Keep one action in the header; the rest goes in the page.", "Mantenha uma ação só no cabeçalho; o resto fica na página."),
+          ]}
+          naoFaca={[
+            t("Don't build the header by hand in each page.", "Não monte o cabeçalho à mão em cada página."),
+            t("Don't put more than 5 links: the phone sheet gets long.", "Não ponha mais de 5 links: a folha do celular fica longa."),
+          ]}
+        >
+          <DemoCabecalho />
+        </SectionBlock>
   );
 }
