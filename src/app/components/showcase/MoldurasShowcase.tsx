@@ -293,18 +293,18 @@ export function MoldurasShowcase() {
         id="molduras-alerta-tom"
         titulo={t("Alert by tone", "Alerta por tom")}
         quando={t(
-          "The Alert gains the tom prop (neutro, info, sucesso, aviso, erro): the same alert, in Portuguese, with the state icon already in place. The same message always has the same sign.",
-          "O Alert ganha a prop tom (neutro, info, sucesso, aviso, erro): o mesmo alerta, em português, com o ícone do estado já colocado. A mesma mensagem tem sempre o mesmo sinal.",
+          "The Alert gains the tom prop (neutro, info, sucesso, aviso, erro): the same alert, in Portuguese, with the state icon already in place. The same message always has the same sign. Every message has a short bold title (what happened) and a regular description (what to do).",
+          "O Alert ganha a prop tom (neutro, info, sucesso, aviso, erro): o mesmo alerta, em português, com o ícone do estado já colocado. A mesma mensagem tem sempre o mesmo sinal. Toda mensagem tem um título curto em negrito (o que aconteceu) e uma descrição em peso regular (o que fazer).",
         )}
         arquivo="ui/alert.tsx"
         nomes={["Alert tom"]}
-        api={`<Alert tom="erro"><AlertDescription>E-mail ou senha incorretos.</AlertDescription></Alert>`}
+        api={`<Alert tom="erro">\n  <AlertTitle>E-mail ou senha incorretos</AlertTitle>\n  <AlertDescription>Confira os dados e tente novamente.</AlertDescription>\n</Alert>`}
       >
         <div className="grid gap-3">
-          <Alert tom="sucesso"><AlertDescription>{t("Done! If this e-mail has access, we sent a link to reset the password.", "Pronto! Se este e-mail tiver acesso, enviamos um link para redefinir a senha.")}</AlertDescription></Alert>
-          <Alert tom="erro"><AlertDescription>{t("Wrong e-mail or password.", "E-mail ou senha incorretos.")}</AlertDescription></Alert>
+          <Alert tom="sucesso"><AlertTitle>{t("Request received", "Pedido recebido")}</AlertTitle><AlertDescription>{t("If this e-mail has access, we sent a link to reset the password.", "Se este e-mail tiver acesso, enviamos um link para redefinir a senha.")}</AlertDescription></Alert>
+          <Alert tom="erro"><AlertTitle>{t("Wrong e-mail or password", "E-mail ou senha incorretos")}</AlertTitle><AlertDescription>{t("Check them and try again.", "Confira os dados e tente novamente.")}</AlertDescription></Alert>
           <Alert tom="aviso"><AlertTitle>{t("Link expired", "Link expirado")}</AlertTitle><AlertDescription>{t("Ask for a new link to set your password.", "Peça um novo link para definir sua senha.")}</AlertDescription></Alert>
-          <Alert tom="info"><AlertDescription>{t("Open the link in this same browser.", "Abra o link neste mesmo navegador.")}</AlertDescription></Alert>
+          <Alert tom="info"><AlertTitle>{t("Link sent to your e-mail", "Link enviado para o seu e-mail")}</AlertTitle><AlertDescription>{t("Open the link in this same browser.", "Abra o link neste mesmo navegador.")}</AlertDescription></Alert>
         </div>
       </SectionBlock>
 

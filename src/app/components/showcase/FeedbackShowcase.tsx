@@ -13,6 +13,7 @@ import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
 import { SectionHeader } from "./shared/SectionHeader";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
+import { DataTable, DoDont } from "./shared/Guidance";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { EstadoVazio } from "../ui/estado-vazio";
@@ -53,27 +54,27 @@ type AlertKind = "success" | "error" | "warning" | "info";
 const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: Bi; bg: string; border: string; iconColor: string; titleColor: string }> = {
   success: {
     icon: CheckCircle2, title: { en: "Changes saved", pt: "Alterações salvas" },
-    msg: { en: "Your configuration has been updated successfully.", pt: "Sua configuração foi atualizada com sucesso." },
+    msg: { en: "You can keep editing or go back to the dashboard.", pt: "Você pode continuar editando ou voltar ao painel." },
     bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
-    border: "border-success/20", iconColor: "text-success-text", titleColor: "text-foreground",
+    border: "border-success/20", iconColor: "text-success-text", titleColor: "text-success-text",
   },
   info: {
     icon: Info, title: { en: "New features available", pt: "Novos recursos disponíveis" },
-    msg: { en: "We've shipped several improvements to the dashboard.", pt: "Lançamos várias melhorias no painel." },
+    msg: { en: "See what changed in the dashboard under What's new.", pt: "Veja o que mudou no painel em Novidades." },
     bg: "bg-[var(--info-muted,rgba(29,78,216,0.07))]",
-    border: "border-info/20", iconColor: "text-info-text", titleColor: "text-foreground",
+    border: "border-info/20", iconColor: "text-info-text", titleColor: "text-info-text",
   },
   warning: {
     icon: AlertCircle, title: { en: "Subscription expiring", pt: "Assinatura prestes a expirar" },
-    msg: { en: "Your plan renews in 3 days. Update billing to avoid interruptions.", pt: "Seu plano renova em 3 dias. Atualize o pagamento para evitar interrupções." },
+    msg: { en: "Update the payment within 3 days to avoid interruptions.", pt: "Atualize o pagamento em até 3 dias para evitar interrupções." },
     bg: "bg-[var(--warning-muted,rgba(180,83,9,0.07))]",
-    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-foreground",
+    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-warning-text",
   },
   error: {
-    icon: XCircle, title: { en: "Deployment failed", pt: "Falha no deploy" },
-    msg: { en: "Build #1042 failed due to a type error in src/app/App.tsx.", pt: "O build #1042 falhou por um erro de tipo em src/app/App.tsx." },
+    icon: XCircle, title: { en: "No connection to the server", pt: "Sem conexão com o servidor" },
+    msg: { en: "Check your internet and try again.", pt: "Confira sua internet e tente novamente." },
     bg: "bg-[var(--error-muted,rgba(140,27,27,0.07))]",
-    border: "border-error/20", iconColor: "text-error-text", titleColor: "text-foreground",
+    border: "border-error/20", iconColor: "text-error-text", titleColor: "text-error-text",
   },
 };
 
@@ -198,7 +199,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── ALERTS ── */}
       {parte === "feedback" && (
       <section id="alerts">
-        <SectionHeader title={t("Alerts", "Alertas")} description={t("Status messages for feedback, warnings, and errors. All alerts follow the same pattern: icon with base, 15 px title, 14 px text and a background in the state colour. Without an action, use the plain Alert; when the reader needs to act, use the Alert with action.", "Mensagens de status para feedback, avisos e erros. Todos os alertas seguem o mesmo padrão: ícone com base, título de 15 px, texto de 14 px e fundo com a cor do estado. Sem ação, use o Alerta simples; quando a pessoa precisa agir, use o Alerta com ação.")} />
+        <SectionHeader title={t("Alerts", "Alertas")} description={t("Status messages for feedback, warnings, and errors. All alerts follow the same pattern: icon with base, a short bold title that says what happened, a regular description that says what the person can do, and a background in the state colour. Without an action, use the plain Alert; when the reader needs to act, use the Alert with action.", "Mensagens de status para feedback, avisos e erros. Todos os alertas seguem o mesmo padrão: ícone com base, um título curto em negrito que diz o que aconteceu, uma descrição em peso regular que diz o que a pessoa pode fazer e fundo com a cor do estado. Sem ação, use o Alerta simples; quando a pessoa precisa agir, use o Alerta com ação.")} />
         <SubSection title={t("Alert Variants", "Variantes de alerta")}>
           <ShowcaseCard>
             <div className="space-y-3">
@@ -219,18 +220,118 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
         </SubSection>
 
-        <SubSection title={t("Alert without a title", "Alerta só com descrição")}>
+        <SubSection title={t("Message: title and description", "Mensagem: título e descrição")}>
+          <div id="titulo-e-descricao" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Every alert message has two parts. The title is short and bold, and says what happened. The description is regular, and says what the person can do. A single sentence, bold or regular, is not the pattern: split it into title and description.",
+                "Toda mensagem de alerta tem duas partes. O título é curto, em negrito, e diz o que aconteceu. A descrição fica em peso regular e diz o que a pessoa pode fazer. Uma frase só, em negrito ou não, não é o padrão: separe em título e descrição.",
+              )}
+            </p>
+            <DataTable
+              head={[t("Part", "Parte"), t("What it says", "O que diz"), t("How it looks", "Como aparece"), t("Example", "Exemplo")]}
+              rows={[
+                [t("Title (AlertTitle)", "Título (AlertTitle)"), t("What happened, in a few words", "O que aconteceu, em poucas palavras"), t("Bold, 15 px, tone colour", "Negrito, 15 px, na cor do tom"), t("No connection to the server", "Sem conexão com o servidor")],
+                [t("Description (AlertDescription)", "Descrição (AlertDescription)"), t("What the person can do", "O que a pessoa pode fazer"), t("Regular, 14 px, tone colour", "Regular, 14 px, na cor do tom"), t("Check your internet and try again.", "Confira sua internet e tente novamente.")],
+              ]}
+            />
+            <div className="mt-6 space-y-3">
+              <UiAlert tom="erro"><AlertTitle>{t("No connection to the server", "Sem conexão com o servidor")}</AlertTitle><AlertDescription>{t("Check your internet and try again.", "Confira sua internet e tente novamente.")}</AlertDescription></UiAlert>
+              <UiAlert tom="erro"><AlertTitle>{t("Wrong e-mail or password", "E-mail ou senha incorretos")}</AlertTitle><AlertDescription>{t("Check them and try again.", "Confira os dados e tente novamente.")}</AlertDescription></UiAlert>
+            </div>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Title: what happened (\"No connection to the server\").", "Título: o que aconteceu (\"Sem conexão com o servidor\")."),
+              t("Description: what to do (\"Check your internet and try again.\").", "Descrição: o que fazer (\"Confira sua internet e tente novamente.\")."),
+            ]}
+            donts={[
+              t("Don't write the whole message in one sentence (\"No connection to the server. Check your internet and try again.\").", "Não escreva a mensagem inteira numa frase só (\"Sem conexão com o servidor. Confira sua internet e tente de novo.\")."),
+              t("Don't invent a description when there is nothing to do: use only the title.", "Não invente uma descrição quando não há nada a fazer: use só o título."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Exceptions: title only, description only", "Exceções: só título, só descrição")}>
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              {t("When the message fits in one sentence, use the Alert without AlertTitle. The sentence becomes the main information: it takes the main text colour, sits centred on the icon and wraps evenly. It is automatic: just leave out the title.", "Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor do texto principal, centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.")}
+              {t(
+                "Only the title: when there is nothing for the person to do and a description would invent content. The title sits centred on the icon. Only the description: for a supporting note that does not report something that happened (for example, a highlight in a side panel); it stays regular, centred on the icon. Both are exceptions, not the pattern.",
+                "Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone. Só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, um destaque numa coluna lateral); fica em peso regular, centralizada na altura do ícone. As duas são exceções, não o padrão.",
+              )}
             </p>
             <div className="space-y-3">
-              <UiAlert variant="error"><XCircle aria-hidden /><AlertDescription>{t("Wrong email or password. Check them and try again.", "E-mail ou senha incorretos. Confira e tente de novo.")}</AlertDescription></UiAlert>
-              <UiAlert variant="success"><CheckCircle2 aria-hidden /><AlertDescription>{t("Changes saved.", "Alterações salvas.")}</AlertDescription></UiAlert>
-              <UiAlert variant="info"><Info aria-hidden /><AlertDescription>{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>{t("Changes saved", "Alterações salvas")}</AlertTitle></UiAlert>
+              <UiAlert tom="info"><AlertDescription>{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</AlertDescription></UiAlert>
             </div>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Text colour and weight", "Cor e peso do texto")}>
+          <div id="cor-do-texto-do-alerta" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "The text of every alert takes the colour of its tone, in the title and in the description: error --error-text, warning --warning-text, info --info-text, success --success-text (the neutral alert keeps --foreground and --muted-foreground). The title is bold, so it stands apart from the description, which is regular; a <strong> inside the description is bold too. The same in every alert and in the alert with action. The icon base mixes the tone with the card in sRGB, so it keeps the hue of the tone.",
+                "O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um <strong> dentro da descrição também vai em negrito. Igual em todos os alertas e no alerta com ação. A base do ícone mistura o tom com o card em sRGB, para manter a matiz do tom.",
+              )}
+            </p>
+            <DataTable
+              head={[t("Tone", "Tom"), t("Light", "Claro"), t("Dark", "Escuro")]}
+              rows={[
+                [t("Error", "Erro"), "5,6:1", "6,0:1"],
+                [t("Warning", "Aviso"), "5,1:1", "8,0:1"],
+                [t("Info", "Informação"), "5,0:1", t("4.4:1 (below 4.5:1)", "4,4:1 (abaixo de 4,5:1)")],
+                [t("Success", "Sucesso"), "5,0:1", "7,0:1"],
+              ]}
+            />
+            <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t("Contrast of the text on the background of each alert, measured in the browser.", "Contraste do texto no fundo de cada alerta, medido no navegador.")}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Write the alert text in its tone colour (the component does it).", "Escreva o texto do alerta na cor do tom (o componente já faz)."),
+              t("Title in bold (what happened), description regular (what to do), in every alert.", "Título em negrito (o que aconteceu) e descrição em peso regular (o que fazer), em todos os alertas."),
+            ]}
+            donts={[
+              t("Don't write an alert text in black or grey on a coloured alert.", "Não escreva o texto de um alerta colorido em preto ou cinza."),
+              t("Don't write the title and the description with the same weight.", "Não escreva o título e a descrição com o mesmo peso."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Form error", "Erro no formulário")}>
+          <div id="erro-no-formulario" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "When a form cannot be sent (required fields missing, an invalid e-mail, a failure when sending), the message goes in an error Alert (tom=\"erro\": the X in a circle) near the send button. Like every alert, the text is in the tone colour: --error-text, the same red as the field's MensagemDeErro. With 2 errors or more, use ResumoDeErros, which lists each field with a link to it. Each field still shows its own message.",
+                "Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom=\"erro\": o X no círculo) perto do botão de envio. Como em todo alerta, o texto fica na cor do tom: --error-text, o mesmo vermelho da MensagemDeErro do campo. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.",
+              )}
+            </p>
+            <div className="space-y-3">
+              <UiAlert tom="erro"><AlertTitle>{t("Could not send", "Não foi possível enviar")}</AlertTitle><AlertDescription>{t("Fill in the required fields (*) and check the e-mail and phone.", "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.")}</AlertDescription></UiAlert>
+            </div>
+            <p className="mt-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Contrast of the red text on the error alert background: about 5.6:1 in the light theme and 6.0:1 in the dark one (AA asks for 4.5:1).",
+                "Contraste do texto vermelho no fundo do alerta de erro: cerca de 5,6:1 no tema claro e 6,0:1 no escuro (o AA pede 4,5:1).",
+              )}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Use the error Alert (tom=\"erro\") for the form-level message, with the text in the error red.", "Use o Alert de erro (tom=\"erro\") para a mensagem do formulário, com o texto no vermelho de erro."),
+              t("Title says what happened (\"Could not send\"); the description says what to do (\"Fill in the required fields (*)\").", "O título diz o que aconteceu (\"Não foi possível enviar\"); a descrição diz o que fazer (\"Preencha os campos obrigatórios (*)\")."),
+            ]}
+            donts={[
+              t("Don't write the error message in black or in a hand-made box.", "Não escreva a mensagem de erro em preto nem numa caixa feita à mão."),
+              t("Don't use the warning Alert (yellow, \"!\" in a circle) for an error.", "Não use o Alert de aviso (amarelo, \"!\" no círculo) para um erro."),
+            ]}
+          />
         </SubSection>
 
         <div id="alerta-com-acao" className="scroll-mt-32">
