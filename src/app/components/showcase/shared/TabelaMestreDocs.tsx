@@ -1,5 +1,5 @@
 import React from "react";
-import { Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
+import { ArrowUpDown, Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -16,6 +16,7 @@ import { SegmentedControl } from "../../ui/segmented-control";
 import { Campo } from "../../ui/campo";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select";
 import { LinkVerTudo, Variacao } from "../../ui/painel-dados";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "../../ui/dropdown-menu";
 
 /*
  * Tabela mestre: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português).
@@ -149,6 +150,7 @@ function textosDaDemo(t: T): Partial<TextosDaTabelaMestre> {
     foraDaTela: t("Left out at this width:", "Nesta largura ficam de fora:"),
     limparSelecao: t("Clear selection", "Limpar seleção"),
     acoesEmLote: t("Actions for the selected", "Ações para os selecionados"),
+    linhasDe: t("Rows of", "Linhas de"),
   };
 }
 
@@ -567,6 +569,94 @@ function Derivadas() {
   );
 }
 
+/* ── Cenários em estudo (para decisão; não são o padrão) ── */
+function Rotulo({ children }: { children: React.ReactNode }) {
+  return <p className="m-0 mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
+}
+
+function CenariosEmEstudo() {
+  const { t } = useI18n();
+  const dados = React.useMemo(() => registrosDeExemplo(), []);
+  const cols = colunasDeExemplo(t);
+  const so = (...ids: string[]) => cols.filter((c) => ids.includes(c.id));
+  const comuns = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("record", "registro"), plural: t("records", "registros") }, textos: textosDaDemo(t), nivel: 4 as const };
+  const ordens = {
+    nome: { rotulo: t("Name (A to Z)", "Nome (A a Z)"), ordem: { coluna: "nome", direcao: "asc" as const } },
+    valor: { rotulo: t("Amount (highest first)", "Valor (maior primeiro)"), ordem: { coluna: "valor", direcao: "desc" as const } },
+    cadastro: { rotulo: t("Added (newest first)", "Cadastro (mais recente)"), ordem: { coluna: "cadastro", direcao: "desc" as const } },
+  };
+  const [ordem, setOrdem] = React.useState<keyof typeof ordens>("nome");
+  const ordenar = (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="sm"><ArrowUpDown aria-hidden /> {t("Sort", "Ordenar")}</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuLabel>{t("Sort by", "Ordenar por")}</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={ordem} onValueChange={(v) => setOrdem(v as keyof typeof ordens)}>
+          {Object.entries(ordens).map(([k, o]) => <DropdownMenuRadioItem key={k} value={k} className="toque:min-h-11">{o.rotulo}</DropdownMenuRadioItem>)}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+  return (
+    <div className="space-y-12" data-cenarios-em-estudo>
+      <div className="space-y-4">
+        <SubTitle>{t("On phones: today and the suggestion", "No celular: hoje e a sugestão")}</SubTitle>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-hoje">
+            <Rotulo>{t("Today: every record shows all its information; no way to sort", "Hoje: cada registro mostra todas as informações; não dá para ordenar")}</Rotulo>
+            <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={cols} titulo={t("Records today", "Registros hoje")} selecionavel paginar={false} porPagina={3} rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>} />
+          </div>
+          <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-sugestao">
+            <Rotulo>{t("Suggestion: 3 main pieces of information, the rest in Show details, and a Sort button", "Sugestão: 3 informações principais, o resto em Ver detalhes, e o botão Ordenar")}</Rotulo>
+            <TabelaMestre<RegistroDeExemplo>
+              key={ordem}
+              {...comuns}
+              linhas={dados}
+              colunas={so("nome", "situacao", "valor")}
+              titulo={t("Records with the suggestion", "Registros com a sugestão")}
+              acaoDoCabecalho={ordenar}
+              ordemInicial={ordens[ordem].ordem}
+              selecionavel
+              paginar={false}
+              porPagina={3}
+              expandir={(x) => (
+                <DetalhesDaLinha
+                  variante="blocos"
+                  itens={[
+                    { rotulo: t("E-mail", "E-mail"), valor: <CelulaCopiavel valor={x.email} rotulo={t("Copy e-mail", "Copiar e-mail")} copiado={t("E-mail copied", "E-mail copiado")} />, icone: <Mail /> },
+                    { rotulo: t("City", "Cidade"), valor: x.cidade, icone: <MapPin /> },
+                    { rotulo: t("Category", "Categoria"), valor: <span className="ds-etiqueta-tema">{x.categoria}</span>, icone: <Tag /> },
+                    { rotulo: t("Added", "Cadastro"), valor: <span className="tabular-nums">{data(x.cadastro)}</span>, icone: <CalendarDays /> },
+                  ]}
+                />
+              )}
+              rodape={<LinkVerTudo onClick={() => undefined}>{t("See all", "Ver todos")}</LinkVerTudo>}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4" data-estudo="balao-acompanha">
+        <SubTitle>{t("Bulk actions on a long list (A): the balloon follows the scroll", "Ações em lote numa lista longa (A): o balão acompanha a rolagem")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("Select a few rows and scroll the page: the balloon stays at the top of the screen while the table is in view.", "Selecione algumas linhas e role a página: o balão fica no alto da tela enquanto a tabela está à vista.")}</p>
+        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Long list", "Lista longa")} selecionavel
+          acoesEmLote={[{ rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
+          exclusao={{ onExcluir: () => undefined }} porPagina={25} opcoesPorPagina={[]} balaoDasAcoes="acompanha" distanciaDoTopo={136} />
+      </div>
+
+      <div className="space-y-4" data-estudo="balao-fixo">
+        <SubTitle>{t("Bulk actions on a long list (B): the table scrolls and the balloon stays above it", "Ações em lote numa lista longa (B): a tabela rola e o balão fica parado acima dela")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("The rows scroll inside the table (limited height); the balloon and the column titles stay still above them.", "As linhas rolam dentro da tabela (altura limitada); o balão e os títulos das colunas ficam parados acima delas.")}</p>
+        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Table with its own scroll", "Tabela com rolagem própria")} selecionavel
+          acoesEmLote={[{ rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
+          exclusao={{ onExcluir: () => undefined }} paginar={false} porPagina={48} alturaMaxima={420} />
+      </div>
+    </div>
+  );
+}
+
 export function SecaoTabelaMestre() {
   const { t } = useI18n();
   return (
@@ -637,6 +727,10 @@ export function SecaoTabelaMestre() {
           )}
         </p>
         <Derivadas />
+      </div>
+      <div className="space-y-4">
+        <SubTitle>{t("Scenarios under study (for decision; not the default)", "Cenários em estudo (para decisão; não são o padrão)")}</SubTitle>
+        <CenariosEmEstudo />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Callout title={t("Tapping the row", "Tocar na linha")}>

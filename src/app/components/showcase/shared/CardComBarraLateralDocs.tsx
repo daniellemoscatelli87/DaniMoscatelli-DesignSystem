@@ -1,9 +1,11 @@
 import React from "react";
-import { MapPin, Phone } from "lucide-react";
+import { Building2, MapPin, Phone } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { SectionBlock } from "./SectionBlock";
 import { CardComBarraLateral } from "../../ui/card-com-barra-lateral";
 import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
+import { ChipDeEstado } from "../../ui/chip-de-estado";
+import { Separator } from "../../ui/separator";
 
 /* Card com barra lateral: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português). */
 export function SecaoCardComBarraLateral() {
@@ -56,6 +58,17 @@ export function SecaoCardComBarraLateral() {
           ]}
         />
       </CardComBarraLateral>
+      <div className="space-y-2">
+        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("A notice about where the data comes from", "Um aviso de onde vêm os dados")}</p>
+        <CardComBarraLateral className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+          <ChipDeEstado tom="info" icone={<Building2 />}>{t("Public source", "Fonte pública")}</ChipDeEstado>
+          <Separator orientation="vertical" className="hidden h-10 sm:block data-[orientation=vertical]:h-10" />
+          <div className="min-w-0">
+            <p className="m-0 text-body font-bold text-foreground">{t("Example data base", "Base de dados de exemplo")}</p>
+            <p className="m-0 mt-1 text-body-sm text-muted-foreground">{t("1,234 fictional records came from a public source. The base is updated every month.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}</p>
+          </div>
+        </CardComBarraLateral>
+      </div>
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">
         <li>• {t("Accessibility: the bar is decorative; the tone also shows in the words. Background --card, thin --border on the other three sides.", "Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.")}</li>
         <li>• {t("States: no hover or click of its own; inside a clickable area, the area takes the hover.", "Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.")}</li>
