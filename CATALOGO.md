@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 159 arquivos de componentes em `src/app/components/ui/` com 483 componentes exportados · 94 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 299 âncoras no site (https://designsystem.danimoscatelli.com.br) · 84 propostas de componente.
+**Resumo:** 160 arquivos de componentes em `src/app/components/ui/` com 484 componentes exportados · 95 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 299 âncoras no site (https://designsystem.danimoscatelli.com.br) · 85 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -171,7 +171,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/balao-de-acoes-em-lote.tsx](src/app/components/ui/balao-de-acoes-em-lote.tsx)
 - **Quando usar:** BalaoDeAcoesEmLote (as ações para os itens selecionados, num balão): igual nos dois DS (Dani Moscatelli e FindLook).
 - **Componentes:**
-  - `BalaoDeAcoesEmLote` (props: `selecionados`, `onLimpar`, `acoes`, `tom`, `seta`, `itemNoSingular`, `itemNoPlural`, `selecionadaNoFeminino`, `textoDaContagem`, `rotuloDaRegiao`, `rotuloLimpar`, `children`, `className`)
+  - `BalaoDeAcoesEmLote` (props: `selecionados`, `onLimpar`, `acoes`, `seta`, `itemNoSingular`, `itemNoPlural`, `selecionadaNoFeminino`, `textoDaContagem`, `rotuloDaRegiao`, `rotuloLimpar`, `children`, `className`)
 - **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
 
 ### barra-de-composicao
@@ -342,7 +342,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/campo-de-busca.tsx](src/app/components/ui/campo-de-busca.tsx)
 - **Quando usar:** CampoDeBusca (buscar numa lista): mesma API nos dois DS (FindLook e Dani Moscatelli). O campo de busca das listas e tabelas (parceiros, pesquisas, contatos): lupa à esquerda, o texto e o botão Limpar (×) quando há texto, que devolve o foco ao campo. Enter não envia formulário; Esc limpa. Para buscar no sistema inteiro, use o CampoDeBuscaGlobal do painel.
 - **Componentes:**
-  - `CampoDeBusca` (props: `valor`, `onValorChange`, `onBusca`, `atraso`, `rotulo`, `resultados`, `textos`, `rotuloVisivel`, `placeholder`, `className`, `id`)
+  - `CampoDeBusca` (props: `valor`, `onValorChange`, `onBusca`, `atraso`, `rotulo`, `resultados`, `textos`, `rotuloVisivel`, `forma`, `placeholder`, `className`, `id`)
 - **Onde ver:** Campos › Busca e copiar (`campos#campos-busca`)
 
 ### campo-de-email
@@ -402,6 +402,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardContent` (props: `className`)
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).
 - **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 42 seções (ver `catalogo.json`)
+
+### card-com-barra-lateral
+
+- **Arquivo:** [src/app/components/ui/card-com-barra-lateral.tsx](src/app/components/ui/card-com-barra-lateral.tsx)
+- **Quando usar:** CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).
+- **Componentes:**
+  - `CardComBarraLateral` (props: `tom`, `as`, `className`, `children`)
+- **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Cards › O que evitar (`cards#card-evitar`)
 
 ### card-de-artigo
 
@@ -812,7 +820,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 152 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 154 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -1350,7 +1358,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
-- **Onde ver:** Templates › Painel (`templates#template-painel`) · Botões › Controle segmentado (`buttons#segmented`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · e mais 22 seções (ver `catalogo.json`)
+- **Onde ver:** Templates › Painel (`templates#template-painel`) · Botões › Controle segmentado (`buttons#segmented`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · e mais 21 seções (ver `catalogo.json`)
 
 ### select
 
@@ -1539,17 +1547,17 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`). A tabela das listas do painel (parceiros, pesquisas, contatos) que nunca rola para o lado.
 - **Componentes:**
   - `TextoCortado` (props: `children`): Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).
-  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `umaLinha`, `onLinhaClick`, `linhaDeTotal`, `ultimaLinha`, `className`)
+  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `umaLinha`, `onLinhaClick`, `linhaDeTotal`, `ultimaLinha`, `aparencia`, `className`)
   - `BarraDeFerramentasDaTabela` (props: `busca`, `children`, `filtrosAtivos`, `inicio`, `className`): `inicio` (opcional): o que fica à esquerda (por exemplo, o total "48 registros"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.
-  - `DetalhesDaLinha` (props: `itens`, `className`): DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta, em pares rótulo e valor alinhados (os rótulos numa coluna, os valores na outra). Vai dentro da base cinza que a tabela desenha.
-- **Onde ver:** Campos › Tabela adaptável (`campos#campos-tabela`) · Exibição de dados › Tabela mestre (`data#tabela-mestre`) · Campos › Tabela com linha atual (`campos#tabela-linha-atual`) · e mais 3 seções (ver `catalogo.json`)
+  - `DetalhesDaLinha` (props: `itens`, `variante`, `className`): DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).
+- **Onde ver:** Campos › Tabela adaptável (`campos#campos-tabela`) · Cards › Card com barra lateral (`cards#card-barra-lateral`) · Exibição de dados › Tabela mestre (`data#tabela-mestre`) · e mais 5 seções (ver `catalogo.json`)
 
 ### tabela-mestre
 
 - **Arquivo:** [src/app/components/ui/tabela-mestre.tsx](src/app/components/ui/tabela-mestre.tsx)
 - **Quando usar:** Tabela mestre (datagrid): a tabela de onde partem todas as outras, num card só: título, abas com a busca e os filtros dentro, o total antes e depois dos filtros, seleção com ações em lote, editar e excluir pela linha, linhas que abrem, somente leitura com botões no rodapé, por página e paginação. Mesma API nos dois DS (Dani Moscatelli e FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:
 - **Componentes:**
-  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `abrirLinha`, `linhaDeTotal`, `ultimaLinha`, `tomDasAcoesEmLote`, `umaLinha`, `mostrarTotal`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
+  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `abrirLinha`, `linhaDeTotal`, `ultimaLinha`, `umaLinha`, `mostrarTotal`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
   - `CelulaCopiavel` (props: `valor`, `rotulo`, `copiado`, `className`): CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.
 - **Funções e constantes:** `TEXTOS_DA_TABELA_MESTRE`
 - **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
@@ -1691,7 +1699,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:396](src/app/components/showcase/TemplatesShowcase.tsx#L396) | `CabecalhoDaPagina`, `GradeDeCards`, `Select`, `Switch` | 8 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:574](src/app/components/showcase/TemplatesShowcase.tsx#L574) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (54)
+### 2.2 Padrões nas páginas de componentes (55)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1701,12 +1709,12 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `Secao` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:498](src/app/components/showcase/TemplatesResponsivos.tsx#L498) |  | 1 |
 | `RegraDoIconeComBase` | Templates › Ícone com base (`templates#template-icone-com-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:26](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L26) | `Card`, `GradeDeCards`, `IconeComBase` | 1 |
 | `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/BackgroundsShowcase.tsx:502](src/app/components/showcase/BackgroundsShowcase.tsx#L502) | `SegmentedControl` | 4 |
-| `CenaDoVidro`<br>Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene). | Cards › Vidro: acabamentos (`cards#card-glass`) (+3) | [src/app/components/showcase/CardShowcase.tsx:114](src/app/components/showcase/CardShowcase.tsx#L114) | `DoodleTexture`, `GlassScene` | 2 |
-| `GlassTestCard`<br>Card de teste: título e subtítulo reais sobre o vidro, com avaliação de contraste (WCAG AA) e alerta dentro do card quando a configuração compromete a acessibilidade. | Cards › Vidro: acabamentos (`cards#card-glass`) (+2) | [src/app/components/showcase/CardShowcase.tsx:176](src/app/components/showcase/CardShowcase.tsx#L176) | `GlassCard` | 1 |
-| `GlassFinishPicker` | Cards › Testar o vidro (`cards#card-glass-teste`) | [src/app/components/showcase/CardShowcase.tsx:214](src/app/components/showcase/CardShowcase.tsx#L214) | `Button`, `DoodleTexture`, `GlassCard`, `GlassScene`, `GradeDeCards`, `SegmentedControl`, `Slider` | 2 |
-| `CardPorFundo` | Cards › Por fundo (`cards#card-fundos`) | [src/app/components/showcase/CardShowcase.tsx:333](src/app/components/showcase/CardShowcase.tsx#L333) | `Button`, `Card` | 2 |
-| `DemoMesmaAltura`<br>Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:358](src/app/components/showcase/CardShowcase.tsx#L358) | `Badge`, `Button`, `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardMidia` +4 | 2 |
-| `CardDeExemplo`<br>Card pequeno dos exemplos certo e errado. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:430](src/app/components/showcase/CardShowcase.tsx#L430) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle` | 2 |
+| `CenaDoVidro`<br>Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene). | Cards › Vidro: acabamentos (`cards#card-glass`) (+3) | [src/app/components/showcase/CardShowcase.tsx:115](src/app/components/showcase/CardShowcase.tsx#L115) | `DoodleTexture`, `GlassScene` | 2 |
+| `GlassTestCard`<br>Card de teste: título e subtítulo reais sobre o vidro, com avaliação de contraste (WCAG AA) e alerta dentro do card quando a configuração compromete a acessibilidade. | Cards › Vidro: acabamentos (`cards#card-glass`) (+2) | [src/app/components/showcase/CardShowcase.tsx:177](src/app/components/showcase/CardShowcase.tsx#L177) | `GlassCard` | 1 |
+| `GlassFinishPicker` | Cards › Testar o vidro (`cards#card-glass-teste`) | [src/app/components/showcase/CardShowcase.tsx:215](src/app/components/showcase/CardShowcase.tsx#L215) | `Button`, `DoodleTexture`, `GlassCard`, `GlassScene`, `GradeDeCards`, `SegmentedControl`, `Slider` | 2 |
+| `CardPorFundo` | Cards › Por fundo (`cards#card-fundos`) | [src/app/components/showcase/CardShowcase.tsx:334](src/app/components/showcase/CardShowcase.tsx#L334) | `Button`, `Card` | 2 |
+| `DemoMesmaAltura`<br>Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:359](src/app/components/showcase/CardShowcase.tsx#L359) | `Badge`, `Button`, `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardMidia` +4 | 2 |
+| `CardDeExemplo`<br>Card pequeno dos exemplos certo e errado. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:431](src/app/components/showcase/CardShowcase.tsx#L431) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle` | 2 |
 | `CardsDeKpi`<br>Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards). | Cards › Arquitetura de informação (`cards#card-ia`) | [src/app/components/showcase/DataShowcase.tsx:431](src/app/components/showcase/DataShowcase.tsx#L431) | `GradeDeCards` | 2 |
 | `WobbleCardConteudo`<br>Card com wobble: demonstração com controles (usada na página Cards). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/MotionShowcase.tsx:1824](src/app/components/showcase/MotionShowcase.tsx#L1824) |  | 5 |
 | `ShineBorderConteudo`<br>Shine Border: velocidades, combinações de cor, tokens e acessibilidade (usado na página Cards). | Cards › Shine Border (`cards#card-shine`) | [src/app/components/showcase/MotionShowcase.tsx:1928](src/app/components/showcase/MotionShowcase.tsx#L1928) | `ShineBorder` | 5 |
@@ -1720,6 +1728,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
+| `BalaoSozinho`<br>O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:332](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L332) | `BalaoDeAcoesEmLote` | 1 |
 | `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:71](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L71) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
 | `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:133](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L133) | `AlertaComAcao`, `BotaoDoAlerta`, `GradeDeCards`, `LinkDoAlerta` | 1 |
 | `Alert` | Feedback › Alertas (`feedback#alerts`) | [src/app/components/showcase/FeedbackShowcase.tsx:80](src/app/components/showcase/FeedbackShowcase.tsx#L80) | `Alert`, `AlertDescription`, `AlertTitle` | 1 |
@@ -1819,9 +1828,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Motion Design › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1254](src/app/components/showcase/MotionShowcase.tsx#L1254) |  | 7 |
 | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1601](src/app/components/showcase/MotionShowcase.tsx#L1601) |  | 6 |
 | Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:154](src/app/components/showcase/CatalogoShowcase.tsx#L154) | `Input` | 5 |
-| Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610) | `Card`, `GradeDeCards` | 3 |
-| Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:949](src/app/components/showcase/CardShowcase.tsx#L949) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards`, `ItemDaGrade` +1 | 3 |
-| Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1095](src/app/components/showcase/CardShowcase.tsx#L1095) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
+| Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:611](src/app/components/showcase/CardShowcase.tsx#L611) | `Card`, `GradeDeCards` | 3 |
+| Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:950](src/app/components/showcase/CardShowcase.tsx#L950) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards`, `ItemDaGrade` +1 | 3 |
+| Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1096](src/app/components/showcase/CardShowcase.tsx#L1096) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
 | Cards › A ação no card (`cards#card-acao`) | [src/app/components/showcase/shared/AcaoNoCardDocs.tsx:135](src/app/components/showcase/shared/AcaoNoCardDocs.tsx#L135) | `AcoesDoCard`, `BotaoDeAcoes`, `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle` +2 | 4 |
 | Gráficos › Cores dos gráficos (`graficos#graficos-cores`) | [src/app/components/showcase/GraficosShowcase.tsx:546](src/app/components/showcase/GraficosShowcase.tsx#L546) | `BarrasEmpilhadas100`, `BarrasOrdenadas`, `GradeDeCards`, `GraficoDeLinhas`, `GraficoDeRosca`, `MapaDeCalorMatricial` | 9 |
 | Gráficos › Como escolher (`graficos#graficos-escolher`) | [src/app/components/showcase/GraficosShowcase.tsx:862](src/app/components/showcase/GraficosShowcase.tsx#L862) | `GradeDeCards` | 4 |
@@ -2064,9 +2073,9 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 Regras documentadas no site. Antes de montar uma tela, leia as que valem para ela.
 
 - **Hierarquia de ações: principal, secundária e terciária** — Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · [src/app/components/showcase/UsabilityShowcase.tsx:286](src/app/components/showcase/UsabilityShowcase.tsx#L286)
-- **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:527](src/app/components/showcase/CardShowcase.tsx#L527)
-- **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610)
-- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1280](src/app/components/showcase/CardShowcase.tsx#L1280)
+- **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:528](src/app/components/showcase/CardShowcase.tsx#L528)
+- **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:611](src/app/components/showcase/CardShowcase.tsx#L611)
+- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1283](src/app/components/showcase/CardShowcase.tsx#L1283)
 - **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:200](src/app/components/showcase/FeedbackShowcase.tsx#L200)
 - **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:236](src/app/components/showcase/FeedbackShowcase.tsx#L236)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:143](src/app/components/showcase/GridShowcase.tsx#L143)
@@ -2184,6 +2193,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Mais ações (BotaoMaisAcoes e JanelaDeAcoes)](propostas/2026-12-01-mais-acoes.md) | — | proposta |
 | [Tabela mestre (datagrid)](propostas/2026-12-01-tabela-mestre.md) | `TabelaMestre e CelulaCopiavel em src/app/components/ui/tabela-mestre.tsx, BalaoDeAcoesEmLote em src/app/components/ui/balao-de-acoes-em-lote.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx)` | em revisão |
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
+| [Card com barra lateral](propostas/2026-12-02-card-com-barra-lateral.md) | `CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx` | proposta |
 
 ## 6. Páginas e âncoras do site
 
@@ -2204,9 +2214,9 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Templates** (`templates`): `template-painel` Painel · `template-painel-pecas` Peças do painel · `template-icone-com-base` Ícone com base · `template-dashboard` Dashboard · `template-settings` Configurações · `template-auth` Autenticação · `template-team` Equipe · `template-inbox` Caixa de entrada · `template-pricing` Preços · `template-contact` Contato · `template-landing` Landing page · `templates-tokens` Tokens
 - **Catálogo de componentes** (`catalogo`): `catalogo-lista` Todos os componentes
 - **Botões** (`buttons`): `buttons` Variantes de botão · `botao-suave` Botão suave · `segmented` Controle segmentado · `alternador-compacto` Alternador compacto · `buttons-tokens` Tokens · `botao-quebra` Texto longo no botão
-- **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-states` Estados · `card-animacao` Animação · `card-shine` Shine Border · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card · `card-acao` A ação no card · `card-publicacao` Card de publicação
+- **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-states` Estados · `card-animacao` Animação · `card-shine` Shine Border · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card · `card-acao` A ação no card · `card-publicacao` Card de publicação · `card-barra-lateral` Card com barra lateral
 - **Gráficos** (`graficos`): `graficos-catalogo` Catálogo completo · `graficos-catalogo-comparacao` · `graficos-catalogo-tempo` · `graficos-catalogo-composicao` · `graficos-catalogo-relacoes` · `graficos-catalogo-distribuicao` · `graficos-catalogo-geografia` · `graficos-cores` Cores dos gráficos · `graficos-escolher` Como escolher · `graficos-rosca` Rosca · `graficos-recomendados` Gráficos recomendados · `graficos-inteligencia` Design de inteligência · `graficos-componentes` Componentes e props · `graficos-acessibilidade` Acessibilidade dos gráficos · `card-de-resultado` Card de resultado · `resumo-de-resultado` Resumo de resultado · `barras-destaque-e-funil` Escala em ordem e funil · `barras-com-link` Barras ordenadas com link
-- **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `charts` Gráficos · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `data-tokens` Tokens · `grade-de-miniaturas` Grade de miniaturas · `tm-toque` Ao tocar na linha · `tm-lote` Balão das ações em lote · `tm-estado` Estado · `tm-largura` Largura da tabela · `tabela-mestre` Tabela mestre
+- **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `charts` Gráficos · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `data-tokens` Tokens · `grade-de-miniaturas` Grade de miniaturas · `tm-toque` Ao tocar na linha · `tm-estado` Estado · `tm-largura` Largura da tabela · `tabela-mestre` Tabela mestre
 - **Feedback** (`feedback`): `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `toasts` Toasts · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens

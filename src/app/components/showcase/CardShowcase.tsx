@@ -1,3 +1,4 @@
+import { SecaoCardComBarraLateral } from "./shared/CardComBarraLateralDocs";
 import React, { useState } from "react";
 import { Check, ChevronRight, Image, LayoutPanelTop, MousePointer2, ShieldCheck, Sparkles, AlertCircle } from "lucide-react";
 import { useI18n } from "../../i18n";
@@ -1277,6 +1278,8 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
 
       {/* ═══ PARTE 4: O QUE EVITAR ═══ */}
       <Parte id="card-evitar" numero={t("Part 4", "Parte 4")} titulo={t("What to avoid", "O que evitar")} texto={t("Practices that are not recommended, gathered in one place.", "Práticas que não são recomendadas, reunidas num só lugar.")} />
+      <SecaoCardComBarraLateral />
+
       <section id="card-guidelines" className="scroll-mt-32 space-y-6">
         <div>
           <SubTitle>{t("Solid card", "Card sólido")}</SubTitle>

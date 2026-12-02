@@ -1,5 +1,5 @@
 import React from "react";
-import { CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus } from "lucide-react";
+import { Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -76,18 +76,18 @@ function rotuloDaSituacao(s: Situacao, t: T) {
 function ChipDaSituacao({ s, t }: { s: Situacao; t: T }) {
   const tom = s === "ativo" ? "sucesso" : s === "pausado" ? "aviso" : "neutro";
   const icone = s === "ativo" ? <CircleCheck /> : s === "pausado" ? <CirclePause /> : <Archive />;
-  return <ChipDeEstado tom={tom} icone={icone}>{rotuloDaSituacao(s, t)}</ChipDeEstado>;
+  return <ChipDeEstado tom={tom} icone={icone} className="uppercase tracking-[0.06em]">{rotuloDaSituacao(s, t)}</ChipDeEstado>;
 }
 
 function colunasDeExemplo(t: T): ColunaDaTabelaMestre<RegistroDeExemplo>[] {
   return [
-    { id: "nome", titulo: t("Name", "Nome"), principal: true, celula: (r) => r.nome, largura: 180, ordenavel: true, valorParaOrdenar: (r) => r.nome },
-    { id: "email", titulo: t("E-mail", "E-mail"), celula: (r) => <span className="font-normal text-muted-foreground"><CelulaCopiavel valor={r.email} rotulo={t("Copy e-mail", "Copiar e-mail")} copiado={t("E-mail copied", "E-mail copiado")} /></span>, valorParaOrdenar: (r) => r.email, truncar: false, prioridade: 4, largura: 190, larguraMaxima: 280 },
+    { id: "nome", titulo: t("Name", "Nome"), principal: true, celula: (r) => r.nome, largura: 150, ordenavel: true, valorParaOrdenar: (r) => r.nome },
+    { id: "email", titulo: t("E-mail", "E-mail"), celula: (r) => <span className="font-normal text-muted-foreground"><CelulaCopiavel valor={r.email} rotulo={t("Copy e-mail", "Copiar e-mail")} copiado={t("E-mail copied", "E-mail copiado")} /></span>, valorParaOrdenar: (r) => r.email, truncar: false, prioridade: 3, largura: 180, larguraMaxima: 280 },
     { id: "cidade", titulo: t("City", "Cidade"), celula: (r) => r.cidade, truncar: true, prioridade: 5, largura: 128, larguraMaxima: 180, ordenavel: true, valorParaOrdenar: (r) => r.cidade },
     { id: "categoria", titulo: t("Category", "Categoria"), celula: (r) => <span className="ds-etiqueta-tema">{r.categoria}</span>, prioridade: 6, largura: 140, larguraMaxima: 170 },
-    { id: "situacao", titulo: t("Status", "Situação"), celula: (r) => <ChipDaSituacao s={r.situacao} t={t} />, prioridade: 1, largura: 136, larguraMaxima: 150 },
+    { id: "situacao", titulo: t("Status", "Situação"), celula: (r) => <ChipDaSituacao s={r.situacao} t={t} />, prioridade: 1, largura: 150, larguraMaxima: 170 },
     { id: "valor", titulo: t("Amount", "Valor"), celula: (r) => <span className="tabular-nums">{moeda(r.valor)}</span>, alinhar: "fim", prioridade: 2, largura: 120, larguraMaxima: 140, ordenavel: true, valorParaOrdenar: (r) => r.valor },
-    { id: "cadastro", titulo: t("Added", "Cadastro"), celula: (r) => <span className="tabular-nums text-muted-foreground">{data(r.cadastro)}</span>, prioridade: 3, largura: 120, larguraMaxima: 130, ordenavel: true, valorParaOrdenar: (r) => r.cadastro },
+    { id: "cadastro", titulo: t("Added", "Cadastro"), celula: (r) => <span className="tabular-nums text-muted-foreground">{data(r.cadastro)}</span>, prioridade: 4, largura: 120, larguraMaxima: 130, ordenavel: true, valorParaOrdenar: (r) => r.cadastro },
   ];
 }
 
@@ -152,15 +152,19 @@ function textosDaDemo(t: T): Partial<TextosDaTabelaMestre> {
   };
 }
 
+/** Ícone de cada informação nos detalhes (o mesmo ícone sempre para a mesma informação). */
+const ICONES: Record<string, React.ReactNode> = { cidade: <MapPin />, categoria: <Tag />, cadastro: <CalendarDays />, email: <Mail />, valor: <Wallet />, situacao: <CircleCheck /> };
+
 /** Detalhes da linha aberta: só o que não está na linha (as colunas que ficaram de fora e informações a mais). */
 function Detalhes({ r, t, ocultas }: { r: RegistroDeExemplo; t: T; ocultas: ColunaDaTabelaMestre<RegistroDeExemplo>[] }) {
   return (
     <DetalhesDaLinha
+      variante="blocos"
       itens={[
-        ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(r) })),
-        { rotulo: t("Phone", "Telefone"), valor: <span className="tabular-nums">{r.telefone}</span> },
-        { rotulo: t("Updated", "Atualizado em"), valor: <span className="tabular-nums">{r.atualizado}</span> },
-        { rotulo: t("Note", "Observação"), valor: r.observacao },
+        ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(r), icone: ICONES[c.id] })),
+        { rotulo: t("Phone", "Telefone"), valor: <span className="tabular-nums">{r.telefone}</span>, icone: <Phone /> },
+        { rotulo: t("Updated", "Atualizado em"), valor: <span className="tabular-nums">{r.atualizado}</span>, icone: <CalendarDays /> },
+        { rotulo: t("Note", "Observação"), valor: r.observacao, icone: <MessageCircle /> },
       ]}
     />
   );
@@ -240,7 +244,6 @@ function DemoInterativa() {
   const [estado, setEstado] = React.useState("dados");
   const [largura, setLargura] = React.useState("toda");
   const [toque, setToque] = React.useState("expandir");
-  const [tomDoLote, setTomDoLote] = React.useState<"cinza" | "rosa">("cinza");
   const liga = (k: keyof Recursos) => (v: boolean) => setR((x) => ({ ...x, [k]: v }));
   const itens: [keyof Recursos, string][] = [
     ["titulo", t("Title and main action", "Título e ação principal")],
@@ -265,8 +268,6 @@ function DemoInterativa() {
         <div className="mt-6 grid gap-6 border-t border-border pt-6 md:grid-cols-2">
           <Escolha id="tm-toque" titulo={t("Tapping the row", "Ao tocar na linha")} valor={toque} onChange={setToque}
             opcoes={[{ value: "expandir", label: t("Opens details", "Abre os detalhes") }, { value: "abrir", label: t("Goes to the page", "Vai para a página") }]} />
-          <Escolha id="tm-lote" titulo={t("Bulk actions balloon", "Balão das ações em lote")} valor={tomDoLote} onChange={(v) => setTomDoLote(v as "cinza" | "rosa")}
-            opcoes={[{ value: "cinza", label: t("Light grey", "Cinza claro") }, { value: "rosa", label: t("Light pink", "Rosa claro") }]} />
           <Escolha id="tm-estado" titulo={t("State", "Estado")} valor={estado} onChange={setEstado}
             opcoes={[{ value: "dados", label: t("Data", "Dados") }, { value: "carregando", label: t("Loading", "Carregando") }, { value: "vazio", label: t("Empty", "Vazio") }]} />
           <Escolha id="tm-largura" titulo={t("Table width", "Largura da tabela")} valor={largura} onChange={setLargura}
@@ -292,7 +293,6 @@ function DemoInterativa() {
           filtros={r.filtros ? filtrosDeExemplo(t) : undefined}
           escolherColunas={r.colunas}
           selecionavel={r.selecao}
-          tomDasAcoesEmLote={tomDoLote}
           acoesEmLote={[
             { rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined },
             { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: arquivar },
@@ -328,30 +328,24 @@ function DemoInterativa() {
   );
 }
 
-/** As duas versões do balão das ações em lote, lado a lado, para a escolha. */
-function VersoesDoBalao() {
+/** O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. */
+function BalaoSozinho() {
   const { t } = useI18n();
-  const acoes = [
-    { rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden /> },
-    { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden /> },
-    { rotulo: t("Delete", "Excluir"), destrutiva: true },
-  ];
   return (
-    <div className="grid gap-6 lg:grid-cols-2" data-versoes-do-balao>
-      {(["cinza", "rosa"] as const).map((tom) => (
-        <ShowcaseCard key={tom} rotulo={tom === "cinza" ? t("Light grey", "Cinza claro") : t("Light pink (lighter than a selected row)", "Rosa claro (mais claro que a linha selecionada)")} className="pb-8">
-          <BalaoDeAcoesEmLote
-            tom={tom}
-            selecionados={3}
-            onLimpar={() => undefined}
-            itemNoSingular={t("record", "registro")}
-            itemNoPlural={t("records", "registros")}
-            rotuloLimpar={t("Clear selection", "Limpar seleção")}
-            rotuloDaRegiao={tom === "cinza" ? t("Example: grey balloon", "Exemplo: balão cinza") : t("Example: pink balloon", "Exemplo: balão rosa")}
-            acoes={acoes}
-          />
-        </ShowcaseCard>
-      ))}
+    <div className="rounded-xl border border-border bg-card px-4 pb-10 pt-6 sm:px-8" data-balao-sozinho>
+      <BalaoDeAcoesEmLote
+        selecionados={2}
+        onLimpar={() => undefined}
+        itemNoSingular={t("record", "registro")}
+        itemNoPlural={t("records", "registros")}
+        rotuloLimpar={t("Clear selection", "Limpar seleção")}
+        rotuloDaRegiao={t("Example: bulk actions balloon", "Exemplo: balão das ações em lote")}
+        acoes={[
+          { rotulo: t("Send e-mail", "Enviar e-mail"), icone: <Mail aria-hidden /> },
+          { rotulo: t("Archive", "Arquivar"), icone: <Archive aria-hidden /> },
+          { rotulo: t("Delete", "Excluir"), icone: <Trash aria-hidden />, destrutiva: true },
+        ]}
+      />
     </div>
   );
 }
@@ -580,11 +574,11 @@ export function SecaoTabelaMestre() {
       id="tabela-mestre"
       titulo={t("Master table", "Tabela mestre")}
       quando={t(
-        "The table every other table comes from. One card with title, underlined tabs (search and filters inside the tab), the total before and after filters, selection with a balloon of bulk actions, edit and delete from the row, rows that open or rows that go to the item page, read-only mode with footer buttons, per page, pagination, a total row and a button in the last row. One line per cell: long text ends in an ellipsis with a tooltip. Turn each part on and off below.",
-        "A tabela de onde partem todas as outras. Um card com título, abas sublinhadas (a busca e os filtros ficam dentro da aba), o total antes e depois dos filtros, seleção com o balão das ações em lote, editar e excluir pela linha, linhas que abrem ou linhas que levam à página do item, modo somente leitura com botões no rodapé, por página, paginação, linha de total e botão na última linha. Uma linha só por célula: o texto longo termina em reticências, com dica. Ligue e desligue cada parte abaixo.",
+        "The table every other table comes from, in a clean design: no extra divider lines, a rounded grey bar for the column titles, the brand colour only where something is active or actionable. One card with title, underlined tabs (search and filters inside the tab), the total before and after filters, selection with a balloon of bulk actions, edit and delete from the row, rows that open or rows that go to the item page, read-only mode with footer buttons, per page, pagination, a total row and a button in the last row. One line per cell: long text ends in an ellipsis with a tooltip. Turn each part on and off below.",
+        "A tabela de onde partem todas as outras, num desenho limpo: sem linhas divisórias sobrando, uma barra cinza arredondada para os títulos das colunas, a cor da marca só onde algo está ativo ou pode ser tocado. Um card com título, abas sublinhadas (a busca e os filtros ficam dentro da aba), o total antes e depois dos filtros, seleção com o balão das ações em lote, editar e excluir pela linha, linhas que abrem ou linhas que levam à página do item, modo somente leitura com botões no rodapé, por página, paginação, linha de total e botão na última linha. Uma linha só por célula: o texto longo termina em reticências, com dica. Ligue e desligue cada parte abaixo.",
       )}
-      arquivo="ui/tabela-mestre.tsx · ui/tabela-adaptavel.tsx · ui/balao-de-acoes-em-lote.tsx"
-      nomes={["TabelaMestre", "CelulaCopiavel", "TabelaAdaptavel", "DetalhesDaLinha", "BalaoDeAcoesEmLote"]}
+      arquivo="ui/tabela-mestre.tsx · ui/tabela-adaptavel.tsx · ui/balao-de-acoes-em-lote.tsx · ui/card-com-barra-lateral.tsx"
+      nomes={["TabelaMestre", "CelulaCopiavel", "TabelaAdaptavel", "DetalhesDaLinha", "BalaoDeAcoesEmLote", "CardComBarraLateral"]}
       api={`<TabelaMestre
   linhas={registros} chave={r => r.id} rotuloDaLinha={r => r.nome}
   item={{ singular: "registro", plural: "registros" }}
@@ -597,12 +591,12 @@ export function SecaoTabelaMestre() {
   abas={[{ valor: "todos", rotulo: "Todos" }, { valor: "ativo", rotulo: "Ativos", filtro: r => r.ativo }]}
   buscarEm={r => r.nome + " " + r.email}
   filtros={[{ id: "cidade", rotulo: "Cidade", opcoes, valorDe: r => r.cidade }]}
-  escolherColunas selecionavel tomDasAcoesEmLote="cinza"
+  escolherColunas selecionavel
   acoesEmLote={[{ rotulo: "Arquivar", icone: <Archive />, onAcionar: arquivar }]}
   edicao={{ formulario: ({ rascunho, mudar, erros }) => …, validar, onSalvar }}
   exclusao={{ onExcluir: excluir, onDesfazer: desfazer }}
   /* Tocar na linha: UM dos dois */
-  expandir={(r, { ocultas }) => <DetalhesDaLinha itens={[...ocultas.map(c => ({ rotulo: c.titulo, valor: c.celula(r) })), …]} />}
+  expandir={(r, { ocultas }) => <DetalhesDaLinha variante="blocos" itens={[...ocultas.map(c => ({ rotulo: c.titulo, valor: c.celula(r) })), …]} />}
   // abrirLinha={r => navegar("/registros/" + r.id)}
   porPagina={10} opcoesPorPagina={[10, 25, 50]}   // ou paginar="mais"
   linhaDeTotal={{ rotulo: "Total", celulas: { valor: "R$ 48.000,00" } }}
@@ -625,14 +619,14 @@ export function SecaoTabelaMestre() {
     >
       <DemoInterativa />
       <div className="space-y-4">
-        <SubTitle>{t("Bulk actions: the two versions of the balloon", "Ações em lote: as duas versões do balão")}</SubTitle>
+        <SubTitle>{t("Bulk actions: the balloon", "Ações em lote: o balão")}</SubTitle>
         <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">
           {t(
-            "When rows are selected, a balloon opens above the table with the actions for them; its arrow points to the select-all box. The buttons inside are outlined (border and text only). Two colours to compare: light grey, and a pink lighter than the selected rows.",
-            "Quando há linhas selecionadas, um balão abre acima da tabela com as ações para elas; a seta aponta para a caixa de selecionar todas. Os botões de dentro são de contorno (só borda e texto). Duas cores para comparar: cinza claro e um rosa mais claro que o das linhas selecionadas.",
+            "When rows are selected, a white balloon floats above the table, with a diffuse shadow and no border; its arrow points to the select-all box. The count is in the brand colour, the actions are underlined text links with icons, separated by thin dividers, and the X clears the selection. The DS Tooltip (thin border, short shadow, made for short texts) does not fit this balloon, so it has its own design.",
+            "Quando há linhas selecionadas, um balão branco flutua acima da tabela, com sombra difusa e sem borda; a seta aponta para a caixa de selecionar todas. A contagem fica na cor da marca, as ações são links de texto sublinhados com ícone, separados por divisórias finas, e o X limpa a seleção. O Tooltip do DS (borda fina, sombra curta, feito para textos curtos) não serve para este balão, por isso ele tem desenho próprio.",
           )}
         </p>
-        <VersoesDoBalao />
+        <BalaoSozinho />
       </div>
       <div className="space-y-4">
         <SubTitle>{t("Every other table comes from the master table", "Da tabela mestre partem todas as outras")}</SubTitle>
