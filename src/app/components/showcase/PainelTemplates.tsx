@@ -219,12 +219,12 @@ export function PecasDoPainel() {
   const [abaPecas, setAbaPecas] = useState("perfis");
   return (
     <div className="space-y-10">
-      {/* 1 e 2. Casca do painel (barra superior e menu lateral) e cabeçalho da página: ficam em Cabeçalhos e menus › Área logada. */}
+      {/* 1 e 2. Casca do painel (barra superior e menu lateral) e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo. */}
       <VejaEm
         secao="cabecalhos-e-menus"
         ancora="cabecalhos-area-logada"
         titulo={t("1 and 2. Panel shell and page header", "1 e 2. Casca do painel e cabeçalho da página")}
-        texto={t("The top bar, the side menu, the account menu and the page header are in Components › Headers & menus, in the Logged-in area (panels) part.", "A barra superior, o menu lateral, o menu da conta e o cabeçalho da página ficam em Componentes › Cabeçalhos e menus, na parte Área logada (painéis).")}
+        texto={t("The top bar, the side menu, the account menu and the page header are in Components › Headers & menus › Types, in the Admin panel tab.", "A barra superior, o menu lateral, o menu da conta e o cabeçalho da página ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo.")}
         rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
       />
 
@@ -351,11 +351,11 @@ export function PecasDoPainel() {
   );
 }
 
-/** Barra superior e menu lateral do painel (mostrados em Cabeçalhos e menus › Área logada). */
+/** Barra superior e menu lateral do painel (mostrados em Cabeçalhos e menus › Tipos › Painel administrativo). */
 export function SecaoCascaDoPainel() {
   const { t } = useI18n();
   return (
-        <div id="casca-do-painel" className="scroll-mt-32 space-y-4">
+        <section id="casca-do-painel" className="scroll-mt-32 space-y-4">
           <SectionHeader
             title={t("Top bar and side menu", "Barra superior e menu lateral")}
             description={t(
@@ -390,6 +390,6 @@ export function SecaoCascaDoPainel() {
               </div>
             </Exemplo>
           </GradeDeCards>
-        </div>
+        </section>
   );
 }

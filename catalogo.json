@@ -7,11 +7,11 @@
   "resumo": {
     "arquivosDeComponentes": 157,
     "componentesExportados": 478,
-    "templatesEPadroesSoEmDemonstracao": 95,
+    "templatesEPadroesSoEmDemonstracao": 96,
     "secoesComMarcacaoAMao": 47,
     "tokens": 176,
     "paginas": 34,
-    "ancoras": 299,
+    "ancoras": 302,
     "propostas": 83
   },
   "componentes": [
@@ -129,7 +129,7 @@
           "ancora": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 349,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -541,7 +541,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 582,
+          "linha": 578,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertDialog",
@@ -705,7 +705,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 465,
+          "linha": 466,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -1501,7 +1501,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570,
+          "linha": 664,
           "uso": "direto",
           "exports": [
             "BotaoSubir"
@@ -1513,7 +1513,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BotaoSubir"
@@ -1850,7 +1850,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 90,
+          "linha": 91,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1922,7 +1922,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2126,7 +2126,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281,
+          "linha": 277,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2306,7 +2306,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2318,7 +2318,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570,
+          "linha": 664,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2330,7 +2330,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
+          "linha": 381,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2822,7 +2822,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2832,9 +2832,9 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362,
+          "linha": 435,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2939,19 +2939,19 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
           ]
         },
         {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 652,
+          "linha": 461,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -3295,7 +3295,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281,
+          "linha": 277,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3530,7 +3530,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -4801,7 +4801,20 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
+          "linha": 381,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Card",
+            "CardContent"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -5719,7 +5732,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -5731,7 +5744,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 407,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -6824,7 +6837,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6836,7 +6849,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 354,
+          "linha": 355,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6848,7 +6861,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -7022,7 +7035,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281,
+          "linha": 277,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -7040,6 +7053,23 @@
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 534,
           "uso": "direto",
+          "exports": [
+            "Dialog",
+            "DialogTrigger",
+            "DialogContent",
+            "DialogHeader",
+            "DialogTitle",
+            "DialogDescription"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 435,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Dialog",
             "DialogTrigger",
@@ -7577,7 +7607,7 @@
           "ancora": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 218,
+          "linha": 217,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -9271,7 +9301,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 465,
+          "linha": 466,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9284,6 +9314,18 @@
           "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "mais-acoes",
+          "titulo": "Mais ações",
+          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
+          "linha": 38,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9565,18 +9607,6 @@
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
           "linha": 733,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Overlays",
-          "ancora": "mais-acoes",
-          "titulo": "Mais ações",
-          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
-          "linha": 38,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10212,7 +10242,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10224,7 +10254,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 354,
+          "linha": 355,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10236,7 +10266,19 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 406,
+          "linha": 407,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-menu-ancoras",
+          "titulo": "Menu de âncoras",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 461,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10248,7 +10290,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 469,
+          "linha": 563,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10260,7 +10302,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 513,
+          "linha": 607,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10272,7 +10314,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570,
+          "linha": 664,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10317,22 +10359,10 @@
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "nav-menu-ancoras",
-          "titulo": "Menu de âncoras",
-          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 652,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
+          "linha": 381,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12106,7 +12136,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12118,7 +12148,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12130,7 +12160,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12444,7 +12474,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 582,
+          "linha": 578,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Input"
@@ -12705,7 +12735,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705,
           "uso": "dentro de outro exemplo",
@@ -13217,9 +13247,9 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "PassoDaLista",
@@ -13372,7 +13402,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 223,
+          "linha": 224,
           "uso": "direto",
           "exports": [
             "versaoLucide"
@@ -13515,24 +13545,12 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "overlays",
-          "paginaRotulo": "Overlays",
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
           "ancora": "mais-acoes",
           "titulo": "Mais ações",
           "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
           "linha": 38,
-          "uso": "direto",
-          "exports": [
-            "BotaoMaisAcoes"
-          ]
-        },
-        {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-pagina",
-          "titulo": "Cabeçalho da página",
-          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
           "uso": "direto",
           "exports": [
             "BotaoMaisAcoes"
@@ -13715,12 +13733,12 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 652,
+          "linha": 461,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13732,7 +13750,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13744,7 +13762,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -14171,7 +14189,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 201,
+          "linha": 200,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -14222,7 +14240,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 194,
+          "linha": 195,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;",
           "props": [
             "titulo",
@@ -14248,7 +14266,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 451,
+          "linha": 453,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14279,7 +14297,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
+          "linha": 381,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14303,9 +14321,9 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14317,7 +14335,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 437,
+          "linha": 510,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14329,7 +14347,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 443,
+          "linha": 516,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14341,7 +14359,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 449,
+          "linha": 522,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14353,7 +14371,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 458,
+          "linha": 531,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14365,10 +14383,22 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 464,
+          "linha": 537,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
+            "AbasDaPagina"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalhos-e-menus",
+          "titulo": "Tipos",
+          "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
+          "linha": 68,
+          "uso": "direto",
+          "exports": [
             "AbasDaPagina"
           ]
         },
@@ -14443,6 +14473,19 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CabecalhoDaPagina",
+            "AbasDaPagina"
           ]
         },
         {
@@ -15214,7 +15257,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 406,
+          "linha": 407,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -15226,7 +15269,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -15238,7 +15281,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Parallax"
@@ -15386,7 +15429,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -15606,7 +15649,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281,
+          "linha": 277,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -15670,7 +15713,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 469,
+          "linha": 563,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -15682,7 +15725,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -15694,7 +15737,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -15860,7 +15903,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -16124,7 +16167,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 513,
+          "linha": 607,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -16136,7 +16179,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -16148,7 +16191,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619,
+          "linha": 713,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -16212,7 +16255,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 407,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -16551,7 +16594,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "Select",
@@ -16567,7 +16610,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 407,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "Select"
@@ -16726,7 +16769,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -16738,7 +16781,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -16861,7 +16904,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 582,
+          "linha": 578,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -17583,9 +17626,9 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362,
+          "linha": 435,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
@@ -17737,7 +17780,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570,
+          "linha": 664,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -17749,7 +17792,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -17808,7 +17851,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 407,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -17820,7 +17863,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 465,
+          "linha": 466,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -17878,7 +17921,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705,
           "uso": "dentro de outro exemplo",
@@ -18227,7 +18270,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155,
+          "linha": 156,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -18299,7 +18342,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 582,
+          "linha": 578,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -18667,6 +18710,18 @@
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
+          ]
+        },
+        {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-library",
+          "titulo": "Biblioteca",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 224,
+          "uso": "direto",
+          "exports": [
+            "Dica"
           ]
         },
         {
@@ -19155,7 +19210,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 511,
+          "linha": 512,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19215,7 +19270,7 @@
           "ancora": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 294,
+          "linha": 298,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19227,7 +19282,7 @@
           "ancora": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 427,
+          "linha": 423,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19705,7 +19760,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308,
+          "linha": 381,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19717,7 +19772,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 437,
+          "linha": 510,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19729,7 +19784,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 443,
+          "linha": 516,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19741,7 +19796,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 449,
+          "linha": 522,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19753,7 +19808,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 458,
+          "linha": 531,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19765,7 +19820,19 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 464,
+          "linha": 537,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21674,7 +21741,7 @@
       "nome": "DrawerDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 101,
+      "linha": 100,
       "descricao": "Drawer",
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
@@ -21694,7 +21761,7 @@
       "nome": "DataNaJanela",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 150,
+      "linha": 149,
       "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
       "pagina": "overlays",
       "paginaRotulo": "Overlays",
@@ -21705,7 +21772,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281
+          "linha": 277
         }
       ],
       "usaComponentes": [
@@ -22127,7 +22194,7 @@
       "nome": "CaixaDeRolagem",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 46,
+      "linha": 45,
       "descricao": "Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -22138,7 +22205,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 162
         },
         {
           "pagina": "navegacao-landing",
@@ -22146,7 +22213,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227
+          "linha": 228
         },
         {
           "pagina": "navegacao-landing",
@@ -22154,7 +22221,15 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 406
+          "linha": 407
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-menu-ancoras",
+          "titulo": "Menu de âncoras",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 461
         },
         {
           "pagina": "navegacao-landing",
@@ -22162,7 +22237,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 469
+          "linha": 563
         },
         {
           "pagina": "navegacao-landing",
@@ -22170,7 +22245,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 513
+          "linha": 607
         },
         {
           "pagina": "navegacao-landing",
@@ -22178,15 +22253,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570
-        },
-        {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "nav-menu-ancoras",
-          "titulo": "Menu de âncoras",
-          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 652
+          "linha": 664
         }
       ],
       "usaComponentes": [],
@@ -22196,7 +22263,7 @@
       "nome": "Recheio",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 98,
+      "linha": 97,
       "descricao": "Blocos neutros para dar rolagem às demonstrações (decorativos).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -22207,7 +22274,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227
+          "linha": 228
         },
         {
           "pagina": "navegacao-landing",
@@ -22215,7 +22282,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 406
+          "linha": 407
         },
         {
           "pagina": "navegacao-landing",
@@ -22223,7 +22290,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 513
+          "linha": 607
         }
       ],
       "usaComponentes": [],
@@ -22242,7 +22309,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705
         }
@@ -22263,7 +22330,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705
         }
@@ -22284,7 +22351,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705
         }
@@ -22354,7 +22421,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 437
+          "linha": 510
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22362,7 +22429,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 443
+          "linha": 516
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22370,7 +22437,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 449
+          "linha": 522
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22378,7 +22445,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 458
+          "linha": 531
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22386,7 +22453,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 464
+          "linha": 537
         }
       ],
       "usaComponentes": [],
@@ -22405,9 +22472,9 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362
+          "linha": 435
         }
       ],
       "usaComponentes": [
@@ -22420,7 +22487,7 @@
       "nome": "MiniaturaDeLargura",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 198,
+      "linha": 202,
       "descricao": "Miniatura de uma largura (demonstração): o cabeçalho montado numa largura fixa, como numa tela daquele tamanho, e reduzido para caber no espaço da página.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22429,9 +22496,38 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362
+          "linha": 435
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Dialog",
+        "DialogContent",
+        "DialogDescription",
+        "DialogHeader",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "elementosFeitosAMao": 2
+    },
+    {
+      "nome": "AreaQueArrasta",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+      "linha": 283,
+      "descricao": "Área da janela ampliada que rola para os lados: com o dedo, a rolagem do próprio aparelho; com o mouse, dá para arrastar (a mão aberta mostra que dá). Recebe o foco (as setas rolam) e tem nome para leitores de tela.",
+      "pagina": "cabecalhos-e-menus",
+      "paginaRotulo": "Cabeçalhos e menus",
+      "onde": [
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 435
         }
       ],
       "usaComponentes": [],
@@ -22441,7 +22537,7 @@
       "nome": "ConteudoDaAba",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 238,
+      "linha": 311,
       "descricao": "Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa).",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22452,7 +22548,15 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308
+          "linha": 381
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549
         }
       ],
       "usaComponentes": [
@@ -22465,7 +22569,7 @@
       "nome": "TelaDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 258,
+      "linha": 331,
       "descricao": "Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22476,7 +22580,15 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308
+          "linha": 381
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549
         }
       ],
       "usaComponentes": [
@@ -23004,7 +23116,7 @@
       "ancora": "icon-sizes",
       "titulo": "Tamanhos e cores",
       "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-      "linha": 123,
+      "linha": 124,
       "elementosFeitosAMao": 7,
       "usaComponentes": []
     },
@@ -23014,7 +23126,7 @@
       "ancora": "dropdown",
       "titulo": "Dropdown",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 218,
+      "linha": 217,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -23030,7 +23142,7 @@
       "ancora": "accordion",
       "titulo": "Accordion",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 349,
+      "linha": 345,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -23090,7 +23202,7 @@
       "ancora": "nav-exemplo",
       "titulo": "Página de exemplo",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 161,
+      "linha": 162,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "CurvaSecao",
@@ -23107,19 +23219,19 @@
       "ancora": "nav-curva",
       "titulo": "Curva entre seções",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 354,
+      "linha": 355,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "CurvaSecao"
       ]
     },
     {
-      "pagina": "cabecalhos-e-menus",
-      "paginaRotulo": "Cabeçalhos e menus",
+      "pagina": "navegacao-landing",
+      "paginaRotulo": "Navegação de landing page",
       "ancora": "nav-menu-ancoras",
       "titulo": "Menu de âncoras",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 652,
+      "linha": 461,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "CabecalhoDoSite",
@@ -25908,37 +26020,43 @@
           "id": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 90
+          "linha": 91
         },
         {
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 155
+          "linha": 156
         },
         {
           "id": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 407
+          "linha": 408
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 465
+          "linha": 466
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 511
+          "linha": 512
         },
         {
           "id": "botao-quebra",
           "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186
+        },
+        {
+          "id": "mais-acoes",
+          "titulo": "Mais ações",
+          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
+          "linha": 38
         }
       ]
     },
@@ -26435,19 +26553,19 @@
           "id": "icon-sizes",
           "titulo": "Tamanhos e cores",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 123
+          "linha": 124
         },
         {
           "id": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 223
+          "linha": 224
         },
         {
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 294
+          "linha": 298
         }
       ]
     },
@@ -26460,37 +26578,31 @@
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 201
+          "linha": 200
         },
         {
           "id": "dropdown",
           "titulo": "Dropdown",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 218
+          "linha": 217
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 281
+          "linha": 277
         },
         {
           "id": "accordion",
           "titulo": "Accordion",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 349
+          "linha": 345
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 427
-        },
-        {
-          "id": "mais-acoes",
-          "titulo": "Mais ações",
-          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
-          "linha": 38
+          "linha": 423
         },
         {
           "id": "janelas-e-cabecalho",
@@ -26938,49 +27050,55 @@
           "id": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 162
         },
         {
           "id": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 227
+          "linha": 228
         },
         {
           "id": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 354
+          "linha": 355
         },
         {
           "id": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 406
+          "linha": 407
+        },
+        {
+          "id": "nav-menu-ancoras",
+          "titulo": "Menu de âncoras",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 461
         },
         {
           "id": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 469
+          "linha": 563
         },
         {
           "id": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 513
+          "linha": 607
         },
         {
           "id": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 570
+          "linha": 664
         },
         {
           "id": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 619
+          "linha": 713
         }
       ]
     },
@@ -26991,7 +27109,8 @@
       "ancoras": [
         {
           "id": "header-demo",
-          "titulo": "Modelos e rolagem",
+          "titulo": "Modelos, rolagem e menus no celular",
+          "tituloEn": "Models, scroll and phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 705
         },
@@ -27012,6 +27131,7 @@
         {
           "id": "header-mobile",
           "titulo": "Menus no celular",
+          "tituloEn": "Phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 750
         },
@@ -27045,84 +27165,106 @@
         {
           "id": "molduras-cabecalho",
           "titulo": "Cabeçalho do site",
+          "tituloEn": "Site header",
           "arquivo": "src/app/components/showcase/MoldurasShowcase.tsx",
           "linha": 354
         },
         {
-          "id": "nav-menu-ancoras",
-          "titulo": "Menu de âncoras",
-          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 652
-        },
-        {
           "id": "casca-do-painel",
           "titulo": "Barra superior e menu lateral",
+          "tituloEn": "Top bar and side menu",
           "arquivo": "src/app/components/showcase/PainelTemplates.tsx",
           "linha": 358
         },
         {
           "id": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
+          "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 308
+          "linha": 381
         },
         {
           "id": "cabecalho-ajuste",
-          "titulo": "Ajuste à largura",
+          "titulo": "Como ele se ajusta à largura",
+          "tituloEn": "How it adjusts to the width",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 362
+          "linha": 435
+        },
+        {
+          "id": "cabecalho-variacoes",
+          "titulo": "Variações",
+          "tituloEn": "Variations",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 498
         },
         {
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 437
+          "linha": 510
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 443
+          "linha": 516
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 449
+          "linha": 522
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 458
+          "linha": 531
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 464
+          "linha": 537
+        },
+        {
+          "id": "cabecalho-celular-tablet",
+          "titulo": "Celular e tablet",
+          "tituloEn": "Phone and tablet",
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 549
+        },
+        {
+          "id": "cabecalhos-e-menus",
+          "titulo": "Tipos",
+          "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
+          "linha": 68
         },
         {
           "id": "cabecalhos-site",
-          "titulo": "Site (landing pages)",
+          "titulo": "Sites e landing pages",
+          "tituloEn": "Sites and landing pages",
           "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
-          "linha": 64
+          "linha": 82
         },
         {
           "id": "cabecalhos-area-logada",
-          "titulo": "Área logada (painéis)",
+          "titulo": "Painel administrativo",
+          "tituloEn": "Admin panel",
           "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
-          "linha": 75
+          "linha": 94
         },
         {
           "id": "header-logo-celular",
           "titulo": "Logo no celular",
+          "tituloEn": "Logo on phones",
           "arquivo": "src/app/components/showcase/shared/LogoNoCelularDocs.tsx",
           "linha": 23
         },
         {
           "id": "menu-da-conta",
           "titulo": "Menu da conta",
+          "tituloEn": "Account menu",
           "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
           "linha": 32
         },

@@ -23,7 +23,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
-import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
 import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
@@ -263,19 +262,16 @@ function OverlaysShowcaseBase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      {/* Menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Área logada. */}
+      {/* Menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo. */}
       <VejaEm
         secao="cabecalhos-e-menus"
         ancora="cabecalhos-area-logada"
         titulo={t("Account menu and page header", "Menu da conta e cabeçalho da página")}
-        texto={t("They are in Components › Headers & menus, in the Logged-in area (panels) part.", "Ficam em Componentes › Cabeçalhos e menus, na parte Área logada (painéis).")}
+        texto={t("They are in Components › Headers & menus › Types, in the Admin panel tab.", "Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo.")}
         rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
       />
 
       <SecaoBotaoDeAcoes marca="dm" />
-
-      {/* ── MAIS AÇÕES ── */}
-      <SecaoMaisAcoes marca="dm" />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">

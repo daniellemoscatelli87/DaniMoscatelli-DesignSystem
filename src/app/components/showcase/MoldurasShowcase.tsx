@@ -100,12 +100,12 @@ export function MoldurasShowcase() {
   const { t } = useI18n();
   return (
     <div className="space-y-20">
-      {/* O cabeçalho do site fica em Cabeçalhos e menus › Site (landing pages). */}
+      {/* O cabeçalho do site fica em Cabeçalhos e menus › Tipos › Sites e landing pages. */}
       <VejaEm
         secao="cabecalhos-e-menus"
         ancora="molduras-cabecalho"
         titulo={t("Site header", "Cabeçalho do site")}
-        texto={t("It is in Components › Headers & menus, in the Site (landing pages) part.", "Fica em Componentes › Cabeçalhos e menus, na parte Site (landing pages).")}
+        texto={t("It is in Components › Headers & menus › Types, in the Sites and landing pages tab.", "Fica em Componentes › Cabeçalhos e menus › Tipos, na aba Sites e landing pages.")}
         rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
       />
 

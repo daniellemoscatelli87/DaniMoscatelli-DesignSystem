@@ -19,6 +19,7 @@ import { PasswordConfirm, regrasPadrao, textosPadrao } from "@/app/components/ui
 import { LayoutGrid, List, Map as MapIcon } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
+import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 
 /* ── Shared helpers ── */
 
@@ -578,6 +579,7 @@ export function FormShowcase() {
       {(
         <div className="mt-20 space-y-20">
         <SecaoBotaoQuebra />
+        <SecaoMaisAcoes marca="dm" />
         </div>
       )}
     </>

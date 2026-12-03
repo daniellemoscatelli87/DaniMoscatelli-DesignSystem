@@ -85,7 +85,7 @@ const itens: Item[] = [
   { nome: "link-de-rede-social", en: "White pill link to a social network: brand icon in its official colour, text and soft shadow; group centred.", pt: "Link em pílula branca para uma rede social: ícone da marca na cor oficial, texto e sombra suave; grupo centralizado.", pagina: { ...P.secoes, ancora: "secoes-redes-sociais" } },
   { nome: "lucide-catalogo", en: "Searchable list of Lucide icons.", pt: "Lista pesquisável dos ícones Lucide.", pagina: P.icones },
   { nome: "luzes-difusas", en: "Soft animated lights for dark backgrounds.", pt: "Luzes suaves e animadas para fundos escuros.", pagina: P.cards },
-  { nome: "mais-acoes", en: "More actions: the button with the three dots that opens the window of the page actions, in the style of the search.", pt: "Mais ações: o botão com os três pontinhos que abre a janela de ações da página, no estilo da busca.", pagina: P.overlays },
+  { nome: "mais-acoes", en: "More actions: the button with the three dots that opens the window of the page actions, in the style of the search.", pt: "Mais ações: o botão com os três pontinhos que abre a janela de ações da página, no estilo da busca.", pagina: { secao: "buttons", ancora: "mais-acoes", rotulo: ["Buttons", "Botões"] } },
   { nome: "menubar", en: "Horizontal menu bar, like desktop apps.", pt: "Barra de menus horizontal, como em programas de computador." },
   { nome: "navigation-menu", en: "Site navigation with submenus.", pt: "Navegação de site com submenus." },
   { nome: "pagination", en: "Page navigation with active page in the primary color.", pt: "Navegação entre páginas, com a ativa na cor primária.", pagina: P.overlays },
