@@ -355,8 +355,8 @@ export function SecaoCabecalhoDoSite() {
           id="molduras-cabecalho"
           titulo={t("Site header", "Cabeçalho do site")}
           quando={t(
-            "The header of every page of the studio site: logo, the pages, one action (Contact) and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
-            "O cabeçalho de todas as páginas do site do estúdio: logo, as páginas, uma ação (Contato) e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
+            "The header of the site pages: logo, the pages, one action and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
+            "O cabeçalho das páginas do site: logo, as páginas, uma ação e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
           )}
           arquivo="ui/cabecalho-do-site.tsx"
           nomes={["CabecalhoDoSite"]}

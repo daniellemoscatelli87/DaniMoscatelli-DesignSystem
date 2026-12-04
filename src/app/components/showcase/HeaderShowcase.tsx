@@ -603,7 +603,7 @@ export function HeaderShowcase() {
         "Desktop: light pill centred at the top, with the logo icon, the links and the main action; when scrolling, a translucent band appears behind it and fades out downwards. Phone: full-width bar, transparent at the top and in the page background colour when scrolling (no dark band), with the menu button.",
         "Desktop: pílula clara centralizada no topo, com o ícone do logo, os links e a ação principal; ao rolar, uma faixa translúcida aparece por trás e some em degradê. Celular: faixa de largura inteira, transparente no topo e na cor de fundo da página ao rolar (sem faixa escura), com o botão de menu.",
       ),
-      quando: t("Site pages (Home, Projeto Piloto, Rede de Parceiros). It is the default.", "Páginas do site (Home, Projeto Piloto e Rede de Parceiros). É o padrão."),
+      quando: t("Public site pages. It is the default.", "Páginas públicas do site. É o padrão."),
     },
     {
       id: "faixa", rotulo: t("Full-width bar", "Faixa inteira"), Icone: PanelTop,
@@ -662,7 +662,7 @@ export function HeaderShowcase() {
     {
       id: "foto", rotulo: t("Dark photo", "Foto escura"), Icone: ImageIcon,
       desc: t("Photo with a dark veil (45% over the whole image and 60% more at the top, where the header is): logo version with light text and white links with a soft shadow.", "Foto com véu escuro (45% em toda a imagem e mais 60% no topo, onde fica o cabeçalho): logo na versão de texto claro e links em branco com sombra suave."),
-      quando: t("Covers with photos, like the Projeto Piloto page.", "Capas com foto, como a página do Projeto Piloto."),
+      quando: t("Pages that open with a photo cover.", "Páginas que abrem com uma capa de foto."),
     },
     {
       id: "gradiente", rotulo: t("Brand gradient", "Gradiente da marca"), Icone: Palette,
@@ -706,8 +706,8 @@ export function HeaderShowcase() {
         <SectionHeader
           title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
           description={t(
-            "Site header pattern. The default is the current header of the studio site (Home, Projeto Piloto and Rede de Parceiros). Scroll inside the window and combine the options.",
-            "Padrão do cabeçalho do site. O padrão é o cabeçalho atual do site do estúdio (Home, Projeto Piloto e Rede de Parceiros). Role dentro da janela e combine as opções.",
+            "Site header pattern. Scroll inside the window and combine the options.",
+            "Padrão do cabeçalho do site. Role dentro da janela e combine as opções.",
           )}
         />
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-4">
