@@ -198,7 +198,7 @@
           "ancora": "header-models",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 732,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -210,7 +210,7 @@
           "ancora": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 741,
+          "linha": 740,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -222,7 +222,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 750,
+          "linha": 749,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -234,7 +234,7 @@
           "ancora": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 760,
+          "linha": 759,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -729,7 +729,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 750,
+          "linha": 749,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -10326,7 +10326,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 750,
+          "linha": 749,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10338,7 +10338,7 @@
           "ancora": "header-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 801,
+          "linha": 800,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12737,7 +12737,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705,
+          "linha": 704,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -17923,7 +17923,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705,
+          "linha": 704,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19294,7 +19294,7 @@
           "ancora": "header-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 817,
+          "linha": 816,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22300,7 +22300,7 @@
       "nome": "Segmentado",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 95,
+      "linha": 94,
       "descricao": "Controles da demonstração",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22311,7 +22311,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705
+          "linha": 704
         }
       ],
       "usaComponentes": [],
@@ -22321,7 +22321,7 @@
       "nome": "Capa",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 143,
+      "linha": 142,
       "descricao": "Fundos por trás do header",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22332,7 +22332,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705
+          "linha": 704
         }
       ],
       "usaComponentes": [],
@@ -22342,7 +22342,7 @@
       "nome": "DemoHeader",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 167,
+      "linha": 166,
       "descricao": "Demonstração: janela com rolagem própria",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22353,7 +22353,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705
+          "linha": 704
         }
       ],
       "usaComponentes": [],
@@ -22363,7 +22363,7 @@
       "nome": "CardOpcao",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 554,
+      "linha": 553,
       "descricao": "Cards de explicação, com atalho para a demonstração",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -22374,7 +22374,7 @@
           "ancora": "header-models",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 732
+          "linha": 731
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22382,7 +22382,7 @@
           "ancora": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 741
+          "linha": 740
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22390,7 +22390,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 750
+          "linha": 749
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -22398,7 +22398,7 @@
           "ancora": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 760
+          "linha": 759
         }
       ],
       "usaComponentes": [
@@ -24720,7 +24720,7 @@
         "titulo": "Uso",
         "resumo": "Cabeçalho: uso",
         "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-        "linha": 801
+        "linha": 800
       },
       {
         "ancora": "escrita-principios",
@@ -27112,55 +27112,55 @@
           "titulo": "Modelos, rolagem e menus no celular",
           "tituloEn": "Models, scroll and phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 705
+          "linha": 704
         },
         {
           "id": "header-models",
           "titulo": "Modelos",
           "tituloEn": "Models",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 732
+          "linha": 731
         },
         {
           "id": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "tituloEn": "Scroll behaviours",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 741
+          "linha": 740
         },
         {
           "id": "header-mobile",
           "titulo": "Menus no celular",
           "tituloEn": "Phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 750
+          "linha": 749
         },
         {
           "id": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "tituloEn": "Backgrounds behind the header",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 760
+          "linha": 759
         },
         {
           "id": "header-a11y",
           "titulo": "Checklist de acessibilidade",
           "tituloEn": "Accessibility checklist",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 777
+          "linha": 776
         },
         {
           "id": "header-usage",
           "titulo": "Uso",
           "tituloEn": "Usage",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 801
+          "linha": 800
         },
         {
           "id": "header-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 817
+          "linha": 816
         },
         {
           "id": "molduras-cabecalho",

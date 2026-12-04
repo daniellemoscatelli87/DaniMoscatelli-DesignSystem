@@ -368,8 +368,8 @@ export function SecaoCascaDoPainel() {
               <nav aria-label={t("Example menu", "Menu de exemplo")} className="max-w-[240px] space-y-1">
                 <ItemDoMenu href="#" icone={<House />} ativo onClick={e => e.preventDefault()}>{t("Home (active)", "Início (ativo)")}</ItemDoMenu>
                 <ItemDoMenu href="#" icone={<Mail />} contador={3} rotuloContador={t("unread", "não lidas")} onClick={e => e.preventDefault()}>{t("Contact", "Contato")}</ItemDoMenu>
-                <GrupoDoMenu expansivel padraoAberto titulo={t("Partners", "Parceiros")} icone={<Users />} contador={12} rotuloContador={t("not seen", "não vistas")}>
-                  <ItemDoMenu href="#" onClick={e => e.preventDefault()}>{t("Applications", "Candidaturas")}</ItemDoMenu>
+                <GrupoDoMenu expansivel padraoAberto titulo={t("Community", "Comunidade")} icone={<Users />} contador={12} rotuloContador={t("not seen", "não vistas")}>
+                  <ItemDoMenu href="#" onClick={e => e.preventDefault()}>{t("Applications", "Inscrições")}</ItemDoMenu>
                 </GrupoDoMenu>
               </nav>
             </Exemplo>

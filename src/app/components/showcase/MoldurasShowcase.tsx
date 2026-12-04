@@ -28,9 +28,9 @@ function DemoCabecalho() {
   const [modelo, setModelo] = useState<"pilula" | "faixa">("pilula");
   const rolagem = useRef<HTMLDivElement>(null);
   const itens = [
-    { id: "inicio", rotulo: "Home", href: "#molduras-cabecalho" },
-    { id: "projeto", rotulo: "Projeto Piloto", href: "#molduras-cabecalho" },
-    { id: "parceiros", rotulo: "Seja Parceiro", href: "#molduras-cabecalho" },
+    { id: "inicio", rotulo: t("Home", "Início"), href: "#molduras-cabecalho" },
+    { id: "projeto", rotulo: t("Programme", "Programa"), href: "#molduras-cabecalho" },
+    { id: "sobre", rotulo: t("About", "Sobre"), href: "#molduras-cabecalho" },
   ];
   return (
     <ShowcaseCard>
@@ -361,7 +361,7 @@ export function SecaoCabecalhoDoSite() {
           arquivo="ui/cabecalho-do-site.tsx"
           nomes={["CabecalhoDoSite"]}
           api={`<CabecalhoDoSite
-    itens={[{ id: "inicio", rotulo: "Home", href: "/" }, { id: "projeto", rotulo: "Projeto Piloto", href: "/projeto-piloto/" }]}
+    itens={[{ id: "inicio", rotulo: "Início", href: "/" }, { id: "projeto", rotulo: "Programa", href: "/programa/" }]}
     atual="projeto"
     acao={{ rotulo: "Contato", onClick: abrirContato, icone: <Mail /> }}
     modelo="pilula"            // ou "faixa"

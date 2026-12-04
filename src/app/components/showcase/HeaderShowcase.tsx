@@ -19,10 +19,9 @@ import { LogoNoCelularDocs } from "./shared/LogoNoCelularDocs";
 
 /* ─────────────────────────────────────────────────────────────
    Modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
-   Modelo atual: cabeçalho compartilhado do site (src/compartilhado/
-   partes.ts, menu.ts e menu.css): pílula clara flutuando no desktop,
-   faixa clara no celular (também ao rolar), logo que vira ícone,
-   some ao descer e volta ao subir, menu do celular em folha inferior.
+   Modelo padrão: pílula clara flutuando no desktop, faixa clara no
+   celular (também ao rolar), logo que vira ícone, some ao descer e volta
+   ao subir, menu do celular em folha inferior. Os exemplos são fictícios.
    ───────────────────────────────────────────────────────────── */
 
 type L = { en: string; pt: string };
@@ -33,19 +32,19 @@ const MARCA = {
   logoSobreClaro,
   logoSobreEscuro,
   logoIcone,
-  endereco: "danimoscatelli.com.br/projeto-piloto",
+  endereco: "exemplo.com.br/programa",
   // Links do cabeçalho do site: são páginas; a atual fica marcada
   tipoLinks: "paginas" as "paginas" | "secoes",
   links: [
-    { id: "inicio", rotulo: { en: "Home", pt: "Home" } },
-    { id: "projeto", rotulo: { en: "Projeto Piloto", pt: "Projeto Piloto" } },
-    { id: "parceiros", rotulo: { en: "Seja Parceiro", pt: "Seja Parceiro" } },
+    { id: "inicio", rotulo: { en: "Home", pt: "Início" } },
+    { id: "projeto", rotulo: { en: "Programme", pt: "Programa" } },
+    { id: "sobre", rotulo: { en: "About", pt: "Sobre" } },
   ] as { id: string; rotulo: L }[],
   atualInicial: "projeto" as string | null,
   entrar: null as L | null,
   acao: { en: "Contato", pt: "Contato" } as L,
   acaoIcone: Mail as React.ElementType,
-  heroTitulo: { en: "Programa Projeto Piloto", pt: "Programa Projeto Piloto" } as L,
+  heroTitulo: { en: "A programme for your business", pt: "Um programa para o seu negócio" } as L,
   heroTexto: {
     en: "Uma nova perspectiva sobre os desafios de experiência do seu negócio.",
     pt: "Uma nova perspectiva sobre os desafios de experiência do seu negócio.",
