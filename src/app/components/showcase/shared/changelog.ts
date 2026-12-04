@@ -23,6 +23,12 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Headers and menus: step pictures with 12 px corners on phones", pt: "Cabeçalhos e menus: imagens dos passos com cantos de 12 px no celular" },
+    desc: { en: "On phones, the step pictures of \"How it adjusts to the width\" have 12 px corners.", pt: "No celular, as imagens dos passos de \"Como ele se ajusta à largura\" têm cantos de 12 px." },
+    detalhes: { en: "With 24 px, the low picture looked like a pill.", pt: "Resposta da dona do produto (04/12/2026, card do cabeçalho, p6, opção C): com 24 px, a imagem baixinha parecia uma pílula." },
+    page: "cabecalhos-e-menus", anchor: "cabecalho-ajuste",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Headers and menus: generic examples", pt: "Cabeçalhos e menus: exemplos genéricos" },
     desc: { en: "The examples in the Headers and menus demonstrations use generic names, without the product ones.", pt: "Os exemplos das demonstrações de Cabeçalhos e menus usam nomes genéricos, sem os do produto." },
     detalhes: { en: "Before → after: \"danimoscatelli.com.br/projeto-piloto\" → \"exemplo.com.br/programa\"; \"Home, Projeto Piloto, Seja Parceiro\" → \"Home, Programme, About\"; \"Programa Projeto Piloto\" → \"A programme for your business\"; \"Restricted area › Partner network › Partner applications\" → \"Panel › Community › Applications received\"; the FindLook example \"Peças da loja\" → \"Itens do catálogo\"; \"Partners\" → \"Community\" (Top bar and side menu); \"role, store\" → \"role, company\" (Account menu). The review of the rest of the DS has its own card.", pt: "Resposta da dona do produto (04/12/2026, card do cabeçalho, p4): \"Deixe genérico também.\" Antes → depois: \"danimoscatelli.com.br/projeto-piloto\" → \"exemplo.com.br/programa\"; \"Home, Projeto Piloto, Seja Parceiro\" → \"Início, Programa, Sobre\"; \"Programa Projeto Piloto\" → \"Um programa para o seu negócio\"; \"Área restrita › Rede de parceiros › Candidaturas de parceiros\" → \"Painel › Comunidade › Inscrições recebidas\"; o exemplo \"Peças da loja\" → \"Itens do catálogo\"; \"Parceiros\" e \"Candidaturas\" → \"Comunidade\" e \"Inscrições\" (Barra superior e menu lateral); \"papel, loja\" → \"papel, empresa\" (Menu da conta). A revisão do resto do DS fica num card próprio." },
