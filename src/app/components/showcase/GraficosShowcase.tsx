@@ -20,7 +20,7 @@ import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
 import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 import { SecaoBarrasComLink } from "./shared/PecasDoProdutoDocs";
 
-/* Charts and visualizations. Every number on this page is fictitious example data
+/* Charts. Every number on this page is fictitious example data
    (neutral service examples): none describes real clients, units, regions or contacts. */
 
 type T = (en: string, pt: string) => string;
@@ -861,7 +861,7 @@ function GraficosShowcaseBase() {
       {/* ── CHOOSING ── */}
       <section id="graficos-escolher" className="scroll-mt-32">
         <SectionHeader
-          title={t("Charts and visualizations", "Gráficos e visualizações")}
+          title={t("Charts", "Gráficos")}
           description={t(
             "Charts that show discoveries, not just numbers. Start from the question, choose the visual family and make the discovery readable in a few seconds. Every example on this page uses fictitious example data.",
             "Gráficos para mostrar descobertas, não só números. Comece pela pergunta, escolha a família visual e deixe a descoberta legível em poucos segundos. Todos os exemplos desta página usam dados de exemplo, fictícios.",
