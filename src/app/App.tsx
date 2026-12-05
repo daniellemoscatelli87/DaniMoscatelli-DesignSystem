@@ -864,8 +864,9 @@ const sectionLabels: Record<string, string> = {
 
 /**
  * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. Os cabeçalhos e os
- * menus ficam todos em Cabeçalhos e menus › Tipos (Sites e landing pages e Painel administrativo), com as mesmas
- * âncoras; "Mais ações" fica em Botões e o menu de âncoras, em Navegação de landing page.
+ * menus ficam nas páginas de Navegação (Header global, Menu lateral) e de Estrutura de página (Cabeçalho interno, Hero),
+ * com as mesmas âncoras (a tabela fica em shared/RotasDaNavegacao.ts); "Mais ações" fica em Botões e o menu de âncoras,
+ * em Navegação de landing page.
  */
 function destinoAtual(pagina: string, ancora?: string): { pagina: string; ancora?: string } {
   if (ancora === "mais-acoes" && pagina !== "buttons") return { pagina: "buttons", ancora };
@@ -990,7 +991,7 @@ function AppShell() {
       setActiveSection(sectionId);
       setPendingAnchor(anchorId);
     } else {
-      // Already on the right section: the page may need to show the part first (Cabeçalhos e menus), so the scroll
+      // Already on the right section: the page may need to show the part first (Header global), so the scroll
       // also goes through the pending anchor.
       setPendingAnchor(anchorId);
     }
