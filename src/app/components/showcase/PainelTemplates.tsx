@@ -219,13 +219,13 @@ export function PecasDoPainel() {
   const [abaPecas, setAbaPecas] = useState("perfis");
   return (
     <div className="space-y-10">
-      {/* 1 e 2. Casca do painel (barra superior e menu lateral) e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo. */}
+      {/* 1 e 2. Casca do painel (barra superior e menu lateral) e cabeçalho interno: ficam em Navegação e Estrutura de página. */}
       <VejaEm
-        secao="cabecalhos-e-menus"
-        ancora="cabecalhos-area-logada"
-        titulo={t("1 and 2. Panel shell and page header", "1 e 2. Casca do painel e cabeçalho da página")}
-        texto={t("The top bar, the side menu, the account menu and the page header are in Components › Headers & menus › Types, in the Admin panel tab.", "A barra superior, o menu lateral, o menu da conta e o cabeçalho da página ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo.")}
-        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
+        secao="header-global"
+        ancora="header-global-admin-visao-geral"
+        titulo={t("1 and 2. Panel shell and page header", "1 e 2. Casca do painel e cabeçalho interno")}
+        texto={t("The top bar and the account menu are in Components › Navigation › Global header (Admin area tab); the side menu, in Navigation › Side menu; the page header, in Page structure › Page header.", "A barra superior e o menu da conta ficam em Componentes › Navegação › Header global (aba Área administrativa); o menu lateral, em Navegação › Menu lateral; o cabeçalho interno, em Estrutura de página › Cabeçalho interno.")}
+        rotuloBotao={t("See Global header", "Ver Header global")}
       />
 
       <div className="space-y-4">

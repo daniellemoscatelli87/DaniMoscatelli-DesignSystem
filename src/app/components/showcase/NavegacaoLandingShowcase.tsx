@@ -120,12 +120,136 @@ function ConteudoDoHero({ titulo, celular = false }: { titulo: string; celular?:
   );
 }
 
+/** Peças da documentação do HeroComAba (ui/hero-com-aba.tsx), usadas na página Estrutura de página › Hero. */
+export function useSecoesDoHeroComAba() {
+  const { t } = useI18n();
+  const caixaHeroPc = useRef<HTMLDivElement>(null);
+  const caixaHeroCel = useRef<HTMLDivElement>(null);
+  const quando = t("The hero of the studio site's pages (home, Projeto Piloto, Rede de Parceiros), as it is live: a large rounded panel with a white tab cut out at the bottom centre, with Learn more and the arrow in a capsule. The tab has the colour of the next section, so the two become one piece. At the top of the page, the hero fills the first screen and ends exactly at the fold: only the tab and the rounded edge of the card show there, nothing of the next section. On phones and tablets, the card has two states: tapping Learn more ↓, or swiping up on the hero, makes the card rise by itself in one motion and stick 8 px below the header, and the tab turns into Learn more ↑; tapping it, or going back to the start of the content and pulling down, brings the hero back. On the computer, the tab scrolls smoothly to the next section.", "O hero das páginas do site do estúdio (página inicial, Projeto Piloto, Rede de Parceiros), como está no ar: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.");
+  const variacoes = t("Computer (from 1024 px): a rounded panel with 16 px of space around and the tab rising from its base. Phone and tablet: edge to edge, with a smaller tab and the next section in a card with rounded corners, in two states (at the fold or stuck below the header). With telaCheia (default), the hero fills the first screen and ends at the fold; on phones and tablets, the height is the visible screen minus the site header. Exception for the Dani Moscatelli site: espiada leaves 96 px of the next section showing at the fold; don't use it anywhere else. The tab colour (corDaAba) and the panel colour (fundo) come from tokens; the text comes from rotulo. The two drawings are shown above, with the hero in graphite 100.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.");
+  const estados: React.ReactNode[][] = [          [t("Hover", "Hover"), t("The arrow capsule turns light grey (--accent), never pink.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
+          [t("Keyboard focus", "Foco pelo teclado"), t("2 px inner outline in --primary around the tab.", "Contorno interno de 2 px em --primary em volta da aba.")],
+          [t("At the fold (phone and tablet)", "Na dobra (celular e tablet)"), t("The hero fills the screen down to the fold; only the Learn more ↓ tab and the rounded edge of the card show there. aria-expanded=\"false\".", "O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".")],
+          [t("Opening", "Abrindo"), t("Tapping the tab, swiping or scrolling up on the hero, or pressing arrow down, Page Down or space makes the card rise by itself in one motion (600 ms, --duration-xslow, --ease-in-out) and stick with the top of the tab 8 px below the header. There is no dragging: during the move, the person's scrolling waits. The focus goes to the card's section.", "Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.")],
+          [t("Stuck", "Grudado"), t("The tab shows Learn more ↑ (aria-expanded=\"true\") and the card's content scrolls under its edge; the 8 px strip between the header and the tab shows the hero background. Scrolling back, the content stops at its start.", "A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.")],
+          [t("Closing", "Fechando"), t("Tapping the tab, or pulling down (or pressing arrow up, Page Up or Home) at the start of the content, brings back the first state, also in one motion. The focus goes back to the tab.", "Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.")],
+          [t("Reduced motion", "Menos movimento"), t("Both moves are instant, and the arrow turns without a transition.", "As duas passagens são instantâneas, e a seta vira sem transição.")],
+          [t("Computer", "Computador"), t("Smooth scroll to the next section, stopping right below the fixed header; the focus goes to it. The tab rises from the panel base when the page opens (0.7 s, after 0.6 s); no entrance with reduced motion.", "Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.")],
+  ];
+  const acessibilidade = t("On phones and tablets, the tab is a button with aria-expanded (false at the fold, true with the card stuck) and aria-controls pointing to the card's section; on opening, the focus goes to that section (tabindex -1) and, on closing, back to the tab. The scroll keys (arrows, Page Up and Page Down, space and Home) make the same moves. On the computer, the tab is a real link (href=\"#id\"), which also works without JavaScript. Touch area of 44 px on phones (8 px invisible above and below the 28 px tab). The arrow is aria-hidden: the text names the action and aria-expanded gives the state.", "No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.");
+  const props: React.ReactNode[][] = [          [<Mono>alvo</Mono>, t("id of the next section (\"#about\"), which gets the focus on opening. Without it, the element right after the hero.", "id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.")],
+          [<Mono>rotulo</Mono>, t("Tab text. Default: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
+          [<Mono>corDaAba</Mono>, t("Colour of the next section, by token. Default: var(--card) (white).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
+          [<Mono>fundo</Mono>, t("Panel colour, by token. Default: the page grey.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
+          [<Mono>telaCheia</Mono>, t("The hero fills the first screen and ends at the fold (the bottom edge of the screen), with only the tab and the edge of the card there, never in the middle. On phones and tablets: the visible screen height minus the site header; in a box with its own scroll, the box height. Default: yes.", "O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
+          [<Mono>espiada</Mono>, t("Exception for the Dani Moscatelli site: leaves 96 px of the next section showing at the fold (--hero-espiada, data-espiada). Don't use it anywhere else. Default: no.", "Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.")],
+          [<Mono>sobePorCima</Mono>, t("On phones and tablets, the hero stays still behind and the next section's card rises over it, in two states: at the fold or stuck 8 px below the header (default: yes). Everything after the hero, in the same container, gets a layer above it and, without its own background, the card white.", "No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.")],
+          [<Mono>topo</Mono>, t("Height of what sits above the hero on the first screen (the site header), so the tab lands on the fold. \"auto\" (default) measures it; 0 when the header floats over the hero. In plain CSS: the --altura-cabecalho variable.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
+          [<Mono>deslocamento</Mono>, t("Height of the fixed header. On phones and tablets, the card sticks 8 px below it (--hero-folga); on the computer, the scroll stops right below it. \"auto\" (default) reads the site header (and, for the computer scroll, the fixed anchor menu).", "Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).")],
+          [<Mono>tela</Mono>, t("\"celular\" or \"computador\" forces one drawing (demos). Default: by screen width, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
+          [<Mono>raiz</Mono>, t("Container with its own scroll (demos).", "Contêiner com rolagem própria (demonstrações).")],
+  ];
+  const api = `<HeroComAba alvo="#sobre">
+  {/* conteúdo do hero: selo, título, texto, ação, foto */}
+</HeroComAba>
+<section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`;
+  const html = `<!-- data-tela-cheia: o hero termina na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
+     data-sobe: no celular e no tablet, o hero fica parado e o cartão da seção seguinte sobe por cima, a partir da tampa,
+     que gruda com o topo da aba 8 px abaixo do cabeçalho (--altura-cabecalho + --hero-folga). Os dois estados (a
+     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) vêm do script do
+     componente; sem ele, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
+     data-espiada: só no site Dani Moscatelli (96 px da seção seguinte na dobra). -->
+<section class="ds-hero-com-aba" data-tela-cheia data-sobe>
+  <div class="ds-hero-com-aba-painel">
+    … conteúdo do hero …
+    <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
+  </div>
+</section>
+<div class="ds-hero-com-aba-tampa" data-sobe>  <!-- com o cartão grudado, data-aberto: a seta vira para cima -->
+  <button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true">…</span></button>
+</div>
+<section id="sobre" class="ds-alvo-de-ancora">…</section>`;
+  const faca = [          t("Give the page header its height (--altura-cabecalho, or use CabecalhoDoSite) and keep it always visible (esconderAoRolar={false}), as on the site: the card sticks 8 px below it, never under or over it.", "Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima."),
+          t("Make the next section the same colour as the tab (white by default), so they read as one piece.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
+          t("Point the tab to the section that really comes next, with a real id.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
+          t("Keep telaCheia (default) on the hero that opens the page: at the fold, only the tab and the edge of the card show, inviting people to open it.", "Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir."),
+          t("Keep the hero content short enough to fit the first phone screen: label, title, one sentence and one action.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
+          t("Keep the hero and the sections after it in the same container, each with a background (the tab colour), with at least one screen of content after the hero: they form the card that rises over the hero and then scroll under its stuck edge.", "Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada."),
+  ];
+  const naoFaca = [          t("Don't paint the tab grey or any colour other than the next section's.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
+          t("Don't put text or buttons where the tab sits (the bottom centre of the hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
+          t("Don't turn telaCheia off or set a shorter height on the opening hero: the tab ends up in the middle of the screen.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
+          t("Don't stick anything else between the header and the card, and don't let the card follow the finger or stop halfway: it only has two states, at the fold or stuck below the header.", "Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho."),
+          t("Don't show the next section's content at the fold: the peek (espiada) is only for the Dani Moscatelli site.", "Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli."),
+          t("Don't put floating buttons or fixed elements right after the hero, in the same container: keep them outside it.", "Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele."),
+  ];
+  const demoComputador = (
+          <div className="hidden space-y-2 md:block">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Computer (from 1024 px)", "Computador (a partir de 1024 px)")}</p>
+            <CaixaDeRolagem refCaixa={caixaHeroPc} rotulo={t("Hero on the computer", "Hero no computador")} altura="h-144">
+              <HeroComAba raiz={caixaHeroPc} className={FUNDO_DO_HERO} tela="computador" telaCheia={false} rotulo={t("Learn more", "Saiba mais")} alvo="#hero-pc-proxima" classNamePainel="px-10 pt-12">
+                <ConteudoDoHero titulo={t("Example hero title", "Título do hero de exemplo")} />
+              </HeroComAba>
+              <div id="hero-pc-proxima" className="px-10 py-10">
+                <h3 className="text-h4 font-bold text-foreground">{t("Next section", "Seção seguinte")}</h3>
+                <p className="mt-2 text-body text-muted-foreground">{t("White, like the tab: the two become one piece.", "Branca, como a aba: as duas viram uma peça só.")}</p>
+              </div>
+              <Recheio linhas={4} />
+            </CaixaDeRolagem>
+          </div>
+  );
+  const demoCelular = (
+          <div className="space-y-2">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Phone and tablet", "Celular e tablet")}</p>
+            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("At the fold, only the tab and the edge of the card. Tap Learn more (or swipe up on the hero): the card rises by itself and sticks 8 px below the header; scroll the content inside the frame. Tap Learn more again, or go back to the start of the content and pull down, to return.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
+            <div className="mx-auto w-full max-w-[24.375rem]">
+              <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero on the phone", "Hero no celular")} altura="h-140">
+                <CabecalhoDoSite
+                  raiz={caixaHeroCel}
+                  tela="celular"
+                  esconderAoRolar={false}
+                  transparenteNoTopo={false}
+                  itens={[{ id: "inicio", rotulo: t("Home", "Início"), href: "#hero-cel-proxima" }, { id: "sobre", rotulo: t("About", "Sobre"), href: "#hero-cel-proxima" }]}
+                  atual="inicio"
+                  inicioHref="#hero-cel-proxima"
+                  acao={{ rotulo: t("Contact", "Contato"), href: "#hero-cel-proxima" }}
+                />
+                <HeroComAba raiz={caixaHeroCel} className={FUNDO_DO_HERO} tela="celular" rotulo={t("Learn more", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
+                  <ConteudoDoHero celular titulo={t("Example hero title", "Título do hero de exemplo")} />
+                </HeroComAba>
+                <div id="hero-cel-proxima" className="px-6 py-8">
+                  <h3 className="text-h4 font-bold text-foreground">{t("Next section", "Seção seguinte")}</h3>
+                  <p className="mt-2 text-body text-muted-foreground">{t("The card starts with rounded corners, with the tab in the centre.", "O cartão começa com os cantos arredondados, com a aba no centro.")}</p>
+                </div>
+                <Recheio linhas={9} />
+              </CaixaDeRolagem>
+            </div>
+          </div>
+  );
+  const medidas = (
+          <DataTable
+            head={[t("Measure", "Medida"), t("Computer", "Computador"), t("Phone and tablet", "Celular e tablet")]}
+            rows={[
+              [t("Scroll", "Rolagem"), t("The hero scrolls with the page", "O hero rola com a página"), t("Two states: the still hero with the tab at the fold, or the card stuck 8 px below the header, with its 28 px corners and the content scrolling under it; nothing in between", "Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio")],
+              [t("Height (telaCheia)", "Altura (telaCheia)"), t("The first screen minus the 16 px around", "A primeira tela menos os 16 px de respiro"), t("The visible screen minus the site header: only the tab and the edge of the card at the fold (with espiada, only on the Dani Moscatelli site: minus 96 px)", "A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)")],
+              [t("Gap below the header", "Folga abaixo do cabeçalho"), "—", t("8 px (--hero-folga, --space-2) between the header and the top of the tab, in the hero colour", "8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero")],
+              [t("Hero colour (fundo)", "Cor do hero (fundo)"), t("By token; default: the page grey. In these demos: graphite 100", "Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100"), t("The same", "O mesmo")],
+              [t("Panel", "Painel"), t("16 px of space around, corners of 32 px", "16 px de respiro em volta, cantos de 32 px"), t("Edge to edge; next section with corners of 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
+              [t("Tab", "Aba"), t("320 × 56 px, top corners of 40 px, 12 px of padding", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, top corners of 20 px; touch area of 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
+              [t("Text", "Texto"), t("16 px semibold, 16 px from the capsule", "16 px seminegrito, a 16 px da cápsula"), t("12 px semibold, 8 px from the capsule", "12 px seminegrito, a 8 px da cápsula")],
+              [t("Arrow capsule", "Cápsula da seta"), t("20 × 32 px, border graphite 100, arrow of 14 px in --primary", "20 × 32 px, borda grafite 100, seta de 14 px em --primary"), t("14 × 20 px, arrow of 10 px", "14 × 20 px, seta de 10 px")],
+              [t("Learn more", "Saiba mais"), t("Link: smooth scroll to the next section, right below the header", "Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho"), t("Button that opens and closes the card in one motion (600 ms, --duration-xslow, --ease-in-out); arrow down at the fold, up with the card stuck; instant with reduced motion", "Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento")],
+              [t("Motion", "Movimento"), t("The tab rises from the panel base (0.7 s, snappy curve, after 0.6 s); hover: capsule in light grey", "A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro"), t("No entrance; the arrow turns in 250 ms (--duration-normal); the same hover and focus", "Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco")],
+            ]}
+          />
+  );
+  return { quando, variacoes, estados, acessibilidade, props, api, html, faca, naoFaca, demoComputador, demoCelular, medidas };
+}
+
 export function NavegacaoLandingShowcase() {
   const { t } = useI18n();
   const caixaExemplo = useRef<HTMLDivElement>(null);
   const rodapeExemplo = useRef<HTMLElement>(null);
-  const caixaHeroPc = useRef<HTMLDivElement>(null);
-  const caixaHeroCel = useRef<HTMLDivElement>(null);
   const caixaParallax = useRef<HTMLDivElement>(null);
   const caixaMenu = useRef<HTMLDivElement>(null);
   const caixaMenuVertical = useRef<HTMLDivElement>(null);
@@ -152,8 +276,8 @@ export function NavegacaoLandingShowcase() {
         <SectionHeader
           title={t("Landing page navigation", "Navegação de landing page")}
           description={t(
-            "The pieces that guide reading on a long page: the hero with the Learn more tab, curves between sections, parallax, the anchor menu with the section being read, the reading bar, the sticky section, reveal on scroll and back to top. Each one is a component (same API in both DS) and a set of plain CSS classes for the site's HTML pages, from a single source: the classes live in theme.css and the components use them.",
-            "As peças que conduzem a leitura de uma página longa: o hero com a aba Saiba mais, as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.",
+            "The pieces that guide reading on a long page: curves between sections, parallax, the anchor menu with the section being read, the reading bar, the sticky section, reveal on scroll and back to top. Each one is a component (same API in both DS) and a set of plain CSS classes for the site's HTML pages, from a single source: the classes live in theme.css and the components use them.",
+            "As peças que conduzem a leitura de uma página longa: as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.",
           )}
         />
       </div>
@@ -223,133 +347,6 @@ export function NavegacaoLandingShowcase() {
           </div>
         </CaixaDeRolagem>
       </section>
-
-      {/* 2. Hero com a aba Saiba mais */}
-      <Bloco
-        id="nav-hero-aba"
-        titulo={t("Hero with the Learn more tab", "Hero com a aba Saiba mais")}
-        quando={t("The hero of the studio site's pages (home, Projeto Piloto, Rede de Parceiros), as it is live: a large rounded panel with a white tab cut out at the bottom centre, with Learn more and the arrow in a capsule. The tab has the colour of the next section, so the two become one piece. At the top of the page, the hero fills the first screen and ends exactly at the fold: only the tab and the rounded edge of the card show there, nothing of the next section. On phones and tablets, the card has two states: tapping Learn more ↓, or swiping up on the hero, makes the card rise by itself in one motion and stick 8 px below the header, and the tab turns into Learn more ↑; tapping it, or going back to the start of the content and pulling down, brings the hero back. On the computer, the tab scrolls smoothly to the next section.", "O hero das páginas do site do estúdio (página inicial, Projeto Piloto, Rede de Parceiros), como está no ar: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.")}
-        arquivo="ui/hero-com-aba.tsx"
-        nomes={["HeroComAba", "AbaSaibaMais"]}
-        variacoes={t("Computer (from 1024 px): a rounded panel with 16 px of space around and the tab rising from its base. Phone and tablet: edge to edge, with a smaller tab and the next section in a card with rounded corners, in two states (at the fold or stuck below the header). With telaCheia (default), the hero fills the first screen and ends at the fold; on phones and tablets, the height is the visible screen minus the site header. Exception for the Dani Moscatelli site: espiada leaves 96 px of the next section showing at the fold; don't use it anywhere else. The tab colour (corDaAba) and the panel colour (fundo) come from tokens; the text comes from rotulo. The two drawings are shown above, with the hero in graphite 100.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.")}
-        estados={[
-          [t("Hover", "Hover"), t("The arrow capsule turns light grey (--accent), never pink.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
-          [t("Keyboard focus", "Foco pelo teclado"), t("2 px inner outline in --primary around the tab.", "Contorno interno de 2 px em --primary em volta da aba.")],
-          [t("At the fold (phone and tablet)", "Na dobra (celular e tablet)"), t("The hero fills the screen down to the fold; only the Learn more ↓ tab and the rounded edge of the card show there. aria-expanded=\"false\".", "O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".")],
-          [t("Opening", "Abrindo"), t("Tapping the tab, swiping or scrolling up on the hero, or pressing arrow down, Page Down or space makes the card rise by itself in one motion (600 ms, --duration-xslow, --ease-in-out) and stick with the top of the tab 8 px below the header. There is no dragging: during the move, the person's scrolling waits. The focus goes to the card's section.", "Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.")],
-          [t("Stuck", "Grudado"), t("The tab shows Learn more ↑ (aria-expanded=\"true\") and the card's content scrolls under its edge; the 8 px strip between the header and the tab shows the hero background. Scrolling back, the content stops at its start.", "A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.")],
-          [t("Closing", "Fechando"), t("Tapping the tab, or pulling down (or pressing arrow up, Page Up or Home) at the start of the content, brings back the first state, also in one motion. The focus goes back to the tab.", "Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.")],
-          [t("Reduced motion", "Menos movimento"), t("Both moves are instant, and the arrow turns without a transition.", "As duas passagens são instantâneas, e a seta vira sem transição.")],
-          [t("Computer", "Computador"), t("Smooth scroll to the next section, stopping right below the fixed header; the focus goes to it. The tab rises from the panel base when the page opens (0.7 s, after 0.6 s); no entrance with reduced motion.", "Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.")],
-        ]}
-        acessibilidade={t("On phones and tablets, the tab is a button with aria-expanded (false at the fold, true with the card stuck) and aria-controls pointing to the card's section; on opening, the focus goes to that section (tabindex -1) and, on closing, back to the tab. The scroll keys (arrows, Page Up and Page Down, space and Home) make the same moves. On the computer, the tab is a real link (href=\"#id\"), which also works without JavaScript. Touch area of 44 px on phones (8 px invisible above and below the 28 px tab). The arrow is aria-hidden: the text names the action and aria-expanded gives the state.", "No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.")}
-        props={[
-          [<Mono>alvo</Mono>, t("id of the next section (\"#about\"), which gets the focus on opening. Without it, the element right after the hero.", "id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.")],
-          [<Mono>rotulo</Mono>, t("Tab text. Default: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
-          [<Mono>corDaAba</Mono>, t("Colour of the next section, by token. Default: var(--card) (white).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
-          [<Mono>fundo</Mono>, t("Panel colour, by token. Default: the page grey.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
-          [<Mono>telaCheia</Mono>, t("The hero fills the first screen and ends at the fold (the bottom edge of the screen), with only the tab and the edge of the card there, never in the middle. On phones and tablets: the visible screen height minus the site header; in a box with its own scroll, the box height. Default: yes.", "O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
-          [<Mono>espiada</Mono>, t("Exception for the Dani Moscatelli site: leaves 96 px of the next section showing at the fold (--hero-espiada, data-espiada). Don't use it anywhere else. Default: no.", "Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.")],
-          [<Mono>sobePorCima</Mono>, t("On phones and tablets, the hero stays still behind and the next section's card rises over it, in two states: at the fold or stuck 8 px below the header (default: yes). Everything after the hero, in the same container, gets a layer above it and, without its own background, the card white.", "No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.")],
-          [<Mono>topo</Mono>, t("Height of what sits above the hero on the first screen (the site header), so the tab lands on the fold. \"auto\" (default) measures it; 0 when the header floats over the hero. In plain CSS: the --altura-cabecalho variable.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
-          [<Mono>deslocamento</Mono>, t("Height of the fixed header. On phones and tablets, the card sticks 8 px below it (--hero-folga); on the computer, the scroll stops right below it. \"auto\" (default) reads the site header (and, for the computer scroll, the fixed anchor menu).", "Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).")],
-          [<Mono>tela</Mono>, t("\"celular\" or \"computador\" forces one drawing (demos). Default: by screen width, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
-          [<Mono>raiz</Mono>, t("Container with its own scroll (demos).", "Contêiner com rolagem própria (demonstrações).")],
-        ]}
-        api={`<HeroComAba alvo="#sobre">
-  {/* conteúdo do hero: selo, título, texto, ação, foto */}
-</HeroComAba>
-<section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`}
-        html={`<!-- data-tela-cheia: o hero termina na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
-     data-sobe: no celular e no tablet, o hero fica parado e o cartão da seção seguinte sobe por cima, a partir da tampa,
-     que gruda com o topo da aba 8 px abaixo do cabeçalho (--altura-cabecalho + --hero-folga). Os dois estados (a
-     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) vêm do script do
-     componente; sem ele, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
-     data-espiada: só no site Dani Moscatelli (96 px da seção seguinte na dobra). -->
-<section class="ds-hero-com-aba" data-tela-cheia data-sobe>
-  <div class="ds-hero-com-aba-painel">
-    … conteúdo do hero …
-    <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
-  </div>
-</section>
-<div class="ds-hero-com-aba-tampa" data-sobe>  <!-- com o cartão grudado, data-aberto: a seta vira para cima -->
-  <button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true">…</span></button>
-</div>
-<section id="sobre" class="ds-alvo-de-ancora">…</section>`}
-        faca={[
-          t("Give the page header its height (--altura-cabecalho, or use CabecalhoDoSite) and keep it always visible (esconderAoRolar={false}), as on the site: the card sticks 8 px below it, never under or over it.", "Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima."),
-          t("Make the next section the same colour as the tab (white by default), so they read as one piece.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
-          t("Point the tab to the section that really comes next, with a real id.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
-          t("Keep telaCheia (default) on the hero that opens the page: at the fold, only the tab and the edge of the card show, inviting people to open it.", "Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir."),
-          t("Keep the hero content short enough to fit the first phone screen: label, title, one sentence and one action.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
-          t("Keep the hero and the sections after it in the same container, each with a background (the tab colour), with at least one screen of content after the hero: they form the card that rises over the hero and then scroll under its stuck edge.", "Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada."),
-        ]}
-        naoFaca={[
-          t("Don't paint the tab grey or any colour other than the next section's.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
-          t("Don't put text or buttons where the tab sits (the bottom centre of the hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
-          t("Don't turn telaCheia off or set a shorter height on the opening hero: the tab ends up in the middle of the screen.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
-          t("Don't stick anything else between the header and the card, and don't let the card follow the finger or stop halfway: it only has two states, at the fold or stuck below the header.", "Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho."),
-          t("Don't show the next section's content at the fold: the peek (espiada) is only for the Dani Moscatelli site.", "Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli."),
-          t("Don't put floating buttons or fixed elements right after the hero, in the same container: keep them outside it.", "Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele."),
-        ]}
-      >
-        <div className="space-y-6">
-          <div className="hidden space-y-2 md:block">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Computer (from 1024 px)", "Computador (a partir de 1024 px)")}</p>
-            <CaixaDeRolagem refCaixa={caixaHeroPc} rotulo={t("Hero on the computer", "Hero no computador")} altura="h-144">
-              <HeroComAba raiz={caixaHeroPc} className={FUNDO_DO_HERO} tela="computador" telaCheia={false} rotulo={t("Learn more", "Saiba mais")} alvo="#hero-pc-proxima" classNamePainel="px-10 pt-12">
-                <ConteudoDoHero titulo={t("Example hero title", "Título do hero de exemplo")} />
-              </HeroComAba>
-              <div id="hero-pc-proxima" className="px-10 py-10">
-                <h3 className="text-h4 font-bold text-foreground">{t("Next section", "Seção seguinte")}</h3>
-                <p className="mt-2 text-body text-muted-foreground">{t("White, like the tab: the two become one piece.", "Branca, como a aba: as duas viram uma peça só.")}</p>
-              </div>
-              <Recheio linhas={4} />
-            </CaixaDeRolagem>
-          </div>
-          <div className="space-y-2">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Phone and tablet", "Celular e tablet")}</p>
-            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("At the fold, only the tab and the edge of the card. Tap Learn more (or swipe up on the hero): the card rises by itself and sticks 8 px below the header; scroll the content inside the frame. Tap Learn more again, or go back to the start of the content and pull down, to return.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
-            <div className="mx-auto w-full max-w-[24.375rem]">
-              <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero on the phone", "Hero no celular")} altura="h-140">
-                <CabecalhoDoSite
-                  raiz={caixaHeroCel}
-                  tela="celular"
-                  esconderAoRolar={false}
-                  transparenteNoTopo={false}
-                  itens={[{ id: "inicio", rotulo: t("Home", "Início"), href: "#hero-cel-proxima" }, { id: "sobre", rotulo: t("About", "Sobre"), href: "#hero-cel-proxima" }]}
-                  atual="inicio"
-                  inicioHref="#hero-cel-proxima"
-                  acao={{ rotulo: t("Contact", "Contato"), href: "#hero-cel-proxima" }}
-                />
-                <HeroComAba raiz={caixaHeroCel} className={FUNDO_DO_HERO} tela="celular" rotulo={t("Learn more", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
-                  <ConteudoDoHero celular titulo={t("Example hero title", "Título do hero de exemplo")} />
-                </HeroComAba>
-                <div id="hero-cel-proxima" className="px-6 py-8">
-                  <h3 className="text-h4 font-bold text-foreground">{t("Next section", "Seção seguinte")}</h3>
-                  <p className="mt-2 text-body text-muted-foreground">{t("The card starts with rounded corners, with the tab in the centre.", "O cartão começa com os cantos arredondados, com a aba no centro.")}</p>
-                </div>
-                <Recheio linhas={9} />
-              </CaixaDeRolagem>
-            </div>
-          </div>
-          <DataTable
-            head={[t("Measure", "Medida"), t("Computer", "Computador"), t("Phone and tablet", "Celular e tablet")]}
-            rows={[
-              [t("Scroll", "Rolagem"), t("The hero scrolls with the page", "O hero rola com a página"), t("Two states: the still hero with the tab at the fold, or the card stuck 8 px below the header, with its 28 px corners and the content scrolling under it; nothing in between", "Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio")],
-              [t("Height (telaCheia)", "Altura (telaCheia)"), t("The first screen minus the 16 px around", "A primeira tela menos os 16 px de respiro"), t("The visible screen minus the site header: only the tab and the edge of the card at the fold (with espiada, only on the Dani Moscatelli site: minus 96 px)", "A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)")],
-              [t("Gap below the header", "Folga abaixo do cabeçalho"), "—", t("8 px (--hero-folga, --space-2) between the header and the top of the tab, in the hero colour", "8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero")],
-              [t("Hero colour (fundo)", "Cor do hero (fundo)"), t("By token; default: the page grey. In these demos: graphite 100", "Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100"), t("The same", "O mesmo")],
-              [t("Panel", "Painel"), t("16 px of space around, corners of 32 px", "16 px de respiro em volta, cantos de 32 px"), t("Edge to edge; next section with corners of 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
-              [t("Tab", "Aba"), t("320 × 56 px, top corners of 40 px, 12 px of padding", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, top corners of 20 px; touch area of 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
-              [t("Text", "Texto"), t("16 px semibold, 16 px from the capsule", "16 px seminegrito, a 16 px da cápsula"), t("12 px semibold, 8 px from the capsule", "12 px seminegrito, a 8 px da cápsula")],
-              [t("Arrow capsule", "Cápsula da seta"), t("20 × 32 px, border graphite 100, arrow of 14 px in --primary", "20 × 32 px, borda grafite 100, seta de 14 px em --primary"), t("14 × 20 px, arrow of 10 px", "14 × 20 px, seta de 10 px")],
-              [t("Learn more", "Saiba mais"), t("Link: smooth scroll to the next section, right below the header", "Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho"), t("Button that opens and closes the card in one motion (600 ms, --duration-xslow, --ease-in-out); arrow down at the fold, up with the card stuck; instant with reduced motion", "Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento")],
-              [t("Motion", "Movimento"), t("The tab rises from the panel base (0.7 s, snappy curve, after 0.6 s); hover: capsule in light grey", "A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro"), t("No entrance; the arrow turns in 250 ms (--duration-normal); the same hover and focus", "Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco")],
-            ]}
-          />
-        </div>
-      </Bloco>
 
       {/* 3. Curva entre seções */}
       <Bloco

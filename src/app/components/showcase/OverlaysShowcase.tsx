@@ -262,13 +262,13 @@ function OverlaysShowcaseBase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      {/* Menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo. */}
+      {/* Menu da conta: fica em Navegação › Header global (aba Área administrativa); o cabeçalho interno, em Estrutura de página. */}
       <VejaEm
-        secao="cabecalhos-e-menus"
-        ancora="cabecalhos-area-logada"
-        titulo={t("Account menu and page header", "Menu da conta e cabeçalho da página")}
-        texto={t("They are in Components › Headers & menus › Types, in the Admin panel tab.", "Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo.")}
-        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
+        secao="header-global"
+        ancora="menu-da-conta"
+        titulo={t("Account menu and page header", "Menu da conta e cabeçalho interno")}
+        texto={t("The account menu is in Components › Navigation › Global header, in the Admin area tab; the page header, in Page structure › Page header.", "O menu da conta fica em Componentes › Navegação › Header global, na aba Área administrativa; o cabeçalho interno, em Estrutura de página › Cabeçalho interno.")}
+        rotuloBotao={t("See Global header", "Ver Header global")}
       />
 
       <SecaoBotaoDeAcoes marca="dm" />

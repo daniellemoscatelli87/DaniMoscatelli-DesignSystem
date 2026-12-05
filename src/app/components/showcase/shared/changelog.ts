@@ -23,6 +23,29 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: { en: "Navigation and Page structure: one page per component", pt: "Navegação e Estrutura de página: uma página por componente" },
+    desc: { en: "Global header, Side menu, Page header and Hero have their own pages, all with the same 12 parts, from Overview to Specs.", pt: "Header global, Menu lateral, Cabeçalho interno e Hero têm páginas próprias, todas com as mesmas 12 partes, de Visão geral a Especificações." },
+    detalhes: { en: "Components › Navigation: Global header (Landing page and Admin area tabs) and Side menu. Components › Page structure: Page header (Standard and Themed) and Hero. Each page: Overview, Contexts of use, Anatomy (point at a part to see it in the example), Attributes (required, optional or conditional), Variations, Combinations, States and behaviour, Responsiveness, Accessibility, Good practices, Examples (fictitious names) and Specs and tokens. The Hero with the Learn more tab left Landing page navigation for the Hero page.", pt: "Mapa aprovado pela dona do produto (card da reestruturação, p1: \"A principio está ok.\"; exemplos com nomes fictícios, opção A). Componentes › Navegação: Header global (abas Landing page e Área administrativa) e Menu lateral. Componentes › Estrutura de página: Cabeçalho interno (Padrão e Temático) e Hero. Cada página: Visão geral, Contextos de uso, Anatomia (aponte uma parte para vê-la no exemplo), Atributos (obrigatório, opcional ou condicional), Variações, Combinações, Estados e comportamento, Responsividade, Acessibilidade, Boas práticas, Exemplos (nomes fictícios) e Especificações e tokens. O Hero com a aba Saiba mais saiu de Navegação de landing page para a página Hero." },
+    page: "header-global",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Page header: Themed variation", pt: "Cabeçalho interno: variação Temática" },
+    desc: { en: "The page header takes an illustration on the right, a supporting phrase and a soft brand background, with the same title, trail, actions and tabs.", pt: "O cabeçalho interno aceita uma ilustração à direita, uma frase de apoio e um fundo suave da marca, com o mesmo título, trilha, ações e abas." },
+    detalhes: { en: "CabecalhoDaPagina: new props ilustracao, subtitulo, fundo (\"suave\", \"pagina\" or \"nenhum\") and nomeDaPagina (the name for the trail when the title is an element). Below 576 px of header width the illustration goes above the text, 20% smaller.", pt: "CabecalhoDaPagina: props novas ilustracao, subtitulo, fundo (\"suave\", \"pagina\" ou \"nenhum\") e nomeDaPagina (o nome para a trilha quando o título é um elemento). Abaixo de 576 px de largura do cabeçalho, a ilustração vai para cima do texto, 20% menor." },
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Global header: search and contact", pt: "Header global: busca e contato" },
+    desc: { en: "The site header can show a search button and a direct contact (e-mail, phone or chat) before the actions.", pt: "O cabeçalho do site pode mostrar um botão de busca e um contato direto (e-mail, telefone ou conversa) antes das ações." },
+    detalhes: { en: "CabecalhoDoSite: new props busca ({ aoAbrir, rotulo }) and contato ({ rotulo, href, icone }). On phones the search stays beside the Menu button and the contact goes to the foot of the menu.", pt: "CabecalhoDoSite: props novas busca ({ aoAbrir, rotulo }) e contato ({ rotulo, href, icone }). No celular, a busca fica ao lado do botão Menu e o contato vai para o pé do menu." },
+    page: "header-global", anchor: "header-global-landing-atributos",
+  },
+  {
+    date: "Dec 2026", kind: "Removed", title: { en: "Headers & menus page", pt: "Página Cabeçalhos e menus" },
+    desc: { en: "Its content is now in Navigation and Page structure. Old links open the right page.", pt: "O conteúdo dela agora está em Navegação e Estrutura de página. Os links antigos abrem a página certa." },
+    page: "header-global",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Headers and menus: step pictures with 12 px corners on phones", pt: "Cabeçalhos e menus: imagens dos passos com cantos de 12 px no celular" },
     desc: { en: "On phones, the step pictures of \"How it adjusts to the width\" have 12 px corners.", pt: "No celular, as imagens dos passos de \"Como ele se ajusta à largura\" têm cantos de 12 px." },
     detalhes: { en: "With 24 px, the low picture looked like a pill.", pt: "Resposta da dona do produto (04/12/2026, card do cabeçalho, p6, opção C): com 24 px, a imagem baixinha parecia uma pílula." },

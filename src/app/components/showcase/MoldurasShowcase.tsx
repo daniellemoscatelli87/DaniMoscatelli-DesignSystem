@@ -100,13 +100,13 @@ export function MoldurasShowcase() {
   const { t } = useI18n();
   return (
     <div className="space-y-20">
-      {/* O cabeçalho do site fica em Cabeçalhos e menus › Tipos › Sites e landing pages. */}
+      {/* O cabeçalho do site fica em Navegação › Header global, aba Landing page. */}
       <VejaEm
-        secao="cabecalhos-e-menus"
+        secao="header-global"
         ancora="molduras-cabecalho"
         titulo={t("Site header", "Cabeçalho do site")}
-        texto={t("It is in Components › Headers & menus › Types, in the Sites and landing pages tab.", "Fica em Componentes › Cabeçalhos e menus › Tipos, na aba Sites e landing pages.")}
-        rotuloBotao={t("See Headers & menus", "Ver Cabeçalhos e menus")}
+        texto={t("It is in Components › Navigation › Global header, in the Landing page tab.", "Fica em Componentes › Navegação › Header global, na aba Landing page.")}
+        rotuloBotao={t("See Global header", "Ver Header global")}
       />
 
       <SectionBlock
