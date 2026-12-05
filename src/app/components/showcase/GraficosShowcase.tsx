@@ -964,8 +964,8 @@ function GraficosShowcaseBase() {
         <SectionHeader
           title={t("Recommended charts", "Gráficos recomendados")}
           description={t(
-            "Ten charts for experience intelligence, each inside the discovery card: conclusion, chart, why it matters and next step. Texts, units, regions and numbers are example data.",
-            "Dez gráficos para a inteligência de experiência, cada um dentro do card de descoberta: conclusão, gráfico, por que importa e próximo passo. Textos, unidades, regiões e números são dados de exemplo.",
+            "Ten example charts, each inside the discovery card: conclusion, chart, why it matters and next step. Texts, units, regions and numbers are example data.",
+            "Dez gráficos de exemplo, cada um dentro do card de descoberta: conclusão, gráfico, por que importa e próximo passo. Textos, unidades, regiões e números são dados de exemplo.",
           )}
         />
         <GradeDeCards className="gap-4 xl:grid-cols-2">
