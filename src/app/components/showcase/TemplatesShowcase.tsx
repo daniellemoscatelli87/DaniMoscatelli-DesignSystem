@@ -108,7 +108,7 @@ function AuthTemplate() {
           <div className="space-y-5">
             <p className="m-0 text-h4 font-bold leading-snug text-foreground">{t("Design that starts from people.", "Design que começa pelas pessoas.")}</p>
             <ul className="m-0 grid list-none gap-2 p-0 text-body-sm text-muted-foreground">
-              {[t("Your projects in one place", "Seus projetos num lugar só"), t("Progress you can follow", "Andamento que você acompanha"), t("Direct contact with the studio", "Contato direto com o estúdio")].map(f => (
+              {[t("Your projects in one place", "Seus projetos num lugar só"), t("Progress you can follow", "Andamento que você acompanha"), t("Direct contact with the team", "Contato direto com a equipe")].map(f => (
                 <li key={f} className="flex items-start gap-2"><Check aria-hidden className="mt-1 size-4 shrink-0 text-success-text" />{f}</li>
               ))}
             </ul>

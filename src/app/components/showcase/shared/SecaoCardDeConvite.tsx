@@ -7,7 +7,7 @@ import { CardDeConvite } from "../../ui/card-de-convite";
 
 /*
  * Documentação do CardDeConvite: o convite assinado que fecha uma página. Só no DS Dani Moscatelli. Segue o padrão de
- * documentação de componente do DS (SectionBlock). Textos reais do site; a foto é de exemplo.
+ * documentação de componente do DS (SectionBlock). Textos e foto de exemplo.
  */
 
 function Subtitulo({ children }: { children: React.ReactNode }) {
@@ -22,42 +22,42 @@ const FOTO = `${import.meta.env.BASE_URL}avatares/avatar-1.svg`;
 
 const HTML = `<article class="ds-card-convite" aria-labelledby="convite-titulo">
   <span class="ds-card-convite__luz" aria-hidden="true"></span>
-  <div class="ds-card-convite__foto"><img src="/dani-assinatura.webp" alt="" width="160" height="160"></div>
+  <div class="ds-card-convite__foto"><img src="/foto-de-quem-convida.webp" alt="" width="160" height="160"></div>
   <div class="ds-card-convite__conteudo">
     <p class="ds-card-convite__selo"><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Um convite</span></span></p>
     <h2 class="ds-card-convite__titulo" id="convite-titulo">Vamos construir juntos?</h2>
-    <p class="ds-card-convite__texto">São mais de 20 anos em Design e Service Design… quero reunir <strong>profissionais com competências complementares</strong> para colaborar em projetos…</p>
+    <p class="ds-card-convite__texto">São mais de 15 anos em pesquisa e experiência do cliente… quero reunir <strong>pessoas com competências complementares</strong> para colaborar em projetos…</p>
     <div class="ds-card-convite__rodape">
-      <p class="ds-card-convite__assinatura"><strong>Dani Moscatelli</strong><span>Experience Design Studio</span></p>
+      <p class="ds-card-convite__assinatura"><strong>Marina Alves</strong><span>Consultoria de experiência</span></p>
       <div class="ds-card-convite__acoes">
         <!-- opcional, antes do botão: <a class="ds-card-convite__link" href="#guia">Tirar dúvidas no Guia</a> -->
-        <a class="ds-card-convite__botao" href="/rede-parceiros/cadastro/">Quero ser parceiro<svg aria-hidden="true"><!-- seta --></svg></a>
+        <a class="ds-card-convite__botao" href="/parceiros/cadastro/">Quero ser parceiro<svg aria-hidden="true"><!-- seta --></svg></a>
       </div>
     </div>
   </div>
 </article>
 <!-- Variação com ícone e sem assinatura: no lugar da foto,
      <div class="ds-card-convite__icone" aria-hidden="true"><svg>…</svg></div>;
-     título com destaque: Sua empresa pode ser o <span class="ds-card-convite__destaque">próximo projeto piloto</span>.;
+     título com destaque: Sua empresa pode ser o <span class="ds-card-convite__destaque">próximo caso de sucesso</span>.;
      o rodapé fica só com .ds-card-convite__acoes. -->
 <!-- htmlDoCardDeConvite({ id, foto | svgDoIcone, selo, titulo, textoHtml, assinatura?, acao, secundaria }) monta este HTML. -->
 <!-- Ação sem endereço vira <button type="button" class="ds-card-convite__botao">. -->`;
 
 const API = `<CardDeConvite
-  foto="/dani-assinatura.webp"
+  foto="/foto-de-quem-convida.webp"
   selo="Um convite"
   titulo="Vamos construir juntos?"
-  texto={<>São mais de 20 anos em Design e Service Design… quero reunir
-    <strong>profissionais com competências complementares</strong> para colaborar em projetos…</>}
-  assinatura={{ nome: "Dani Moscatelli", descricao: "Experience Design Studio" }}
-  acao={{ rotulo: "Quero ser parceiro", href: "/rede-parceiros/cadastro/" }}
+  texto={<>São mais de 15 anos em pesquisa e experiência do cliente… quero reunir
+    <strong>pessoas com competências complementares</strong> para colaborar em projetos…</>}
+  assinatura={{ nome: "Marina Alves", descricao: "Consultoria de experiência" }}
+  acao={{ rotulo: "Quero ser parceiro", href: "/parceiros/cadastro/" }}
 />
 
 // Com ícone no lugar da foto, sem assinatura, título com destaque, link secundário e uma ação que abre uma gaveta:
 <CardDeConvite
   icone={<Building />}
-  selo="Programa Projeto Piloto"
-  titulo="Sua empresa pode ser o **próximo projeto piloto**."
+  selo="Programa de Aceleração"
+  titulo="Sua empresa pode ser o **próximo caso de sucesso**."
   texto="Conte qual experiência você quer melhorar…"
   acao={{ rotulo: "Cadastrar minha empresa", onClick: abrirCadastro }}
   secundaria={{ rotulo: "Tirar dúvidas no Guia", href: "#guia" }}
@@ -65,13 +65,13 @@ const API = `<CardDeConvite
 
 export function SecaoCardDeConvite({ id }: { id: string }) {
   const { t } = useI18n();
-  const assinatura = { nome: "Dani Moscatelli", descricao: "Experience Design Studio" };
+  const assinatura = { nome: "Marina Alves", descricao: t("Experience consultancy", "Consultoria de experiência") };
   const rede = (
     <CardDeConvite
       foto={FOTO}
       selo={t("An invitation", "Um convite")}
       titulo={t("Shall we build it together?", "Vamos construir juntos?")}
-      texto={<>{t("More than 20 years in Design and Service Design, connecting strategy, research and technology. Now I want to bring together", "São mais de 20 anos em Design e Service Design, conectando estratégia, pesquisa e tecnologia. Agora, quero reunir")} <strong>{t("professionals with complementary skills", "profissionais com competências complementares")}</strong> {t("to collaborate on projects, from research to implementation.", "para colaborar em projetos, da pesquisa à implementação.")}</>}
+      texto={<>{t("More than 15 years in research and customer experience, bringing together strategy, data and technology. Now I want to bring together", "São mais de 15 anos em pesquisa e experiência do cliente, unindo estratégia, dados e tecnologia. Agora, quero reunir")} <strong>{t("people with complementary skills", "pessoas com competências complementares")}</strong> {t("to collaborate on projects, from diagnosis to delivery.", "para colaborar em projetos, do diagnóstico à entrega.")}</>}
       assinatura={assinatura}
       acao={{ rotulo: t("I want to be a partner", "Quero ser parceiro"), href: "#secoes-convite" }}
     />
@@ -79,11 +79,11 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
   const piloto = (
     <CardDeConvite
       icone={<Building />}
-      selo={t("Pilot Project Programme", "Programa Projeto Piloto")}
-      titulo={t("Your company could be the **next pilot project**.", "Sua empresa pode ser o **próximo projeto piloto**.")}
+      selo={t("Acceleration Programme", "Programa de Aceleração")}
+      titulo={t("Your company could be the **next success story**.", "Sua empresa pode ser o **próximo caso de sucesso**.")}
       texto={t(
-        "Tell us which experience you want to improve. If the challenge fits the programme, the Studio gets in touch to agree on scope, access and conditions, with no professional fees.",
-        "Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais.",
+        "Tell us which experience you want to improve. If the challenge fits the programme, our team gets in touch to agree on scope, access and conditions, with no commitment.",
+        "Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, nossa equipe entra em contato para alinhar escopo, acessos e condições, sem compromisso.",
       )}
       acao={{ rotulo: t("Register my company", "Cadastrar minha empresa"), onClick: () => {} }}
       secundaria={{ rotulo: t("Ask questions in the Guide", "Tirar dúvidas no Guia"), href: "#secoes-convite" }}
@@ -94,8 +94,8 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
       id={id}
       titulo={t("Invitation card", "Card de convite")}
       quando={t(
-        "The invitation that closes a presentation page, like \"Shall we build it together?\" on the Partner Network and the call to register on the Pilot Project. Large white card with generous rounding: on the left, the media in a circle with a soft pink ring (the photo of who invites, or an icon); on the right, the section tag, the title, the text (with a passage in bold, if you like), a thin divider and, at the bottom, the optional signature (name and one line) on the left and the action on the right: the filled pill in the brand colour and, optionally, a secondary link before it. One per page, for its main invitation.",
-        "O convite que fecha uma página de apresentação, como o \"Vamos construir juntos?\" da Rede de Parceiros e o chamado para o cadastro do Projeto Piloto. Card branco grande e bem arredondado: à esquerda, a mídia num círculo com um anel rosa suave (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula cheia na cor da marca e, se houver, um link secundário antes dela. Um por página, para o convite principal dela.",
+        "The invitation that closes a presentation page, like a \"Shall we build it together?\" or the call to register for a programme. Large white card with generous rounding: on the left, the media in a circle with a soft pink ring (the photo of who invites, or an icon); on the right, the section tag, the title, the text (with a passage in bold, if you like), a thin divider and, at the bottom, the optional signature (name and one line) on the left and the action on the right: the filled pill in the brand colour and, optionally, a secondary link before it. One per page, for its main invitation.",
+        "O convite que fecha uma página de apresentação, como um \"Vamos construir juntos?\" ou o chamado para o cadastro num programa. Card branco grande e bem arredondado: à esquerda, a mídia num círculo com um anel rosa suave (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula cheia na cor da marca e, se houver, um link secundário antes dela. Um por página, para o convite principal dela.",
       )}
       arquivo="ui/card-de-convite.tsx · styles/theme.css (.ds-card-convite)"
       nomes={["CardDeConvite"]}
@@ -113,10 +113,10 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
         t("Don't put a resting shadow on it: border only; the diffuse shadow appears on hover.", "Não ponha sombra parada: só a borda; a sombra difusa aparece com o mouse em cima."),
       ]}
     >
-      <ShowcaseCard rotulo={t("Live example · the site's real texts (Partner Network), example photo", "Exemplo ao vivo · textos reais do site (Rede de Parceiros), foto de exemplo")}>
+      <ShowcaseCard rotulo={t("Live example · example texts and photo", "Exemplo ao vivo · textos e foto de exemplo")}>
         {rede}
       </ShowcaseCard>
-      <ShowcaseCard rotulo={t("Icon variation · no signature, title with a highlight, secondary link and an action that opens a drawer (Pilot Project)", "Variação com ícone · sem assinatura, título com destaque, link secundário e uma ação que abre uma gaveta (Projeto Piloto)")}>
+      <ShowcaseCard rotulo={t("Icon variation · no signature, title with a highlight, secondary link and an action that opens a drawer", "Variação com ícone · sem assinatura, título com destaque, link secundário e uma ação que abre uma gaveta")}>
         {piloto}
       </ShowcaseCard>
 
@@ -171,8 +171,8 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
       <div className="space-y-2">
         <Subtitulo>{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</Subtitulo>
         <Apoio>{t(
-          "The same classes, from theme.css (block @ds-css-puro:card-convite, only in this DS), with no JavaScript. The original Partner Network and Pilot Project pages use exactly this HTML, made by htmlDoCardDeConvite.",
-          "As mesmas classes, do theme.css (bloco @ds-css-puro:card-convite, só neste DS), sem JavaScript. As páginas originais da Rede de Parceiros e do Projeto Piloto usam exatamente este HTML, montado pelo htmlDoCardDeConvite.",
+          "The same classes, from theme.css (block @ds-css-puro:card-convite, only in this DS), with no JavaScript. Plain HTML pages use exactly this HTML, made by htmlDoCardDeConvite.",
+          "As mesmas classes, do theme.css (bloco @ds-css-puro:card-convite, só neste DS), sem JavaScript. As páginas em HTML puro usam exatamente este HTML, montado pelo htmlDoCardDeConvite.",
         )}</Apoio>
         <CodeBlock>{HTML}</CodeBlock>
       </div>

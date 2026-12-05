@@ -3,7 +3,7 @@ import {
   Activity, ArrowLeft, ArrowRight, BarChart2, Bell, Check, CheckCircle, ChevronLeft, ChevronRight, Clock, CreditCard,
   DollarSign, FileText, Globe, HelpCircle, Home, Inbox, Info, Layers, LayoutDashboard, Mail, Menu, MessageSquare,
   Moon, PlayCircle, Plus, Rocket, Send, Settings, ShieldCheck, ShoppingCart, Sparkles, Star, Sun, TrendingUp,
-  UserPlus, Users, Zap, XCircle,
+  UserPlus, Users, Zap, XCircle, CheckCheck,
   LifeBuoy, CircleX, CircleCheck,
 } from "lucide-react";
 import {
@@ -13,7 +13,7 @@ import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-gra
 import { useI18n } from "../../i18n";
 import {
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, ItemDoMenu, GrupoDoMenu, BarraSuperiorDoPainel,
-  BotaoDeNotificacoes, GatilhoDaConta, ContadorDoPainel,
+  BotaoDeNotificacoes, GatilhoDaConta,
 } from "../ui/painel-shell";
 import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
 import { CardIndicador, CardComCabecalho, IconeComBase } from "../ui/painel-dados";
@@ -406,21 +406,28 @@ export function InboxTemplate() {
     if (id !== null) setLidas(prev => new Set(prev).add(Number(id)));
   };
 
+  const marcarTodas = () => setLidas(new Set(notificacoes.map((_, i) => i)));
+
   return (
-    <div className="h-[min(620px,88vh)] min-h-[520px] bg-background">
+    <div className="flex h-[min(720px,88vh)] min-h-[600px] flex-col bg-background">
+      {/* Cabeçalho da página do DS: trilha, título, o que há de novo e a ação; abaixo de 1280 px, "voltar" e a barra do pé. */}
+      <div className="shrink-0 border-b border-border px-4 pb-5 pt-4 sm:px-6">
+        <CabecalhoDaPagina
+          nivel={2}
+          trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: t("Notifications", "Notificações") }]}
+          titulo={t("Notifications", "Notificações")}
+          descricao={naoLidas > 0 ? t(`${naoLidas} unread ${naoLidas === 1 ? "notification" : "notifications"}.`, `${naoLidas} ${naoLidas === 1 ? "notificação não lida" : "notificações não lidas"}.`) : t("All caught up. No unread notifications.", "Tudo em dia. Nenhuma notificação não lida.")}
+          acaoSecundaria={{ rotulo: t("Mark all as read", "Marcar todas como lidas"), icone: <CheckCheck />, desabilitada: naoLidas === 0, onClick: marcarTodas }}
+          textos={{ trilha: t("Trail (Inbox template)", "Trilha (template Caixa de entrada)"), maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Inbox template)", "Ações da página (template Caixa de entrada)"), cancelar: t("Cancel", "Cancelar") }}
+        />
+      </div>
       <CaixaDeEntrada
-        className="rounded-none border-0"
+        className="min-h-0 flex-1 rounded-none border-0"
         itens={itens}
         aberta={aberta}
         onAbrir={abrir}
         rotulo={t("Notifications", "Notificações")}
         textos={{ voltar: t("Back", "Voltar"), naoLida: t("unread", "não lida") }}
-        topo={
-          <div className="flex items-center gap-2">
-            <h3 className="text-body font-bold text-foreground">{t("Inbox", "Caixa de entrada")}</h3>
-            {naoLidas > 0 && <ContadorDoPainel valor={naoLidas} rotulo={t("unread", "não lidas")} />}
-          </div>
-        }
         semSelecao={<EstadoVazio tamanho="sm" icone={<Inbox />} titulo={t("Select a notification", "Selecione uma notificação")} descricao={t("The open notification appears here.", "A notificação aberta aparece aqui.")} />}
         renderLeitura={item => {
           const n = notificacoes[Number(item.id)];

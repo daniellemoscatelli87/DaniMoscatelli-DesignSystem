@@ -23,9 +23,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
-import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
-import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
+import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -263,15 +262,16 @@ function OverlaysShowcaseBase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      <MenuDaContaDocs />
-
-      {/* ── CABEÇALHO DA PÁGINA ── */}
-      <SecaoCabecalhoDaPagina marca="dm" />
+      {/* Menu da conta: fica em Navegação › Header global (aba Área administrativa); o cabeçalho interno, em Estrutura de página. */}
+      <VejaEm
+        secao="header-global"
+        ancora="menu-da-conta"
+        titulo={t("Account menu and page header", "Menu da conta e cabeçalho interno")}
+        texto={t("The account menu is in Components › Navigation › Global header, in the Admin area tab; the page header, in Page structure › Page header.", "O menu da conta fica em Componentes › Navegação › Header global, na aba Área administrativa; o cabeçalho interno, em Estrutura de página › Cabeçalho interno.")}
+        rotuloBotao={t("See Global header", "Ver Header global")}
+      />
 
       <SecaoBotaoDeAcoes marca="dm" />
-
-      {/* ── MAIS AÇÕES ── */}
-      <SecaoMaisAcoes marca="dm" />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">

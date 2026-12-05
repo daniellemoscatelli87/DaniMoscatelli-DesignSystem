@@ -211,7 +211,7 @@ export function FoundationShowcase() {
             <div className="h-px bg-border" />
             <div className="grid gap-6 md:grid-cols-2">
               <div><p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-2">{t("Page title", "Título de página")}</p><Heading level={3} size="page">{t("Design **principles**", "Princípios de **design**")}</Heading></div>
-              <div><p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-2">{t("Section / card", "Seção / card")}</p><Heading level={3} size="section">{t("Join the **Partner Network**", "Faça parte da **Rede de Parceiros**")}</Heading></div>
+              <div><p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-2">{t("Section / card", "Seção / card")}</p><Heading level={3} size="section">{t("Join **our network**", "Faça parte da **nossa rede**")}</Heading></div>
             </div>
             <ul className="grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
               <li>• {t("One highlight per title, one to three words, in the primary color; never the whole title.", "Um destaque por título, de uma a três palavras, na cor primária; nunca o título inteiro.")}</li>
