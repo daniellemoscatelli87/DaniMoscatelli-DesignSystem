@@ -10,7 +10,7 @@ import { Button } from "./button";
 /**
  * CabecalhoDoSite (cabeçalho do site + menu do celular)
  *
- * O cabeçalho de todas as páginas do site do estúdio (src/compartilhado/partes.ts, menu.ts e menu.css), no modelo
+ * O cabeçalho de todas as páginas de um site, no modelo
  * documentado em Cabeçalhos e menus › Site: logo, links das páginas, um botão de ação ("Contato") e, no celular, o menu em
  * folha inferior. Use-o no topo de cada página; os links são páginas, e a atual fica marcada.
  *
@@ -63,8 +63,8 @@ export type CabecalhoDoSiteProps = {
   textos?: { principal?: string; menu?: string; abrirMenu?: string; fecharMenu?: string };
   className?: string;
   /* Props em comum com o CabecalhoDoSite do DS FindLook: os dois DS aceitam as mesmas; cada um mantém o
-     seu modelo de marca (aqui, a pílula ou a faixa; no FindLook, a faixa). */
-  /** Ação secundária, antes da principal (aqui, em texto; no FindLook, a pílula de contorno "Sou Lojista"). */
+     seu modelo de marca (aqui, a pílula ou a faixa; no DS FindLook, a faixa). */
+  /** Ação secundária, antes da principal (aqui, em texto; no DS FindLook, uma pílula de contorno). */
   acaoSecundaria?: AcaoDoCabecalho;
   /** Faixa transparente sobre a capa até rolar (padrão: sim, no modelo faixa). */
   transparenteNoTopo?: boolean;

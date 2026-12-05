@@ -6,7 +6,7 @@ import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
 /**
  * Documentation for Alerta com ação.
- * Same structure as the FindLook DS; example texts adapted to studio projects.
+ * Same structure as the FindLook DS; example texts adapted to consulting projects.
  */
 
 function Rotulo({ children }: { children: React.ReactNode }) {

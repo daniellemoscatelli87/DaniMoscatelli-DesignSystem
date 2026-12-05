@@ -33,7 +33,7 @@ const buttonVariants = cva(
         // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
         suave:
           "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
-        // Exclusão em contorno (especificação da área restrita, ADMIN_REACT.md §7.1): ação destrutiva que não
+        // Exclusão em contorno: ação destrutiva que não
         // é a principal da área ("Excluir", "Apagar tudo"); o vermelho cheio (destructive) fica só na confirmação.
         // Contorno e texto --error-text (5,5:1 no branco), hover --error-muted, foco com anel de erro.
         "exclusao-contorno":
@@ -105,7 +105,7 @@ const buttonVariants = cva(
 // Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão
 // que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de
 // opacidade, sem receber clique nem passar o mouse. Desabilitado (cinza, --disabled) é outra coisa: a ação não está
-// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (Dani Moscatelli) e 4,0:1 (FindLook); texto escuro do
+// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (DS Dani Moscatelli) e 4,0:1 (DS FindLook); texto escuro do
 // contorno, 9:1 ou mais. Exportado para o BotaoDeEnvio e quem desenha o próprio conteúdo usarem o mesmo estado.
 const classeDoCarregando = "pointer-events-none opacity-80";
 

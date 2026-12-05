@@ -51,10 +51,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### agenda-do-mes
 
 - **Arquivo:** [src/app/components/ui/agenda-do-mes.tsx](src/app/components/ui/agenda-do-mes.tsx)
-- **Quando usar:** AgendaDoMes (calendário do mês com compromissos): O mês inteiro com os compromissos de cada dia e, ao lado (ou embaixo, quando não cabe), a lista do dia escolhido, num card só, separados por um divisor. Veio das Reuniões da área restrita (calendário `cal-*` feito à mão) e segue a especificação de ADMIN_REACT.md §7.1. O Calendar do DS continua sendo o seletor de data de um campo;
+- **Quando usar:** AgendaDoMes (calendário do mês com compromissos): O mês inteiro com os compromissos de cada dia e, ao lado (ou embaixo, quando não cabe), a lista do dia escolhido, num card só, separados por um divisor. Serve, por exemplo, às reuniões de uma área administrativa. O Calendar do DS continua sendo o seletor de data de um campo; esta agenda serve para ver o mês e o que acontece em cada dia.
 - **Componentes:**
   - `AgendaDoMes` (props: `eventos`, `selecionado`, `dia`, `diaInicial`, `aoSelecionar`, `onDiaChange`, `mes`, `aoMudarMes`, `hoje`, `rotuloDoDia`, `diasSemEventos`, `mostrarLista`, `renderEvento`, `acoesDoDia`, `locale`, `textos`, `className`)
-- **Onde ver:** Peças da área restrita › Agenda do mês (`pecas-admin#admin-agenda`)
+- **Onde ver:** Peças da área administrativa › Agenda do mês (`pecas-admin#admin-agenda`)
 
 ### alert
 
@@ -129,7 +129,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Avatar` (props: `className`)
   - `AvatarImage` (props: `className`)
   - `AvatarFallback` (props: `className`)
-- **Onde ver:** Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`) · Peças da área restrita › Conversa (`pecas-admin#admin-conversa`) · Peças da área restrita › Quadro (`pecas-admin#admin-quadro`)
+- **Onde ver:** Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`) · Peças da área administrativa › Conversa (`pecas-admin#admin-conversa`) · Peças da área administrativa › Quadro (`pecas-admin#admin-quadro`)
 
 ### avatar-circles
 
@@ -142,7 +142,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### aviso-cookies
 
 - **Arquivo:** [src/app/components/ui/aviso-cookies.tsx](src/app/components/ui/aviso-cookies.tsx)
-- **Quando usar:** AvisoCookies (aviso de cookies, LGPD): Faixa do site (public/analytics.js) que pede consentimento antes de ligar a medição de acessos. Fica no rodapé da tela, centralizada, com até 720 px; abaixo de 480 px os dois botões dividem a largura. Recusar e Aceitar têm o mesmo peso de leitura (contorno e primária) e 44 px de altura.
+- **Quando usar:** AvisoCookies (aviso de cookies, LGPD): Faixa do site que pede consentimento antes de ligar a medição de acessos. Fica no rodapé da tela, centralizada, com até 720 px; abaixo de 480 px os dois botões dividem a largura. Recusar e Aceitar têm o mesmo peso de leitura (contorno e primária) e 44 px de altura.
 - **Componentes:**
   - `AvisoCookies` (props: `texto`, `politica`, `rotuloRecusar`, `rotuloAceitar`, `rotuloRegiao`, `onAceitar`, `onRecusar`, `aberto`, `chave`, `fixo`, `className`)
 - **Funções e constantes:** `CHAVE_COOKIES`, `abrirAvisoCookies`, `lerEscolhaCookies`
@@ -185,7 +185,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### beneficios-dos-dois-lados
 
 - **Arquivo:** [src/app/components/ui/beneficios-dos-dois-lados.tsx](src/app/components/ui/beneficios-dos-dois-lados.tsx)
-- **Quando usar:** BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, "Para sua empresa" e "Para o Studio"), num card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).
+- **Quando usar:** BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, "Para sua empresa" e "Para a consultoria"), num card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).
 - **Componentes:**
   - `BeneficiosDosDoisLados` (props: `lados`, `ladoInicial`, `rotulo`, `nivel`, `className`)
 - **Onde ver:** Seções do site › Benefícios dos dois lados (`secoes-site#secoes-beneficios`)
@@ -201,15 +201,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### botao-de-envio
 
 - **Arquivo:** [src/app/components/ui/botao-de-envio.tsx](src/app/components/ui/botao-de-envio.tsx)
-- **Quando usar:** BotaoDeEnvio (botão com os estados de envio): O Button do DS com o retorno de cada envio, sem mudar de tamanho: parado → "Enviando…" (girando) → "Enviado" com check → volta sozinho ao estado parado; ou "Tentar de novo" quando falha. Veio do formulário "Notificar lançamento" da página inicial e dos botões "Enviar"/"Salvar" da área restrita, que pintavam os estados à mão (verde solto, #16a34a).
+- **Quando usar:** BotaoDeEnvio (botão com os estados de envio): O Button do DS com o retorno de cada envio, sem mudar de tamanho: parado → "Enviando…" (girando) → "Enviado" com check → volta sozinho ao estado parado; ou "Tentar de novo" quando falha. Serve a formulários como "Notificar lançamento" e aos botões "Enviar"/"Salvar" de uma área administrativa, sem pintar os estados à mão.
 - **Componentes:**
   - `BotaoDeEnvio` (props: `estado`, `children`, `textos`, `icone`, `voltarApos`, `onVoltar`, `className`, `variant`, `onClick`)
-- **Onde ver:** Campos › Botões de envio e exclusão (`campos#campos-botoes`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`)
+- **Onde ver:** Campos › Botões de envio e exclusão (`campos#campos-botoes`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`)
 
 ### botao-subir
 
 - **Arquivo:** [src/app/components/ui/botao-subir.tsx](src/app/components/ui/botao-subir.tsx)
-- **Quando usar:** BotaoSubir (voltar ao topo): Botão redondo de 56 px, de superfície clara com borda, que aparece quando o rodapé entra na tela e leva a pessoa de volta ao topo (Projeto Piloto e Seja Parceiro). Fica ao lado do botão do WhatsApp: 88 px da direita (92 px a partir de 640 px), na mesma linha de base. Entra subindo 16 px e aparecendo; sem animação e com volta instantânea para quem pede menos movimento.
+- **Quando usar:** BotaoSubir (voltar ao topo): Botão redondo de 56 px, de superfície clara com borda, que aparece quando o rodapé entra na tela e leva a pessoa de volta ao topo (páginas longas). Fica ao lado do botão do WhatsApp: 88 px da direita (92 px a partir de 640 px), na mesma linha de base. Entra subindo 16 px e aparecendo; sem animação e com volta instantânea para quem pede menos movimento.
 - **Componentes:**
   - `BotaoSubir` (props: `alvo`, `raiz`, `visivel`, `rotulo`, `focoEm`, `aoLadoDoWhatsApp`, `fixo`, `className`)
 - **Onde ver:** Padrões do site › Elementos flutuantes (`site#site-flutuantes`) · Navegação de landing page › Surgir ao rolar e voltar ao topo (`navegacao-landing#nav-surgir`) · Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`)
@@ -253,7 +253,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cabecalho-do-site
 
 - **Arquivo:** [src/app/components/ui/cabecalho-do-site.tsx](src/app/components/ui/cabecalho-do-site.tsx)
-- **Quando usar:** CabecalhoDoSite (cabeçalho do site + menu do celular): O cabeçalho de todas as páginas do site do estúdio (src/compartilhado/partes.ts, menu.ts e menu.css), no modelo documentado em Cabeçalhos e menus › Site: logo, links das páginas, um botão de ação ("Contato") e, no celular, o menu em folha inferior. Use-o no topo de cada página; os links são páginas, e a atual fica marcada.
+- **Quando usar:** CabecalhoDoSite (cabeçalho do site + menu do celular): O cabeçalho de todas as páginas de um site, no modelo documentado em Cabeçalhos e menus › Site: logo, links das páginas, um botão de ação ("Contato") e, no celular, o menu em folha inferior. Use-o no topo de cada página; os links são páginas, e a atual fica marcada.
 - **Componentes:**
   - `CabecalhoDoSite` (props: `itens`, `atual`, `acao`, `modelo`, `superficie`, `esconderAoRolar`, `inicioHref`, `rotuloInicio`, `logo`, `raiz`, `posicao`, `tela`, `textos`, `className`, `acaoSecundaria`, `transparenteNoTopo`, `iconeAoRolar`, `telaLarga`, `comoLink`, `containerDoMenu`, `busca`, `contato`)
 - **Onde ver:** Header global › Cabeçalho do site (`header-global#molduras-cabecalho`) · Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) · Header global › Cabeçalho sem itens (`header-global#cabecalho-sem-itens`) · e mais 4 seções (ver `catalogo.json`)
@@ -261,7 +261,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cadastro-em-etapas
 
 - **Arquivo:** [src/app/components/ui/cadastro-em-etapas.tsx](src/app/components/ui/cadastro-em-etapas.tsx)
-- **Quando usar:** Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais, sem o formulário do lojista). Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário longo: - MolduraDoCadastro: card com o Stepper do DS no topo.
+- **Quando usar:** Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais, sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo: - MolduraDoCadastro: card com o Stepper do DS no topo.
 - **Componentes:**
   - `MolduraDoCadastro` (props: `etapas`, `atual`, `concluidas`, `onIrPara`, `rotulo`, `children`, `className`)
   - `EtapaDoCadastro` (props: `titulo`, `explicacao`, `tituloRef`, `obrigatorios`, `erro`, `tituloDoErro`, `resumoDeErros`, `lateral`, `barra`, `onSubmit`, `children`)
@@ -271,7 +271,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `BlocoDeRevisao` (props: `valor`, `titulo`, `nomeEtapa`, `resumo`, `onEditar`, `rotuloEditar`, `depois`, `children`)
   - `LinhaDeDado` (props: `rotulo`, `valor`, `vazio`, `className`)
 - **Funções e constantes:** `CampoDoCadastro`
-- **Onde ver:** Peças da área restrita › Etapas e cadastro (`pecas-admin#admin-etapas`)
+- **Onde ver:** Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`)
 
 ### caixa-de-consentimento
 
@@ -284,10 +284,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### caixa-de-entrada
 
 - **Arquivo:** [src/app/components/ui/caixa-de-entrada.tsx](src/app/components/ui/caixa-de-entrada.tsx)
-- **Quando usar:** CaixaDeEntrada (lista de mensagens + painel de leitura): Mensagens, contatos ou notificações numa lista à esquerda e a mensagem aberta à direita, como o Contato da área restrita (Recebidos/Enviados) e o template Caixa de entrada, que era só demonstração e quebrava no celular.
+- **Quando usar:** CaixaDeEntrada (lista de mensagens + painel de leitura): Mensagens, contatos ou notificações numa lista à esquerda e a mensagem aberta à direita, como o contato de uma área administrativa (Recebidos/Enviados).
 - **Componentes:**
   - `CaixaDeEntrada` (props: `itens`, `aberta`, `abertaInicial`, `onAbrir`, `renderLeitura`, `topo`, `vazio`, `semSelecao`, `rotulo`, `textos`, `className`)
-- **Onde ver:** Templates › Caixa de entrada (`templates#template-inbox`) · Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`)
+- **Onde ver:** Templates › Caixa de entrada (`templates#template-inbox`) · Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`)
 
 ### calendar
 
@@ -300,10 +300,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo
 
 - **Arquivo:** [src/app/components/ui/campo.tsx](src/app/components/ui/campo.tsx)
-- **Quando usar:** Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos vínculos de acessibilidade. Mesma API do Campo do DS FindLook (um campo só nos dois DS) e serve a todos os formulários: contato, cadastro de parceiro, área restrita, telas de conta.
+- **Quando usar:** Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos vínculos de acessibilidade. Mesma API do Campo do DS FindLook (um campo só nos dois DS) e serve a todos os formulários: contato, cadastro de parceiro, área administrativa, telas de conta.
 - **Componentes:**
   - `Campo` (props: `rotulo`, `ajuda`, `erro`, `icone`, `obrigatorio`, `inteiro`, `depois`, `classeDoBloco`, `className`, `id`, `children`, `required`, `opcional`, `acaoDoRotulo`, `textosDaSenha`, `manterAjudaNoErro`, `type`)
-  - `MensagemDeErro` (props: `id`, `children`, `className`): Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani Moscatelli (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text …
+  - `MensagemDeErro` (props: `id`, `children`, `className`): Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …
   - `AnuncioDeErros` (props: `quantidade`, `vez`, `textos`): Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir ("Confira 2 campos marcados em vermelho."). Invisível na tela (as mensagens já estão embaixo de cada campo).
   - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais).
   - `ResumoDeErros` (props: `erros`, `titulo`, `onIrPara`, `className`): Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.
@@ -315,7 +315,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-com-botao
 
 - **Arquivo:** [src/app/components/ui/campo-com-botao.tsx](src/app/components/ui/campo-com-botao.tsx)
-- **Quando usar:** CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS;
+- **Quando usar:** CampoComBotao (um campo e um botão numa cápsula branca flutuante): Para uma inscrição por e-mail ("Seu e-mail corporativo" + "Notificar lançamento"), sem montar à mão o campo e o botão. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no rosa clarinho, a variante "suave" do Button, com o texto mais escuro (--primary-text: 5,1:1 no DS Dani Moscatelli, 5,2:1 no DS FindLook).
 - **Componentes:**
   - `CampoComBotao` (props: `rotulo`, `placeholder`, `textoDoBotao`, `icone`, `variante`, `estado`, `ajuda`, `mensagens`, `erro`, `campoInvalido`, `valor`, `onValorChange`, `valorInicial`, `tipo`, `nome`, `autoComplete`, `idDoCampo`, `validar`, `onEnviar`, `onVoltar`, `voltarApos`, `className`)
 - **Funções e constantes:** `htmlDoCampoComBotao`
@@ -324,7 +324,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-copiavel
 
 - **Arquivo:** [src/app/components/ui/campo-copiavel.tsx](src/app/components/ui/campo-copiavel.tsx)
-- **Quando usar:** CampoCopiavel (link ou código para copiar): Um valor só de leitura com o botão Copiar ao lado: o link de uma pesquisa para enviar, um código de convite, uma chave pública. Veio das Pesquisas da área restrita (`pa-link-copiar`).
+- **Quando usar:** CampoCopiavel (link ou código para copiar): Um valor só de leitura com o botão Copiar ao lado: o link de uma pesquisa para enviar, um código de convite, uma chave pública.
 - **Componentes:**
   - `CampoCopiavel` (props: `valor`, `rotulo`, `mostrarRotulo`, `textos`, `onCopiar`, `className`)
 - **Onde ver:** Campos › Busca e copiar (`campos#campos-busca`)
@@ -340,11 +340,11 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-de-email
 
 - **Arquivo:** [src/app/components/ui/campo-de-email.tsx](src/app/components/ui/campo-de-email.tsx)
-- **Quando usar:** CampoDeEmail (e-mail com sugestão de domínio): O Campo de e-mail com as sugestões do site: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com", "ana@…" com os domínios mais comuns no Brasil; um toque completa o e-mail. Veio da gaveta de contato do site (src/compartilhado/menu.ts, sugerirEmail) e do app EI (campos.tsx, CampoEmail), que tinham duas cópias.
+- **Quando usar:** CampoDeEmail (e-mail com sugestão de domínio): O Campo de e-mail com sugestões de domínio: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com", "ana@…" com os domínios mais comuns no Brasil; um toque completa o e-mail. Serve, por exemplo, a uma gaveta de contato e a um cadastro, sem cópias da sugestão em cada produto.
 - **Componentes:**
   - `CampoDeEmail` (props: `valor`, `onValorChange`, `dominios`, `textos`, `onFocus`, `onBlur`, `placeholder`, `className`, `classeDoBloco`, `classeDoCampo`, `inteiro`)
 - **Funções e constantes:** `DOMINIOS_COMUNS`, `sugestoesDeEmail`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Peças da área restrita › Etapas e cadastro (`pecas-admin#admin-etapas`)
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`)
 
 ### campo-de-emails
 
@@ -366,7 +366,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-de-horario
 
 - **Arquivo:** [src/app/components/ui/campo-de-horario.tsx](src/app/components/ui/campo-de-horario.tsx)
-- **Quando usar:** CampoDeHorario (hora de uma reunião ou de um envio): Escolhe a hora em passos de 15 minutos, com o fuso escrito ("Horário de Brasília"), para marcar reunião no Contato e agendar envio em Parceiros (especificação da área restrita, ADMIN_REACT.md §7.1). Combina com o Calendar (data) ao lado: o par fica lado a lado quando cabe e um embaixo do outro no celular.
+- **Quando usar:** CampoDeHorario (hora de uma reunião ou de um envio): Escolhe a hora em passos de 15 minutos, com o fuso escrito ("Horário de Brasília"), para marcar uma reunião ou agendar um envio numa área administrativa. Combina com o Calendar (data) ao lado: o par fica lado a lado quando cabe e um embaixo do outro no celular.
 - **Componentes:**
   - `CampoDeHorario` (props: `valor`, `onValorChange`, `rotulo`, `passo`, `inicio`, `fim`, `indisponiveis`, `fuso`, `placeholder`, `obrigatorio`, `desabilitado`, `erro`, `id`, `className`)
 - **Onde ver:** Campos › Campo de horário (`campos#campos-horario`)
@@ -374,7 +374,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-estado-cidade
 
 - **Arquivo:** [src/app/components/ui/campo-estado-cidade.tsx](src/app/components/ui/campo-estado-cidade.tsx)
-- **Quando usar:** CampoEstadoCidade (estado e cidade, em par): Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Veio da Rede de Parceiros (cadastro) e do app EI (campos.tsx), que usavam <select> nativo.
+- **Quando usar:** CampoEstadoCidade (estado e cidade, em par): Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Use no lugar de dois <select> nativos.
 - **Componentes:**
   - `CampoEstadoCidade` (props: `uf`, `cidade`, `onChange`, `carregarCidades`, `erro`, `obrigatorio`, `desabilitado`, `textos`, `className`)
 - **Funções e constantes:** `ESTADOS_DO_BRASIL`
@@ -407,7 +407,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-convite
 
 - **Arquivo:** [src/app/components/ui/card-de-convite.tsx](src/app/components/ui/card-de-convite.tsx)
-- **Quando usar:** CardDeConvite (convite que fecha uma página): O convite principal de uma página de apresentação: mídia redonda (foto de quem convida ou um ícone), título, texto, assinatura opcional e a ação. O modelo é o card "Vamos construir juntos?" da Rede de Parceiros.
+- **Quando usar:** CardDeConvite (convite que fecha uma página): O convite principal de uma página de apresentação: mídia redonda (foto de quem convida ou um ícone), título, texto, assinatura opcional e a ação. Por exemplo, um card "Vamos construir juntos?" no fim da página.
 - **Componentes:**
   - `CardDeConvite` (props: `foto`, `fotoAlt`, `icone`, `selo`, `titulo`, `texto`, `assinatura`, `acao`, `secundaria`, `nivelTitulo`, `className`, `id`)
 - **Funções e constantes:** `htmlDoCardDeConvite`
@@ -416,7 +416,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-depoimento
 
 - **Arquivo:** [src/app/components/ui/card-de-depoimento.tsx](src/app/components/ui/card-de-depoimento.tsx)
-- **Quando usar:** CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como "Recomendação no LinkedIn"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas de apresentação;
+- **Quando usar:** CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como "Recomendação no LinkedIn").
 - **Componentes:**
   - `CardDeDepoimento` (props: `nome`, `cargo`, `foto`, `origem`, `perfil`, `loja`, `nota`, `children`, `className`, `onPointerMove`)
 - **Onde ver:** Seções do site › Card de depoimento (`secoes-site#secoes-depoimentos`) · Templates › Landing page (`templates#template-landing`)
@@ -424,7 +424,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-navegacao
 
 - **Arquivo:** [src/app/components/ui/card-de-navegacao.tsx](src/app/components/ui/card-de-navegacao.tsx)
-- **Quando usar:** CardDeNavegacao (card que leva a outra página): Um card inteiro clicável que leva a outra página ou seção: ícone na base, título, uma frase e a seta. Era o NavCard da página Começar do DS (só demonstração) e serve às grades "Explore" e aos atalhos da área restrita. Para um item de ação dentro de uma lista, use a LinhaDeLista.
+- **Quando usar:** CardDeNavegacao (card que leva a outra página): Um card inteiro clicável que leva a outra página ou seção: ícone na base, título, uma frase e a seta. Era o NavCard da página Começar do DS (só demonstração) e serve às grades "Explore" e aos atalhos de uma área administrativa. Para um item de ação dentro de uma lista, use a LinhaDeLista.
 - **Componentes:**
   - `CardDeNavegacao` (props: `titulo`, `descricao`, `icone`, `href`, `onClick`, `selo`, `className`)
 - **Onde ver:** Seções do site › Números e cards de navegação (`secoes-site#secoes-numeros`) · Início › Tudo no sistema (`overview#home-explore`) · Primeiros passos › O que é o Design System Dani Moscatelli? (`get-started#gs-overview`) · e mais 3 seções (ver `catalogo.json`)
@@ -441,7 +441,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-rede-social
 
 - **Arquivo:** [src/app/components/ui/card-de-rede-social.tsx](src/app/components/ui/card-de-rede-social.tsx)
-- **Quando usar:** CardDeRedeSocial (convite para ver tudo numa rede social): O card "Veja todas as 35 recomendações na íntegra" da seção de depoimentos da página inicial: o selo de verificado, o título, o texto e o botão em pílula que abre a rede ("Acessar Recomendações no LinkedIn"). Só no DS Dani Moscatelli, na área das redes sociais, junto do LinkDeRedeSocial.
+- **Quando usar:** CardDeRedeSocial (convite para ver tudo numa rede social): O card "Veja todas as 35 recomendações na íntegra" de uma seção de depoimentos: o selo de verificado, o título, o texto e o botão em pílula que abre a rede ("Acessar Recomendações no LinkedIn"). Só no DS Dani Moscatelli, na área das redes sociais, junto do LinkDeRedeSocial.
 - **Componentes:**
   - `CardDeRedeSocial` (props: `titulo`, `descricao`, `href`, `rotuloDoBotao`, `rede`, `nivel`, `novaAba`, `className`)
 - **Funções e constantes:** `htmlDoCardDeRedeSocial`
@@ -489,7 +489,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cartao-de-escolha
 
 - **Arquivo:** [src/app/components/ui/cartao-de-escolha.tsx](src/app/components/ui/cartao-de-escolha.tsx)
-- **Quando usar:** Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System, com o mesmo nome e a mesma API; no DM, substitui os cartões selecionáveis feitos à mão (opções "não sei" do app EI, "Meu negócio é…" da gaveta de contato do site).
+- **Quando usar:** Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System, com o mesmo nome e a mesma API; no DM, substitui cartões selecionáveis feitos à mão (opções "não sei" de um questionário, "Meu negócio é…" de uma gaveta de contato).
 - **Componentes:**
   - `GrupoDeCartoesDeEscolha` (props: `value`, `defaultValue`, `onValueChange`, `colunas`, `name`, `disabled`, `required`, `className`, `children`)
   - `CartaoDeEscolha` (props: `valor`, `titulo`, `descricao`, `icone`, `desabilitado`, `id`, `className`)
@@ -498,7 +498,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cartao-flutuante
 
 - **Arquivo:** [src/app/components/ui/cartao-flutuante.tsx](src/app/components/ui/cartao-flutuante.tsx)
-- **Quando usar:** CartaoFlutuante (selo de contexto sobre uma foto do hero): Os cartõezinhos que flutuam sobre a foto do hero da Rede de Parceiros ("Design & UX · Protótipo em validação", "Pesquisa · Entrevistas com usuários", `rp-flu`), o mesmo recurso da página do lojista da FindLook. Ícone na base, título e uma linha de estado com o ponto colorido.
+- **Quando usar:** CartaoFlutuante (selo de contexto sobre uma foto do hero): Os cartõezinhos que flutuam sobre a foto de um hero ("Design & UX · Protótipo em validação", "Pesquisa · Entrevistas com usuários"), em sites e landing pages. Ícone na base, título e uma linha de estado com o ponto colorido.
 - **Componentes:**
   - `CartaoFlutuante` (props: `icone`, `titulo`, `estado`, `tom`, `flutuar`, `atraso`, `decorativo`, `className`)
 - **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`) · Hero › Hero (`hero#hero`)
@@ -543,7 +543,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### citacao
 
 - **Arquivo:** [src/app/components/ui/citacao.tsx](src/app/components/ui/citacao.tsx)
-- **Quando usar:** Citacao (frase em destaque com autoria): Uma fala de cliente, participante ou especialista em destaque, como os depoimentos curtos de "Uma nova perspectiva" do Projeto Piloto e o texto original citado no app EI (`TextoOriginal`). Para uma grade de depoimentos com foto, use o CardDeDepoimento.
+- **Quando usar:** Citacao (frase em destaque com autoria): Uma fala de cliente, participante ou especialista em destaque, como os depoimentos curtos de uma página de apresentação e o texto original citado num relatório. Para uma grade de depoimentos com foto, use o CardDeDepoimento.
 - **Componentes:**
   - `Citacao` (props: `children`, `autor`, `papel`, `cite`, `tamanho`, `className`)
 - **Onde ver:** Seções do site › Citação (`secoes-site#secoes-citacao`)
@@ -577,7 +577,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### confete
 
 - **Arquivo:** [src/app/components/ui/confete.tsx](src/app/components/ui/confete.tsx)
-- **Quando usar:** Confete (comemoração de um envio que deu certo): Veio da tela final do cadastro da Rede de Parceiros em HTML (rede-parceiros/cadastro, função confetti): papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.
+- **Quando usar:** Confete (comemoração de um envio que deu certo): Para a tela final de um cadastro: papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.
 - **Componentes:**
   - `Confete` (props: `ativo`, `quantidade`, `duracao`, `cores`): Componente: dispara o confete quando `ativo` passa a true. Não desenha nada no lugar onde está.
 - **Funções e constantes:** `CORES_DO_CONFETE`, `dispararConfete`
@@ -615,18 +615,18 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### conversa
 
 - **Arquivo:** [src/app/components/ui/conversa.tsx](src/app/components/ui/conversa.tsx)
-- **Quando usar:** Conversa (histórico de mensagens em balões): A troca de mensagens entre duas partes, como a resposta por e-mail no Contato da área restrita e o convite da simulação da Rede de Parceiros. As mensagens de quem usa o sistema ("eu") ficam no cinza de apoio (--secondary); as da outra pessoa ("outro"), no card com borda. Nunca o rosa de selecionado nem a primária cheia: balão não é botão nem seleção.
+- **Quando usar:** Conversa (histórico de mensagens em balões): A troca de mensagens entre duas partes, como a resposta por e-mail numa área administrativa e o convite numa simulação de uma página de apresentação. As mensagens de quem usa o sistema ("eu") ficam no cinza de apoio (--secondary); as da outra pessoa ("outro"), no card com borda. Nunca o rosa de selecionado nem a primária cheia: balão não é botão nem seleção.
 - **Componentes:**
   - `Conversa` (props: `className`, `children`, `rotulo`, `alinhamento`, `rolagem`)
   - `BalaoDaConversa` (props: `autor`, `nome`, `quando`, `avatar`, `estado`, `textoDoEstado`, `naoLida`, `depois`, `citacao`, `imagem`, `children`, `className`)
   - `SeparadorDaConversa` (props: `children`, `className`)
   - `IndicadorDeDigitacao` (props: `autor`, `avatar`, `rotulo`, `texto`, `icone`, `className`)
-- **Onde ver:** Peças da área restrita › Conversa (`pecas-admin#admin-conversa`) · Motion Design › Loaders e progresso (`motion#loaders`) · Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`) · e mais 2 seções (ver `catalogo.json`)
+- **Onde ver:** Peças da área administrativa › Conversa (`pecas-admin#admin-conversa`) · Motion Design › Loaders e progresso (`motion#loaders`) · Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`) · e mais 2 seções (ver `catalogo.json`)
 
 ### curva-secao
 
 - **Arquivo:** [src/app/components/ui/curva-secao.tsx](src/app/components/ui/curva-secao.tsx)
-- **Quando usar:** CurvaSecao (divisor curvo entre seções): Borda curva e suave entre uma seção clara e uma escura (Projeto Piloto, seção "Onde podemos atuar"). É um SVG decorativo, de ponta a ponta, que se estica na largura (preserveAspectRatio="none") e fica dentro da seção, por cima do fundo dela:
+- **Quando usar:** CurvaSecao (divisor curvo entre seções): Borda curva e suave entre uma seção clara e uma escura (por exemplo, antes de uma seção "Onde podemos atuar"). É um SVG decorativo, de ponta a ponta, que se estica na largura (preserveAspectRatio="none") e fica dentro da seção, por cima do fundo dela:
 - **Componentes:**
   - `CurvaSecao` (props: `posicao`, `cor`, `className`)
 - **Onde ver:** Padrões do site › Divisores curvos (`site#site-curvas`) · Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) · Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) · e mais 2 seções (ver `catalogo.json`)
@@ -634,7 +634,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### diagrama-de-ecossistema
 
 - **Arquivo:** [src/app/components/ui/diagrama-de-ecossistema.tsx](src/app/components/ui/diagrama-de-ecossistema.tsx)
-- **Quando usar:** DiagramaDeEcossistema (centro com as partes em volta: a "roda do ecossistema"): Veio da seção "Quem buscamos" da Rede de Parceiros em HTML (`rx-eco`, antes do site em React): um centro ("12 setores · Expertises conectadas"), as especialidades em pétalas em volta dele e, num anel de fora, os setores, cada um ligado ao anel por uma linha.
+- **Quando usar:** DiagramaDeEcossistema (centro com as partes em volta: a "roda do ecossistema"): Um centro ("12 setores · Expertises conectadas"), as especialidades em pétalas em volta dele e, num anel de fora, os setores, cada um ligado ao anel por uma linha. Use no lugar de etiquetas e cards soltos quando as partes giram em volta de um centro.
 - **Componentes:**
   - `DiagramaDeEcossistema` (props: `centro`, `itens`, `anelExterno`, `rotulo`, `rotuloDosItens`, `rotuloDoAnelExterno`, `animar`, `raiz`, `className`)
 - **Onde ver:** Seções do site › Diagrama do ecossistema (`secoes-site#secoes-ecossistema`)
@@ -726,7 +726,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### escala-de-notas
 
 - **Arquivo:** [src/app/components/ui/escala-de-notas.tsx](src/app/components/ui/escala-de-notas.tsx)
-- **Quando usar:** EscalaDeNotas e GrupoDeEscalas (uma nota numa escala numerada): Veio da pesquisa Moda em Curitiba (pergunta 4: Qualidade, Estética e Variedade, de 1 a 10). Serve a qualquer nota curta: 1 a 10, 0 a 10 (NPS), 1 a 5. GrupoDeEscalas junta várias escalas num só card, separadas por divisor.
+- **Quando usar:** EscalaDeNotas e GrupoDeEscalas (uma nota numa escala numerada): Por exemplo, numa pesquisa: Qualidade, Estética e Variedade, de 1 a 10. Serve a qualquer nota curta: 1 a 10, 0 a 10 (NPS), 1 a 5. GrupoDeEscalas junta várias escalas num só card, separadas por divisor.
 - **Componentes:**
   - `EscalaDeNotas` (props: `rotulo`, `descricao`, `minimo`, `maximo`, `valor`, `onValorChange`, `rotuloMinimo`, `rotuloMaximo`, `erro`, `desabilitado`, `name`, `obrigatorio`, `className`)
   - `GrupoDeEscalas` (props: `children`, `className`): Várias escalas num só card, separadas por divisor (como os três aspectos da pesquisa).
@@ -735,7 +735,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### escolha-ordenada
 
 - **Arquivo:** [src/app/components/ui/escolha-ordenada.tsx](src/app/components/ui/escolha-ordenada.tsx)
-- **Quando usar:** EscolhaOrdenada (escolher até N opções, na ordem dos toques): Veio da pesquisa Moda em Curitiba (perguntas 2 e 5: "Escolha até 3, na ordem"). Classifica sem arrastar: o primeiro toque é o 1º lugar, o próximo toque fica com o próximo lugar livre; tocar de novo numa escolhida tira-a, e as que vinham depois sobem uma posição. Com o máximo atingido, as outras ficam travadas (a exclusiva continua livre).
+- **Quando usar:** EscolhaOrdenada (escolher até N opções, na ordem dos toques): Para perguntas de pesquisa como "Escolha até 3, na ordem". Classifica sem arrastar: o primeiro toque é o 1º lugar, o próximo toque fica com o próximo lugar livre; tocar de novo numa escolhida tira-a, e as que vinham depois sobem uma posição. Com o máximo atingido, as outras ficam travadas (a exclusiva continua livre).
 - **Componentes:**
   - `EscolhaOrdenada` (props: `opcoes`, `valor`, `onValorChange`, `maximo`, `rotulo`, `erro`, `desabilitado`, `somenteLeitura`, `name`, `textos`, `className`)
 - **Funções e constantes:** `proximaOrdem`
@@ -766,7 +766,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### faixa-de-logos
 
 - **Arquivo:** [src/app/components/ui/faixa-de-logos.tsx](src/app/components/ui/faixa-de-logos.tsx)
-- **Quando usar:** FaixaDeLogos (empresas atendidas, parceiros, imprensa): Uma faixa de logos que corre devagar, como "Empresas atendidas" da página inicial (carrossel `client-marquee` com CSS próprio). O FindLook DS tem a FaixaDeParceiros, com a mesma ideia.
+- **Quando usar:** FaixaDeLogos (empresas atendidas, parceiros, imprensa): Uma faixa de logos que corre devagar, como uma seção "Empresas atendidas" numa página de apresentação. O FindLook DS tem a FaixaDeParceiros, com a mesma ideia.
 - **Componentes:**
   - `FaixaDeLogos` (props: `logos`, `rotulo`, `duracao`, `colorirAoPassar`, `silhueta`, `textos`, `className`)
 - **Onde ver:** Seções do site › Faixa de logos (`secoes-site#secoes-logos`)
@@ -809,7 +809,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### grade-de-miniaturas
 
 - **Arquivo:** [src/app/components/ui/grade-de-miniaturas.tsx](src/app/components/ui/grade-de-miniaturas.tsx)
-- **Quando usar:** Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).
+- **Quando usar:** Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post num plano de divulgação, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).
 - **Componentes:**
   - `GradeDeMiniaturas` (props: `itens`, `colunas`, `maximo`, `vazio`, `rotulo`, `comoLink`, `className`)
 - **Onde ver:** Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`)
@@ -884,7 +884,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### heading
 
 - **Arquivo:** [src/app/components/ui/heading.tsx](src/app/components/ui/heading.tsx)
-- **Quando usar:** Heading com destaque: Padrão do hero do site do estúdio: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave na cor primária (`.destaque`). Escreva o destaque entre dois asteriscos: <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading> Regras: um destaque por título, de uma a três palavras, nunca o título inteiro.
+- **Quando usar:** Heading com destaque: Padrão do hero de sites e landing pages: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave na cor primária (`.destaque`). Escreva o destaque entre dois asteriscos: <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading> Regras: um destaque por título, de uma a três palavras, nunca o título inteiro.
 - **Componentes:**
   - `Heading` (props: `level`, `size`, `tone`, `className`, `children`)
   - `Destaque` (props: `children`, `className`): Só o destaque, para usar dentro de um título já existente.
@@ -939,7 +939,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### item-marcavel
 
 - **Arquivo:** [src/app/components/ui/item-marcavel.tsx](src/app/components/ui/item-marcavel.tsx)
-- **Quando usar:** Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio do Plano de divulgação do FindLook. O ItemDeChecklist do painel (FindLook) é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.
+- **Quando usar:** Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Por exemplo, as etapas de um plano de divulgação. O ItemDeChecklist do painel é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.
 - **Componentes:**
   - `ListaMarcavel` (props: `className`)
   - `ItemMarcavel` (props: `titulo`, `marcado`, `onMarcadoChange`, `etiqueta`, `descricao`, `indicador`, `prefixoParaLeitores`, `desabilitado`, `id`, `className`)
@@ -978,7 +978,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### link-de-rede-social
 
 - **Arquivo:** [src/app/components/ui/link-de-rede-social.tsx](src/app/components/ui/link-de-rede-social.tsx)
-- **Quando usar:** LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de "Me siga nas redes sociais" da página inicial do site (`ih-redes`): o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.
+- **Quando usar:** LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de "Me siga nas redes sociais" de sites e landing pages: o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.
 - **Componentes:**
   - `IconeDeRedeSocial` (props: `rede`, `className`): O ícone da marca (aria-hidden), na cor oficial quando dentro de .ds-link-rede-social--<rede>.
   - `LinkDeRedeSocial` (props: `rede`, `href`, `children`, `tamanho`, `novaAba`, `className`, `target`, `rel`)
@@ -989,7 +989,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### link-saiba-mais
 
 - **Arquivo:** [src/app/components/ui/link-saiba-mais.tsx](src/app/components/ui/link-saiba-mais.tsx)
-- **Quando usar:** LinkSaibaMais (alça "Saiba mais" do hero): O link que convida a rolar até a próxima seção, centralizado na base do hero (`ih-alca` da página inicial e `rp-alca` da Rede de Parceiros): texto e a seta num círculo que desce e sobe devagar. Com `direcao="direita"`, vira um link de continuação no fim de um bloco ("Saiba mais →").
+- **Quando usar:** LinkSaibaMais (alça "Saiba mais" do hero): O link que convida a rolar até a próxima seção, centralizado na base do hero de sites e landing pages: texto e a seta num círculo que desce e sobe devagar. Com `direcao="direita"`, vira um link de continuação no fim de um bloco ("Saiba mais →").
 - **Componentes:**
   - `LinkSaibaMais` (props: `children`, `direcao`, `sobreEscuro`, `comoLink`, `className`)
 - **Onde ver:** Seções do site › Saiba mais e texto longo (`secoes-site#secoes-saiba-prosa`)
@@ -1007,7 +1007,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### lista-de-passos
 
 - **Arquivo:** [src/app/components/ui/lista-de-passos.tsx](src/app/components/ui/lista-de-passos.tsx)
-- **Quando usar:** Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.
+- **Quando usar:** Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Por exemplo, os passos para configurar um serviço.
 - **Componentes:**
   - `NumeroDoPasso` (props: `n`, `tamanho`, `feito`, `className`): Círculo numerado de destaque. É decorativo (aria-hidden): diga o número em texto perto dele, se ele importar.
   - `PassoDaLista` (props: `titulo`, `children`, `numero`, `feito`, `nivel`, `rotuloDoPasso`, `textoFeito`, `className`)
@@ -1017,7 +1017,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### lista-de-pilares
 
 - **Arquivo:** [src/app/components/ui/lista-de-pilares.tsx](src/app/components/ui/lista-de-pilares.tsx)
-- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): Passos em sequência com animação (o modelo dos passos "Como funciona a parceria" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo acende por fora, com o mesmo halo rosa do nó, e depois apaga;
+- **Quando usar:** ListaDePilares (3 a 5 ideias com ícone, em sequência): Passos em sequência com animação (por exemplo, os passos de "Como funciona a parceria"): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo acende por fora, com o mesmo halo rosa do nó, e depois apaga;
 - **Componentes:**
   - `ListaDePilares` (props: `pilares`, `rotulo`, `ordenada`, `linha`, `animar`, `tamanho`, `nivel`, `className`)
 - **Onde ver:** Seções do site › Pilares (`secoes-site#secoes-pilares`)
@@ -1048,7 +1048,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### luzes-difusas
 
 - **Arquivo:** [src/app/components/ui/luzes-difusas.tsx](src/app/components/ui/luzes-difusas.tsx)
-- **Quando usar:** Luzes difusas (tema escuro). Trazido do FindLook Design System, mesmo nome e mesma API, com as cores deste DS (primária, violeta e crimson-600). No site do estúdio: os círculos de luz atrás da foto do hero da página inicial e do card "Empresas atendidas" (`ih-luz`).
+- **Quando usar:** Luzes difusas (tema escuro). Trazido do FindLook Design System, mesmo nome e mesma API, com as cores deste DS (primária, violeta e crimson-600). Em sites e landing pages: os círculos de luz atrás da foto de um hero e de um card de destaque.
 - **Componentes:**
   - `LuzesDifusas` (props: `variante`, `dissolver`, `className`)
 - **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`)
@@ -1108,7 +1108,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### moldura-de-conta
 
 - **Arquivo:** [src/app/components/ui/moldura-de-conta.tsx](src/app/components/ui/moldura-de-conta.tsx)
-- **Quando usar:** MolduraDeConta (telas de acesso): A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página inteira no fundo da página, com um card estreito centralizado: logo (link para o início), selo opcional ("Área restrita"), título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como "Voltar para entrar").
+- **Quando usar:** MolduraDeConta (telas de acesso): A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página inteira no fundo da página, com um card estreito centralizado: logo (link para o início), selo opcional ("Área administrativa"), título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como "Voltar para entrar").
 - **Componentes:**
   - `MolduraDeConta` (props: `titulo`, `descricao`, `selo`, `logo`, `inicioHref`, `rotuloInicio`, `rodape`, `telaCheia`, `lateral`, `comoLink`, `children`, `className`)
 - **Onde ver:** Molduras e estados › Moldura de conta (`molduras#molduras-conta`) · Templates › Autenticação (`templates#template-auth`)
@@ -1155,7 +1155,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### painel-dados
 
 - **Arquivo:** [src/app/components/ui/painel-dados.tsx](src/app/components/ui/painel-dados.tsx)
-- **Quando usar:** Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo"; também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (vindos da publicação conjunta do FindLook, com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS.
+- **Quando usar:** Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo"; também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições (com os tons da regra de três estados). Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda, sem sombra parada, cantos do Card).
 - **Componentes:**
   - `IconeComBase` (props: `tom`, `tamanho`, `redonda`, `children`, `className`)
   - `Variacao` (props: `valor`, `comparacao`, `className`): Variação (seta + texto; nunca só cor)
@@ -1175,7 +1175,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### painel-shell
 
 - **Arquivo:** [src/app/components/ui/painel-shell.tsx](src/app/components/ui/painel-shell.tsx)
-- **Quando usar:** Casca do painel (área restrita, painéis de produto): a moldura padrão do site do design system e da área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS. BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda; busca, notificações e perfil à direita) e, embaixo dela, o menu lateral branco com linha à direita, sobre o fundo cinza da página (--background).
+- **Quando usar:** Casca do painel (área administrativa, painéis de produto): a moldura padrão do site do design system e de áreas administrativas, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS. BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda;
 - **Componentes:**
   - `MenuLateralProvider` (props: `children`, `chave`, `padrao`, `recolhido`, `onRecolhidoChange`)
   - `MenuLateral` (props: `midia`, `grudarAbaixoDe`, `className`, `style`, `children`): Coluna do menu lateral fixo (telas largas). Muda de largura entre 240 px e 64 px com os tokens de movimento; com "menos movimento", a troca é instantânea.
@@ -1224,7 +1224,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### pilula-de-acao
 
 - **Arquivo:** [src/app/components/ui/pilula-de-acao.tsx](src/app/components/ui/pilula-de-acao.tsx)
-- **Quando usar:** PilulaDeAcao (pílula de ação flutuante): Botão em pílula, na primária, fixo ao lado do botão do WhatsApp, com a ação principal da página: "Quero ser parceiro" (Seja Parceiro) e "Cadastrar empresa" (Projeto Piloto). Do site: #cta-flutuante e .faixa-flutuante (src/rede-parceiros-inicio.ts e .css, src/projeto-piloto.ts e .css).
+- **Quando usar:** PilulaDeAcao (pílula de ação flutuante): Botão em pílula, na primária, fixo ao lado do botão do WhatsApp, com a ação principal da página: por exemplo, "Quero ser parceiro" ou "Cadastrar empresa" numa landing page.
 - **Componentes:**
   - `PilulaDeAcao` (props: `rotulo`, `href`, `onClick`, `icone`, `iconeAntes`, `visivel`, `mostrarApos`, `esconderCom`, `sempreAte`, `raiz`, `layout`, `faixa`, `fixo`, `className`)
 - **Onde ver:** Padrões do site › Elementos flutuantes (`site#site-flutuantes`)
@@ -1232,7 +1232,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### pilula-de-destaque
 
 - **Arquivo:** [src/app/components/ui/pilula-de-destaque.tsx](src/app/components/ui/pilula-de-destaque.tsx)
-- **Quando usar:** PilulaDeDestaque e GrupoDePilulasDeDestaque (destaques que não são clicáveis): Os destaques curtos da seção de depoimentos da página inicial do site (`ih-tags`: "35 recomendações", "Excelência e compromisso", "Líderes, clientes & pares"): pílula de fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide de 18 px no vermelho do texto da marca (--primary-text), o mesmo tamanho em todas.
+- **Quando usar:** PilulaDeDestaque e GrupoDePilulasDeDestaque (destaques que não são clicáveis): Os destaques curtos de uma seção de depoimentos ("35 recomendações", "Excelência e compromisso", "Líderes, clientes & pares"): pílula de fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide de 18 px no vermelho do texto da marca (--primary-text), o mesmo tamanho em todas.
 - **Componentes:**
   - `PilulaDeDestaque` (props: `icone`, `className`, `children`)
   - `GrupoDePilulasDeDestaque` (props: `alinhamento`, `className`): A lista das pílulas (<ul>); os filhos são PilulaDeDestaque. Dê um aria-label quando não houver título perto.
@@ -1280,7 +1280,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli), com dois jeitos de usar e as mesmas props:
 - **Componentes:**
   - `Quadro` (props: `colunas`, `rotulo`, `textos`, `className`, `itens`, `chave`)
-- **Onde ver:** Peças da área restrita › Quadro (`pecas-admin#admin-quadro`) · Peças da área restrita › Quadro com link esticado (`pecas-admin#quadro-link-esticado`)
+- **Onde ver:** Peças da área administrativa › Quadro (`pecas-admin#admin-quadro`) · Peças da área administrativa › Quadro com link esticado (`pecas-admin#quadro-link-esticado`)
 
 ### radio-group
 
@@ -1295,7 +1295,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### recorte-de-foto
 
 - **Arquivo:** [src/app/components/ui/recorte-de-foto.tsx](src/app/components/ui/recorte-de-foto.tsx)
-- **Quando usar:** RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Veio da página de autorização da galeria da Rede de Parceiros (rede-parceiros/galeria/autorizar, em HTML): a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto.
+- **Quando usar:** RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Para uma foto de perfil ou de galeria: a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados escondidos da foto, como a localização.
 - **Componentes:**
   - `RecorteDeFoto` (props: `onRecortar`, `onCancelar`, `forma`, `tamanhoDeSaida`, `tipo`, `qualidade`, `tamanhoMaximoMb`, `minimoPx`, `formatos`, `zoomMaximo`, `textos`, `className`)
 - **Onde ver:** Upload › Recorte de foto (`upload#recorte-de-foto`) · Upload › Área de soltar (`upload#upload-dropzone`)
@@ -1313,7 +1313,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### rodape-site
 
 - **Arquivo:** [src/app/components/ui/rodape-site.tsx](src/app/components/ui/rodape-site.tsx)
-- **Quando usar:** RodapeSite (rodapé do site): Rodapé compartilhado do site do estúdio (src/compartilhado/partes.ts): logo + links de navegação em cima, copyright, cidade e crédito do design system embaixo. Três variantes, como no código do site:
+- **Quando usar:** RodapeSite (rodapé do site): Rodapé compartilhado de um site: logo + links de navegação em cima, copyright, cidade e crédito do design system embaixo. Três variantes:
 - **Componentes:**
   - `RodapeSite` (props: `variante`, `logo`, `rotuloLogo`, `inicioHref`, `links`, `privacidade`, `rotuloPreferencias`, `onPreferenciasCookies`, `areaRestrita`, `copyright`, `cidade`, `credito`, `rotuloNav`, `novaAba`, `espacoFlutuante`, `className`)
 - **Onde ver:** Padrões do site › Rodapé (`site#site-rodape`) · Molduras e estados › Rodapé do site (`molduras#molduras-rodape`) · Templates › Landing page (`templates#template-landing`)
@@ -1364,7 +1364,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### seletor-de-etapa
 
 - **Arquivo:** [src/app/components/ui/seletor-de-etapa.tsx](src/app/components/ui/seletor-de-etapa.tsx)
-- **Quando usar:** Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.
+- **Quando usar:** Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque, como na ficha de um parceiro numa área administrativa. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.
 - **Componentes:**
   - `SeletorDeEtapa` (props: `etapas`, `atual`, `onEscolher`, `salvando`, `feita`, `rotulo`, `textos`, `className`)
 - **Onde ver:** Linha do tempo › Seletor de etapa (`timeline#seletor-de-etapa`)
@@ -1380,7 +1380,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### selo-secao
 
 - **Arquivo:** [src/app/components/ui/selo-secao.tsx](src/app/components/ui/selo-secao.tsx)
-- **Quando usar:** SeloSecao (selo de seção): OBSOLETO. Use a EtiquetaDeSecao (ui/etiqueta.tsx): A etiqueta de seção tem um desenho só, o de "PROVA SOCIAL & RECONHECIMENTO" da página inicial, em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao. - icon deixa de aparecer (o tipo não tem ícone);
+- **Quando usar:** SeloSecao (selo de seção): OBSOLETO. Use a EtiquetaDeSecao (ui/etiqueta.tsx): A etiqueta de seção tem um desenho só, o de "PROVA SOCIAL & RECONHECIMENTO", em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao. - icon deixa de aparecer (o tipo não tem ícone);
 - **Componentes:**
   - `SeloSecao` (props: `icon`, `size`)
 - **Onde ver:** Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) · Hero › Hero (`hero#hero`)
@@ -1421,7 +1421,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### side-panel
 
 - **Arquivo:** [src/app/components/ui/side-panel.tsx](src/app/components/ui/side-panel.tsx)
-- **Quando usar:** SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
+- **Quando usar:** SidePanel (painel lateral / gaveta): Padrão de um formulário de contato em sites e landing pages, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
 - **Componentes:**
   - `SidePanel`
   - `SidePanelTrigger`
@@ -1468,7 +1468,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### simulacao
 
 - **Arquivo:** [src/app/components/ui/simulacao.tsx](src/app/components/ui/simulacao.tsx)
-- **Quando usar:** Simulacao (demonstração em etapas: tópicos + tela simulada): Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" da Rede de Parceiros (`rx-mt-*`: tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título, uma frase e a cena (qualquer conteúdo do DS: um formulário de exemplo com MockDeCampo, um cartão de pessoa, uma conversa).
+- **Quando usar:** Simulacao (demonstração em etapas: tópicos + tela simulada): Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" numa página de apresentação (tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título, uma frase e a cena (qualquer conteúdo do DS: um formulário de exemplo com MockDeCampo, um cartão de pessoa, uma conversa).
 - **Componentes:**
   - `Simulacao` (props: `topicos`, `intro`, `topoDaTela`, `intervalo`, `autoAvancar`, `rotulo`, `textos`, `className`)
   - `MockDeCampo` (props: `rotulo`, `valor`, `tipo`, `opcoes`, `selecionadas`, `aberta`, `obrigatorio`, `digitar`, `atraso`, `largo`, `className`)
@@ -1502,10 +1502,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### stepper
 
 - **Arquivo:** [src/app/components/ui/stepper.tsx](src/app/components/ui/stepper.tsx)
-- **Quando usar:** Stepper (indicador de etapas) — progresso de um formulário em várias telas: Trazido do FindLook Design System (mesmo nome e mesma API), com a escala deste DS: etapas em abas numeradas ("01", "02"…), lado a lado sobre uma linha. Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário em várias telas.
+- **Quando usar:** Stepper (indicador de etapas) — progresso de um formulário em várias telas: Trazido do FindLook Design System (mesmo nome e mesma API), com a escala deste DS: etapas em abas numeradas ("01", "02"…), lado a lado sobre uma linha. Serve a um cadastro de parceiro e a qualquer formulário em várias telas.
 - **Componentes:**
   - `Stepper` (props: `etapas`, `atual`, `concluidas`, `onIrPara`, `rotulo`, `textos`, `className`)
-- **Onde ver:** Peças da área restrita › Etapas e cadastro (`pecas-admin#admin-etapas`) · Motion Design › Loaders e progresso (`motion#loaders`)
+- **Onde ver:** Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`) · Motion Design › Loaders e progresso (`motion#loaders`)
 
 ### surgir-ao-rolar
 
@@ -1572,7 +1572,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### timeline
 
 - **Arquivo:** [src/app/components/ui/timeline.tsx](src/app/components/ui/timeline.tsx)
-- **Quando usar:** Timeline (linha do tempo) — portada da seção "Como funciona" do site do estúdio.
+- **Quando usar:** Timeline (linha do tempo) — como numa seção "Como funciona" de sites e landing pages.
 - **Componentes:**
   - `Timeline` (props: `etapas`, `alternar`, `limite`, `checkNasFeitas`, `animar`, `nivel`, `className`)
 - **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Início › Novidades (`overview#whats-new`) · e mais 2 seções (ver `catalogo.json`)
@@ -1615,7 +1615,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### tooltip-informacional
 
 - **Arquivo:** [src/app/components/ui/tooltip-informacional.tsx](src/app/components/ui/tooltip-informacional.tsx)
-- **Quando usar:** TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer").
+- **Quando usar:** TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é um bairro escolhido num mapa ("Bairro selecionado / nome do bairro / região / quantas lojas há no bairro / quantas há para conferir / Ver lojas do bairro"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com borda);
 - **Componentes:**
   - `TooltipInformacional` (props: `rotulo`, `titulo`, `descricao`, `numeros`, `acoes`, `children`, `gatilho`, `ancora`, `aberto`, `abertoInicial`, `onAbertoChange`, `lado`, `alinhar`, `textoFechar`, `className`)
 - **Onde ver:** Overlays › 3. Tooltip informacional (`overlays#tooltip-informacional`) · Overlays › Tooltips (`overlays#tooltips`)
@@ -1711,13 +1711,13 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoCurta`<br>1. Dica curta | Overlays › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
 | `DemoInformacional`<br>3. Tooltip informacional | Overlays › 3. Tooltip informacional (`overlays#tooltip-informacional`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:105](src/app/components/showcase/shared/TooltipsDocs.tsx#L105) | `Button`, `TooltipInformacional` | 2 |
 | `DemoValidacao`<br>Mensagem abaixo (validação) | Overlays › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:244](src/app/components/showcase/shared/TooltipsDocs.tsx#L244) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
-| `SecaoEscopo`<br>A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
-| `SecaoArtigos`<br>Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
-| `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
+| `SecaoEscopo`<br>Uma seção "Onde podemos atuar" de exemplo, com a entrada ao rolar (subir). | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
+| `SecaoArtigos`<br>Cabeçalho de uma seção "Insights & Artigos", com o desfoque; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
+| `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:49](src/app/components/showcase/shared/CardComLuzDocs.tsx#L49) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
 | `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:44](src/app/components/showcase/CamposShowcase.tsx#L44) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
 | `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:202](src/app/components/showcase/CamposShowcase.tsx#L202) | `Calendar` | 1 |
 | `Palco`<br>Palco cinza das demonstrações: a cápsula branca flutua sobre o fundo da página, como no site. | Campos › Campo com botão (`campos#campo-com-botao`) | [src/app/components/showcase/shared/SecaoCampoComBotao.tsx:25](src/app/components/showcase/shared/SecaoCampoComBotao.tsx#L25) |  | 1 |
-| `DemoCaixa`<br>Peças da área restrita: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo. | Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`) | [src/app/components/showcase/PecasAdminShowcase.tsx:24](src/app/components/showcase/PecasAdminShowcase.tsx#L24) | `Avatar`, `AvatarFallback`, `BalaoDaConversa`, `BotaoDeEnvio`, `CaixaDeEntrada`, `Campo`, `ChipDeEstado`, `Conversa` +1 | 1 |
+| `DemoCaixa`<br>Peças da área administrativa: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo. | Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`) | [src/app/components/showcase/PecasAdminShowcase.tsx:24](src/app/components/showcase/PecasAdminShowcase.tsx#L24) | `Avatar`, `AvatarFallback`, `BalaoDaConversa`, `BotaoDeEnvio`, `CaixaDeEntrada`, `Campo`, `ChipDeEstado`, `Conversa` +1 | 1 |
 | `SecaoBeneficiosDosDoisLados` | Seções do site › Benefícios dos dois lados (`secoes-site#secoes-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
 | `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+5) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:45](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L45) |  | 2 |
 | `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Parallax (`navegacao-landing#nav-parallax`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:97](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L97) |  | 2 |
@@ -1890,7 +1890,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--border` | `rgba(19, 26, 39, 0.09)` | `rgba(255, 255, 255, 0.07)` |  |
 | `--border-strong` | `rgba(19, 26, 39, 0.16)` | `rgba(255, 255, 255, 0.12)` |  |
 | `--success` | `#388459` | `#22C55E` | texto branco atinge 4,5:1 |
-| `--success-foreground` | `#FFFFFF` | `--graphite-900 (#131A27)` | texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no FindLook) |
+| `--success-foreground` | `#FFFFFF` | `--graphite-900 (#131A27)` | texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no DS FindLook) |
 | `--success-muted` | `rgba(56, 132, 89, 0.1)` | `rgba(34, 197, 94, 0.12)` |  |
 | `--success-text` | `#327650` | `--success (#22C55E)` | verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco |
 | `--warning` | `#F0A020` | `#F5B040` | laranja amarelado: só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1) |
@@ -2207,7 +2207,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo
 - **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-lista-opcoes` Lista de opções · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
-- **Peças da área restrita** (`pecas-admin`): `admin-caixa` Caixa de entrada · `admin-conversa` Conversa · `admin-agenda` Agenda do mês · `admin-etapas` Etapas e cadastro · `admin-quadro` Quadro · `quadro-link-esticado` Quadro com link esticado
+- **Peças da área administrativa** (`pecas-admin`): `admin-caixa` Caixa de entrada · `admin-conversa` Conversa · `admin-agenda` Agenda do mês · `admin-etapas` Etapas e cadastro · `admin-quadro` Quadro · `quadro-link-esticado` Quadro com link esticado
 - **Seções do site** (`secoes-site`): `secoes-depoimentos` Card de depoimento · `secoes-artigos` Card de artigo · `secoes-logos` Faixa de logos · `secoes-citacao` Citação · `secoes-pilares` Pilares · `secoes-beneficios` Benefícios dos dois lados · `secoes-convite` Card de convite · `secoes-flutuantes` Cartão flutuante e luzes · `secoes-simulacao` Simulação em etapas · `secoes-ecossistema` Diagrama do ecossistema · `secoes-numeros` Números e cards de navegação · `secoes-saiba-prosa` Saiba mais e texto longo · `secoes-carrossel-depoimentos` Carrossel de depoimentos · `secoes-redes-sociais` Links de redes sociais · `secoes-pilulas-destaque` Pílulas de destaque · `secoes-card-rede-social` Card de rede social · `secoes-botao-whatsapp` Botão do WhatsApp
 - **Navegação de landing page** (`navegacao-landing`): `nav-exemplo` Página de exemplo · `nav-curva` Curva entre seções · `nav-parallax` Parallax · `nav-menu-ancoras` Menu de âncoras · `nav-progresso` Progresso de leitura · `nav-secao-fixa` Seção fixa · `nav-surgir` Surgir ao rolar e voltar ao topo · `nav-classes` Classes de CSS puro
 - **Header global** (`header-global`): `header-global` Header global · `molduras-cabecalho` Cabeçalho do site · `header-logo-celular` Logo no celular · `menu-da-conta` Menu da conta · `cabecalho-sem-itens` Cabeçalho sem itens

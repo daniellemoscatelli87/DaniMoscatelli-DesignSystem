@@ -157,8 +157,8 @@ function FormShowcaseBase() {
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "variant=\"suave\": light pink background (--primary-muted) with the text in a darker red (--primary-text), no border. For an action of secondary importance that still needs colour, such as the launch notification of the home page (Field with button). Never for the main action of the page: that is the filled button. Hover one step stronger; disabled and loading follow the rules of every button.",
-                "variant=\"suave\": fundo rosa clarinho (--primary-muted) com o texto num vermelho mais escuro (--primary-text), sem borda. Para uma ação de importância secundária que ainda pede cor, como o aviso de lançamento da página inicial (Campo com botão). Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.",
+                "variant=\"suave\": light pink background (--primary-muted) with the text in a darker red (--primary-text), no border. For an action of secondary importance that still needs colour, such as a launch notification (Field with button). Never for the main action of the page: that is the filled button. Hover one step stronger; disabled and loading follow the rules of every button.",
+                "variant=\"suave\": fundo rosa clarinho (--primary-muted) com o texto num vermelho mais escuro (--primary-text), sem borda. Para uma ação de importância secundária que ainda pede cor, como um aviso de lançamento (Campo com botão). Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.",
               )}
             </p>
             <div className="grid gap-6 sm:grid-cols-3">

@@ -19,7 +19,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { CabecalhoDoSite } from "../../ui/cabecalho-do-site";
 
 /*
- * Documentação das peças que o produto FindLook ainda fazia à mão, igual nos dois design systems:
+ * Documentação de peças que os produtos ainda faziam à mão, igual nos dois design systems:
  * ListaDePassos (e NumeroDoPasso), SeletorDeEtapa, ItemMarcavel, GradeDeMiniaturas, BarrasOrdenadas com link por linha,
  * TabelaAdaptavel com linhaAtual e ImageUpload ocupado e com iniciais. Cada página monta a seção que lhe cabe.
  * Todos os dados são de exemplo.
@@ -318,7 +318,7 @@ export function SecaoBarrasComLink() {
     <section id="barras-com-link" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Barras ordenadas com link"
-        quando="Um ranking em que cada linha leva a outra tela (a lista filtrada daquele bairro) ou faz uma ação: o ranking da Visão geral do FindLook. Com href ou onClick nos itens, a linha inteira vira link ou botão."
+        quando="Um ranking em que cada linha leva a outra tela (a lista filtrada daquele bairro) ou faz uma ação, como o ranking de uma visão geral. Com href ou onClick nos itens, a linha inteira vira link ou botão."
         arquivo="ui/graficos-inteligencia.tsx"
         nomes={["BarrasOrdenadas", "ItemDasBarrasOrdenadas"]}
       />
