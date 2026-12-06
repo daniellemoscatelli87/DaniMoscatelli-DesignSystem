@@ -50,9 +50,9 @@ function ExemploPadrao({ completo = true }: { completo?: boolean }) {
         modo="computador"
         barraNoCelular={false}
         trilha={x.trilha}
-        preTitulo={completo ? t("Catalogue", "Catálogo") : undefined}
+        preTitulo={t("Catalogue", "Catálogo")}
         titulo={t("Catalogue **items**", "Itens do **catálogo**")}
-        descricao={completo ? t("Every item registered, with price and stock.", "Todos os itens cadastrados, com preço e estoque.") : undefined}
+        descricao={t("Every item registered, with price and stock.", "Todos os itens cadastrados, com preço e estoque.")}
         acaoPrincipal={{ rotulo: t("New item", "Novo item"), icone: <Plus aria-hidden /> }}
         maisAcoes={completo ? [
           { rotulo: t("Export list", "Exportar lista"), icone: <Download aria-hidden />, onSelect: () => {} },
@@ -116,7 +116,7 @@ export function CabecalhoInternoShowcase() {
               <TextoDaParte>
                 <p>{t(
                   "The page header opens each screen of the logged-in area, right below the global header and beside the side menu. It sits on the page background, outside any card, and has three levels: on top, the trail and the page actions; in the middle, pre-title, title, supporting phrase and description; below, the page tabs.",
-                  "O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha e as ações da página; no meio, pré-título, título, frase de apoio e descrição; embaixo, as abas da página.",
+                  "O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha (só quando a página fica dentro de outra); no meio, pré-título, título, frase de apoio e descrição, sempre com pré-título, título e descrição; embaixo, as abas da página. No padrão, as ações ficam à direita, alinhadas ao pré-título; no temático, na linha da trilha ou, sem trilha, logo abaixo do texto.",
                 )}</p>
                 <p>{t(
                   "One component, CabecalhoDaPagina, with the same typographic hierarchy in both variations: the Themed variation only adds an illustration on the right, over a brand gradient.",
@@ -251,7 +251,7 @@ export function CabecalhoInternoShowcase() {
               t("Title: Heading size \"page\" (--text-h2, --text-h1 from 640 px), the same in both variations.", "Título: Heading tamanho \"page\" (--text-h2, --text-h1 a partir de 640 px), o mesmo nas duas variações."),
               t("Pre-title --text-body (--text-body-lg from 640 px) in --primary-text; supporting phrase --text-subtitle; description --text-body in --muted-foreground.", "Pré-título --text-body (--text-body-lg a partir de 640 px) em --primary-text; frase de apoio --text-subtitle; descrição --text-body em --muted-foreground."),
               t("Spacing: 24 px from the first line to the title; 12 px from the title to the description; 24 px to the tabs.", "Espaços: 24 px da primeira linha até o título; 12 px do título à descrição; 24 px até as abas."),
-              t("Trail at least 60 px from the actions.", "Trilha a pelo menos 60 px das ações."),
+              t("Standard: actions aligned with the pre-title. Themed: trail at least 60 px from the actions.", "Padrão: ações alinhadas ao pré-título. Temático: trilha a pelo menos 60 px das ações."),
               t("Themed gradient with --primary-muted; entrance rising 8 px with --duration-slow, off with reduced motion.", "Degradê do Temático com --primary-muted; entrada subindo 8 px com --duration-slow, desligada com movimento reduzido."),
             ]} />
           ),

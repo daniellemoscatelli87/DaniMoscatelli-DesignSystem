@@ -224,6 +224,7 @@ function TeamTemplate() {
           <CabecalhoDaPagina
             nivel={2}
             trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Team", "Equipe") }]}
+            preTitulo={t("Settings", "Configurações")}
             titulo={t("Team members", "Membros da equipe")}
             descricao={`${teamMembers.length} ${t("members in your workspace.", "membros no seu espaço de trabalho.")}`}
             acaoSecundaria={{ rotulo: t("Export", "Exportar"), icone: <Download /> }}
@@ -406,6 +407,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
         <div className="mb-8 space-y-6">
           <CabecalhoDaPagina trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e preços") }]} textos={{ trilha: t("Trail (Pricing template)", "Trilha (template Planos e preços)") }}
             nivel={2}
+            preTitulo={t("Settings", "Configurações")}
             titulo={t("Plans & Pricing", "Planos e preços")}
             descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
           />

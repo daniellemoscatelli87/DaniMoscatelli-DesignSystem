@@ -80,6 +80,7 @@ function PaginaInicio({ t, bi, emDia }: { t: Tr; bi: (v: { en: string; pt: strin
   return (
     <div className="space-y-6">
       <CabecalhoDaPagina
+        preTitulo={t("Home", "Início")}
         titulo={t("Good morning, **Ana**!", "Bom dia, **Ana**!")}
         descricao={t("What came in through the website.", "O que chegou pelo site.")}
       />
@@ -144,7 +145,7 @@ function PaginaInicio({ t, bi, emDia }: { t: Tr; bi: (v: { en: string; pt: strin
 
 function PaginaEmBreve({ t }: { t: Tr }) {
   return (
-    <CabecalhoDaPagina titulo={t("Coming soon", "Em breve")} descricao={t("This page of the example is not built. Go back to Home in the menu.", "Esta página do exemplo não foi montada. Volte ao Início pelo menu.")} />
+    <CabecalhoDaPagina preTitulo={t("Under construction", "Em construção")} titulo={t("Coming soon", "Em breve")} descricao={t("This page of the example is not built. Go back to Home in the menu.", "Esta página do exemplo não foi montada. Volte ao Início pelo menu.")} />
   );
 }
 
