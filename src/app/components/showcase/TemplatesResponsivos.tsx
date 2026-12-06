@@ -141,6 +141,7 @@ export function DashboardTemplate() {
     <CascaDoTemplate itens={MENU_DASHBOARD(t)} ativo="dashboard" chave="dm-ds:template-dashboard:menu-recolhido">
       <div className="space-y-6">
         <CabecalhoDaPagina
+          preTitulo={t("Overview", "Visão geral")}
           titulo="Dashboard"
           descricao={t("July 29, 2026", "29 de julho de 2026")}
           acaoPrincipal={{ rotulo: t("New report", "Novo relatório"), icone: <Plus /> }}
@@ -255,6 +256,7 @@ export function SettingsTemplate() {
       <div className="space-y-6">
         <CabecalhoDaPagina
 
+          preTitulo={t("Account", "Conta")}
           titulo={t("Settings", "Configurações")}
           descricao={t("Manage your account preferences.", "Gerencie as preferências da sua conta.")}
           textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (Settings template)", "Trilha (template Configurações)") }}
@@ -415,6 +417,7 @@ export function InboxTemplate() {
         <CabecalhoDaPagina
           nivel={2}
 
+          preTitulo={t("Account", "Conta")}
           titulo={t("Notifications", "Notificações")}
           descricao={naoLidas > 0 ? t(`${naoLidas} unread ${naoLidas === 1 ? "notification" : "notifications"}.`, `${naoLidas} ${naoLidas === 1 ? "notificação não lida" : "notificações não lidas"}.`) : t("All caught up. No unread notifications.", "Tudo em dia. Nenhuma notificação não lida.")}
           acaoSecundaria={{ rotulo: t("Mark all as read", "Marcar todas como lidas"), icone: <CheckCheck />, desabilitada: naoLidas === 0, onClick: marcarTodas }}
