@@ -24464,9 +24464,9 @@
     "semanticas": [
       {
         "nome": "--background",
-        "claro": "var(--graphite-50)",
+        "claro": "#F6F7F9",
         "escuro": "var(--graphite-950)",
-        "papel": "",
+        "papel": "cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -24613,7 +24613,7 @@
         "nome": "--muted-foreground",
         "claro": "#5A6A80",
         "escuro": "var(--graphite-300)",
-        "papel": "4,83:1 no fundo #EDF0F5 e 5,6:1 no branco",
+        "papel": "5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {

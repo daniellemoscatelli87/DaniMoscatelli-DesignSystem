@@ -687,7 +687,7 @@ export function useSecoesDoHeader() {
         { name: t("Pill", "Pílula"), description: t("Card surface at 95%, border, rounded-full", "Superfície do card a 95%, borda, rounded-full"), light: "bg-card/95", dark: "bg-card/95" },
         { name: t("Pill shadow", "Sombra da pílula"), description: t("At rest / after scrolling", "Parada / depois de rolar"), light: "0 8px 24px -12px · 0 10px 30px -10px" },
         { name: t("Band behind the pill", "Faixa atrás da pílula"), description: t("Background 85% → 55% → 0, blur 10px, mask fading downwards", "Fundo 85% → 55% → 0, desfoque de 10px, máscara em degradê"), light: "from-background/85" },
-        { name: "--background", description: t("Phone bar of the site when scrolled (stays light)", "Faixa do site no celular ao rolar (continua clara)"), light: "#EDF0F5", isColor: true },
+        { name: "--background", description: t("Phone bar of the site when scrolled (stays light)", "Faixa do site no celular ao rolar (continua clara)"), light: "#F6F7F9", isColor: true },
         { name: t("Photo veil", "Véu da foto"), description: t("Whole image + top", "Imagem toda + topo"), light: "black 45% + 60% → 0" },
       ],
     },

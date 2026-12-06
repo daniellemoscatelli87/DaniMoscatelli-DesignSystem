@@ -1863,7 +1863,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 
 | Token | Claro | Escuro | Papel |
 |---|---|---|---|
-| `--background` | `--graphite-50 (#EDF0F5)` | `--graphite-950 (#0D1119)` |  |
+| `--background` | `#F6F7F9` | `--graphite-950 (#0D1119)` | cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda |
 | `--foreground` | `--graphite-900 (#131A27)` | `#E4E9F0` |  |
 | `--foreground-muted` | `--graphite-400 (#627288)` | `--graphite-300 (#8898B0)` |  |
 | `--foreground-subtle` | `--graphite-300 (#8898B0)` | `--graphite-400 (#627288)` |  |
@@ -1884,7 +1884,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--disabled-foreground` | `--graphite-400 (#627288)` | `color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400))` |  |
 | `--row-hover` | `color-mix(in srgb, var(--graphite-50) 50%, var(--card))` | `rgba(255, 255, 255, 0.04)` |  |
 | `--muted` | `#E8EDF3` | `rgba(40, 48, 67, 0.6)` |  |
-| `--muted-foreground` | `#5A6A80` | `--graphite-300 (#8898B0)` | 4,83:1 no fundo #EDF0F5 e 5,6:1 no branco |
+| `--muted-foreground` | `#5A6A80` | `--graphite-300 (#8898B0)` | 5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco |
 | `--accent` | `#E8EDF3` | `rgba(40, 48, 67, 0.6)` |  |
 | `--accent-foreground` | `--graphite-900 (#131A27)` | `#E4E9F0` |  |
 | `--border` | `rgba(19, 26, 39, 0.09)` | `rgba(255, 255, 255, 0.07)` |  |

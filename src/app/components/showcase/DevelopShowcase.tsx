@@ -55,7 +55,7 @@ const themeCode = `/* 1. Primitives — raw values */
 /* 2. Semantics — reference primitives */
 :root {
   --primary:    var(--crimson-400);
-  --background: var(--graphite-50);
+  --background: #F6F7F9;
 }
 .dark {
   --background: var(--graphite-950);

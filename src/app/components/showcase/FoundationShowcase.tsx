@@ -36,7 +36,7 @@ const crimsonScale = [
 ];
 
 const semanticColors = [
-  { name: "Background", pt: "Fundo",       token: "--background",        swatch: "bg-background",       text: "text-foreground", light: "#EDF0F5", dark: "#0D1119" },
+  { name: "Background", pt: "Fundo",       token: "--background",        swatch: "bg-background",       text: "text-foreground", light: "#F6F7F9", dark: "#0D1119" },
   { name: "Surface (Card)", pt: "Superfície (Card)",   token: "--card",              swatch: "bg-card",             text: "text-card-foreground", light: "#FFFFFF", dark: "rgba(19,26,39,.75)" },
   { name: "Foreground", pt: "Texto (foreground)",       token: "--foreground",        swatch: "bg-foreground",       text: "text-background", light: "#131A27", dark: "#E4E9F0" },
   { name: "Muted", pt: "Suave (muted)",            token: "--muted-foreground",  swatch: "bg-muted-foreground", text: "text-background", light: "#5A6A80", dark: "#8898B0" },
@@ -588,7 +588,7 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
   {
     group: t("Background & Surface", "Fundo e superfície"),
     tokens: [
-      { name: "--background",      description: t("Page background", "Fundo da página"),           light: "#ECF0F5",              dark: "#0D1119",              isColor: true },
+      { name: "--background",      description: t("Page background", "Fundo da página"),           light: "#F6F7F9",              dark: "#0D1119",              isColor: true },
       { name: "--foreground",      description: t("Primary text", "Texto principal"),              light: "#131A27",              dark: "#E4E9F0",              isColor: true },
       { name: "--muted-foreground",description: t("Secondary / label text", "Texto secundário / rótulos"),    light: "#627288",              dark: "#8898B0",              isColor: true },
       { name: "--card",            description: t("Card surface", "Superfície do card"),              light: "#FFFFFF",              dark: "rgba(19,26,39,0.75)",  isColor: true },
