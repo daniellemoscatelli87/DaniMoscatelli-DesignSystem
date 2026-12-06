@@ -79,7 +79,7 @@ const mensagens = [
 function PaginaInicio({ t, bi, emDia }: { t: Tr; bi: (v: { en: string; pt: string }) => string; emDia: boolean }) {
   return (
     <div className="space-y-6">
-      <CabecalhoDaPagina trilha={[{ rotulo: t("Admin area", "Área administrativa"), onClick: () => {} }, { rotulo: t("Home", "Início") }]} textos={{ trilha: t("Trail (Panel template)", "Trilha (template Painel)") }}
+      <CabecalhoDaPagina
         titulo={t("Good morning, **Ana**!", "Bom dia, **Ana**!")}
         descricao={t("What came in through the website.", "O que chegou pelo site.")}
       />
@@ -144,7 +144,7 @@ function PaginaInicio({ t, bi, emDia }: { t: Tr; bi: (v: { en: string; pt: strin
 
 function PaginaEmBreve({ t }: { t: Tr }) {
   return (
-    <CabecalhoDaPagina trilha={[{ rotulo: t("Admin area", "Área administrativa"), onClick: () => {} }, { rotulo: t("Coming soon", "Em breve") }]} textos={{ trilha: t("Trail (Panel template)", "Trilha (template Painel)") }} titulo={t("Coming soon", "Em breve")} descricao={t("This page of the example is not built. Go back to Home in the menu.", "Esta página do exemplo não foi montada. Volte ao Início pelo menu.")} />
+    <CabecalhoDaPagina titulo={t("Coming soon", "Em breve")} descricao={t("This page of the example is not built. Go back to Home in the menu.", "Esta página do exemplo não foi montada. Volte ao Início pelo menu.")} />
   );
 }
 

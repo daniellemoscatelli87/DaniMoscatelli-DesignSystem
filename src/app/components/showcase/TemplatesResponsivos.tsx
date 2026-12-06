@@ -140,11 +140,11 @@ export function DashboardTemplate() {
   return (
     <CascaDoTemplate itens={MENU_DASHBOARD(t)} ativo="dashboard" chave="dm-ds:template-dashboard:menu-recolhido">
       <div className="space-y-6">
-        <CabecalhoDaPagina trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: "Dashboard" }]}
+        <CabecalhoDaPagina
           titulo="Dashboard"
           descricao={t("July 29, 2026", "29 de julho de 2026")}
           acaoPrincipal={{ rotulo: t("New report", "Novo relatório"), icone: <Plus /> }}
-          textos={{ trilha: t("Trail (Dashboard template)", "Trilha (template Dashboard)"), maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Dashboard template)", "Ações da página (template Dashboard)"), cancelar: t("Cancel", "Cancelar") }}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Dashboard template)", "Ações da página (template Dashboard)"), cancelar: t("Cancel", "Cancelar") }}
         />
         <section aria-label={t("Summary", "Resumo")}>
           {/* 2 × 2 até um conteúdo de 44rem, 4 lado a lado a partir dele; no celular, só rótulo e número */}
@@ -254,7 +254,7 @@ export function SettingsTemplate() {
     <CascaDoTemplate itens={MENU_CONFIG(t)} ativo="configuracoes" chave="dm-ds:template-config:menu-recolhido">
       <div className="space-y-6">
         <CabecalhoDaPagina
-          trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: t("Settings", "Configurações") }]}
+
           titulo={t("Settings", "Configurações")}
           descricao={t("Manage your account preferences.", "Gerencie as preferências da sua conta.")}
           textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), trilha: t("Trail (Settings template)", "Trilha (template Configurações)") }}
@@ -414,11 +414,11 @@ export function InboxTemplate() {
       <div className="shrink-0 border-b border-border px-4 pb-5 pt-4 sm:px-6">
         <CabecalhoDaPagina
           nivel={2}
-          trilha={[{ rotulo: t("Home", "Início"), onClick: () => {} }, { rotulo: t("Notifications", "Notificações") }]}
+
           titulo={t("Notifications", "Notificações")}
           descricao={naoLidas > 0 ? t(`${naoLidas} unread ${naoLidas === 1 ? "notification" : "notifications"}.`, `${naoLidas} ${naoLidas === 1 ? "notificação não lida" : "notificações não lidas"}.`) : t("All caught up. No unread notifications.", "Tudo em dia. Nenhuma notificação não lida.")}
           acaoSecundaria={{ rotulo: t("Mark all as read", "Marcar todas como lidas"), icone: <CheckCheck />, desabilitada: naoLidas === 0, onClick: marcarTodas }}
-          textos={{ trilha: t("Trail (Inbox template)", "Trilha (template Caixa de entrada)"), maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Inbox template)", "Ações da página (template Caixa de entrada)"), cancelar: t("Cancel", "Cancelar") }}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions (Inbox template)", "Ações da página (template Caixa de entrada)"), cancelar: t("Cancel", "Cancelar") }}
         />
       </div>
       <CaixaDeEntrada
