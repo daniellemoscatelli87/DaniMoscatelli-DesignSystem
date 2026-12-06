@@ -19,7 +19,7 @@ import { AcoesDoCard } from "./acoes-do-card";
  * Fundo de card com um brilho suave na cor primária no canto, como o hero do site.
  *
  * Ações (regra da ação nos cards): divisor e, à direita, o link secundário (Button link) e a ação principal
- * (pílula). No celular, os dois na largura toda, um embaixo do outro, o principal em cima. Alvos de 44 px no toque.
+ * (pílula). No celular, os dois dividem a largura toda, lado a lado. Alvos de 44 px no toque.
  */
 type Size = "p" | "m" | "g";
 
@@ -99,8 +99,8 @@ export function PartnerCard({
         </h3>
         {description && <p className={cn("mt-2 max-w-prose leading-relaxed", descSize[size], dark ? "text-white/70" : surface === "tint" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{description}</p>}
         {/* Ações (regra da ação nos cards): divisor e a linha da ação (AcoesDoCard), com a
-            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
-            toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
+            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois dividem a largura
+            toda, lado a lado; do tablet em diante, lado a lado, à direita. */}
         <div className={cn("mt-auto", size === "p" ? "pt-4" : "pt-6")}>
           <AcoesDoCard className={dark ? "[--ds-divisor-cor:rgb(255_255_255/0.16)]" : undefined}>
             {secondary && (

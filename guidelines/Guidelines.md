@@ -28,6 +28,7 @@ Regras aplicadas em todo o DS, nos componentes, nas demonstrações e nos templa
 - **Paginação** fica numa linha só; no celular, "4 de 12" entre as setas.
 - **Tabelas dentro de card** nunca rolam para o lado: mostram as colunas que cabem, com aviso, ou viram lista abaixo de 768 px (`DataTable` da documentação faz isso sozinha). Blocos de código quebram a linha.
 - **Ação no cabeçalho de card** (`CardComCabecalho`): na linha do título, à direita; em card estreito, embaixo do texto, na mesma borda esquerda dele, nunca na borda do ícone.
+- **Texto do botão com no máximo duas palavras** ("Publicar", "Editar", "Cadastrar loja"): o contexto fica no texto em volta. **No celular, nunca um botão embaixo do outro:** dois botões dividem a linha; se não couberem, a secundária vai para o botão de ações (três pontinhos) ou vira um botão ícone (por exemplo, favoritar). A única exceção é a pílula principal com um botão link embaixo.
 - **Botão e link lado a lado** (`PartnerCard`, `VejaEm`): na mesma linha quando cabem; quando não cabem, um grupo empilhado com os dois na largura toda. O link nunca fica sozinho embaixo do botão.
 - **Hover é cinza:** borda `--border-strong` e fundo `--accent`; rosa só para selecionado (`--primary-suave`).
 - **Templates antigos** (Dashboard, Configurações, Caixa de entrada) usam a casca do painel: menu lateral que vira gaveta abaixo de 56rem. A Landing se adapta pela própria largura: menu em folha inferior, números 2 × 2, um card por linha, um card por plano e formulário embaixo da lista de confiança.

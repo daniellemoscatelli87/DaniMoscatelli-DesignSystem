@@ -543,7 +543,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "password",       label: "Password",        sectionId: "buttons" },
           { id: "segmented",      label: "Segmented Control", sectionId: "buttons" },
           { id: "alternador-compacto", label: "Compact switch", sectionId: "buttons" },
-          { id: "botao-quebra", label: "Texto do botão: uma linha", sectionId: "buttons" },
+          { id: "botao-quebra", label: "Texto do botão: duas palavras", sectionId: "buttons" },
           { id: "mais-acoes",   label: "More actions",              sectionId: "buttons" },
           { id: "buttons-tokens", label: "Tokens",          sectionId: "buttons" },
         ],
