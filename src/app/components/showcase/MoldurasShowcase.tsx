@@ -1,3 +1,4 @@
+import { VejaEm } from "./shared/VejaEm";
 import React, { useRef, useState } from "react";
 import { FolderOpen, Mail, Monitor, Plus, SearchX, Smartphone } from "lucide-react";
 import { useI18n } from "../../i18n";
@@ -27,9 +28,9 @@ function DemoCabecalho() {
   const [modelo, setModelo] = useState<"pilula" | "faixa">("pilula");
   const rolagem = useRef<HTMLDivElement>(null);
   const itens = [
-    { id: "inicio", rotulo: "Home", href: "#molduras-cabecalho" },
-    { id: "projeto", rotulo: "Projeto Piloto", href: "#molduras-cabecalho" },
-    { id: "parceiros", rotulo: "Seja Parceiro", href: "#molduras-cabecalho" },
+    { id: "inicio", rotulo: t("Home", "Início"), href: "#molduras-cabecalho" },
+    { id: "projeto", rotulo: t("Programme", "Programa"), href: "#molduras-cabecalho" },
+    { id: "sobre", rotulo: t("About", "Sobre"), href: "#molduras-cabecalho" },
   ];
   return (
     <ShowcaseCard>
@@ -79,7 +80,7 @@ function DemoConta() {
     <Moldura>
       <MolduraDeConta
         telaCheia={false}
-        selo={t("Restricted area", "Área restrita")}
+        selo={t("Admin area", "Área administrativa")}
         titulo={t("Sign in", "Entrar")}
         descricao={t("Use your administrator e-mail and password.", "Use o e-mail e a senha de administrador.")}
         inicioHref="#molduras-conta"
@@ -99,52 +100,33 @@ export function MoldurasShowcase() {
   const { t } = useI18n();
   return (
     <div className="space-y-20">
-      <SectionBlock
-        id="molduras-cabecalho"
+      {/* O cabeçalho do site fica em Navegação › Header global, aba Landing page. */}
+      <VejaEm
+        secao="header-global"
+        ancora="molduras-cabecalho"
         titulo={t("Site header", "Cabeçalho do site")}
-        quando={t(
-          "The header of every page of the studio site: logo, the pages, one action (Contact) and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
-          "O cabeçalho de todas as páginas do site do estúdio: logo, as páginas, uma ação (Contato) e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
-        )}
-        arquivo="ui/cabecalho-do-site.tsx"
-        nomes={["CabecalhoDoSite"]}
-        api={`<CabecalhoDoSite
-  itens={[{ id: "inicio", rotulo: "Home", href: "/" }, { id: "projeto", rotulo: "Projeto Piloto", href: "/projeto-piloto/" }]}
-  atual="projeto"
-  acao={{ rotulo: "Contato", onClick: abrirContato, icone: <Mail /> }}
-  modelo="pilula"            // ou "faixa"
-  superficie="clara"         // "escura" sobre foto no topo
-/>`}
-        faca={[
-          t("Mark the current page (aria-current): underline and colour, never colour alone.", "Marque a página atual (aria-current): sublinhado e cor, nunca só cor."),
-          t("Keep one action in the header; the rest goes in the page.", "Mantenha uma ação só no cabeçalho; o resto fica na página."),
-        ]}
-        naoFaca={[
-          t("Don't build the header by hand in each page.", "Não monte o cabeçalho à mão em cada página."),
-          t("Don't put more than 5 links: the phone sheet gets long.", "Não ponha mais de 5 links: a folha do celular fica longa."),
-        ]}
-      >
-        <DemoCabecalho />
-      </SectionBlock>
+        texto={t("It is in Components › Navigation › Global header, in the Landing page tab.", "Fica em Componentes › Navegação › Header global, na aba Landing page.")}
+        rotuloBotao={t("See Global header", "Ver Header global")}
+      />
 
       <SectionBlock
         id="molduras-rodape"
         titulo={t("Site footer", "Rodapé do site")}
         quando={t(
-          "The footer is already a DS component (RodapeSite) with the same content and variants as the site (light, dark and compact). The site should switch to it: same links, same copyright line, same credit.",
-          "O rodapé já é um componente do DS (RodapeSite), com o mesmo conteúdo e as mesmas variantes do site (claro, escuro e compacto). O site deve trocar o dele por este: mesmos links, mesma linha de direitos, mesmo crédito.",
+          "The footer is a DS component (RodapeSite), in three variants (light, dark and compact): logo and links on top; copyright, city and design system credit at the bottom.",
+          "O rodapé é um componente do DS (RodapeSite), em três variantes (claro, escuro e compacto): logo e links em cima; direitos, cidade e crédito do design system embaixo.",
         )}
         arquivo="ui/rodape-site.tsx"
         nomes={["RodapeSite"]}
         api={`<RodapeSite variante="claro" logo="/logo-dm.png" onPreferenciasCookies={abrirAvisoCookies} />`}
       >
         <div className="overflow-hidden rounded-xl border border-border">
-          <RodapeSite variante="claro" logo={logoSobreClaro} />
+          <RodapeSite variante="claro" logo={logoSobreClaro} links={[{ href: "#molduras-rodape", rotulo: "Home" }, { href: "#molduras-rodape", rotulo: t("Services", "Serviços") }, { href: "#molduras-rodape", rotulo: t("Partners", "Parceiros") }, { href: "#molduras-rodape", rotulo: t("Privacy policy", "Política de privacidade") }]} areaRestrita={{ href: "#molduras-rodape", rotulo: t("Admin area", "Área administrativa") }} />
         </div>
-        <Callout title={t("Compared with the site", "Comparado com o site")}>
+        <Callout title={t("What it brings", "O que ele traz")}>
           {t(
-            "Same links (Home, Projeto Piloto, Seja Parceiro, Privacy policy, Cookie preferences, Restricted area), same copyright, city and design system credit, same three variants. Nothing new was needed; the phone alignment of the links is being fixed with the other existing components.",
-            "Mesmos links (Home, Projeto Piloto, Seja Parceiro, Política de privacidade, Preferências de cookies, Área restrita), mesmos direitos, cidade e crédito do design system, as mesmas três variantes. Nada novo foi preciso; o alinhamento dos links no celular está sendo corrigido junto com os outros componentes existentes.",
+            "Navigation links, privacy policy, cookie preferences and admin area, plus copyright, city and design system credit, in three variants. Every text comes through props.",
+            "Links de navegação, política de privacidade, preferências de cookies e área administrativa, mais direitos, cidade e crédito do design system, em três variantes. Todos os textos vêm por props.",
           )}
         </Callout>
       </SectionBlock>
@@ -158,7 +140,7 @@ export function MoldurasShowcase() {
         )}
         arquivo="ui/moldura-de-conta.tsx"
         nomes={["MolduraDeConta"]}
-        api={`<MolduraDeConta selo="Área restrita" titulo="Entrar" descricao="Use o e-mail e a senha de administrador."
+        api={`<MolduraDeConta selo="Área administrativa" titulo="Entrar" descricao="Use o e-mail e a senha de administrador."
   rodape={<Button variant="link">Esqueci minha senha</Button>}>
   <form>…</form>
 </MolduraDeConta>`}
@@ -235,8 +217,8 @@ export function MoldurasShowcase() {
           <EstadoFinal
             focarAoAparecer={false}
             titulo={t("Sign-up sent", "Cadastro enviado")}
-            descricao={t("We received your details. The studio replies by e-mail within 5 working days.", "Recebemos seus dados. O estúdio responde por e-mail em até 5 dias úteis.")}
-            acoes={<><Button>{t("Back to home", "Voltar ao início")}</Button><Button variant="outline">{t("See the partner network", "Ver a Rede de Parceiros")}</Button></>}
+            descricao={t("We received your details. Our team replies by e-mail within 5 working days.", "Recebemos seus dados. Nossa equipe responde por e-mail em até 5 dias úteis.")}
+            acoes={<><Button>{t("Back to home", "Voltar ao início")}</Button><Button variant="outline">{t("See our partners", "Ver os parceiros")}</Button></>}
           />
         </ShowcaseCard>
         <ShowcaseCard rotulo={t("Error page without frame (moldura=\"nenhuma\")", "Página de erro sem moldura (moldura=\"nenhuma\")")}>
@@ -256,8 +238,8 @@ export function MoldurasShowcase() {
         id="molduras-erro"
         titulo={t("Error page (404)", "Página de erro (404)")}
         quando={t(
-          "The standard page for any broken address, including a link that arrives incomplete (an e-mail link missing its code, for example). On the studio site: a white border-only card, centred, at the standard distance below the site header (--espaco-abaixo-do-cabecalho: 32 px on phones, 64 px from 1024 px). The logo stays only in the header.",
-          "A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). No site do estúdio: um card branco só de borda, centralizado, à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px). O logo fica só no cabeçalho.",
+          "The standard page for any broken address, including a link that arrives incomplete (an e-mail link missing its code, for example). In sites and landing pages: a white border-only card, centred, at the standard distance below the site header (--espaco-abaixo-do-cabecalho: 32 px on phones, 64 px from 1024 px). The logo stays only in the header.",
+          "A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). Em sites e landing pages: um card branco só de borda, centralizado, à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px). O logo fica só no cabeçalho.",
         )}
         arquivo="ui/estado-vazio.tsx"
         nomes={["PaginaDeErro moldura=\"card\"", "SeloSecao", "Button forma=\"pilula\""]}
@@ -362,5 +344,39 @@ export function MoldurasShowcase() {
         </ShowcaseCard>
       </SectionBlock>
     </div>
+  );
+}
+
+/** Cabeçalho do site (mostrado em Cabeçalhos e menus › Site). */
+export function SecaoCabecalhoDoSite() {
+  const { t } = useI18n();
+  return (
+        <SectionBlock
+          id="molduras-cabecalho"
+          titulo={t("Site header", "Cabeçalho do site")}
+          quando={t(
+            "The header of the site pages: logo, the pages, one action and, on phones, the menu in a bottom sheet. It hides when scrolling down and comes back when scrolling up.",
+            "O cabeçalho das páginas do site: logo, as páginas, uma ação e, no celular, o menu numa folha que sobe de baixo. Some ao rolar para baixo e volta ao rolar para cima.",
+          )}
+          arquivo="ui/cabecalho-do-site.tsx"
+          nomes={["CabecalhoDoSite"]}
+          api={`<CabecalhoDoSite
+    itens={[{ id: "inicio", rotulo: "Início", href: "/" }, { id: "projeto", rotulo: "Programa", href: "/programa/" }]}
+    atual="projeto"
+    acao={{ rotulo: "Contato", onClick: abrirContato, icone: <Mail /> }}
+    modelo="pilula"            // ou "faixa"
+    superficie="clara"         // "escura" sobre foto no topo
+  />`}
+          faca={[
+            t("Mark the current page (aria-current): underline and colour, never colour alone.", "Marque a página atual (aria-current): sublinhado e cor, nunca só cor."),
+            t("Keep one action in the header; the rest goes in the page.", "Mantenha uma ação só no cabeçalho; o resto fica na página."),
+          ]}
+          naoFaca={[
+            t("Don't build the header by hand in each page.", "Não monte o cabeçalho à mão em cada página."),
+            t("Don't put more than 5 links: the phone sheet gets long.", "Não ponha mais de 5 links: a folha do celular fica longa."),
+          ]}
+        >
+          <DemoCabecalho />
+        </SectionBlock>
   );
 }

@@ -351,7 +351,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
   );
 }
 
-/** Foto de exemplo para os cards com imagem (a mesma do Projeto Piloto). */
+/** Foto de exemplo para os cards com imagem. */
 const FOTO = { src: `${import.meta.env.BASE_URL}fotos/projeto-piloto-hero.webp`, alt: { en: "Dani Moscatelli in a meeting with clients at the studio office", pt: "Dani Moscatelli em reunião com clientes no escritório do estúdio" } };
 
 /* ── Mesma altura, ou um por linha ── */
@@ -514,9 +514,9 @@ export function CardShowcase() {
   const corMono = (c: ConfigVidro | null) => (c?.tone === "escura" ? "text-white/60" : "text-muted-foreground dark:text-white/60");
 
   const exemploParceiro = {
-    eyebrow: t("Partner network", "Rede de Parceiros"),
-    title: t("Join the **Partner Network**", "Faça parte da **Rede de Parceiros**"),
-    description: t("The studio is expanding and building a multidisciplinary ecosystem of independent professionals to collaborate on Design, Human Experience, Business, Technology and Innovation projects.", "O estúdio está ampliando sua atuação e construindo um ecossistema multidisciplinar de profissionais independentes (PJ) para colaborar em projetos de Design, Experiência Humana, Negócios, Tecnologia e Inovação."),
+    eyebrow: t("Partnerships", "Parcerias"),
+    title: t("Join **our network**", "Faça parte da **nossa rede**"),
+    description: t("We are expanding and building a multidisciplinary ecosystem of independent professionals to collaborate on Design, Experience, Business, Technology and Innovation projects.", "Estamos ampliando nossa atuação e construindo um ecossistema multidisciplinar de profissionais independentes para colaborar em projetos de Design, Experiência, Negócios, Tecnologia e Inovação."),
     cta: { label: t("I want to be a partner", "Quero ser parceiro"), href: "#" },
     secondary: { label: t("How it works", "Como funciona"), href: "#" },
     visual: <Handshake />,
@@ -959,7 +959,7 @@ export function CardShowcase() {
               <Card className="flex-1 gap-0 overflow-hidden rounded-lg border-border transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <img src={FOTO.src} alt="" className="h-32 w-full object-cover" />
                 <CardHeader className="pb-6 pt-5">
-                  <CardTitle className={`${display} flex items-center justify-between gap-2 text-body font-semibold`}>{t("Pilot Project Programme", "Programa Projeto Piloto")} <ArrowUpRight className="h-4 w-4 text-primary-text" aria-hidden /></CardTitle>
+                  <CardTitle className={`${display} flex items-center justify-between gap-2 text-body font-semibold`}>{t("Acceleration Programme", "Programa de Aceleração")} <ArrowUpRight className="h-4 w-4 text-primary-text" aria-hidden /></CardTitle>
                   <CardDescription>{t("The whole surface is the link; there is no other control inside.", "A superfície inteira é o link; não há outro controle dentro.")}</CardDescription>
                 </CardHeader>
               </Card>
@@ -992,7 +992,7 @@ export function CardShowcase() {
       </section>
 
       <section id="card-partner" className="scroll-mt-32">
-        <SectionHeader title={t("Ready-made component: partner invitation card", "Componente pronto: card de convite ao parceiro")} description={t("Invitation to join the studio's Partner Network: hero tag, headline with highlight, one-sentence benefit, primary action and a secondary link. Vertical for columns and page ends; horizontal for bands between sections.", "Convite para a Rede de Parceiros do estúdio: selo, título com destaque, benefício em uma frase, ação principal e link secundário. Vertical para colunas e fim de página; horizontal para faixas entre seções.")} />
+        <SectionHeader title={t("Ready-made component: partner invitation card", "Componente pronto: card de convite ao parceiro")} description={t("Invitation to join a partner network: hero tag, headline with highlight, one-sentence benefit, primary action and a secondary link. Vertical for columns and page ends; horizontal for bands between sections.", "Convite para a Rede de Parceiros do estúdio: selo, título com destaque, benefício em uma frase, ação principal e link secundário. Vertical para colunas e fim de página; horizontal para faixas entre seções.")} />
         <div className="space-y-8">
           <div>
             <SubTitle>{t("Vertical — sizes S, M and L", "Vertical — tamanhos P, M e G")}</SubTitle>
@@ -1106,8 +1106,8 @@ export function CardShowcase() {
             <Card orientacao="vertical" className="overflow-hidden rounded-lg border-border">
               <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
               <CardHeader>
-                <CardTitle className={`${display} text-body font-semibold`}>{t("Pilot Project Programme", "Programa Projeto Piloto")}</CardTitle>
-                <CardDescription>{t("A new perspective on your business experience challenges.", "Uma nova perspectiva sobre os desafios de experiência do seu negócio.")}</CardDescription>
+                <CardTitle className={`${display} text-body font-semibold`}>{t("Acceleration Programme", "Programa de Aceleração")}</CardTitle>
+                <CardDescription>{t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes.")}</CardDescription>
               </CardHeader>
               <CardFooter><Button variant="outline" size="sm">{t("Learn more", "Saiba mais")}</Button></CardFooter>
             </Card>
@@ -1117,8 +1117,8 @@ export function CardShowcase() {
             <Card orientacao="horizontal" className="overflow-hidden rounded-lg border-border">
               <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
               <CardHeader>
-                <CardTitle className={`${display} text-body font-semibold`}>{t("Pilot Project Programme", "Programa Projeto Piloto")}</CardTitle>
-                <CardDescription>{t("A new perspective on your business experience challenges.", "Uma nova perspectiva sobre os desafios de experiência do seu negócio.")}</CardDescription>
+                <CardTitle className={`${display} text-body font-semibold`}>{t("Acceleration Programme", "Programa de Aceleração")}</CardTitle>
+                <CardDescription>{t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes.")}</CardDescription>
               </CardHeader>
               <CardFooter><Button variant="outline" size="sm">{t("Learn more", "Saiba mais")}</Button></CardFooter>
             </Card>

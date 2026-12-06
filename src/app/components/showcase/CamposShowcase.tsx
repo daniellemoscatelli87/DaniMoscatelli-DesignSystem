@@ -194,6 +194,7 @@ function DemoTabela() {
         { id: "estado", titulo: "Status", celula: p => <ChipDeEstado tom={p.estado === "ativo" ? "sucesso" : "aviso"} icone={p.estado === "ativo" ? <CircleCheck /> : <Hourglass />}>{p.estado === "ativo" ? t("Active", "Ativo") : t("In review", "Em análise")}</ChipDeEstado> },
       ]}
       acoes={() => <Button variant="outline" size="sm">{t("Open", "Abrir")}</Button>}
+      larguraDasAcoes={96}
     />
   );
 }
@@ -321,11 +322,11 @@ function CamposShowcaseBase() {
         arquivo="ui/campo-de-busca.tsx · ui/campo-copiavel.tsx"
         nomes={["CampoDeBusca", "CampoCopiavel"]}
         api={`<CampoDeBusca valor={busca} onValorChange={setBusca} rotulo="Buscar parceiros" resultados={lista.length} />
-<CampoCopiavel rotulo="Link da pesquisa" mostrarRotulo valor="https://danimoscatelli.com.br/pesquisa/…" />`}
+<CampoCopiavel rotulo="Link da pesquisa" mostrarRotulo valor="https://exemplo.com.br/pesquisa/…" />`}
       >
         <DemoBusca />
         <ShowcaseCard>
-          <CampoCopiavel rotulo={t("Survey link", "Link da pesquisa")} mostrarRotulo valor="https://danimoscatelli.com.br/pesquisa/moda-curitiba/?origem=exemplo" />
+          <CampoCopiavel rotulo={t("Survey link", "Link da pesquisa")} mostrarRotulo valor="https://exemplo.com.br/pesquisa/experiencia-do-cliente/?origem=exemplo" />
         </ShowcaseCard>
       </SectionBlock>
 
@@ -433,8 +434,8 @@ function CamposShowcaseBase() {
         id="campos-endereco"
         titulo={t("Address with suggestions (CampoDeEndereco)", "Endereço com sugestões (CampoDeEndereco)")}
         quando={t(
-          "Suggests addresses while the person types (from 3 letters, after a short pause), like the in-person meeting address of the restricted area. Arrows choose, Enter confirms, Esc closes; with no result, the person keeps typing by hand. The product does the search: pass buscar (for example buscaNoPhoton(), with OpenStreetMap data, the same request the HTML restricted area used).",
-          "Sugere endereços enquanto a pessoa digita (a partir de 3 letras, depois de uma pequena pausa), como o endereço da reunião presencial da área restrita. Setas escolhem, Enter confirma, Esc fecha; sem resultado, a pessoa continua escrevendo à mão. Quem busca é o produto: passe buscar (por exemplo, buscaNoPhoton(), com dados do OpenStreetMap, o mesmo pedido da área restrita em HTML).",
+          "Suggests addresses while the person types (from 3 letters, after a short pause), like the in-person meeting address in an admin area. Arrows choose, Enter confirms, Esc closes; with no result, the person keeps typing by hand. The product does the search: pass buscar (for example buscaNoPhoton(), with OpenStreetMap data).",
+          "Sugere endereços enquanto a pessoa digita (a partir de 3 letras, depois de uma pequena pausa), como o endereço de uma reunião presencial numa área administrativa. Setas escolhem, Enter confirma, Esc fecha; sem resultado, a pessoa continua escrevendo à mão. Quem busca é o produto: passe buscar (por exemplo, buscaNoPhoton(), com dados do OpenStreetMap).",
         )}
         arquivo="ui/campo-de-endereco.tsx"
         nomes={["CampoDeEndereco", "buscaNoPhoton"]}
@@ -459,7 +460,7 @@ function CamposShowcaseBase() {
         api={`<TabelaAdaptavel legenda="Parceiros" linhas={parceiros} chave={p => p.id}
   colunas={[{ id: "nome", titulo: "Nome", celula: p => p.nome, principal: true },
             { id: "cidade", titulo: "Cidade", celula: p => p.cidade, prioridade: 3 }]}
-  acoes={p => <Button size="sm" variant="outline">Abrir</Button>} />`}
+  acoes={p => <Button size="sm" variant="outline">Abrir</Button>} larguraDasAcoes={96} />`}
       >
         <DemoTabela />
       </SectionBlock>
