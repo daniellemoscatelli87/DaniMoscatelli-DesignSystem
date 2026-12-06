@@ -14362,7 +14362,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 573,
+          "linha": 574,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
