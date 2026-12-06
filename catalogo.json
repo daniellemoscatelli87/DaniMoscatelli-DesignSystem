@@ -6049,7 +6049,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -10417,7 +10417,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14362,7 +14362,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 521,
+          "linha": 533,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14432,7 +14432,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14919,7 +14919,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
@@ -18216,7 +18216,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -19971,7 +19971,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22528,7 +22528,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22573,7 +22573,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22618,7 +22618,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22665,7 +22665,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22710,7 +22710,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22758,7 +22758,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22803,7 +22803,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22862,7 +22862,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [],
@@ -22883,7 +22883,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [
@@ -22907,7 +22907,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [
@@ -27613,7 +27613,7 @@
           "id": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "id": "cabecalho-pagina",
