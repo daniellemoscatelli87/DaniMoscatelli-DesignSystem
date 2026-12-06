@@ -69,7 +69,7 @@ function ExemploPadrao({ completo = true }: { completo?: boolean }) {
   );
 }
 
-function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; idDoTitulo?: string }) {
+function ExemploTematico({ fundo = "suave", comAcoes = true, semTrilha = false, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; semTrilha?: boolean; idDoTitulo?: string }) {
   const { t } = useI18n();
   const x = useTextos();
   const [aba, setAba] = useState("visao");
@@ -78,7 +78,7 @@ function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fun
       <CabecalhoDaPagina
         nivel={3}
         idDoTitulo={idDoTitulo}
-        trilha={x.trilhaPrograma}
+        trilha={semTrilha ? undefined : x.trilhaPrograma}
         preTitulo={t("Recognition", "Reconhecimento")}
         titulo={t("Highlight **programme**", "Programa **Destaque**")}
         subtitulo={<>{t("Your performance, in a ", "Seu desempenho, de ")}<strong>{t("simple and clear way", "forma simples e clara")}</strong>.</>}
@@ -191,6 +191,7 @@ export function CabecalhoInternoShowcase() {
                 <MolduraDoExemplo rotulo={t("Soft background: gradient behind the illustration", "Fundo suave: degradê atrás da ilustração")}><ExemploTematico fundo="suave" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("Page background: the gradient spreads across the width and goes down behind the first cards", "Fundo página: o degradê se espalha pela largura e desce por trás dos primeiros cards")}><ExemploTematico fundo="pagina" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("No background", "Sem fundo")}><ExemploTematico fundo="nenhum" comAcoes={false} /></MolduraDoExemplo>
+                <MolduraDoExemplo rotulo={t("Opened from the menu: no trail, the button sits right below the text (on the computer)", "Aberto pelo menu: sem trilha, o botão fica logo abaixo do texto (no computador)")}><ExemploTematico semTrilha /></MolduraDoExemplo>
               </div>
             </div>
           ),

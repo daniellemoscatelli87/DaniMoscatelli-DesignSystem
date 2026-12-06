@@ -2286,7 +2286,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "Button"
@@ -10429,7 +10429,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14332,7 +14332,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 221,
+          "linha": 224,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;",
           "props": [
             "titulo",
@@ -14362,7 +14362,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 532,
+          "linha": 573,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14393,7 +14393,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -27620,7 +27620,7 @@
           "titulo": "Cabeçalho da página",
           "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666
+          "linha": 668
         }
       ]
     },
