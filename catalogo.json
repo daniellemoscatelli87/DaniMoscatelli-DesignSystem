@@ -1625,7 +1625,7 @@
     {
       "arquivo": "src/app/components/ui/breadcrumb.tsx",
       "nome": "breadcrumb",
-      "quandoUsar": "Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).",
+      "quandoUsar": "Trilha com as páginas acima da atual, só em páginas abertas a partir de outra (Trilha: nunca repete o título, itens longos do meio cortados, seta e página de cima abaixo de 1280 px).",
       "fonteDescricao": "catálogo do site",
       "exports": [
         {
@@ -1701,8 +1701,8 @@
         {
           "nome": "Trilha",
           "tipo": "componente",
-          "linha": 164,
-          "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
+          "linha": 167,
+          "descricao": "Trilha: o caminho até a página, montado com as peças do Breadcrumb. Regras: - aparece só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra (um item, um card, um link).",
           "props": [
             "itens",
             "modo",
@@ -2286,7 +2286,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "Button"
@@ -6049,7 +6049,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -10417,7 +10417,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10429,7 +10429,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14332,7 +14332,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 221,
+          "linha": 224,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;",
           "props": [
             "titulo",
@@ -14362,7 +14362,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 520,
+          "linha": 574,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14393,7 +14393,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14432,7 +14432,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14919,7 +14919,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
@@ -18216,7 +18216,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -19971,7 +19971,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22528,7 +22528,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22573,7 +22573,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22618,7 +22618,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22665,7 +22665,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22710,7 +22710,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22758,7 +22758,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22803,7 +22803,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "pagina": "hero",
@@ -22862,7 +22862,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [],
@@ -22883,7 +22883,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [
@@ -22907,7 +22907,7 @@
           "ancora": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         }
       ],
       "usaComponentes": [
@@ -27613,14 +27613,14 @@
           "id": "cabecalho-interno",
           "titulo": "Cabeçalho interno",
           "arquivo": "src/app/components/showcase/CabecalhoInternoShowcase.tsx",
-          "linha": 105
+          "linha": 103
         },
         {
           "id": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666
+          "linha": 668
         }
       ]
     },
