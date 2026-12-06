@@ -42,10 +42,10 @@ function Result({ ok, label }: { ok: boolean; label: string }) {
 type Pair = { name: string; usage: Bi; fg: string; bg: string };
 
 const lightPairs: Pair[] = [
-  { name: "foreground / background", usage: { en: "Body text on page", pt: "Texto do corpo na página" }, fg: "#131A27", bg: "#EDF0F5" },
+  { name: "foreground / background", usage: { en: "Body text on page", pt: "Texto do corpo na página" }, fg: "#131A27", bg: "#F6F7F9" },
   { name: "card-foreground / card", usage: { en: "Text in cards", pt: "Texto em cards" }, fg: "#131A27", bg: "#FFFFFF" },
   { name: "muted-foreground / card", usage: { en: "Secondary text", pt: "Texto secundário" }, fg: "#627288", bg: "#FFFFFF" },
-  { name: "muted-foreground / background", usage: { en: "Captions on page", pt: "Legendas na página" }, fg: "#627288", bg: "#EDF0F5" },
+  { name: "muted-foreground / background", usage: { en: "Captions on page", pt: "Legendas na página" }, fg: "#627288", bg: "#F6F7F9" },
   { name: "primary-foreground / primary", usage: { en: "Label on primary button", pt: "Rótulo no botão primário" }, fg: "#FFFFFF", bg: "#D44D4D" },
   { name: "primary / card", usage: { en: "Primary as text or icon", pt: "Primário como texto ou ícone" }, fg: "#D44D4D", bg: "#FFFFFF" },
   { name: "crimson-500 / card", usage: { en: "Small primary text", pt: "Texto primário pequeno" }, fg: "#B82828", bg: "#FFFFFF" },

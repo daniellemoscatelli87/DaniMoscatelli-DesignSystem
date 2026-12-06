@@ -820,7 +820,7 @@ const templatesTokenGroups = (t: (en: string, pt: string) => string): TokenGroup
   {
     group: t("Layout Background", "Fundo do layout"),
     tokens: [
-      { name: "--background",      description: t("Page / app shell background", "Fundo da página / estrutura do app"),  light: "#ECF0F5",              dark: "#0D1119",              isColor: true },
+      { name: "--background",      description: t("Page / app shell background", "Fundo da página / estrutura do app"),  light: "#F6F7F9",              dark: "#0D1119",              isColor: true },
       { name: "--foreground",      description: t("Default body text", "Texto padrão do corpo"),             light: "#131A27",              dark: "#E4E9F0",              isColor: true },
       { name: "--muted-foreground",description: t("Subdued labels and captions", "Rótulos e legendas discretos"),   light: "#627288",              dark: "#8898B0",              isColor: true },
     ],
