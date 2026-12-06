@@ -218,6 +218,7 @@ export function CabecalhoInternoShowcase() {
                 t("Themed, by the width of the header: below 576 px, the illustration goes above the text, centred and 20% smaller.", "Temático, pela largura do cabeçalho: abaixo de 576 px, a ilustração vai para cima do texto, centralizada e 20% menor."),
                 t("Themed, from 576 to 767 px: the illustration on the right, with up to 40% of the width.", "Temático, de 576 a 767 px: a ilustração à direita, com até 40% da largura."),
                 t("Themed, from 768 px: the illustration in its own size.", "Temático, a partir de 768 px: a ilustração no tamanho dela."),
+                t("Themed: the title sits at the same distance from the trail as in the Standard one; the text and the illustration start at the same height.", "Temático: o título fica na mesma distância da trilha que no Padrão; o texto e a ilustração começam na mesma altura."),
               ]} />
             </div>
           ),
