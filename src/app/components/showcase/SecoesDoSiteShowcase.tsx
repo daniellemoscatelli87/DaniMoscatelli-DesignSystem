@@ -28,7 +28,7 @@ import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLado
 import { SecaoListaDePilares } from "./shared/SecaoListaDePilares";
 import { SecaoCardDeConvite } from "./shared/SecaoCardDeConvite";
 
-/* Seções do site: peças das páginas do site do estúdio. Todo o conteúdo é de exemplo. */
+/* Seções do site: peças de sites e landing pages. Todo o conteúdo é de exemplo. */
 
 const BASE = import.meta.env.BASE_URL;
 const FOTO = `${BASE}fotos/projeto-piloto-hero.webp`;
@@ -67,8 +67,8 @@ export function SecoesDoSiteShowcase() {
         id="secoes-depoimentos"
         titulo={t("Testimonial card", "Card de depoimento")}
         quando={t(
-          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. Side by side with arrows: the CarrosselDeDepoimentos (one per screen on phones, two from 640 px, three from 1024 px). Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover: the same animation as the card with light (the \"Scope of work\" card of the Projeto Piloto): a soft brand-colour light follows the cursor inside the card and the card rises 6 px with a shadow, with no lit border (mouse only; nothing on touch; keyboard focus on a link inside lights it up still; with reduced motion, the card does not rise and the light stays still). Same component and API in the FindLook DS (there with profile, store and rating, which the studio site does not use).",
-          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. Lado a lado com setas: o CarrosselDeDepoimentos (um por tela no celular, dois a partir de 640 px, três a partir de 1024 px). Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o card do \"Escopo de atuação\" do Projeto Piloto): uma luz suave na cor da marca segue o cursor por dentro do card e o card sobe 6 px com sombra, sem contorno aceso (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e API no DS FindLook (lá com perfil, loja e nota, que o site do estúdio não usa).",
+          "The standard testimonial card: grey quote icon, the testimonial first, a divider and the person at the bottom (photo, name and role and, optionally, the origin). Home page and presentation pages. Side by side with arrows: the CarrosselDeDepoimentos (one per screen on phones, two from 640 px, three from 1024 px). Rules: cards side by side always have the same height, set by the longest testimonial, with the person pinned to the bottom so the dividers line up; the role takes at most two lines, with an ellipsis at the end of the second (no tooltip; screen readers read the full role). Hover: the same animation as the card with light (the CardFrente): a soft brand-colour light follows the cursor inside the card and the card rises 6 px with a shadow, with no lit border (mouse only; nothing on touch; keyboard focus on a link inside lights it up still; with reduced motion, the card does not rise and the light stays still). Same component and API in the FindLook DS (there also with profile, store and rating).",
+          "O card padrão de depoimento: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo (foto, nome e cargo e, se quiser, a origem). Página inicial e páginas de apresentação. Lado a lado com setas: o CarrosselDeDepoimentos (um por tela no celular, dois a partir de 640 px, três a partir de 1024 px). Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o CardFrente): uma luz suave na cor da marca segue o cursor por dentro do card e o card sobe 6 px com sombra, sem contorno aceso (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e API no DS FindLook (lá também com perfil, loja e nota).",
         )}
         arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
         nomes={["CardDeDepoimento"]}
@@ -89,7 +89,7 @@ export function SecoesDoSiteShowcase() {
         </div>
         <div className="space-y-2" data-demo="depoimentos-dm-escuro">
           <h3 className="text-body-sm font-semibold text-foreground">{t("In the dark theme: glass", "No tema escuro: vidro")}</h3>
-          <p className="m-0 text-body-sm text-muted-foreground">{t("In the dark theme the card is the glass of the card with light (the same as the Projeto Piloto scope cards), with the dark-theme light on hover. The light theme does not change.", "No tema escuro, o card é o vidro do card com luz (o mesmo dos cards do escopo do Projeto Piloto), com a luz do tema escuro no hover. O tema claro não muda.")}</p>
+          <p className="m-0 text-body-sm text-muted-foreground">{t("In the dark theme the card is the glass of the card with light (the same as the card with light), with the dark-theme light on hover. The light theme does not change.", "No tema escuro, o card é o vidro do card com luz (o mesmo do card com luz), com a luz do tema escuro no hover. O tema claro não muda.")}</p>
           <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
             {depoimentos.slice(0, 2).map(d => (
               <CardDeDepoimento key={d.nome} nome={d.nome} cargo={d.cargo} foto={d.foto} origem={t("Example origin", "Origem de exemplo")}>
@@ -193,25 +193,25 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
 
       <SecaoListaDePilares id="secoes-pilares" />
 
-      {/* Conteúdo real do Projeto Piloto (página projeto-piloto do site), com o título atual. */}
+      {/* Conteúdo de exemplo (fictício). */}
       <SecaoBeneficiosDosDoisLados
         id="secoes-beneficios"
         lados={[
           { id: "empresa", rotulo: t("For your company", "Para sua empresa"), icone: <Building />,
-            titulo: t("More clarity to make decisions that drive your business.", "Mais clareza para tomar decisões que impulsionam seu negócio."),
-            itens: [t("Specialised diagnosis", "Diagnóstico especializado"), t("Identification of frictions and opportunities", "Identificação de fricções e oportunidades"), t("Prioritised recommendations for decisions and concrete improvements", "Recomendações priorizadas para decisões e melhorias concretas")] },
-          { id: "studio", rotulo: t("For the Studio", "Para o Studio"), icone: <Sparkles />,
-            titulo: t("Experience that broadens our practice.", "Experiência que amplia nossa prática."),
-            itens: [t("Work across different sectors and contexts", "Atuação em diferentes setores e contextos"), t("Continuous evolution of methods and tools", "Evolução contínua de métodos e ferramentas"), t("The chance to document case studies, with authorisation", "Possibilidade de documentar estudos de caso, mediante autorização")] },
+            titulo: t("More confidence to prioritise what improves the experience.", "Mais segurança para priorizar o que melhora a experiência."),
+            itens: [t("Diagnosis of the current situation", "Diagnóstico da situação atual"), t("Map of problems and opportunities", "Mapa de problemas e oportunidades"), t("Action plan with priorities and clear next steps", "Plano de ação com prioridades e próximos passos claros")] },
+          { id: "studio", rotulo: t("For the consultancy", "Para a consultoria"), icone: <Sparkles />,
+            titulo: t("Cases that strengthen our work.", "Casos que fortalecem nosso trabalho."),
+            itens: [t("Projects in varied sectors and contexts", "Projetos em setores e contextos variados"), t("Constant improvement of work tools", "Aprimoramento constante das ferramentas de trabalho"), t("Published case studies, always with permission", "Estudos de caso publicados, sempre com autorização")] },
         ]}
         api={`<BeneficiosDosDoisLados
   lados={[
     { id: "empresa", rotulo: "Para sua empresa", icone: <Building />,
-      titulo: "Mais clareza para tomar decisões que impulsionam seu negócio.",
-      itens: ["Diagnóstico especializado", "Identificação de fricções e oportunidades", "Recomendações priorizadas para decisões e melhorias concretas"] },
-    { id: "studio", rotulo: "Para o Studio", icone: <Sparkles />,
-      titulo: "Experiência que amplia nossa prática.",
-      itens: ["Atuação em diferentes setores e contextos", "Evolução contínua de métodos e ferramentas", "Possibilidade de documentar estudos de caso, mediante autorização"] },
+      titulo: "Mais segurança para priorizar o que melhora a experiência.",
+      itens: ["Diagnóstico da situação atual", "Mapa de problemas e oportunidades", "Plano de ação com prioridades e próximos passos claros"] },
+    { id: "studio", rotulo: "Para a consultoria", icone: <Sparkles />,
+      titulo: "Casos que fortalecem nosso trabalho.",
+      itens: ["Projetos em setores e contextos variados", "Aprimoramento constante das ferramentas de trabalho", "Estudos de caso publicados, sempre com autorização"] },
   ]}
 />`}
         html={`<div class="ds-beneficios-lados">
@@ -223,7 +223,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
       </label>
       <label class="ds-beneficios-lados__opcao">
         <input type="radio" name="beneficios-piloto" value="studio">
-        <svg aria-hidden="true"><!-- ícone Sparkles --></svg><span>Para o Studio</span>
+        <svg aria-hidden="true"><!-- ícone Sparkles --></svg><span>Para a consultoria</span>
       </label>
     </div>
     <div class="ds-beneficios-lados__lados">
@@ -232,14 +232,14 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
           <span class="ds-beneficios-lados__base" aria-hidden="true"><svg><!-- Building --></svg></span>
           <p class="ds-beneficios-lados__rotulo">Para sua empresa</p>
         </div>
-        <h3 class="ds-beneficios-lados__titulo">Mais clareza para tomar decisões que impulsionam seu negócio.</h3>
+        <h3 class="ds-beneficios-lados__titulo">Mais segurança para priorizar o que melhora a experiência.</h3>
         <ul class="ds-beneficios-lados__lista">
-          <li><svg class="ds-beneficios-lados__check" aria-hidden="true"><!-- CircleCheckBig --></svg><span>Diagnóstico especializado</span></li>
+          <li><svg class="ds-beneficios-lados__check" aria-hidden="true"><!-- CircleCheckBig --></svg><span>Diagnóstico da situação atual</span></li>
           …
         </ul>
       </div>
       <div class="ds-beneficios-lados__divisor" aria-hidden="true"></div>
-      <div class="ds-beneficios-lados__lado">…Para o Studio…</div>
+      <div class="ds-beneficios-lados__lado">…Para a consultoria…</div>
     </div>
   </div>
 </div>`}
@@ -282,7 +282,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         )}
         arquivo="ui/simulacao.tsx"
         nomes={["Simulacao", "MockDeCampo", "useCenaAtiva"]}
-        api={`<Simulacao intro="Como sua participação acontece" topoDaTela={<><Logo variante="simbolo" className="h-5" />Rede de Parceiros</>}
+        api={`<Simulacao intro="Como sua participação acontece" topoDaTela={<><Logo variante="simbolo" className="h-5" />Área de parceiros</>}
   topicos={[{ id: "1", titulo: "Faça parte da rede", descricao: "…", cena: <…/> }]} />
 // Campos de exemplo dentro da cena (ilustração, não são campos de verdade):
 <GradeDeCampos>
@@ -295,8 +295,8 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
       >
         <Simulacao
           intro={t("How your participation happens", "Como sua participação acontece")}
-          rotulo={t("Partner network demonstration", "Demonstração da Rede de Parceiros")}
-          topoDaTela={<><Logo variante="simbolo" className="h-5" /><span className="text-body-sm font-semibold text-foreground">{t("Partner network", "Rede de Parceiros")}</span></>}
+          rotulo={t("Partner area demonstration", "Demonstração da área de parceiros")}
+          topoDaTela={<><Logo variante="simbolo" className="h-5" /><span className="text-body-sm font-semibold text-foreground">{t("Partner area", "Área de parceiros")}</span></>}
           topicos={[
             {
               id: "cadastro", titulo: t("Join the network", "Faça parte da rede"), descricao: t("Register your path, skills and areas.", "Cadastre sua trajetória, competências e áreas de atuação."),
@@ -313,7 +313,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
               ),
             },
             {
-              id: "match", titulo: t("Finding opportunities", "Identificação de oportunidades"), descricao: t("AI helps match project challenges and profiles, curated by the studio.", "A IA apoia a análise de compatibilidade entre desafios e perfis, com curadoria do Studio."),
+              id: "match", titulo: t("Finding opportunities", "Identificação de oportunidades"), descricao: t("AI helps match project challenges and profiles, curated by the team.", "A IA apoia a análise de compatibilidade entre desafios e perfis, com curadoria da equipe."),
               cena: (
                 <div className="mx-auto flex max-w-sm items-center gap-3 rounded-lg border border-border bg-card p-4">
                   <img src={`${BASE}avatares/avatar-5.svg`} alt="" className="size-10 rounded-full" />
@@ -339,12 +339,12 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         id="secoes-ecossistema"
         titulo={t("Ecosystem diagram", "Diagrama do ecossistema")}
         quando={t(
-          "A centre with the parts around it (the partner network wheel): specialities in petals and, on an outer ring, the sectors. From 48 rem of space it is the wheel; below, the same list vertically, with a trunk from the centre and a spoke to each item.",
-          "Um centro com as partes em volta (a roda da Rede de Parceiros): as especialidades em pétalas e, num anel de fora, os setores, cada um ligado por uma linha. A partir de 48 rem de espaço, a roda; abaixo, a mesma lista na vertical, com um tronco saindo do centro e um raio para cada item. Entra ao aparecer na tela (parado com menos movimento).",
+          "A centre with the parts around it (the wheel of a partner network): specialities in petals and, on an outer ring, the sectors. From 48 rem of space it is the wheel; below, the same list vertically, with a trunk from the centre and a spoke to each item.",
+          "Um centro com as partes em volta (a roda de uma rede de parceiros): as especialidades em pétalas e, num anel de fora, os setores, cada um ligado por uma linha. A partir de 48 rem de espaço, a roda; abaixo, a mesma lista na vertical, com um tronco saindo do centro e um raio para cada item. Entra ao aparecer na tela (parado com menos movimento).",
         )}
         arquivo="ui/diagrama-de-ecossistema.tsx"
         nomes={["DiagramaDeEcossistema"]}
-        api={`<DiagramaDeEcossistema rotulo="Ecossistema da Rede de Parceiros"
+        api={`<DiagramaDeEcossistema rotulo="Ecossistema de parceiros"
   centro={{ titulo: "12 setores", descricao: "Expertises conectadas.", icone: <Network /> }}
   rotuloDosItens="Especialidades" itens={[{ id: "design", rotulo: "Design", icone: <PenTool /> }, …]}
   rotuloDoAnelExterno="Setores" anelExterno={[{ id: "saude", rotulo: "Saúde", icone: <HeartPulse /> }, …]} />`}
@@ -353,7 +353,7 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
       >
         <ShowcaseCard>
           <DiagramaDeEcossistema
-            rotulo={t("Partner network ecosystem", "Ecossistema da Rede de Parceiros")}
+            rotulo={t("Partner ecosystem", "Ecossistema de parceiros")}
             centro={{ titulo: t("12 sectors", "12 setores"), descricao: t("Connected expertise.", "Expertises conectadas."), icone: <Network /> }}
             rotuloDosItens={t("Specialities", "Especialidades")}
             itens={[
@@ -396,12 +396,12 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         arquivo="ui/barra-de-numeros.tsx · ui/card-de-navegacao.tsx"
         nomes={["BarraDeNumeros", "CardDeNavegacao"]}
         api={`<BarraDeNumeros itens={[{ valor: "15+", rotulo: "anos de experiência" }]} />
-<CardDeNavegacao href="/projeto-piloto/" icone={<LayoutGrid />} titulo="Projeto Piloto" descricao="…" />`}
+<CardDeNavegacao href="/servicos/" icone={<LayoutGrid />} titulo="Serviços" descricao="…" />`}
       >
         <BarraDeNumeros itens={[{ valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }]} />
         <GradeDeCards className="md:grid-cols-3 gap-4">
-          <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<LayoutGrid />} titulo="Projeto Piloto" descricao={t("A new perspective on your experience challenges.", "Uma nova perspectiva sobre os desafios de experiência do seu negócio.")} /></ItemDaGrade>
-          <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<Handshake />} titulo={t("Partner network", "Rede de Parceiros")} descricao={t("Professionals who join the studio's projects.", "Profissionais que somam aos projetos do Studio.")} /></ItemDaGrade>
+          <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<LayoutGrid />} titulo={t("Services", "Serviços")} descricao={t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes.")} /></ItemDaGrade>
+          <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<Handshake />} titulo={t("Partners", "Parceiros")} descricao={t("Professionals who join our projects.", "Profissionais que somam aos nossos projetos.")} /></ItemDaGrade>
           <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<BookOpen />} titulo={t("Articles", "Artigos")} descricao={t("Thoughts on experience and strategy.", "Reflexões sobre experiência e estratégia.")} /></ItemDaGrade>
         </GradeDeCards>
       </SectionBlock>

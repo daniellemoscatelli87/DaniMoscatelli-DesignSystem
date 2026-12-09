@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper } from "lucide-react";
+import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper, PanelTop, LayoutPanelTop } from "lucide-react";
 import { Mouse } from "lucide-react";
 import { useI18n, type Bi } from "../../i18n";
 import { EtiquetaComMarcador } from "../ui/etiqueta";
@@ -14,15 +14,15 @@ const explore: { label: Bi; items: CardItem[] }[] = [
     label: { en: "Start", pt: "Início" },
     items: [
       { icon: Rocket, title: { en: "Get Started", pt: "Primeiros passos" }, desc: { en: "What the system is, how it is organized and where to begin.", pt: "O que é o sistema, como ele é organizado e por onde começar." }, target: { page: "get-started" } },
-      { icon: Lightbulb, title: { en: "Design Principles", pt: "Princípios de Design" }, desc: { en: "The decisions behind every screen, told as a timeline.", pt: "As decisões por trás de cada tela, contadas em uma linha do tempo." }, target: { page: "principles" } },
+      { icon: Lightbulb, title: { en: "Design Principles", pt: "Princípios de design" }, desc: { en: "The decisions behind every screen, told as a timeline.", pt: "As decisões por trás de cada tela, contadas em uma linha do tempo." }, target: { page: "principles" } },
       { icon: Code2, title: { en: "Develop", pt: "Desenvolvimento" }, desc: { en: "React, Tailwind v4 and the token files, ready to hand to your AI tool.", pt: "React, Tailwind v4 e os arquivos de tokens, prontos para passar à sua ferramenta de IA." }, target: { page: "develop" } },
     ],
   },
   {
     label: { en: "Identity and foundations", pt: "Identidade e fundamentos" },
     items: [
-      { icon: Fingerprint, title: { en: "Brand Identity", pt: "Identidade de Marca" }, desc: { en: "Logo versions, symbol, palette and clear space.", pt: "Versões do logo, símbolo, paleta e área de respiro." }, target: { page: "brand" } },
-      { icon: Layers, title: { en: "Foundation", pt: "Fundação" }, desc: { en: "Color, type, spacing, radius and shadows in both modes.", pt: "Cor, tipografia, espaçamento, raio e sombras nos dois modos." }, target: { page: "colors" } },
+      { icon: Fingerprint, title: { en: "Brand Identity", pt: "Identidade de marca" }, desc: { en: "Logo versions, symbol, palette and clear space.", pt: "Versões do logo, símbolo, paleta e área de respiro." }, target: { page: "brand" } },
+      { icon: Layers, title: { en: "Foundation", pt: "Fundamentos" }, desc: { en: "Color, type, spacing, radius and shadows in both modes.", pt: "Cor, tipografia, espaçamento, raio e sombras nos dois modos." }, target: { page: "colors" } },
       { icon: Coins, title: { en: "Design Tokens", pt: "Design Tokens" }, desc: { en: "Primitives, semantics and components, and how AI reads them.", pt: "Primitivos, semânticos e de componente, e como a IA os lê." }, target: { page: "tokens" } },
       { icon: Plug, title: { en: "Integration", pt: "Integração" }, desc: { en: "Connect the system to Claude, Cursor, Bolt and Lovable.", pt: "Conecte o sistema ao Claude, Cursor, Bolt e Lovable." }, target: { page: "integration" } },
     ],
@@ -37,15 +37,17 @@ const explore: { label: Bi; items: CardItem[] }[] = [
   {
     label: { en: "Styles, components and templates", pt: "Estilos, componentes e templates" },
     items: [
-      { icon: Image, title: { en: "Backgrounds", pt: "Backgrounds" }, desc: { en: "Animated surfaces: gradients, canvas reveal, vortex and lines.", pt: "Superfícies animadas: gradientes, canvas reveal, vortex e linhas." }, target: { page: "backgrounds" } },
+      { icon: Image, title: { en: "Backgrounds", pt: "Fundos" }, desc: { en: "Animated surfaces: gradients, canvas reveal, vortex and lines.", pt: "Superfícies animadas: gradientes, canvas reveal, vortex e linhas." }, target: { page: "backgrounds" } },
       { icon: Wind, title: { en: "Motion Design", pt: "Motion Design" }, desc: { en: "Presets, easing, spring physics and motion tokens.", pt: "Presets, easing, física de spring e tokens de movimento." }, target: { page: "motion" } },
-      { icon: Component, title: { en: "Components", pt: "Componentes" }, desc: { en: "Buttons, cards, data display, feedback, labels, icons and overlays.", pt: "Botões, cards, exibição de dados, feedback, labels, ícones e overlays." }, target: { page: "buttons" } },
+      { icon: Component, title: { en: "Components", pt: "Componentes" }, desc: { en: "Buttons, cards, data display, feedback, labels, icons and overlays.", pt: "Botões, cards, exibição de dados, feedback, rótulos, ícones e overlays." }, target: { page: "buttons" } },
       { icon: LayoutTemplate, title: { en: "Templates", pt: "Templates" }, desc: { en: "Dashboard, auth, pricing, landing page and more.", pt: "Dashboard, login, preços, landing page e mais." }, target: { page: "templates" } },
-      { icon: Frame, title: { en: "Frames & states", pt: "Molduras e estados" }, desc: { en: "Site header and footer, account frame, empty, final and error states, logo.", pt: "Cabeçalho e rodapé do site, moldura de conta, estados vazio, final e de erro, logo." }, target: { page: "molduras" } },
+      { icon: PanelTop, title: { en: "Navigation", pt: "Navegação" }, desc: { en: "Global header (landing page and admin area) and side menu.", pt: "Header global (landing page e área administrativa) e menu lateral." }, target: { page: "header-global" } },
+      { icon: LayoutPanelTop, title: { en: "Page structure", pt: "Estrutura de página" }, desc: { en: "Page header of the screens after login and the hero of public pages.", pt: "Cabeçalho interno das telas depois do login e hero das páginas públicas." }, target: { page: "cabecalho-interno" } },
+      { icon: Frame, title: { en: "Frames & states", pt: "Molduras e estados" }, desc: { en: "Site footer, account frame, empty, final and error states, logo.", pt: "Rodapé do site, moldura de conta, estados vazio, final e de erro, logo." }, target: { page: "molduras" } },
       { icon: TextCursorInput, title: { en: "Fields", pt: "Campos" }, desc: { en: "Standard field, e-mail, state and city, masks, search, chips and the adaptive table.", pt: "Campo padrão, e-mail, estado e cidade, máscaras, busca, chips e a tabela adaptável." }, target: { page: "campos" } },
-      { icon: Inbox, title: { en: "Restricted area pieces", pt: "Peças da área restrita" }, desc: { en: "Inbox, conversation, month agenda, step-by-step sign-up and board.", pt: "Caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro." }, target: { page: "pecas-admin" } },
+      { icon: Inbox, title: { en: "Admin area pieces", pt: "Peças da área administrativa" }, desc: { en: "Inbox, conversation, month agenda, step-by-step sign-up and board.", pt: "Caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro." }, target: { page: "pecas-admin" } },
       { icon: Newspaper, title: { en: "Site sections", pt: "Seções do site" }, desc: { en: "Testimonials, articles, logos, quotes, pillars, simulation, long text, social media links and highlight pills.", pt: "Depoimentos, artigos, logos, citações, pilares, simulação, texto longo, links de redes sociais e pílulas de destaque." }, target: { page: "secoes-site" } },
-      { icon: Mouse, title: { en: "Landing page navigation", pt: "Navegação de landing page" }, desc: { en: "Hero with the Learn more tab, curves, parallax, anchor menu, reading bar and sticky section.", pt: "Hero com a aba Saiba mais, curvas, parallax, menu de âncoras, barra de leitura e seção fixa." }, target: { page: "navegacao-landing" } },
+      { icon: Mouse, title: { en: "Landing page navigation", pt: "Navegação de landing page" }, desc: { en: "Curves, parallax, anchor menu, reading bar and sticky section.", pt: "Curvas, parallax, menu de âncoras, barra de leitura e seção fixa." }, target: { page: "navegacao-landing" } },
     ],
   },
 ];

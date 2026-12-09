@@ -9,7 +9,7 @@
 ## Cores aprovadas e regra dos rosas claros (decisão da dona do produto, 27/11/2026)
 
 - `--primary` #CC4545 (texto branco 4,66:1), hover `--primary-hover` #B82828 (crimson-500, 6,2:1). No escuro, a mesma primária e o mesmo hover (antes 4,2:1 e 3,7:1).
-- `--muted-foreground` #5A6A80: 4,83:1 no fundo #EDF0F5, 5,5:1 no branco.
+- `--muted-foreground` #5A6A80: 5,1:1 no fundo #F6F7F9, 5,5:1 no branco.
 - Três níveis, cores sólidas, iguais em regra nos dois design systems:
   - **Selecionado** `--primary-suave` #FCEEEE (o rosa do meio): item ativo do menu, chip, segmento e linha selecionados, plano escolhido. Selecionado com o mouse em cima continua neste rosa. Texto `--primary-text`: 5,5:1.
   - **Hover** cinza claro `--accent` #E8EDF3, nunca rosa (linhas de lista de ponta a ponta: `--row-hover`, cinza mais claro). Texto `--foreground` 14,8:1 ou `--muted-foreground` 4,7:1.

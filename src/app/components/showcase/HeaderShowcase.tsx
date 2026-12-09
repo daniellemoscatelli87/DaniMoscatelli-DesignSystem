@@ -18,11 +18,10 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { LogoNoCelularDocs } from "./shared/LogoNoCelularDocs";
 
 /* ─────────────────────────────────────────────────────────────
-   Header e menus
-   Modelo atual: cabeçalho compartilhado do site (src/compartilhado/
-   partes.ts, menu.ts e menu.css): pílula clara flutuando no desktop,
-   faixa clara no celular (também ao rolar), logo que vira ícone,
-   some ao descer e volta ao subir, menu do celular em folha inferior.
+   Modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
+   Modelo padrão: pílula clara flutuando no desktop, faixa clara no
+   celular (também ao rolar), logo que vira ícone, some ao descer e volta
+   ao subir, menu do celular em folha inferior. Os exemplos são fictícios.
    ───────────────────────────────────────────────────────────── */
 
 type L = { en: string; pt: string };
@@ -33,19 +32,19 @@ const MARCA = {
   logoSobreClaro,
   logoSobreEscuro,
   logoIcone,
-  endereco: "danimoscatelli.com.br/projeto-piloto",
+  endereco: "exemplo.com.br/programa",
   // Links do cabeçalho do site: são páginas; a atual fica marcada
   tipoLinks: "paginas" as "paginas" | "secoes",
   links: [
-    { id: "inicio", rotulo: { en: "Home", pt: "Home" } },
-    { id: "projeto", rotulo: { en: "Projeto Piloto", pt: "Projeto Piloto" } },
-    { id: "parceiros", rotulo: { en: "Seja Parceiro", pt: "Seja Parceiro" } },
+    { id: "inicio", rotulo: { en: "Home", pt: "Início" } },
+    { id: "projeto", rotulo: { en: "Programme", pt: "Programa" } },
+    { id: "sobre", rotulo: { en: "About", pt: "Sobre" } },
   ] as { id: string; rotulo: L }[],
   atualInicial: "projeto" as string | null,
   entrar: null as L | null,
   acao: { en: "Contato", pt: "Contato" } as L,
   acaoIcone: Mail as React.ElementType,
-  heroTitulo: { en: "Programa Projeto Piloto", pt: "Programa Projeto Piloto" } as L,
+  heroTitulo: { en: "A programme for your business", pt: "Um programa para o seu negócio" } as L,
   heroTexto: {
     en: "Uma nova perspectiva sobre os desafios de experiência do seu negócio.",
     pt: "Uma nova perspectiva sobre os desafios de experiência do seu negócio.",
@@ -573,7 +572,7 @@ function CardOpcao({ Icone, titulo, selo, desc, quando, ativo, rotuloAcao, onAca
           type="button"
           aria-pressed={ativo}
           onClick={onAcao}
-          className={`ds-acoes-do-card__botao inline-flex h-9 items-center justify-center gap-1 rounded-md border border-primary px-3 text-body-sm font-semibold transition-colors ${foco}
+          className={`ds-acoes-do-card__botao inline-flex h-9 whitespace-nowrap items-center justify-center gap-1 rounded-md border border-primary px-3 text-body-sm font-semibold transition-colors ${foco}
             ${ativo ? "bg-primary text-primary-foreground" : `bg-card ${textoMarca} hover:bg-accent`}`}
         >
           {ativo ? <Check aria-hidden className="h-4 w-4" /> : <Eye aria-hidden className="h-4 w-4" />}
@@ -584,7 +583,12 @@ function CardOpcao({ Icone, titulo, selo, desc, quando, ativo, rotuloAcao, onAca
   );
 }
 
-export function HeaderShowcase() {
+/**
+ * Seções do padrão do cabeçalho do site (modelos, rolagem, menus do celular, fundos, acessibilidade, uso e tokens),
+ * separadas para cada uma entrar na parte certa da página Header global. Compartilham o mesmo estado: os botões
+ * "Mostrar" dos cards mudam a demonstração.
+ */
+export function useSecoesDoHeader() {
   const { t } = useI18n();
   const [tela, setTela] = useState<Tela>("desktop");
   const [modelo, setModelo] = useState<Modelo>("pilula");
@@ -593,7 +597,7 @@ export function HeaderShowcase() {
   const [opcoes, setOpcoes] = useState<Opcoes>({ transparenteNoTopo: true, iconeAoRolar: true, someAoRolar: true });
   const demoRef = useRef<HTMLDivElement>(null);
   const verNaDemo = (f: () => void) => { f(); demoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const ver: [string, string] = [t("See in the demo", "Ver na demonstração"), t("In the demo", "Na demonstração")];
+  const ver: [string, string] = [t("Show", "Mostrar"), t("Showing", "Mostrando")];
   const atual = t("Current site", "Atual do site");
 
   const opModelo: { id: Modelo; rotulo: string; Icone: React.ElementType; selo?: string; desc: string; quando: string }[] = [
@@ -603,7 +607,7 @@ export function HeaderShowcase() {
         "Desktop: light pill centred at the top, with the logo icon, the links and the main action; when scrolling, a translucent band appears behind it and fades out downwards. Phone: full-width bar, transparent at the top and in the page background colour when scrolling (no dark band), with the menu button.",
         "Desktop: pílula clara centralizada no topo, com o ícone do logo, os links e a ação principal; ao rolar, uma faixa translúcida aparece por trás e some em degradê. Celular: faixa de largura inteira, transparente no topo e na cor de fundo da página ao rolar (sem faixa escura), com o botão de menu.",
       ),
-      quando: t("Site pages (Home, Projeto Piloto, Rede de Parceiros). It is the default.", "Páginas do site (Home, Projeto Piloto e Rede de Parceiros). É o padrão."),
+      quando: t("Public site pages. It is the default.", "Páginas públicas do site. É o padrão."),
     },
     {
       id: "faixa", rotulo: t("Full-width bar", "Faixa inteira"), Icone: PanelTop,
@@ -620,8 +624,8 @@ export function HeaderShowcase() {
     },
     {
       id: "iconeAoRolar", rotulo: t("Logo becomes the icon", "Logo vira ícone ao rolar"), Icone: Minimize2,
-      desc: t("Compact version: when scrolling, the full logo gives way to the icon only. The pill and the phone header of the site always use the icon.", "Versão compacta: ao rolar, o logo completo dá lugar só ao ícone. A pílula e o header do site no celular usam sempre o ícone."),
-      quando: t("Whenever the header stays on screen while scrolling.", "Sempre que o header fica na tela durante a rolagem."),
+      desc: t("Compact version: when scrolling, the full logo gives way to the icon only. The pill and the phone header of the site always use the icon.", "Versão compacta: ao rolar, o logo completo dá lugar só ao ícone. A pílula e o cabeçalho do site no celular usam sempre o ícone."),
+      quando: t("Whenever the header stays on screen while scrolling.", "Sempre que o cabeçalho fica na tela durante a rolagem."),
     },
     {
       id: "someAoRolar", rotulo: t("Hides on scroll down", "Some ao descer e volta ao subir"), Icone: EyeOff,
@@ -648,7 +652,7 @@ export function HeaderShowcase() {
     },
     {
       id: "barra", rotulo: t("Bottom bar (app)", "Barra inferior (app)"), Icone: PanelBottom,
-      desc: t("Up to 5 destinations fixed at the bottom, with icon and name. With it, the header has no links and no menu button: the menu is in one place only.", "Até 5 destinos fixos no rodapé, com ícone e nome. Com ela, o header fica sem links e sem botão de menu: o menu fica em um lugar só."),
+      desc: t("Up to 5 destinations fixed at the bottom, with icon and name. With it, the header has no links and no menu button: the menu is in one place only.", "Até 5 destinos fixos no rodapé, com ícone e nome. Com ela, o cabeçalho fica sem links e sem botão de menu: o menu fica em um lugar só."),
       quando: t("Logged-in areas used every day (panels and apps).", "Áreas logadas de uso diário (painéis e apps)."),
     },
   ];
@@ -661,8 +665,8 @@ export function HeaderShowcase() {
     },
     {
       id: "foto", rotulo: t("Dark photo", "Foto escura"), Icone: ImageIcon,
-      desc: t("Photo with a dark veil (45% over the whole image and 60% more at the top, where the header is): logo version with light text and white links with a soft shadow.", "Foto com véu escuro (45% em toda a imagem e mais 60% no topo, onde fica o header): logo na versão de texto claro e links em branco com sombra suave."),
-      quando: t("Covers with photos, like the Projeto Piloto page.", "Capas com foto, como a página do Projeto Piloto."),
+      desc: t("Photo with a dark veil (45% over the whole image and 60% more at the top, where the header is): logo version with light text and white links with a soft shadow.", "Foto com véu escuro (45% em toda a imagem e mais 60% no topo, onde fica o cabeçalho): logo na versão de texto claro e links em branco com sombra suave."),
+      quando: t("Pages that open with a photo cover.", "Páginas que abrem com uma capa de foto."),
     },
     {
       id: "gradiente", rotulo: t("Brand gradient", "Gradiente da marca"), Icone: Palette,
@@ -678,17 +682,17 @@ export function HeaderShowcase() {
 
   const tokenGroups: TokenGroup[] = [
     {
-      group: t("Header — surfaces", "Header — superfícies"),
+      group: t("Header — surfaces", "Cabeçalho — superfícies"),
       tokens: [
         { name: t("Pill", "Pílula"), description: t("Card surface at 95%, border, rounded-full", "Superfície do card a 95%, borda, rounded-full"), light: "bg-card/95", dark: "bg-card/95" },
         { name: t("Pill shadow", "Sombra da pílula"), description: t("At rest / after scrolling", "Parada / depois de rolar"), light: "0 8px 24px -12px · 0 10px 30px -10px" },
         { name: t("Band behind the pill", "Faixa atrás da pílula"), description: t("Background 85% → 55% → 0, blur 10px, mask fading downwards", "Fundo 85% → 55% → 0, desfoque de 10px, máscara em degradê"), light: "from-background/85" },
-        { name: "--background", description: t("Phone bar of the site when scrolled (stays light)", "Faixa do site no celular ao rolar (continua clara)"), light: "#EDF0F5", isColor: true },
+        { name: "--background", description: t("Phone bar of the site when scrolled (stays light)", "Faixa do site no celular ao rolar (continua clara)"), light: "#F6F7F9", isColor: true },
         { name: t("Photo veil", "Véu da foto"), description: t("Whole image + top", "Imagem toda + topo"), light: "black 45% + 60% → 0" },
       ],
     },
     {
-      group: t("Header — sizes and motion", "Header — tamanhos e movimento"),
+      group: t("Header — sizes and motion", "Cabeçalho — tamanhos e movimento"),
       tokens: [
         { name: t("Height", "Altura"), description: t("Pill (with top space) / bar desktop / phone", "Pílula (com o respiro) / faixa desktop / celular"), light: "97px / 72px / 64px" },
         { name: t("Logo", "Logo"), description: t("Full (bar, desktop) / symbol (below 640 px, pill and on scroll)", "Completo (faixa, computador) / símbolo (abaixo de 640 px, pílula e ao rolar)"), light: "44px / 40px" },
@@ -700,14 +704,14 @@ export function HeaderShowcase() {
     },
   ];
 
-  return (
-    <div className="space-y-16">
+  return {
+    demo: (
       <section id="header-demo" ref={demoRef} className="scroll-mt-24">
         <SectionHeader
-          title={t("Header & menus", "Header e menus")}
+          title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
           description={t(
-            "Site header pattern. The default is the current header of the studio site (Home, Projeto Piloto and Rede de Parceiros). Scroll inside the window and combine the options.",
-            "Padrão de header de site. O padrão é o header atual do site do estúdio (Home, Projeto Piloto e Rede de Parceiros). Role dentro da janela e combine as opções.",
+            "Site header pattern. Scroll inside the window and combine the options.",
+            "Padrão do cabeçalho do site. Role dentro da janela e combine as opções.",
           )}
         />
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-4">
@@ -728,27 +732,30 @@ export function HeaderShowcase() {
         </div>
         <DemoHeader tela={tela} modelo={modelo} fundo={fundo} menuCel={menuCel} opcoes={opcoes} />
       </section>
-
+    ),
+    modelos: (
       <section id="header-models">
-        <SectionHeader title={t("Models", "Modelos")} description={t("Two header models. Both follow the scroll options and the logo rule.", "Dois modelos de header. Os dois seguem as opções de rolagem e a regra do logo.")} />
+        <SectionHeader title={t("Models", "Modelos")} description={t("Two header models. Both follow the scroll options and the logo rule.", "Dois modelos de cabeçalho. Os dois seguem as opções de rolagem e a regra do logo.")} />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {opModelo.map(o => (
             <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} selo={o.selo} desc={o.desc} quando={o.quando} ativo={modelo === o.id} rotuloAcao={ver} onAcao={() => verNaDemo(() => setModelo(o.id))} />
           ))}
         </div>
       </section>
-
+    ),
+    rolagem: (
       <section id="header-scroll">
         <SectionHeader title={t("Scroll behaviours", "Comportamentos de rolagem")} description={t("Three independent options: turn each one on or off according to the page. In the site, all three are on.", "Três opções independentes: ligue ou desligue cada uma conforme a página. No site, as três estão ligadas.")} />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {opRolagem.map(o => (
-            <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} desc={o.desc} quando={o.quando} ativo={opcoes[o.id]} rotuloAcao={[t("Turn on in the demo", "Ligar na demonstração"), t("On in the demo", "Ligado na demonstração")]} onAcao={() => verNaDemo(() => setOpcoes(p => ({ ...p, [o.id]: !p[o.id] })))} />
+            <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} desc={o.desc} quando={o.quando} ativo={opcoes[o.id]} rotuloAcao={[t("Turn on", "Ligar"), t("On", "Ligado")]} onAcao={() => verNaDemo(() => setOpcoes(p => ({ ...p, [o.id]: !p[o.id] })))} />
           ))}
         </div>
       </section>
-
+    ),
+    celular: (
       <section id="header-mobile">
-        <SectionHeader title={t("Phone menus", "Menus no celular")} description={t("On phones the links leave the header and go into the menu. The menu is in one place only: at the top (menu button in the header) or at the bottom (app bar), never both.", "No celular os links saem do header e vão para o menu. O menu fica em um lugar só: no topo (botão de menu no header) ou embaixo (barra de app), nunca nos dois.")} />
+        <SectionHeader title={t("Phone menus", "Menus no celular")} description={t("On phones the links leave the header and go into the menu. The menu is in one place only: at the top (menu button in the header) or at the bottom (app bar), never both.", "No celular os links saem do cabeçalho e vão para o menu. O menu fica em um lugar só: no topo (botão de menu no cabeçalho) ou embaixo (barra de app), nunca nos dois.")} />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {opMenu.map(o => (
             <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} selo={o.selo} desc={o.desc} quando={o.quando} ativo={tela === "celular" && menuCel === o.id} rotuloAcao={ver} onAcao={() => verNaDemo(() => { setTela("celular"); setMenuCel(o.id); })} />
@@ -756,9 +763,10 @@ export function HeaderShowcase() {
         </div>
         <LogoNoCelularDocs simbolo={MARCA.logoIcone} completo={MARCA.logoSobreClaro} completoEscuro={MARCA.logoSobreEscuro} nome={"Dani Moscatelli"} />
       </section>
-
+    ),
+    fundos: (
       <section id="header-backgrounds">
-        <SectionHeader title={t("Backgrounds behind the header", "Fundos por trás do header")} description={t("What is behind the logo defines its version.", "O que está atrás do logo define a versão dele.")} />
+        <SectionHeader title={t("Backgrounds behind the header", "Fundos por trás do cabeçalho")} description={t("What is behind the logo defines its version.", "O que está atrás do logo define a versão dele.")} />
         <div className="mb-4">
           <Callout title={t("Full logo rule", "Regra do logo completo")}>
             {t(
@@ -773,9 +781,9 @@ export function HeaderShowcase() {
           ))}
         </div>
       </section>
-
+    ),
+    acessibilidade: (
       <section id="header-a11y">
-        <SectionHeader title={t("Accessibility checklist", "Checklist de acessibilidade")} />
         <Panel className="p-5">
           <ul className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
             {[
@@ -783,7 +791,7 @@ export function HeaderShowcase() {
               t("When the menu opens, focus goes to the first link; Tab stays inside the menu.", "Ao abrir o menu, o foco vai para o primeiro link; o Tab fica dentro do menu."),
               t("Esc, the X and tapping outside close the menu, and focus returns to the menu button.", "Esc, o X e tocar fora fecham o menu, e o foco volta para o botão de menu."),
               t("The current page has aria-current=\"page\", in one place only.", "A página atual tem aria-current=\"page\", em um lugar só."),
-              t("A header that hides comes back at the top, with the menu open and when keyboard focus reaches it.", "O header que some volta no topo, com o menu aberto e quando o foco do teclado chega nele."),
+              t("A header that hides comes back at the top, with the menu open and when keyboard focus reaches it.", "O cabeçalho que some volta no topo, com o menu aberto e quando o foco do teclado chega nele."),
               t("Transitions are turned off with reduced motion.", "As transições são desligadas com movimento reduzido."),
               t("White text over a photo only with the veil (minimum contrast 4.5:1).", "Texto branco sobre foto só com o véu (contraste mínimo de 4,5:1)."),
               t("Bottom bar: icon always with a name.", "Barra inferior: ícone sempre com nome."),
@@ -797,27 +805,37 @@ export function HeaderShowcase() {
           </ul>
         </Panel>
       </section>
-
+    ),
+    uso: (
       <section id="header-usage">
-        <SectionHeader title={t("Usage", "Uso")} />
         <DoDont
           dos={[
-            t("Keep the menu in one place: header (top) or app bar (bottom).", "Mantenha o menu em um lugar só: header (topo) ou barra de app (embaixo)."),
+            t("Keep the menu in one place: header (top) or app bar (bottom).", "Mantenha o menu em um lugar só: cabeçalho (topo) ou barra de app (embaixo)."),
             t("Choose the logo version by what is behind it, every time the background changes.", "Escolha a versão do logo pelo que está atrás dele, toda vez que o fundo mudar."),
-            t("Keep the main action in the header and repeat it in the phone menu.", "Mantenha a ação principal no header e repita no menu do celular."),
+            t("Keep the main action in the header and repeat it in the phone menu.", "Mantenha a ação principal no cabeçalho e repita no menu do celular."),
           ]}
           donts={[
-            t("Do not show the menu button in the header and the bottom bar at the same time.", "Não mostre o botão de menu no header e a barra inferior ao mesmo tempo."),
+            t("Do not show the menu button in the header and the bottom bar at the same time.", "Não mostre o botão de menu no cabeçalho e a barra inferior ao mesmo tempo."),
             t("Do not put the full logo with light text on a light background, or with dark text on a dark one or on a photo.", "Não use o logo completo de texto claro sobre fundo claro, nem o de texto escuro sobre fundo escuro ou foto."),
-            t("Do not leave a transparent header over content after scrolling.", "Não deixe o header transparente sobre o conteúdo depois da rolagem."),
+            t("Do not leave a transparent header over content after scrolling.", "Não deixe o cabeçalho transparente sobre o conteúdo depois da rolagem."),
           ]}
         />
       </section>
-
+    ),
+    tokens: (
       <section id="header-tokens">
-        <SectionHeader title={t("Tokens", "Tokens")} />
         <TokenTable groups={tokenGroups} />
       </section>
+    ),
+  };
+}
+
+/** Todas as seções do padrão do cabeçalho do site, em sequência (forma antiga). */
+export function HeaderShowcase() {
+  const s = useSecoesDoHeader();
+  return (
+    <div className="space-y-16">
+      {s.demo}{s.modelos}{s.rolagem}{s.celular}{s.fundos}{s.acessibilidade}{s.uso}{s.tokens}
     </div>
   );
 }
