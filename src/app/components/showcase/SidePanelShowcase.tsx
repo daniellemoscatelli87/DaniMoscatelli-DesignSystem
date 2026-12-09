@@ -11,8 +11,8 @@ import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDo
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
-   Padrão do formulário de contato do site do estúdio
-   (index.html + src/em-breve.ts), documentado e reaproveitável.
+   Padrão de um formulário de contato em sites e landing pages,
+   documentado e reaproveitável.
    ───────────────────────────────────────────────────────────── */
 
 
@@ -236,8 +236,8 @@ export function SidePanelShowcase() {
         <SectionHeader
           title={t("Side panel (drawer)", "Painel lateral (gaveta)")}
           description={t(
-            "A panel that slides in from the right over the page, used on the studio site for the contact form. It keeps the person on the page, holds a long task (a form, details, filters) and closes without losing context.",
-            "Painel que desliza da direita por cima da página, usado no site do estúdio para o formulário de contato. Mantém a pessoa na página, comporta uma tarefa longa (formulário, detalhes, filtros) e fecha sem perder o contexto.",
+            "A panel that slides in from the right over the page, used in sites and landing pages for the contact form. It keeps the person on the page, holds a long task (a form, details, filters) and closes without losing context.",
+            "Painel que desliza da direita por cima da página, usado em sites e landing pages para o formulário de contato. Mantém a pessoa na página, comporta uma tarefa longa (formulário, detalhes, filtros) e fecha sem perder o contexto.",
           )}
         />
         <ShowcaseCard>
@@ -302,8 +302,8 @@ export function SidePanelShowcase() {
         <SectionHeader
           title={t("Variant: contact form", "Variante: formulário de contato")}
           description={t(
-            "The studio site's contact drawer, rebuilt with the system's components: the same fields, texts, validation and success state.",
-            "A gaveta de contato do site do estúdio, refeita com os componentes do sistema: mesmos campos, textos, validação e estado de sucesso.",
+            "A contact drawer built with the system's components: fields, texts, validation and success state.",
+            "Uma gaveta de contato montada com os componentes do sistema: campos, textos, validação e estado de sucesso.",
           )}
         />
         <ShowcaseCard>

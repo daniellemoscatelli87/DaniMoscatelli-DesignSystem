@@ -274,7 +274,7 @@ export function TokensShowcase() {
                 </p>
                 <div className="rounded-sm bg-background border border-border p-2 space-y-1 font-mono text-caption">
                   <div><span className="text-primary-text">--primary</span><span className="text-muted-foreground">: var(--crimson-400);</span></div>
-                  <div><span className="text-primary-text">--background</span><span className="text-muted-foreground">: var(--graphite-50);</span></div>
+                  <div><span className="text-primary-text">--background</span><span className="text-muted-foreground">: #F6F7F9;</span></div>
                   <div className="border-t border-border/60 pt-1 text-muted-foreground/50 text-caption">.dark {"{"}</div>
                   <div className="pl-2"><span className="text-primary-text">--background</span><span className="text-muted-foreground">: var(--graphite-950);</span></div>
                   <div className="text-muted-foreground/50 text-[0.5625rem">{"}"}</div>
@@ -659,7 +659,7 @@ export function TokensShowcase() {
 `}<span style={{ color: "var(--muted-foreground)", opacity: 0.45 }}>{"/* 2. Semantics — reference primitives */"}</span>{`
 `}<span style={{ color: "#3b82f6" }}>:root</span>{` {
   `}<span style={{ color: "#8B5CF6" }}>--primary</span>{`:    `}<span style={{ color: "var(--success)" }}>var(--crimson-400)</span>{`;
-  `}<span style={{ color: "#8B5CF6" }}>--background</span>{`: `}<span style={{ color: "var(--success)" }}>var(--graphite-50)</span>{`;
+  `}<span style={{ color: "#8B5CF6" }}>--background</span>{`: `}<span style={{ color: "var(--success)" }}>#F6F7F9</span>{`;
 }
 `}<span style={{ color: "#3b82f6" }}>.dark</span>{` {
   `}<span style={{ color: "#8B5CF6" }}>--background</span>{`: `}<span style={{ color: "var(--success)" }}>var(--graphite-950)</span>{`;

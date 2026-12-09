@@ -139,13 +139,13 @@ const timelineItems = [
 
 function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   const { t, bi, lang } = useI18n();
-  /* Exemplos das etiquetas: textos reais do site e do painel Dani Moscatelli. */
+  /* Exemplos das etiquetas: textos de exemplo de um site e de um painel. */
   const exemplosDm: ExemplosDeEtiquetas = {
-    abertura: { texto: "DM | Experience Intelligence" },
+    abertura: { texto: t("Example platform", "Plataforma de exemplo") },
     aberturaEscura: { texto: t("Contact & partnerships", "Contato & parcerias"), icone: Handshake },
     sobreFoto: { texto: t("Most recent", "Mais recente"), foto: `${import.meta.env.BASE_URL}fotos/projeto-piloto-hero.webp`, alt: t("Dani Moscatelli in a meeting with clients at the studio office", "Dani Moscatelli em reunião com clientes no escritório do estúdio") },
     secoes: [t("Social proof & recognition", "Prova social & reconhecimento"), t("Current scenario", "Cenário atual"), t("The challenge", "O desafio"), t("Method", "Método")],
-    tituloDaSecao: t("Real testimonials from people who built and transformed with me", "Depoimentos reais de quem construiu e transformou comigo"),
+    tituloDaSecao: t("What clients say about the projects we built together", "O que dizem os clientes dos projetos que construímos juntos"),
     temas: [t("Research", "Pesquisa"), t("Journeys", "Jornadas"), t("Retail and commerce", "Varejo e comércio"), t("Education and Edtechs", "Educação e Edtechs")],
     pilulas: [
       { icone: CircleCheck, texto: t("35 recommendations", "35 recomendações") },
@@ -176,7 +176,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       { estado: t("No e-mail", "Sem e-mail"), tom: "neutro", icone: MailX, nomeDoIcone: "MailX" },
       { estado: "Offline", tom: "neutro", ponto: "apagado" },
     ],
-    origemDosEstados: t("The real states of the Dani Moscatelli restricted area (messages, invitations, surveys, partners). \"3 new\" stands for any number.", "Os estados reais da área restrita Dani Moscatelli (mensagens, convites, pesquisas, parceiros). \"3 novas\" vale para qualquer número."),
+    origemDosEstados: t("Example states of an admin area (messages, invitations, surveys, partners). \"3 new\" stands for any number.", "Estados de exemplo de uma área administrativa (mensagens, convites, pesquisas, parceiros). \"3 novas\" vale para qualquer número."),
     /* Contraste medido no navegador (proposta 2026-11-29-tipos-de-etiqueta). */
     contraste: {
       marcador: t("Measured contrast (text on its background): 13.1:1 (dark 9.2:1; outline 10.0:1); the marker, 4.6:1 (dark 3.7:1), above the 3:1 for graphic elements.", "Contraste medido (texto sobre o fundo): 13,1:1 (escuro 9,2:1; contorno 10,0:1); o marcador, 4,6:1 (escuro 3,7:1), acima dos 3:1 de elemento gráfico."),
@@ -556,7 +556,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="text-body-sm leading-relaxed text-muted-foreground mb-5">
               {t("Overlapping avatar circles with a final “+N” circle, ported from Magic UI and adapted to the system tokens: borders follow the background, so it works on light and dark themes, and the “+N” only becomes a link when a destination is given. Use it as social proof next to a call to action. ", "Círculos de avatares sobrepostos com um último círculo “+N”, portado do Magic UI e adaptado aos tokens do sistema: as bordas seguem o fundo, então funciona nos temas claro e escuro, e o “+N” só vira link quando há um destino. Use como prova social ao lado de uma chamada para ação. ")}
-              {t('Clients already working with the studio on a product page, participants of a challenge or members of an organization.', 'Clientes que já usam o estúdio em uma página de produto, participantes de um desafio ou membros de uma organização.')}
+              {t('Clients already using the service on a product page, participants of a challenge or members of an organization.', 'Clientes que já usam o serviço em uma página de produto, participantes de um desafio ou membros de uma organização.')}
             </p>
             <div className="flex flex-col gap-6">
               {([["sm", "SM · 32 px"], ["md", "MD · 40 px"], ["lg", "LG · 48 px"]] as const).map(([size, label]) => (

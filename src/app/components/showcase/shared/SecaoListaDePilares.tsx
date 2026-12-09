@@ -22,11 +22,11 @@ const HTML = `<div class="ds-pilares">
   <ol class="ds-pilares__lista" role="list" aria-label="Como funciona a parceria">
     <li class="ds-pilares__passo">
       <span class="ds-pilares__icone" aria-hidden="true"><svg><!-- ícone Search --></svg></span>
-      <h3 class="ds-pilares__titulo">Compartilhe<br> o seu desafio.</h3>
-      <p class="ds-pilares__texto">O seu contexto e as necessidades do negócio orientam a investigação.</p>
+      <h3 class="ds-pilares__titulo">Conte o que<br> quer melhorar.</h3>
+      <p class="ds-pilares__texto">A sua realidade e os objetivos da empresa orientam o diagnóstico.</p>
     </li>
     <li class="ds-pilares__ligacao" aria-hidden="true"><span class="ds-pilares__feixe"></span><span class="ds-pilares__no"></span></li>
-    <li class="ds-pilares__passo">…Receba uma análise especializada…</li>
+    <li class="ds-pilares__passo">…Receba um plano sob medida…</li>
     <li class="ds-pilares__ligacao" aria-hidden="true"><span class="ds-pilares__feixe"></span><span class="ds-pilares__no"></span></li>
     <li class="ds-pilares__passo">…Gere valor para ambos…</li>
   </ol>
@@ -38,12 +38,12 @@ const API = `import { Search, Layers, ChartNoAxesColumn } from "lucide-react";
 <ListaDePilares
   rotulo="Como funciona a parceria"
   pilares={[
-    { icone: <Search />, titulo: <>Compartilhe<br /> o seu desafio.</>,
-      texto: "O seu contexto e as necessidades do negócio orientam a investigação." },
-    { icone: <Layers />, titulo: <>Receba uma análise<br /> especializada.</>,
-      texto: "Investigação, insights e oportunidades de melhoria." },
+    { icone: <Search />, titulo: <>Conte o que<br /> quer melhorar.</>,
+      texto: "A sua realidade e os objetivos da empresa orientam o diagnóstico." },
+    { icone: <Layers />, titulo: <>Receba um plano<br /> sob medida.</>,
+      texto: "Diagnóstico, prioridades e próximos passos claros." },
     { icone: <ChartNoAxesColumn />, titulo: <>Gere valor<br /> para ambos.</>,
-      texto: "Direcionamento estratégico para a empresa e aprendizado aplicado para o Studio." },
+      texto: "Resultados para a empresa e aprendizado contínuo para a equipe." },
   ]}
 />
 
@@ -53,11 +53,11 @@ const API = `import { Search, Layers, ChartNoAxesColumn } from "lucide-react";
 
 export function SecaoListaDePilares({ id }: { id: string }) {
   const { t } = useI18n();
-  // Textos reais do Projeto Piloto do site (passos "Como funciona a parceria"), com as quebras de linha do site.
+  // Textos de exemplo (passos "Como funciona a parceria"), com as quebras de linha onde a leitura fica melhor.
   const passos: Pilar[] = [
-    { icone: <Search />, titulo: <>{t("Share", "Compartilhe")}<br /> {t("your challenge.", "o seu desafio.")}</>, texto: t("Your context and the needs of the business guide the investigation.", "O seu contexto e as necessidades do negócio orientam a investigação.") },
-    { icone: <Layers />, titulo: <>{t("Receive a", "Receba uma análise")}<br /> {t("specialist analysis.", "especializada.")}</>, texto: t("Investigation, insights and opportunities for improvement.", "Investigação, insights e oportunidades de melhoria.") },
-    { icone: <ChartNoAxesColumn />, titulo: <>{t("Create value", "Gere valor")}<br /> {t("for both.", "para ambos.")}</>, texto: t("Strategic direction for the company and applied learning for the Studio.", "Direcionamento estratégico para a empresa e aprendizado aplicado para o Studio.") },
+    { icone: <Search />, titulo: <>{t("Tell us what", "Conte o que")}<br /> {t("you want to improve.", "quer melhorar.")}</>, texto: t("Your reality and the company's goals guide the diagnosis.", "A sua realidade e os objetivos da empresa orientam o diagnóstico.") },
+    { icone: <Layers />, titulo: <>{t("Receive a", "Receba um plano")}<br /> {t("tailored plan.", "sob medida.")}</>, texto: t("Diagnosis, priorities and clear next steps.", "Diagnóstico, prioridades e próximos passos claros.") },
+    { icone: <ChartNoAxesColumn />, titulo: <>{t("Create value", "Gere valor")}<br /> {t("for both.", "para ambos.")}</>, texto: t("Results for the company and continuous learning for the team.", "Resultados para a empresa e aprendizado contínuo para a equipe.") },
   ];
   const pilaresRede: Pilar[] = [
     { icone: <MessageCircle />, titulo: t("Contact", "Contato"), texto: t("Every partnership starts with a conversation.", "Toda parceria começa com uma conversa.") },
@@ -70,15 +70,15 @@ export function SecaoListaDePilares({ id }: { id: string }) {
       id={id}
       titulo={t("Pillars", "Pilares")}
       quando={t(
-        "Steps in sequence with a light running between them, as in the \"How the partnership works\" steps of the Pilot Project. Use it for three to five ideas or steps in sequence, each with an icon, a short title and one sentence: the partnership steps, the \"Contact · Relationship · Referral\" pillars. Between the steps, a thin line with a node in the middle and a light travelling along it; when the light passes, the step's circle lights up from the outside, with the same pink halo as the node, and then fades; the inside never fills. Don't use it for more than five items, for long texts, for clickable items (that is a navigation card) or for a timeline with dates (that is the Timeline).",
-        "Passos em sequência com uma luz que corre entre eles, como nos passos \"Como funciona a parceria\" do Projeto Piloto. Use para três a cinco ideias ou passos em sequência, cada um com ícone, título curto e uma frase: os passos da parceria, os pilares \"Contato · Relacionamento · Indicação\". Entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha; quando a luz passa, o círculo do passo acende por fora, com o mesmo halo rosa do nó, e depois apaga; o miolo nunca se preenche. Não use para mais de cinco itens, para textos longos, para itens clicáveis (isso é um card de navegação) nem para uma linha do tempo com datas (isso é a Linha do tempo).",
+        "Steps in sequence with a light running between them, as in the steps of a \"How the partnership works\" section. Use it for three to five ideas or steps in sequence, each with an icon, a short title and one sentence: the partnership steps, the \"Contact · Relationship · Referral\" pillars. Between the steps, a thin line with a node in the middle and a light travelling along it; when the light passes, the step's circle lights up from the outside, with the same pink halo as the node, and then fades; the inside never fills. Don't use it for more than five items, for long texts, for clickable items (that is a navigation card) or for a timeline with dates (that is the Timeline).",
+        "Passos em sequência com uma luz que corre entre eles, como nos passos de uma seção \"Como funciona a parceria\". Use para três a cinco ideias ou passos em sequência, cada um com ícone, título curto e uma frase: os passos da parceria, os pilares \"Contato · Relacionamento · Indicação\". Entre os passos, uma linha fina com um nó no meio e uma luz que percorre a linha; quando a luz passa, o círculo do passo acende por fora, com o mesmo halo rosa do nó, e depois apaga; o miolo nunca se preenche. Não use para mais de cinco itens, para textos longos, para itens clicáveis (isso é um card de navegação) nem para uma linha do tempo com datas (isso é a Linha do tempo).",
       )}
       arquivo="ui/lista-de-pilares.tsx · styles/theme.css (.ds-pilares)"
       nomes={["ListaDePilares"]}
       api={API}
       faca={[
         t("Two to five steps, each with a short title (two lines at most) and one sentence.", "De dois a cinco passos, cada um com título curto (duas linhas no máximo) e uma frase."),
-        t("Break the title where it reads best with <br />, as on the site; the break only shows with the steps side by side.", "Quebre o título onde a leitura fica melhor com <br />, como no site; a quebra só aparece com os passos lado a lado."),
+        t("Break the title where it reads best with <br />; the break only shows with the steps side by side.", "Quebre o título onde a leitura fica melhor com <br />; a quebra só aparece com os passos lado a lado."),
         t("Give the block the full width of the section: the size follows the space it has.", "Dê ao bloco a largura inteira da seção: o tamanho segue o espaço que ele tem."),
       ]}
       naoFaca={[
@@ -87,7 +87,7 @@ export function SecaoListaDePilares({ id }: { id: string }) {
         t("Don't put it in a narrow column next to other content: the steps stack one under the other and lose the sense of sequence.", "Não coloque numa coluna estreita ao lado de outro conteúdo: os passos ficam um embaixo do outro e perdem a ideia de sequência."),
       ]}
     >
-      <ShowcaseCard rotulo={t("Live example · the site's real texts (Pilot Project)", "Exemplo ao vivo · textos reais do site (Projeto Piloto)")}>
+      <ShowcaseCard rotulo={t("Live example · example texts", "Exemplo ao vivo · textos de exemplo")}>
         <ListaDePilares rotulo={rotulo} pilares={passos} />
       </ShowcaseCard>
 
@@ -152,8 +152,8 @@ export function SecaoListaDePilares({ id }: { id: string }) {
       <div className="space-y-2">
         <Subtitulo>{t("In plain HTML pages (the same classes)", "Em páginas de HTML puro (as mesmas classes)")}</Subtitulo>
         <Apoio>{t(
-          "The same classes, from theme.css (block @ds-css-puro:lista-de-pilares, only in this DS), with no JavaScript. The original Pilot Project page uses exactly this HTML.",
-          "As mesmas classes, do theme.css (bloco @ds-css-puro:lista-de-pilares, só neste DS), sem JavaScript. A página original do Projeto Piloto usa exatamente este HTML.",
+          "The same classes, from theme.css (block @ds-css-puro:lista-de-pilares, only in this DS), with no JavaScript. Plain HTML pages use exactly this HTML.",
+          "As mesmas classes, do theme.css (bloco @ds-css-puro:lista-de-pilares, só neste DS), sem JavaScript. As páginas em HTML puro usam exatamente este HTML.",
         )}</Apoio>
         <CodeBlock>{HTML}</CodeBlock>
       </div>
