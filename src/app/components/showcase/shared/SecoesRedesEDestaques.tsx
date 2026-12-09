@@ -11,7 +11,7 @@ import { CardDeRedeSocial } from "../../ui/card-de-rede-social";
 import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
 
 /* Documentação do LinkDeRedeSocial e da PilulaDeDestaque: as pílulas
-   "Me siga nas redes sociais" do hero e os destaques da seção de depoimentos da página inicial do site. */
+   "Me siga nas redes sociais" do hero e os destaques de uma seção de depoimentos. */
 
 const PERFIL = "https://www.linkedin.com/in/danimoscatelli/";
 const EMPRESA = "https://www.linkedin.com/company/danimoscatellistudio/";
@@ -24,8 +24,8 @@ export function SecaoLinkDeRedeSocial() {
       id="secoes-redes-sociais"
       titulo={t("Social media links", "Links de redes sociais")}
       quando={t(
-        "The white pills of \"Follow me on social media\" on the home page: the network's icon in its official brand colour, the text and a soft shadow. Each one opens the profile in a new tab. In a group, centred and wrapping, as on the home page.",
-        "As pílulas brancas de \"Me siga nas redes sociais\" da página inicial: o ícone da rede na cor oficial da marca, o texto e uma sombra suave. Cada uma abre o perfil em nova aba. Em grupo, centralizadas e quebrando em linhas, como na página inicial.",
+        "The white pills of \"Follow me on social media\" in sites and landing pages: the network's icon in its official brand colour, the text and a soft shadow. Each one opens the profile in a new tab. In a group, centred and wrapping.",
+        "As pílulas brancas de \"Me siga nas redes sociais\" de sites e landing pages: o ícone da rede na cor oficial da marca, o texto e uma sombra suave. Cada uma abre o perfil em nova aba. Em grupo, centralizadas e quebrando em linhas.",
       )}
       arquivo="ui/link-de-rede-social.tsx · styles/theme.css (.ds-link-rede-social)"
       nomes={["LinkDeRedeSocial", "GrupoDeRedesSociais", "IconeDeRedeSocial", "htmlDoLinkDeRedeSocial"]}
@@ -37,7 +37,7 @@ export function SecaoLinkDeRedeSocial() {
 </GrupoDeRedesSociais>`}
       faca={[
         t("Write what the link opens (\"Professional profile\", \"Company page\") or the network's name.", "Escreva o que o link abre (\"Perfil Profissional\", \"Página da Empresa\") ou o nome da rede."),
-        t("Keep the pills in a GrupoDeRedesSociais, centred under a short title, as on the home page.", "Deixe as pílulas num GrupoDeRedesSociais, centralizadas embaixo de um título curto, como na página inicial."),
+        t("Keep the pills in a GrupoDeRedesSociais, centred under a short title.", "Deixe as pílulas num GrupoDeRedesSociais, centralizadas embaixo de um título curto."),
         t("Use the official colour only on the icon; the text stays in --foreground.", "Use a cor oficial só no ícone; o texto fica em --foreground."),
       ]}
       naoFaca={[
@@ -46,7 +46,7 @@ export function SecaoLinkDeRedeSocial() {
         t("Don't put the pill on a dark or photo background: it was drawn for light backgrounds.", "Não ponha a pílula em fundo escuro ou sobre foto: ela foi desenhada para fundo claro."),
       ]}
     >
-      <ShowcaseCard rotulo={t("As on the home page (sm, the default)", "Como na página inicial (sm, o padrão)")}>
+      <ShowcaseCard rotulo={t("Default size (sm)", "Tamanho padrão (sm)")}>
         <div data-demo="redes-inicio" className="flex flex-col items-center gap-3 py-4">
           <p className="m-0 text-center text-body font-semibold leading-relaxed text-foreground sm:text-subtitle">{t("Follow me on social media:", "Me siga nas redes sociais:")}</p>
           <GrupoDeRedesSociais aria-label={t("Social media", "Redes sociais")}>
@@ -122,8 +122,8 @@ export function SecaoPilulaDeDestaque() {
       id="secoes-pilulas-destaque"
       titulo={t("Highlight pills", "Pílulas de destaque")}
       quando={t(
-        "Short highlights that are not clickable, such as the ones above the testimonials on the home page: very light grey background, thin border, text in --foreground and a Lucide icon in the brand red, 18 px in all of them. A list, centred and wrapping.",
-        "Destaques curtos que não são clicáveis, como os de cima dos depoimentos da página inicial: fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide no vermelho da marca, de 18 px em todas. Uma lista, centralizada e quebrando em linhas.",
+        "Short highlights that are not clickable, such as the ones above a testimonials section: very light grey background, thin border, text in --foreground and a Lucide icon in the brand red, 18 px in all of them. A list, centred and wrapping.",
+        "Destaques curtos que não são clicáveis, como os de cima de uma seção de depoimentos: fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide no vermelho da marca, de 18 px em todas. Uma lista, centralizada e quebrando em linhas.",
       )}
       arquivo="ui/pilula-de-destaque.tsx · styles/theme.css (.ds-pilula-destaque)"
       nomes={["PilulaDeDestaque", "GrupoDePilulasDeDestaque", "htmlDaPilulaDeDestaque"]}
@@ -144,7 +144,7 @@ export function SecaoPilulaDeDestaque() {
         t("Don't use emoji or star characters as the icon.", "Não use emoji ou o caractere de estrela como ícone."),
       ]}
     >
-      <ShowcaseCard rotulo={t("As on the home page", "Como na página inicial")}>
+      <ShowcaseCard rotulo={t("In a group, centred", "Em grupo, centralizadas")}>
         <div data-demo="pilulas-inicio" className="py-4">
           <GrupoDePilulasDeDestaque aria-label={t("Highlights", "Destaques")}>
             <PilulaDeDestaque icone={CircleCheck}>{t("35 recommendations", "35 recomendações")}</PilulaDeDestaque>
@@ -176,8 +176,8 @@ export function SecaoCardDeRedeSocial() {
       id="secoes-card-rede-social"
       titulo={t("Social network card", "Card de rede social")}
       quando={t(
-        "An invitation to see everything on a social network, such as \"See all 35 recommendations in full\" under the testimonials on the home page: verified badge, title, text and the pill button that opens the network. Only in this DS. It follows the DS card standard: border only, 24 px corners and padding, icon on a 44 px base, 16 px from the icon to the title, 4 px to the text; card with an action: divider and the button, full width on phones and in the bottom-right corner from 640 px. Vertical on phones; horizontal from 640 px (icon on the left, footer across the whole card).",
-        "Um convite para ver tudo numa rede social, como \"Veja todas as 35 recomendações na íntegra\" embaixo dos depoimentos da página inicial: selo de verificado, título, texto e o botão em pílula que abre a rede. Só neste DS. Segue o padrão dos cards do DS: só borda, cantos e respiro de 24 px, ícone numa base de 44 px, 16 px do ícone ao título, 4 px até o texto; card com ação: divisor e o botão, na largura inteira no celular e no canto inferior direito a partir de 640 px. Vertical no celular; horizontal a partir de 640 px (ícone à esquerda, rodapé na largura inteira do card).",
+        "An invitation to see everything on a social network, such as \"See all 35 recommendations in full\" under a testimonials section: verified badge, title, text and the pill button that opens the network. Only in this DS. It follows the DS card standard: border only, 24 px corners and padding, icon on a 44 px base, 16 px from the icon to the title, 4 px to the text; card with an action: divider and the button, full width on phones and in the bottom-right corner from 640 px. Vertical on phones; horizontal from 640 px (icon on the left, footer across the whole card).",
+        "Um convite para ver tudo numa rede social, como \"Veja todas as 35 recomendações na íntegra\" embaixo de uma seção de depoimentos: selo de verificado, título, texto e o botão em pílula que abre a rede. Só neste DS. Segue o padrão dos cards do DS: só borda, cantos e respiro de 24 px, ícone numa base de 44 px, 16 px do ícone ao título, 4 px até o texto; card com ação: divisor e o botão, na largura inteira no celular e no canto inferior direito a partir de 640 px. Vertical no celular; horizontal a partir de 640 px (ícone à esquerda, rodapé na largura inteira do card).",
       )}
       arquivo="ui/card-de-rede-social.tsx · styles/theme.css (.ds-card-rede-social)"
       nomes={["CardDeRedeSocial", "htmlDoCardDeRedeSocial"]}
@@ -244,7 +244,7 @@ export function SecaoBotaoWhatsApp() {
       )}
       arquivo="ui/botao-whatsapp.tsx · styles/theme.css (.ds-botao-whatsapp)"
       nomes={["BotaoWhatsApp", "AvisoDoWhatsApp", "IconeWhatsApp", "linkWhatsApp", "htmlDoBotaoWhatsApp", "htmlDoAvisoDoWhatsApp"]}
-      api={`<BotaoWhatsApp />   {/* número e mensagem padrão do estúdio */}
+      api={`<BotaoWhatsApp />   {/* número e mensagem padrão da marca */}
 <BotaoWhatsApp numero="55…" mensagem="Olá! …" rotulo="Conversar com a Dani no WhatsApp" />
 <AvisoDoWhatsApp titulo="Tem um projeto?" texto="Vamos conversar sobre ele." />   {/* o balão à esquerda do botão */}
 <footer className="ds-espaco-botao-whatsapp">…</footer>   {/* o fim da página nunca fica embaixo do botão */}`}
@@ -257,7 +257,7 @@ export function SecaoBotaoWhatsApp() {
       naoFaca={[
         t("Don't change the green or put text on the button.", "Não troque o verde nem ponha texto no botão."),
         t("Don't put another floating element in the same corner without the DS layers (45 for the button).", "Não ponha outro flutuante no mesmo canto fora das camadas do DS (45 para o botão)."),
-        t("Don't put the notice above the button: it covered the social links of the home page. It always opens to the left.", "Não ponha o aviso acima do botão: ele cobria os links das redes sociais da página inicial. Ele sempre abre à esquerda."),
+        t("Don't put the notice above the button: it covers what sits above it, such as social links. It always opens to the left.", "Não ponha o aviso acima do botão: ele cobre o que fica acima, como os links das redes sociais. Ele sempre abre à esquerda."),
         t("Don't bring the notice back after the person closes it in the same session.", "Não traga o aviso de volta depois que a pessoa fechou, na mesma sessão."),
       ]}
     >
@@ -297,7 +297,7 @@ export function SecaoBotaoWhatsApp() {
       <DataTable
         head={[t("Prop or class", "Prop ou classe"), t("What it does", "O que faz")]}
         rows={[
-          [<Mono>numero · mensagem</Mono>, t("Number with country and area code (digits only) and the ready message. Default: the studio's.", "Número com DDI e DDD (só dígitos) e a mensagem pronta. Padrão: os do estúdio.")],
+          [<Mono>numero · mensagem</Mono>, t("Number with country and area code (digits only) and the ready message. Default: the brand's.", "Número com DDI e DDD (só dígitos) e a mensagem pronta. Padrão: os da marca.")],
           [<Mono>rotulo · titulo</Mono>, t("The name read by screen readers (\" (abre em nova aba)\" is added) and the tooltip.", "O nome lido pelos leitores de tela (com \" (abre em nova aba)\" no fim) e a dica do mouse.")],
           [<Mono>fixo</Mono>, t("true (default): fixed on the page, 20 px from the edge (24 px from 640 px) plus the device safe area, layer 45 (above the fixed bars, 43, and the other floating pieces, 44). false: inside a box.", "true (padrão): fixo na página, 20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e dos outros flutuantes, 44). false: dentro de uma caixa.")],
           [<Mono>.ds-botao-whatsapp (--na-caixa) · __icone · .ds-espaco-botao-whatsapp</Mono>, t("The same drawing in plain HTML pages (theme.css, block \"@ds-css-puro\"); ready HTML from htmlDoBotaoWhatsApp. The footer class leaves 96 px under the content.", "O mesmo desenho nas páginas de HTML puro (theme.css, bloco \"@ds-css-puro\"); HTML pronto em htmlDoBotaoWhatsApp. A classe do rodapé deixa 96 px embaixo do conteúdo.")],

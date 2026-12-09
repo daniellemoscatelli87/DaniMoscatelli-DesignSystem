@@ -23,7 +23,7 @@ import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
 
 /* ─────────────────────────────────────────────────────────────
    Padrões do site
-   Componentes trazidos do site do estúdio (danimoscatelli.com.br):
+   Componentes de sites e landing pages:
    rodapé, elementos flutuantes, aviso de cookies, entrada ao rolar
    e divisores curvos. Os elementos fixos aparecem aqui dentro de
    caixas de demonstração (prop fixo={false}).
@@ -108,22 +108,22 @@ function SecaoRodape() {
     rotuloLogo: t("Dani Moscatelli Experience Design Studio: home page", "Dani Moscatelli Experience Design Studio: página inicial"),
     links: [
       { href: "#site-rodape", rotulo: "Home" },
-      { href: "#site-rodape", rotulo: "Projeto Piloto" },
-      { href: "#site-rodape", rotulo: "Seja Parceiro" },
+      { href: "#site-rodape", rotulo: t("Services", "Serviços") },
+      { href: "#site-rodape", rotulo: t("Partners", "Parceiros") },
       { href: "#site-rodape", rotulo: t("Privacy policy", "Política de privacidade") },
     ],
     privacidade: { href: "#site-rodape", rotulo: t("Privacy policy", "Política de privacidade") },
     rotuloPreferencias: t("Cookie preferences", "Preferências de cookies"),
-    areaRestrita: { href: "#site-rodape", rotulo: t("Restricted area", "Área restrita") },
+    areaRestrita: { href: "#site-rodape", rotulo: t("Admin area", "Área administrativa") },
     copyright: t("© 2026 Dani Moscatelli Experience Design Studio. All rights reserved.", "© 2026 Dani Moscatelli Experience Design Studio. Todos os direitos reservados."),
     credito: { prefixo: t("Built with", "Desenvolvido a partir de"), rotulo: "Dani Moscatelli - Design System", rotuloCurto: "Design System", href: "https://designsystem.danimoscatelli.com.br/" },
     rotuloNav: t("Footer", "Rodapé"),
     novaAba: t(" (opens in a new tab)", " (abre em nova aba)"),
   };
   const variantes = [
-    { v: "claro" as const, logo: logoSobreClaro, titulo: t("Light", "Claro"), desc: t("Graphite 100 surface, dark-text logo. Used on Home, Seja Parceiro and its sign-up page.", "Superfície Graphite 100, logo de texto escuro. Usado na Home, no Seja Parceiro e no cadastro dele.") },
-    { v: "escuro" as const, logo: logoSobreEscuro, titulo: t("Dark", "Escuro"), desc: t("Graphite 950 surface, light-text logo. Used on Projeto Piloto, after the dark sections.", "Superfície Graphite 950, logo de texto claro. Usado no Projeto Piloto, depois das seções escuras.") },
-    { v: "compacto" as const, logo: undefined, titulo: t("Compact", "Compacto"), desc: t("No logo and no navigation (they are already in the header). It exists in the site code for the “Em breve” page, which no longer uses it.", "Sem logo e sem navegação (já estão no header). Existe no código do site para a página “Em breve”, que hoje não o usa mais.") },
+    { v: "claro" as const, logo: logoSobreClaro, titulo: t("Light", "Claro"), desc: t("Graphite 100 surface, dark-text logo. For pages that end in a light section.", "Superfície Graphite 100, logo de texto escuro. Para páginas que terminam numa seção clara.") },
+    { v: "escuro" as const, logo: logoSobreEscuro, titulo: t("Dark", "Escuro"), desc: t("Graphite 950 surface, light-text logo. For pages that end in dark sections.", "Superfície Graphite 950, logo de texto claro. Para páginas que terminam em seções escuras.") },
+    { v: "compacto" as const, logo: undefined, titulo: t("Compact", "Compacto"), desc: t("No logo and no navigation (they are already in the header). For single-purpose pages, such as “coming soon”.", "Sem logo e sem navegação (já estão no cabeçalho). Para páginas de um assunto só, como “em breve”.") },
   ];
   return (
     <section id="site-rodape" className="scroll-mt-24 space-y-6">
@@ -148,7 +148,7 @@ function SecaoRodape() {
         quando={[
           t("Light: pages whose last section is light.", "Claro: páginas cuja última seção é clara."),
           t("Dark: pages that end in a dark section, so the footer continues it.", "Escuro: páginas que terminam numa seção escura, para o rodapé continuar o tom."),
-          t("Compact: single-purpose pages (for example, “coming soon”), where the header already has the navigation.", "Compacto: páginas de um assunto só (por exemplo, “em breve”), em que o header já tem a navegação."),
+          t("Compact: single-purpose pages (for example, “coming soon”), where the header already has the navigation.", "Compacto: páginas de um assunto só (por exemplo, “em breve”), em que o cabeçalho já tem a navegação."),
           t("With the WhatsApp button on the page, turn on espacoFlutuante so the button does not cover the last links.", "Com o botão do WhatsApp na página, ligue espacoFlutuante para o botão não cobrir os últimos links."),
         ]}
         a11y={[
@@ -193,7 +193,7 @@ function SecaoFlutuantes() {
   const whats = {
     rotulo: t("Chat with Dani on WhatsApp", "Conversar com a Dani no WhatsApp"),
     titulo: t("Chat on WhatsApp", "Conversar no WhatsApp"),
-    mensagem: "Olá, Dani! Vim pelo site danimoscatelli.com.br e gostaria de conversar sobre um projeto.",
+    mensagem: "Olá, Dani! Vim pelo site e gostaria de conversar sobre um projeto.",
     fixo: false,
   };
   return (
@@ -201,8 +201,8 @@ function SecaoFlutuantes() {
       <SectionHeader
         title={t("Floating elements", "Elementos flutuantes")}
         description={t(
-          "Fixed at the bottom right of every site page: the WhatsApp button; on Home, the “Got a project?” notice pointing to it; on Seja Parceiro and Projeto Piloto, the action pill beside it; and, when the footer appears, the back-to-top button. The WhatsApp green is the only colour outside the DS.",
-          "Fixos no canto inferior direito de todas as páginas do site: o botão do WhatsApp; na Home, o aviso “Tem um projeto?” apontando para ele; no Seja Parceiro e no Projeto Piloto, a pílula de ação ao lado dele; e, quando o rodapé aparece, o botão de voltar ao topo. O verde do WhatsApp é a única cor fora do DS.",
+          "Fixed at the bottom right of every site page: the WhatsApp button; on the home page, the “Got a project?” notice pointing to it; on landing pages with one main action, the action pill beside it; and, when the footer appears, the back-to-top button. The WhatsApp green is the only colour outside the DS.",
+          "Fixos no canto inferior direito de todas as páginas do site: o botão do WhatsApp; na página inicial, o aviso “Tem um projeto?” apontando para ele; nas landing pages com uma ação principal, a pílula de ação ao lado dele; e, quando o rodapé aparece, o botão de voltar ao topo. O verde do WhatsApp é a única cor fora do DS.",
         )}
       />
       <Button type="button" variant="outline" size="sm" onClick={() => setChave(k => k + 1)}>
@@ -250,7 +250,7 @@ function SecaoFlutuantes() {
           )}
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Moldura className="mx-auto h-[340px] w-full max-w-[390px]" rotulo={t("Action pill on the phone (Seja Parceiro)", "Pílula de ação no celular (Seja Parceiro)")}>
+          <Moldura className="mx-auto h-[340px] w-full max-w-[390px]" rotulo={t("Action pill on the phone", "Pílula de ação no celular")}>
             <div ref={raizCel} id="pilula-celular-rolagem" role="region" tabIndex={0} aria-label={t("Scrollable demo page (pill on the phone)", "Página de demonstração com rolagem (pílula no celular)")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               <PaginaFalsa /><PaginaFalsa /><PaginaFalsa />
               <div className="px-5 pb-28 pt-2">
@@ -263,7 +263,7 @@ function SecaoFlutuantes() {
             <PilulaDeAcao fixo={false} layout="celular" raiz={raizCel} esconderCom={[conviteCel]} href="#site-flutuantes" rotulo={t("Become a partner", "Quero ser parceiro")} />
             <BotaoWhatsApp {...whats} className="sm:bottom-5 sm:right-5" />
           </Moldura>
-          <Moldura className="h-[340px] w-full" rotulo={t("Action pill on the computer (Projeto Piloto)", "Pílula de ação no computador (Projeto Piloto)")}>
+          <Moldura className="h-[340px] w-full" rotulo={t("Action pill on the computer", "Pílula de ação no computador")}>
             <div ref={raizPc} id="pilula-computador-rolagem" role="region" tabIndex={0} aria-label={t("Scrollable demo page (pill on the computer)", "Página de demonstração com rolagem (pílula no computador)")} className="h-full overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               <div aria-hidden className="space-y-3 bg-graphite-100 p-5 dark:bg-graphite-800">
                 <div className="h-5 w-1/2 rounded-full bg-graphite-200 dark:bg-white/10" />
@@ -306,9 +306,9 @@ import { BotaoSubir } from "@/app/components/ui/botao-subir";
 import { PilulaDeAcao } from "@/app/components/ui/pilula-de-acao";
 
 <BotaoWhatsApp numero="5541997485414" mensagem="Olá, Dani! ..." />
-<AvisoDoWhatsApp titulo="Tem um projeto?" texto="Vamos conversar sobre ele." />   {/* só na Home, à esquerda do botão */}
+<AvisoDoWhatsApp titulo="Tem um projeto?" texto="Vamos conversar sobre ele." />   {/* só na página inicial, à esquerda do botão */}
 <BotaoSubir />                                          {/* aparece com o rodapé */}
-<PilulaDeAcao rotulo="Quero ser parceiro" href="/rede-parceiros/cadastro/"
+<PilulaDeAcao rotulo="Quero ser parceiro" href="/parceiros/cadastro/"
   mostrarApos={botaoDoHero} esconderCom={[botaoDoConvite]} sempreAte={1023} />`}</Codigo>
     </section>
   );
@@ -374,7 +374,7 @@ function SecaoCookies() {
   );
 }
 
-/* ───────────── Seção "Onde podemos atuar" (reprodução do Projeto Piloto) ───────────── */
+/* ───────────── Seção "Onde podemos atuar" (exemplo de seção escura) ───────────── */
 
 function IconeFeather({ children }: { children: React.ReactNode }) {
   return (
@@ -384,7 +384,7 @@ function IconeFeather({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* As seis frentes do site (projeto-piloto/index.html), com os ícones originais (traço 2, 24 × 24). */
+/* Seis frentes de exemplo, com ícones de traço 2, 24 × 24. */
 const FRENTES: { numero: string; icone: React.ReactNode; titulo: [string, string]; subtitulo: [string, string]; descricao: [string, string]; temas: [string, string][] }[] = [
   {
     numero: "01",
@@ -458,7 +458,7 @@ function FundoSecaoEscura() {
   );
 }
 
-/** A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. */
+/** Uma seção "Onde podemos atuar" de exemplo, com a entrada ao rolar (subir). */
 function SecaoEscopo() {
   const { t } = useI18n();
   return (
@@ -497,8 +497,8 @@ function SecaoEscopo() {
         </SurgirAoRolar>
         <SurgirAoRolar as="p" className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-graphite-300">
           {t(
-            "The areas of work represent possibilities for investigation and project development. In the Projeto Piloto Programme, the scope will be defined according to the selected challenge and the conditions agreed with each company.",
-            "As frentes de atuação representam possibilidades de investigação e desenvolvimento de projetos. No Programa Projeto Piloto, o escopo será delimitado conforme o desafio selecionado e as condições acordadas com cada empresa.",
+            "The areas of work represent possibilities for investigation and project development. In each programme, the scope will be defined according to the selected challenge and the conditions agreed with each company.",
+            "As frentes de atuação representam possibilidades de investigação e desenvolvimento de projetos. Em cada programa, o escopo será delimitado conforme o desafio selecionado e as condições acordadas com cada empresa.",
           )}
         </SurgirAoRolar>
       </div>
@@ -506,7 +506,7 @@ function SecaoEscopo() {
   );
 }
 
-/** Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. */
+/** Cabeçalho de uma seção "Insights & Artigos", com o desfoque; os cards são blocos neutros. */
 function SecaoArtigos() {
   const { t } = useI18n();
   const titulo = t("Thoughts and views on experience and strategy", "Pensamentos e visões sobre experiência e estratégia");
@@ -554,8 +554,8 @@ function SecaoEntrada() {
       <SectionHeader
         title={t("Reveal on scroll", "Entrada ao rolar")}
         description={t(
-          "Blocks come in when they reach the screen, once. Two effects from the site: slide up, here in the real “Onde podemos atuar” section of Projeto Piloto; and blur reveal with the title word by word, here in the real header of “Insights & artigos” on Home (the article cards are neutral blocks).",
-          "Os blocos entram quando chegam na tela, uma vez. Dois efeitos do site: subir, aqui na seção real “Onde podemos atuar” do Projeto Piloto; e surgir do desfoque com o título palavra por palavra, aqui no cabeçalho real de “Insights & artigos” da Home (os cards de artigo são blocos neutros).",
+          "Blocks come in when they reach the screen, once. Two effects: slide up, here in an example “Where we can work” section; and blur reveal with the title word by word, here in an example “Insights & articles” header (the article cards are neutral blocks).",
+          "Os blocos entram quando chegam na tela, uma vez. Dois efeitos: subir, aqui numa seção de exemplo “Onde podemos atuar”; e surgir do desfoque com o título palavra por palavra, aqui num cabeçalho de exemplo “Insights & artigos” (os cards de artigo são blocos neutros).",
         )}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -604,9 +604,9 @@ import { GradeDeFrentes, CardDeFrente } from "@/app/components/ui/card-frente";
 /* ───────────── Card com luz (card de frente) ───────────── */
 
 /** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
-const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "6,8:1 (5,3:1 sobre as manchas vermelhas do Projeto Piloto)" };
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,9:1", escuro: "6,8:1 (5,3:1 sobre manchas vermelhas)" };
 
-/** Card com luz: documentação compartilhada com o FindLook, com as frentes reais do Projeto Piloto. */
+/** Card com luz: documentação compartilhada com o DS FindLook, com as frentes de exemplo. */
 function SecaoFrentes() {
   const { t } = useI18n();
   return (
@@ -627,8 +627,8 @@ function SecaoCurvas() {
       <SectionHeader
         title={t("Curved dividers", "Divisores curvos")}
         description={t(
-          "Soft curve between a light and a dark section, at the top and at the bottom of the dark section (Projeto Piloto). The curve takes the colour of the neighbouring section.",
-          "Curva suave entre uma seção clara e uma escura, no topo e na base da seção escura (Projeto Piloto). A curva leva a cor da seção vizinha.",
+          "Soft curve between a light and a dark section, at the top and at the bottom of the dark section. The curve takes the colour of the neighbouring section.",
+          "Curva suave entre uma seção clara e uma escura, no topo e na base da seção escura. A curva leva a cor da seção vizinha.",
         )}
       />
       <Moldura rotulo={t("Curved dividers demo", "Demonstração dos divisores curvos")}>
@@ -677,8 +677,8 @@ export function SitePatternsShowcase() {
         eyebrow={t("Components", "Componentes")}
         title={t("Site **patterns**", "Padrões do **site**")}
         description={t(
-          "Components brought from the studio website (danimoscatelli.com.br): footer, floating elements, cookie notice, reveal on scroll and curved dividers. Fixed elements appear here inside demo boxes.",
-          "Componentes trazidos do site do estúdio (danimoscatelli.com.br): rodapé, elementos flutuantes, aviso de cookies, entrada ao rolar e divisores curvos. Os elementos fixos aparecem aqui dentro de caixas de demonstração.",
+          "Components for sites and landing pages: footer, floating elements, cookie notice, reveal on scroll and curved dividers. Fixed elements appear here inside demo boxes.",
+          "Componentes para sites e landing pages: rodapé, elementos flutuantes, aviso de cookies, entrada ao rolar e divisores curvos. Os elementos fixos aparecem aqui dentro de caixas de demonstração.",
         )}
       />
       <SecaoRodape />

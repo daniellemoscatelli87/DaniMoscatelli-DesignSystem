@@ -116,7 +116,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
         rows={[
           [
             t("Side panel (SidePanel)", "Painel lateral (SidePanel)"),
-            t("A longer task that should not take the person off the page: a form with several fields, the details of an item, notifications, the menu of the restricted area on the phone.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações, o menu da área restrita no celular."),
+            t("A longer task that should not take the person off the page: a form with several fields, the details of an item, notifications, the menu of an admin area on the phone.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações, o menu de uma área administrativa no celular."),
             t("From the right (or left); full screen on the phone, 540 px on the computer (640 px in the large size); rounded corners; header with label, title and text; scrolling body; action bar and an optional centred security note; header and action bands in a gradient.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê."),
           ],
           [

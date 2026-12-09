@@ -18,7 +18,7 @@ import { BotaoDeEnvio, type EstadoDoEnvio } from "../ui/botao-de-envio";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { SecaoQuadroComLinkEsticado } from "./shared/PecasDoProdutoDocs";
 
-/* Peças da área restrita: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro.
+/* Peças da área administrativa: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro.
    Todos os nomes e mensagens são de exemplo. */
 
 function DemoCaixa() {
@@ -26,7 +26,7 @@ function DemoCaixa() {
   const [estado, setEstado] = useState<EstadoDoEnvio>("parado");
   const pessoa = (s: string) => <Avatar className="size-9"><AvatarFallback className="text-label font-semibold">{s}</AvatarFallback></Avatar>;
   const itens: ItemDaCaixa[] = [
-    { id: "1", titulo: t("Example contact 1", "Contato de exemplo 1"), resumo: t("I'd like to understand the Pilot Project…", "Gostaria de entender o Projeto Piloto…"), quando: "09:42", lida: false, inicio: pessoa("C1"), etiqueta: <ChipDeEstado tom="novo" icone={<Sparkles />}>{t("New", "Nova")}</ChipDeEstado> },
+    { id: "1", titulo: t("Example contact 1", "Contato de exemplo 1"), resumo: t("I'd like to understand the programme…", "Gostaria de entender o programa…"), quando: "09:42", lida: false, inicio: pessoa("C1"), etiqueta: <ChipDeEstado tom="novo" icone={<Sparkles />}>{t("New", "Nova")}</ChipDeEstado> },
     { id: "2", titulo: t("Example contact 2", "Contato de exemplo 2"), resumo: t("Thanks for the meeting yesterday.", "Obrigado pela reunião de ontem."), quando: t("Yesterday", "Ontem"), lida: true, inicio: pessoa("C2") },
     { id: "3", titulo: t("Example contact 3", "Contato de exemplo 3"), resumo: t("Can we move the call to Thursday?", "Podemos passar a conversa para quinta?"), quando: "24/11", lida: true, inicio: pessoa("C3") },
   ];
@@ -83,7 +83,7 @@ function DemoAgenda() {
   return (
     <AgendaDoMes
       eventos={[
-        { id: "a", data: hojeMais(0), hora: "10:00", titulo: t("Call with example client", "Conversa com cliente de exemplo"), tom: "marca", descricao: t("Pilot Project · Google Meet", "Projeto Piloto · Google Meet") },
+        { id: "a", data: hojeMais(0), hora: "10:00", titulo: t("Call with example client", "Conversa com cliente de exemplo"), tom: "marca", descricao: t("Example project · Google Meet", "Projeto de exemplo · Google Meet") },
         { id: "b", data: hojeMais(0), hora: "15:30", titulo: t("Partner kickoff", "Kickoff com parceira"), tom: "sucesso" },
         { id: "c", data: hojeMais(0), hora: "17:00", titulo: t("Research review", "Revisão da pesquisa"), tom: "info" },
         { id: "d", data: hojeMais(2), hora: "09:00", titulo: t("Diagnosis workshop", "Oficina de diagnóstico"), tom: "aviso" },
@@ -213,8 +213,7 @@ function PecasAdminShowcaseBase() {
         )}
         arquivo="ui/agenda-do-mes.tsx"
         nomes={["AgendaDoMes"]}
-        api={`// Como na especificação da área restrita (ADMIN_REACT.md §7.1):
-<AgendaDoMes mes={mes} aoMudarMes={setMes} selecionado={dia} aoSelecionar={setDia}
+        api={`<AgendaDoMes mes={mes} aoMudarMes={setMes} selecionado={dia} aoSelecionar={setDia}
   eventos={[{ data: new Date(2026, 10, 27), titulo: "Conversa", hora: "10:00" }, { data: ontem, passado: true }]}
   diasSemEventos="inativos" rotuloDoDia={(d, ev) => \`\${d.toLocaleDateString("pt-BR")}: \${ev.length} reuniões\`} />`}
       >

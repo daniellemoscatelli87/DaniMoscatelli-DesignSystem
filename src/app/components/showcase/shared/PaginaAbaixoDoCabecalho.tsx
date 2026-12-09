@@ -23,8 +23,8 @@ export function PaginaAbaixoDoCabecalho({ telaInicial = "celular" }: { telaInici
   const v = VALORES[tela];
   const itens = [
     { id: "inicio", rotulo: "Home", href: "#molduras-erro" },
-    { id: "projeto", rotulo: "Projeto Piloto", href: "#molduras-erro" },
-    { id: "parceiros", rotulo: "Seja Parceiro", href: "#molduras-erro" },
+    { id: "projeto", rotulo: "Serviços", href: "#molduras-erro" },
+    { id: "parceiros", rotulo: "Parceiros", href: "#molduras-erro" },
   ];
   return (
     <div className="space-y-4">
