@@ -14619,7 +14619,7 @@
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 50,
+          "linha": 51,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -14627,7 +14627,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 55,
+          "linha": 56,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -14635,7 +14635,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 61,
+          "linha": 62,
           "descricao": "",
           "props": [
             "tom",
@@ -14649,7 +14649,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 83,
+          "linha": 84,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14657,7 +14657,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 85,
+          "linha": 86,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -14665,7 +14665,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 91,
+          "linha": 92,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -14677,7 +14677,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 106,
+          "linha": 107,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -14688,7 +14688,7 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 173,
+          "linha": 174,
           "descricao": "Card de indicador: rótulo em cima à esquerda, ícone com base no canto superior direito e, logo abaixo, o número grande. A linha do rótulo tem a altura de duas linhas de texto (a do ícone), então numa linha de cards os números ficam …",
           "props": [
             "icone",
@@ -14717,7 +14717,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 242,
+          "linha": 243,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
             "className"
@@ -14727,7 +14727,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 284,
+          "linha": 285,
           "descricao": "",
           "props": [
             "icone",
@@ -14750,7 +14750,7 @@
         {
           "nome": "CardDeResumo",
           "tipo": "componente",
-          "linha": 321,
+          "linha": 322,
           "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
           "props": [
             "partes",
@@ -14762,7 +14762,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 360,
+          "linha": 361,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -14781,7 +14781,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 410,
+          "linha": 411,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -14795,7 +14795,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 434,
+          "linha": 435,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -14807,7 +14807,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 452,
+          "linha": 453,
           "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo; tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
@@ -14822,7 +14822,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 479,
+          "linha": 480,
           "descricao": "",
           "props": [
             "children",

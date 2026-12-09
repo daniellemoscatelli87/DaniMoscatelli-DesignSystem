@@ -753,7 +753,7 @@ export function TemplatesShowcase() {
       <RegraDoIconeComBase
         id="template-icone-com-base"
         medidas={t("Base and icon: sm 32 px with a 16 px icon · md (default) 40 px with a 20 px icon · lg 48 px with a 24 px icon.", "Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 40 px com ícone de 20 px · lg 48 px com ícone de 24 px.")}
-        contraste={t("Measured contrast: icon (#B82828) on the grey base (#E8EDF3), 5.3:1; on the coloured base, 5.1:1, above the 3:1 for graphic elements.", "Contraste medido: ícone (#B82828) na base cinza (#E8EDF3), 5,3:1; na base colorida, 5,1:1, acima dos 3:1 de elemento gráfico.")}
+        contraste={t("Measured contrast: icon (#B82828) on the grey base (#E4E9F0), 5.1:1; the grey base on the white card, 1.22:1; on the coloured base, 5.1:1, above the 3:1 for graphic elements.", "Contraste medido: ícone (#B82828) na base cinza (#E4E9F0), 5,1:1; a base cinza sobre o card branco, 1,22:1; na base colorida, 5,1:1, acima dos 3:1 de elemento gráfico.")}
       />
 
       {/* 1 — Dashboard */}
