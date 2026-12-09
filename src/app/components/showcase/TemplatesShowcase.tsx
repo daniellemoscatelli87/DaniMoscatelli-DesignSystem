@@ -109,7 +109,7 @@ function AuthTemplate() {
           <div className="space-y-5">
             <p className="m-0 text-h4 font-bold leading-snug text-foreground">{t("Design that starts from people.", "Design que começa pelas pessoas.")}</p>
             <ul className="m-0 grid list-none gap-2 p-0 text-body-sm text-muted-foreground">
-              {[t("Your projects in one place", "Seus projetos num lugar só"), t("Progress you can follow", "Andamento que você acompanha"), t("Direct contact with the studio", "Contato direto com o estúdio")].map(f => (
+              {[t("Your projects in one place", "Seus projetos num lugar só"), t("Progress you can follow", "Andamento que você acompanha"), t("Direct contact with the team", "Contato direto com a equipe")].map(f => (
                 <li key={f} className="flex items-start gap-2"><Check aria-hidden className="mt-1 size-4 shrink-0 text-success-text" />{f}</li>
               ))}
             </ul>
@@ -225,6 +225,7 @@ function TeamTemplate() {
           <CabecalhoDaPagina
             nivel={2}
             trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Team", "Equipe") }]}
+            preTitulo={t("Settings", "Configurações")}
             titulo={t("Team members", "Membros da equipe")}
             descricao={`${teamMembers.length} ${t("members in your workspace.", "membros no seu espaço de trabalho.")}`}
             acaoSecundaria={{ rotulo: t("Export", "Exportar"), icone: <Download /> }}
@@ -407,6 +408,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
         <div className="mb-8 space-y-6">
           <CabecalhoDaPagina trilha={[{ rotulo: t("Settings", "Configurações"), onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e preços") }]} textos={{ trilha: t("Trail (Pricing template)", "Trilha (template Planos e preços)") }}
             nivel={2}
+            preTitulo={t("Settings", "Configurações")}
             titulo={t("Plans & Pricing", "Planos e preços")}
             descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
           />
@@ -818,7 +820,7 @@ const templatesTokenGroups = (t: (en: string, pt: string) => string): TokenGroup
   {
     group: t("Layout Background", "Fundo do layout"),
     tokens: [
-      { name: "--background",      description: t("Page / app shell background", "Fundo da página / estrutura do app"),  light: "#ECF0F5",              dark: "#0D1119",              isColor: true },
+      { name: "--background",      description: t("Page / app shell background", "Fundo da página / estrutura do app"),  light: "#F6F7F9",              dark: "#0D1119",              isColor: true },
       { name: "--foreground",      description: t("Default body text", "Texto padrão do corpo"),             light: "#131A27",              dark: "#E4E9F0",              isColor: true },
       { name: "--muted-foreground",description: t("Subdued labels and captions", "Rótulos e legendas discretos"),   light: "#627288",              dark: "#8898B0",              isColor: true },
     ],
