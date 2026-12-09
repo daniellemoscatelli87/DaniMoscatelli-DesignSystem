@@ -8,14 +8,15 @@ import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
-import { Campo, ResumoDeErros, type ErroDoResumo } from "./campo";
+import { Campo, AnuncioDeErros, type ErroDoResumo } from "./campo";
 
 /**
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
  * sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
  * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
- *   resumo dos erros (2 ou mais), formulário, coluna lateral e a barra de ações presa ao pé.
+ *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
+ *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - BarraDaEtapa: Voltar (secundário) e Continuar (principal), juntos no canto inferior direito, com estado
  *   "carregando"; presa ao pé da tela (respeitando a área segura do celular) quando o formulário é mais alto que a tela.
  * - LateralDaEtapa: ícone na base (IconeComBase, tom marca), título, explicação e um destaque num Alerta do DS.
@@ -118,7 +119,10 @@ type EtapaDoCadastroProps = {
   /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
    *  descrição: o que a pessoa pode fazer. É o padrão de todo alerta (título + descrição). */
   tituloDoErro?: React.ReactNode;
-  /** Erros dos campos, para o resumo no topo. O resumo só aparece com 2 erros ou mais (com 1, basta o erro no campo). */
+  /**
+   * Erros dos campos ao Continuar. Na tela, cada erro fica só embaixo do seu campo, mesmo com 2 ou mais (sem resumo no
+   * topo); esta lista serve para o leitor de tela ouvir quantos campos conferir (AnuncioDeErros, invisível na tela).
+   */
   resumoDeErros?: ErroDoResumo[];
   lateral?: React.ReactNode;
   barra?: React.ReactNode;
@@ -148,7 +152,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
               <AlertDescription>{erro}</AlertDescription>
             </Alert>
           )}
-          {resumoDeErros && resumoDeErros.length >= 2 && <ResumoDeErros erros={resumoDeErros} className="mt-5" />}
+          {resumoDeErros && <AnuncioDeErros quantidade={resumoDeErros.length} />}
           <div className="mt-6">{children}</div>
         </div>
         {lateral}
