@@ -216,8 +216,8 @@ export function SecaoCardDeRedeSocial() {
       />
       <Callout title={t("Why one card for any network", "Por que um card para qualquer rede")}>
         {t(
-          "CardDeRedeSocial with rede=\"linkedin\" by default, instead of a LinkedIn-only \"recommendations\" card: the same drawing serves \"see all the reviews\" on another network, without a new card. Badge: the DS BadgeCheck icon in the network colour, on the light grey base (--muted): an informative icon, per the 3-state icon rule.",
-          "CardDeRedeSocial com rede=\"linkedin\" por padrão, em vez de um card de \"recomendações\" só do LinkedIn: o mesmo desenho serve para \"veja todas as avaliações\" em outra rede, sem um card novo. Selo: o ícone BadgeCheck do DS na cor da rede, sobre a base cinza clara (--muted): ícone informativo, pela regra dos 3 estados do ícone com base.",
+          "CardDeRedeSocial with rede=\"linkedin\" by default, instead of a LinkedIn-only \"recommendations\" card: the same drawing serves \"see all the reviews\" on another network, without a new card. Badge: the DS BadgeCheck icon in the network colour, on the grey base (--secondary): an informative icon, per the 3-state icon rule.",
+          "CardDeRedeSocial com rede=\"linkedin\" por padrão, em vez de um card de \"recomendações\" só do LinkedIn: o mesmo desenho serve para \"veja todas as avaliações\" em outra rede, sem um card novo. Selo: o ícone BadgeCheck do DS na cor da rede, sobre a base cinza (--secondary): ícone informativo, pela regra dos 3 estados do ícone com base.",
         )}
       </Callout>
     </SectionBlock>
