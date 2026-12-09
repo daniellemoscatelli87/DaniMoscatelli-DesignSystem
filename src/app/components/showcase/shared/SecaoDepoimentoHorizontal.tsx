@@ -88,7 +88,7 @@ export function SecaoDepoimentoHorizontal() {
         head={[t("Prop", "Prop"), t("What it does", "O que faz")]}
         rows={[
           [<Mono>orientacao</Mono>, t("\"vertical\" (default): the person at the bottom, for grids and the carousel. \"horizontal\": the person on the left and the text on the right, for long texts in a list; below 36rem of card width, it goes back to vertical.", "\"vertical\" (padrão): a pessoa embaixo, para grades e carrossel. \"horizontal\": a pessoa à esquerda e o texto à direita, para textos longos numa lista; abaixo de 36rem de largura do card, volta ao vertical.")],
-          [<Mono>nome · cargo · foto · origem</Mono>, t("The same as the vertical card. Without a photo, the initials.", "Os mesmos do card vertical. Sem foto, as iniciais.")],
+          [<Mono>nome · cargo · foto · origem</Mono>, t("The same as the vertical card. Without a photo, the initials. Parts of the line under the name separated by \" · \" (number and date, role and store) each go on a line of their own, without the separator.", "Os mesmos do card vertical. Sem foto, as iniciais. As partes da linha embaixo do nome separadas por \" · \" (número e data, cargo e loja) ficam cada uma numa linha própria, sem o separador.")],
           [<Mono>.ds-card-depoimento--horizontal · __corpo</Mono>, t("The same layout in plain HTML: the modifier class on the figure and the text and the person inside a .ds-card-depoimento__corpo.", "O mesmo desenho em HTML puro: a classe modificadora na figure e o texto e a pessoa dentro de um .ds-card-depoimento__corpo.")],
         ]}
       />
@@ -107,7 +107,7 @@ export function SecaoDepoimentoHorizontal() {
       <span class="ds-card-depoimento__iniciais" aria-hidden="true">AB</span>
       <span class="ds-card-depoimento__quem">
         <span class="ds-card-depoimento__nome">Nome</span>
-        <span class="ds-card-depoimento__cargo">Participação #48 · 28/11/2026</span>
+        <span class="ds-card-depoimento__cargo"><span class="ds-card-depoimento__parte">Participação #48</span><span class="ds-card-depoimento__separador"> ·&nbsp;</span><span class="ds-card-depoimento__parte">28/11/2026</span></span>
       </span>
     </figcaption>
   </div>
