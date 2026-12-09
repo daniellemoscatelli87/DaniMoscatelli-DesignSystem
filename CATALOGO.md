@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 157 arquivos de componentes em `src/app/components/ui/` com 479 componentes exportados · 112 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 176 tokens · 38 páginas e 294 âncoras no site (https://designsystem.danimoscatelli.com.br) · 85 propostas de componente.
+**Resumo:** 157 arquivos de componentes em `src/app/components/ui/` com 479 componentes exportados · 112 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 178 tokens · 38 páginas e 294 âncoras no site (https://designsystem.danimoscatelli.com.br) · 85 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1161,7 +1161,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Variacao` (props: `valor`, `comparacao`, `className`): Variação (seta + texto; nunca só cor)
   - `Explicacao` (props: `termo`, `children`): Explicação acessível (toque, teclado e mouse): a Dica longa do DS
   - `CardIndicador` (props: `icone`, `valor`, `semValor`, `rodape`, `total`, `rotulo`, `formato`, `formatar`, `apoio`, `variacao`, `comparacao`, `explicacao`, `selo`, `acao`, `tom`, `href`, `as`, `compacto`, `soNumeroNoCelular`, `className`): Card de indicador: rótulo em cima à esquerda, ícone com base no canto superior direito e, logo abaixo, o número grande. A linha do rótulo tem a altura de duas linhas de texto (a do ícone), então numa linha de cards os números ficam …
-  - `DivisorSuave` (props: `className`): Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
+  - `DivisorSuave` (props: `className`, `orientacao`): Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
   - `CardComCabecalho` (props: `icone`, `titulo`, `descricao`, `acao`, `tom`, `cabecalho`, `fundo`, `iconeGrande`, `rodape`, `nivel`, `sangria`, `idDoTitulo`, `children`, `className`)
   - `CardDeResumo` (props: `partes`, `destaque`, `className`): Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).
   - `CardDeNivel` (props: `icone`, `titulo`, `subtitulo`, `itens`, `situacao`, `atual`, `href`, `onClick`, `rotulos`, `className`): Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: "Conquistadas 3 de 3" ou "A conquistar").
@@ -1504,7 +1504,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/stepper.tsx](src/app/components/ui/stepper.tsx)
 - **Quando usar:** Stepper (indicador de etapas) — progresso de um formulário em várias telas: Mostra em que etapa a pessoa está, o que já fez e o que vem depois, com etapas de mesma largura, em quatro desenhos (abas numeradas, trilha com ícones, barra de progresso e lista vertical) e no StepperAcordeao. O mesmo arquivo nos dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.
 - **Componentes:**
-  - `Stepper` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `variante`, `rotulo`, `textos`, `className`)
+  - `Stepper` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `variante`, `ligacao`, `rotulo`, `textos`, `className`)
   - `StepperAcordeao` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `rotulo`, `textos`, `nivel`, `children`, `className`): StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o conteúdo; as feitas mostram o resumo do que foi preenchido e "Editar"; as próximas ficam fechadas e bloqueadas.
 - **Onde ver:** Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) · Etapas (Stepper) › Estados das etapas (`stepper#stepper-estados`) · Etapas (Stepper) › Modelos (`stepper#stepper-modelos`) · e mais 3 seções (ver `catalogo.json`)
 
@@ -1647,7 +1647,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/utils.ts](src/app/components/ui/utils.ts)
 - **Quando usar:** O tailwind-merge precisa conhecer os tokens de tamanho de texto do DS (text-body, text-caption etc.); sem isso, ele os confundiria com cores (text-primary) e jogaria um deles fora ao juntar as classes.
 - **Funções e constantes:** `cn`
-- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 12 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 13 seções (ver `catalogo.json`)
 
 ## 2. Padrões ainda só em demonstração (não importáveis)
 
@@ -1725,8 +1725,8 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Parallax (`navegacao-landing#nav-parallax`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:97](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L97) |  | 2 |
 | `ContactPanelDemo`<br>Variante: formulário de contato do site | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:40](src/app/components/showcase/SidePanelShowcase.tsx#L40) | `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader`, `SidePanelTrigger` | 10 |
 | `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:28](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L28) | `Button`, `Campo`, `EtiquetaComMarcador`, `GradeDeCampos` | 1 |
-| `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:149](src/app/components/showcase/StepperShowcase.tsx#L149) | `AlertaComAcao`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal`, `EtapaDoCadastro` +6 | 1 |
-| `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:253](src/app/components/showcase/StepperShowcase.tsx#L253) |  | 1 |
+| `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:168](src/app/components/showcase/StepperShowcase.tsx#L168) | `AlertaComAcao`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal`, `EtapaDoCadastro` +6 | 1 |
+| `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:289](src/app/components/showcase/StepperShowcase.tsx#L289) |  | 1 |
 
 ### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (53)
 
@@ -1841,7 +1841,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:352](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L352) | `CurvaSecao` | 4 |
 | Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:458](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L458) | `CabecalhoDoSite`, `MenuDeAncoras` | 4 |
 | Header global › Logo no celular (`header-global#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
-| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:651](src/app/components/showcase/StepperShowcase.tsx#L651) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
+| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:783](src/app/components/showcase/StepperShowcase.tsx#L783) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
 
 ## 3. Tokens
 
@@ -1939,6 +1939,8 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--marca-tiktok` | `#000000` | `#FFFFFF` |  |
 | `--marca-behance` | `#1769FF` | igual |  |
 | `--painel-lateral-faixa` | `--graphite-50 (#EDF0F5)` | `--graphite-800 (#1C2333)` |  |
+| `--painel-lateral-faixa-vidro` | `color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent)` | igual |  |
+| `--painel-lateral-desfoque` | `12px` | igual |  |
 
 ### 3.3 Gráficos
 

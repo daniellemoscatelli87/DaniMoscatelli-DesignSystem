@@ -241,14 +241,21 @@ function tomDoIndicador(tom: TomDaBase, clicavel: boolean): TomDaBase {
 /* ── Divisor suave ───────────────────────────────────────────── */
 /**
  * Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos
- * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
+ * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa. `orientacao="vertical"`: a mesma linha
+ * de cima para baixo, que some no alto e embaixo (ocupa a altura de quem a contém).
  */
-function DivisorSuave({ className }: { className?: string }) {
+function DivisorSuave({ className, orientacao = "horizontal" }: { className?: string; orientacao?: "horizontal" | "vertical" }) {
   return (
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]", className)}
+      data-orientacao={orientacao}
+      className={cn(
+        orientacao === "vertical"
+          ? "h-full w-px shrink-0 bg-[linear-gradient(to_bottom,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]"
+          : "h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]",
+        className,
+      )}
     />
   );
 }
