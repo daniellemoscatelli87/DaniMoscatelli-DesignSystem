@@ -78,7 +78,7 @@ function TooltipInformacional({
   lado = "top", alinhar = "center", limite, acompanhar = false, manterAbertoEm, textoFechar = "Fechar", previa = false, className,
 }: TooltipInformacionalProps) {
   const idDoTitulo = React.useId();
-  const conteudo = React.useRef<HTMLDivElement>(null);
+  const conteudo = React.useRef<HTMLDivElement | null>(null);
   // Na prévia, nem o cartão nem a moldura de posição do Radix em volta dele recebem o ponteiro: o mouse continua
   // passando pelo que está embaixo (sem isso, a moldura “rouba” o mouse e a prévia pisca).
   const previaRef = React.useRef(previa);
