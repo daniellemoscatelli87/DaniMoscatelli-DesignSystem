@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n";
 import { PageHeader, PageSection } from "./GetStartedShowcase";
 import { EscritaDeInteligencia, type ExemploDeEscrita, type CardDeDescoberta } from "./EscritaDeInteligencia";
 
-/* Tom de voz e UX writing do Dani Moscatelli: princípios tirados das regras do produto
+/* Tom de voz e UX writing da marca: princípios de escrita
    (linguagem simples, tipos de informação, "não sei" como resposta válida, consultoria sem pressão)
    e a escrita de textos de inteligência. */
 
