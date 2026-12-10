@@ -86,17 +86,20 @@ function Alert({ kind, dismissible = false }: { kind: AlertKind; dismissible?: b
   if (!visible) return null;
   // Componente real (ui/alert), o mesmo que o produto copia
   return (
-    <UiAlert variant={kind} className={dismissible ? "pr-[52px]" : ""}>
+    <UiAlert variant={kind} onFechar={dismissible ? () => setVisible(false) : undefined} rotuloFechar={t("Dismiss", "Dispensar")}>
       <Icon aria-hidden />
       <AlertTitle>{bi(cfg.title)}</AlertTitle>
       <AlertDescription>{bi(cfg.msg)}</AlertDescription>
-      {dismissible && (
-        <button aria-label={t("Dismiss", "Dispensar")} onClick={() => setVisible(false)} className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors duration-[var(--duration-fast)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_10%,transparent)] hover:text-foreground motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-          <X className="h-4 w-4" aria-hidden />
-        </button>
-      )}
     </UiAlert>
   );
+}
+
+/** Alerta compacto com "x": some ao fechar e volta pelo link, para a demonstração não ficar vazia. */
+function AlertaCompactoComFechar() {
+  const { t } = useI18n();
+  const [visivel, setVisivel] = useState(true);
+  if (!visivel) return <Button variant="link" size="sm" className="justify-self-start" onClick={() => setVisivel(true)}>{t("Show the alert again", "Mostrar o alerta de novo")}</Button>;
+  return <UiAlert tom="sucesso" tamanho="compacto" onFechar={() => setVisivel(false)}><AlertTitle>{t("Changes saved", "Alterações salvas")}</AlertTitle></UiAlert>;
 }
 
 /* ── Toast ── */
@@ -211,11 +214,54 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
         </SubSection>
 
         <SubSection title={t("Dismissible Alerts", "Alertas dispensáveis")}>
+          <div id="alerta-fechar" className="scroll-mt-32" />
           <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Alerts have no \"x\" by default. With onFechar, the alert shows the \"x\" in the top right corner (a 32 px button named \"Close\", or the name in rotuloFechar), and the page hides the alert. Use the \"x\" only when closing does not hide something the person still has to solve: a warning about a problem that is still there has no \"x\" and goes away by itself when the problem is solved.",
+                "Os alertas não têm \"x\" por padrão. Com onFechar, o alerta mostra o \"x\" no canto superior direito (um botão de 32 px com o nome \"Fechar\", ou o nome de rotuloFechar), e a página esconde o alerta. Use o \"x\" só quando fechar não esconde algo que a pessoa ainda precisa resolver: um aviso sobre um problema que continua fica sem \"x\" e some sozinho quando o problema é resolvido.",
+              )}
+            </p>
             <div className="space-y-3">
               {(["success", "warning"] as AlertKind[]).map(k => (
                 <Alert key={k} kind={k} dismissible />
               ))}
+            </div>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Use the \"x\" for a message that is only news (\"Changes saved\").", "Use o \"x\" para uma mensagem que é só notícia (\"Alterações salvas\")."),
+              t("Give the \"x\" a name that says what it closes when there is more than one alert on the page.", "Dê ao \"x\" um nome que diga o que ele fecha quando houver mais de um alerta na página."),
+            ]}
+            donts={[
+              t("Don't put an \"x\" on a warning about a problem that is still open: the person would lose the warning without solving it.", "Não ponha \"x\" num aviso sobre um problema que continua aberto: a pessoa perderia o aviso sem resolver o problema."),
+              t("Don't build the \"x\" by hand: use onFechar.", "Não monte o \"x\" à mão: use onFechar."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Compact size", "Tamanho compacto")}>
+          <div id="alerta-compacto" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "For an alert inside another piece (a card, a form step, a list), where the default size would weigh too much: tamanho=\"compacto\". Smaller padding (12 × 16 px), title and description at 14 px, the description in grey and, with an icon, a 36 px base. Same corners, border, background and title colour as the default. The message follows the same rule: a short title and a description. Without an icon (icone={false}) when the piece next to it already shows the sign.",
+                "Para um alerta dentro de outra peça (um card, uma etapa de cadastro, uma lista), onde o tamanho padrão pesaria demais: tamanho=\"compacto\". Respiro menor (12 × 16 px), título e descrição de 14 px, a descrição em cinza e, com ícone, base de 36 px. Mesmos cantos, borda, fundo e cor do título do padrão. A mensagem segue a mesma regra: título curto e descrição. Sem ícone (icone={false}) quando a peça ao lado já mostra o sinal.",
+              )}
+            </p>
+            <DataTable
+              head={[t("Variation", "Variação"), t("When", "Quando")]}
+              rows={[
+                [t("Compact with icon", "Compacto com ícone"), t("Inside a card or a list, alone", "Dentro de um card ou de uma lista, sozinho")],
+                [t("Compact without icon", "Compacto sem ícone"), t("Next to a marker that already shows the state (a form step)", "Ao lado de um marcador que já mostra o estado (uma etapa de cadastro)")],
+                [t("Compact with \"x\"", "Compacto com \"x\""), t("A short piece of news the person can dismiss", "Uma notícia curta que a pessoa pode dispensar")],
+              ]}
+            />
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
+              <UiAlert tom="erro" tamanho="compacto"><AlertTitle>{t("Needs attention.", "Precisa de atenção.")}</AlertTitle><AlertDescription>{t("The tax ID does not match the company name.", "O CNPJ não confere com o nome da empresa.")}</AlertDescription></UiAlert>
+              <UiAlert tom="aviso" tamanho="compacto" icone={false}><AlertTitle>{t("Under review.", "Em análise.")}</AlertTitle><AlertDescription>{t("We are checking the documents you sent.", "Estamos conferindo os documentos enviados.")}</AlertDescription></UiAlert>
+              <UiAlert tom="info" tamanho="compacto"><AlertTitle>{t("Draft saved", "Rascunho salvo")}</AlertTitle><AlertDescription>{t("You can finish it later.", "Você pode terminar depois.")}</AlertDescription></UiAlert>
+              <AlertaCompactoComFechar />
             </div>
           </ShowcaseCard>
         </SubSection>

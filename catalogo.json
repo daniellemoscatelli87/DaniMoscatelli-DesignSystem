@@ -6,13 +6,13 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 158,
-    "componentesExportados": 479,
+    "componentesExportados": 480,
     "templatesEPadroesSoEmDemonstracao": 112,
     "secoesComMarcacaoAMao": 48,
     "tokens": 178,
     "paginas": 38,
     "ancoras": 294,
-    "propostas": 85
+    "propostas": 87
   },
   "componentes": [
     {
@@ -62,7 +62,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasOuAcordeao"
@@ -162,13 +162,25 @@
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "LinkDaAcao",
+          "tipo": "componente",
+          "linha": 62,
+          "descricao": "",
+          "props": [
+            "tom",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "AcoesDoCard",
           "tipo": "componente",
-          "linha": 30,
+          "linha": 102,
           "descricao": "",
           "props": [
             "info",
             "divisor",
+            "linksNoCelular",
             "className",
             "children"
           ],
@@ -176,6 +188,7 @@
         }
       ],
       "tipos": [
+        "AcaoEmLink",
         "AcoesDoCardProps"
       ],
       "variantes": {},
@@ -186,7 +199,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "AcoesDoCard"
@@ -257,13 +270,16 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 78,
+          "linha": 94,
           "descricao": "",
           "props": [
             "className",
             "variant",
+            "tamanho",
             "icone",
             "tom",
+            "onFechar",
+            "rotuloFechar",
             "children"
           ],
           "reexportaDe": null
@@ -271,7 +287,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 105,
+          "linha": 137,
           "descricao": "",
           "props": [
             "className"
@@ -281,7 +297,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 120,
+          "linha": 152,
           "descricao": "",
           "props": [
             "className"
@@ -300,6 +316,10 @@
           "info",
           "warning",
           "error"
+        ],
+        "tamanho": [
+          "padrao",
+          "compacto"
         ]
       },
       "ondeVer": [
@@ -309,8 +329,8 @@
           "ancora": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 201,
-          "uso": "dentro de outro exemplo",
+          "linha": 204,
+          "uso": "direto",
           "exports": [
             "Alert",
             "AlertTitle",
@@ -323,7 +343,7 @@
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 224,
+          "linha": 270,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -363,7 +383,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -585,7 +605,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 337,
+          "linha": 383,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -677,7 +697,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -902,7 +922,7 @@
           "ancora": "avatar-circles",
           "titulo": "Avatar Circles",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 555,
+          "linha": 601,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1098,7 +1118,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1170,7 +1190,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1370,7 +1390,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1382,7 +1402,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -2047,7 +2067,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2071,7 +2091,7 @@
           "ancora": "toasts",
           "titulo": "Toasts",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 345,
+          "linha": 391,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2095,7 +2115,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599,
+          "linha": 645,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2654,12 +2674,24 @@
           ]
         },
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 204,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2671,7 +2703,7 @@
           "ancora": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 501,
+          "linha": 547,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -4475,7 +4507,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4973,7 +5005,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -5364,7 +5396,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -6235,7 +6267,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6331,7 +6363,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6390,7 +6422,7 @@
           "ancora": "chips-filtraveis",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483,
+          "linha": 529,
           "uso": "direto",
           "exports": [
             "GrupoDeChipsFiltraveis"
@@ -6414,7 +6446,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "GrupoDeChipsFiltraveis"
@@ -6682,7 +6714,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -8137,7 +8169,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599,
+          "linha": 645,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
@@ -8406,7 +8438,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8541,7 +8573,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -9167,7 +9199,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9180,7 +9212,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9278,7 +9310,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599,
+          "linha": 645,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9839,10 +9871,22 @@
         {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 204,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 224,
+          "linha": 270,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9854,7 +9898,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 337,
+          "linha": 383,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9902,7 +9946,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -14989,7 +15033,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -15774,7 +15818,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -15806,7 +15850,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -16167,7 +16211,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 525,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -16180,7 +16224,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -18213,7 +18257,7 @@
           "ancora": "skeleton",
           "titulo": "Skeleton",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 431,
+          "linha": 477,
           "uso": "direto",
           "exports": [
             "Skeleton"
@@ -18237,7 +18281,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -18311,7 +18355,7 @@
         {
           "nome": "Stepper",
           "tipo": "componente",
-          "linha": 331,
+          "linha": 333,
           "descricao": "",
           "props": [
             "etapas",
@@ -18331,7 +18375,7 @@
         {
           "nome": "StepperAcordeao",
           "tipo": "componente",
-          "linha": 579,
+          "linha": 578,
           "descricao": "StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. Cada etapa é um card. - Fechada, a etapa mostra sempre o título e a descrição curta (nunca os dados preenchidos), sem chevron.",
           "props": [
             "etapas",
@@ -19008,7 +19052,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 722,
+          "linha": 768,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -20024,7 +20068,7 @@
           "ancora": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 629,
+          "linha": 675,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20036,7 +20080,7 @@
           "ancora": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 640,
+          "linha": 686,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20519,7 +20563,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22042,12 +22086,39 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135
+          "linha": 150
         }
       ],
       "usaComponentes": [
         "Card",
         "CardContent",
+        "CardDescription",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "CardDeEtapaExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
+      "linha": 60,
+      "descricao": "Card de etapa de cadastro (exemplo das ações em link): título, texto e o rodapé com Voltar e Salvar.",
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "onde": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-acao",
+          "titulo": "A ação no card",
+          "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
+          "linha": 150
+        }
+      ],
+      "usaComponentes": [
+        "AcoesDoCard",
+        "Card",
         "CardDescription",
         "CardHeader",
         "CardTitle"
@@ -22377,7 +22448,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 337
+          "linha": 383
         }
       ],
       "usaComponentes": [
@@ -22402,7 +22473,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 337
+          "linha": 383
         }
       ],
       "usaComponentes": [
@@ -22410,31 +22481,6 @@
         "BotaoDoAlerta",
         "GradeDeCards",
         "LinkDoAlerta"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
-      "nome": "Alert",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 81,
-      "descricao": "",
-      "pagina": "feedback",
-      "paginaRotulo": "Feedback",
-      "onde": [
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": "alerts",
-          "titulo": "Alertas",
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 201
-        }
-      ],
-      "usaComponentes": [
-        "Alert",
-        "AlertDescription",
-        "AlertTitle"
       ],
       "elementosFeitosAMao": 1
     },
@@ -22453,7 +22499,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479
+          "linha": 525
         },
         {
           "pagina": "badges",
@@ -24137,7 +24183,7 @@
       "ancora": "card-acao",
       "titulo": "A ação no card",
       "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-      "linha": 135,
+      "linha": 150,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "AcoesDoCard",
@@ -24230,7 +24276,7 @@
       "ancora": "progress",
       "titulo": "Progresso",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 388,
+      "linha": 434,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -24240,7 +24286,7 @@
       "ancora": "skeleton",
       "titulo": "Skeleton",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 431,
+      "linha": 477,
       "elementosFeitosAMao": 7,
       "usaComponentes": [
         "Skeleton"
@@ -24252,7 +24298,7 @@
       "ancora": "avatar",
       "titulo": "Avatar",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 508,
+      "linha": 554,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -25810,7 +25856,7 @@
         "titulo": "Alertas",
         "resumo": "Alertas: tipos e quando usar cada um",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 201
+        "linha": 204
       },
       {
         "ancora": "alerta-com-acao",
@@ -25819,7 +25865,7 @@
         "titulo": "Alerta com ação",
         "resumo": "Alerta com ação: ações sempre embaixo do texto",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 337
+        "linha": 383
       },
       {
         "ancora": "grid-colunas",
@@ -26502,6 +26548,18 @@
       "titulo": "Trilha (breadcrumb)",
       "status": "proposta",
       "componente": "Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam"
+    },
+    {
+      "arquivo": "propostas/2026-12-10-acoes-em-link.md",
+      "titulo": "Ações do card: links no celular",
+      "status": "proposta",
+      "componente": "AcoesDoCard (nova prop linksNoCelular) e o novo LinkDaAcao, em src/app/components/ui/acoes-do-card.tsx; classes .ds-acoes-do-card-links (+ __largo, __estreito) no theme.css (bloco @ds-css-puro:cards-acao)"
+    },
+    {
+      "arquivo": "propostas/2026-12-10-alerta-compacto-e-fechar.md",
+      "titulo": "Alerta: \"x\" opcional e tamanho compacto",
+      "status": "proposta",
+      "componente": "Alert em src/app/components/ui/alert.tsx (novas props onFechar, rotuloFechar e tamanho)"
     }
   ],
   "paginas": [
@@ -27417,13 +27475,13 @@
           "id": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135
+          "linha": 150
         },
         {
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386
+          "linha": 426
         }
       ]
     },
@@ -27595,43 +27653,43 @@
           "id": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 201
+          "linha": 204
         },
         {
           "id": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 224
+          "linha": 270
         },
         {
           "id": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 337
+          "linha": 383
         },
         {
           "id": "toasts",
           "titulo": "Toasts",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 345
+          "linha": 391
         },
         {
           "id": "progress",
           "titulo": "Progresso",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 388
+          "linha": 434
         },
         {
           "id": "skeleton",
           "titulo": "Skeleton",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 431
+          "linha": 477
         },
         {
           "id": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 629
+          "linha": 675
         },
         {
           "id": "tabs",
@@ -27662,43 +27720,43 @@
           "id": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479
+          "linha": 525
         },
         {
           "id": "chips-filtraveis",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483
+          "linha": 529
         },
         {
           "id": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 501
+          "linha": 547
         },
         {
           "id": "avatar",
           "titulo": "Avatar",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 508
+          "linha": 554
         },
         {
           "id": "avatar-circles",
           "titulo": "Avatar Circles",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 555
+          "linha": 601
         },
         {
           "id": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599
+          "linha": 645
         },
         {
           "id": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 640
+          "linha": 686
         },
         {
           "id": "etiquetas",
