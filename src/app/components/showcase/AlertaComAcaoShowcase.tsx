@@ -85,7 +85,6 @@ function DemoInfoFechavel() {
           titulo={t("New version of the project portal", "Nova versão do portal do projeto")}
           onFechar={() => setAberto(false)}
           rotuloFechar={t("Close", "Fechar")}
-          className="h-full"
           acoes={<>
             <BotaoDoAlerta>{t("See updates", "Ver novidades")}</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setAberto(false)}>{t("Not now", "Agora não")}</LinkDoAlerta>
@@ -162,6 +161,26 @@ export function AlertaComAcaoDoc() {
           </AlertaComAcao>
           <AlertaComAcao tom="erro" titulo={t("Your project is paused", "Seu projeto está pausado")} acoes={<><BotaoDoAlerta>{t("Resume project", "Retomar projeto")}</BotaoDoAlerta><LinkDoAlerta>{t("View pending items", "Ver pendências")}</LinkDoAlerta></>}>
             {t("The team can't move to the next stage. Confirm the pending items to resume.", "A equipe não consegue avançar para a próxima etapa. Confirme as pendências para retomar.")}
+          </AlertaComAcao>
+        </div>
+      </div>
+
+      <div>
+        <Rotulo>{t("With topics and steps (example texts)", "Com tópicos e etapas (textos de exemplo)")}</Rotulo>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <AlertaComAcao tom="aviso" titulo={t("Billing details missing", "Faltam dados para a cobrança")} acoes={<><BotaoDoAlerta>{t("Complete details", "Completar dados")}</BotaoDoAlerta><LinkDoAlerta>{t("Later", "Depois")}</LinkDoAlerta></>}>
+            <p>{t("To issue the next invoice, fill in:", "Para emitir a próxima nota, preencha:")}</p>
+            <ul>
+              <li>{t("Company tax ID", "CNPJ da empresa")}</li>
+              <li>{t("Billing address", "Endereço de cobrança")}</li>
+            </ul>
+          </AlertaComAcao>
+          <AlertaComAcao tom="info" titulo={t("How to send the materials", "Como enviar os materiais")} acoes={<BotaoDoAlerta>{t("Open folder", "Abrir pasta")}</BotaoDoAlerta>}>
+            <ol>
+              <li>{t("Open the project folder.", "Abra a pasta do projeto.")}</li>
+              <li>{t("Upload the files.", "Envie os arquivos.")}</li>
+              <li>{t("Let the team know in the chat.", "Avise a equipe pelo chat.")}</li>
+            </ol>
           </AlertaComAcao>
         </div>
       </div>

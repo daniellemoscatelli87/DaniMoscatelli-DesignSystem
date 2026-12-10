@@ -270,7 +270,7 @@
         {
           "nome": "baseDoIconeDoAlerta",
           "tipo": "utilitário",
-          "linha": 73,
+          "linha": 74,
           "descricao": "Base do ícone: a cor do estado misturada com o card em sRGB (como a tinta do fundo); em oklab, o rosa do DS FindLook puxava para o vermelho e parecia de outra paleta.",
           "props": [],
           "reexportaDe": null
@@ -278,7 +278,7 @@
         {
           "nome": "useDescricaoRecolhivel",
           "tipo": "utilitário",
-          "linha": 82,
+          "linha": 83,
           "descricao": "Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.",
           "props": [],
           "reexportaDe": null
@@ -286,7 +286,7 @@
         {
           "nome": "TituloRecolhivel",
           "tipo": "componente",
-          "linha": 122,
+          "linha": 123,
           "descricao": "Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da linha, colado no topo do ícone.",
           "props": [
             "estado",
@@ -298,7 +298,7 @@
         {
           "nome": "CorpoRecolhivel",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 147,
           "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
           "props": [
             "estado",
@@ -310,7 +310,7 @@
         {
           "nome": "BotaoFecharDoAlerta",
           "tipo": "componente",
-          "linha": 167,
+          "linha": 170,
           "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
           "props": [
             "onClick",
@@ -322,7 +322,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 188,
+          "linha": 191,
           "descricao": "",
           "props": [
             "className",
@@ -341,7 +341,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 254,
+          "linha": 258,
           "descricao": "",
           "props": [
             "className",
@@ -352,7 +352,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 267,
+          "linha": 271,
           "descricao": "",
           "props": [
             "className",
@@ -591,7 +591,7 @@
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 42,
+          "linha": 50,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -599,7 +599,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 100,
           "descricao": "",
           "props": [
             "tom",
@@ -613,6 +613,7 @@
             "recolhivel",
             "itens",
             "rotulosDosItens",
+            "rotuloMaisAcoes",
             "className",
             "children"
           ],
@@ -621,8 +622,8 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 183,
-          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 14% no aviso). 32 px de altura no computador e 44 px no toque.",
+          "linha": 287,
+          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.",
           "props": [
             "tom",
             "asChild",
@@ -633,7 +634,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 211,
+          "linha": 315,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.",
           "props": [
             "asChild",
@@ -14759,18 +14760,19 @@
     {
       "arquivo": "src/app/components/ui/nota.tsx",
       "nome": "nota",
-      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação (\"Exemplo fictício: ...\", \"A disponibilidade deve ser confirmada...\"), um \"Para quem: ...\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não se parece com eles: - sem caixa: sem fundo, sem borda e sem cantos;",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem: ...\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado nem a base colorida do ícone dos alertas. - Sempre três partes: ícone, termo em destaque e descrição.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 32,
+          "linha": 37,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
+            "aparencia",
             "className",
             "children"
           ],
@@ -14778,6 +14780,7 @@
         }
       ],
       "tipos": [
+        "AparenciaDaNota",
         "NotaProps",
         "TipoDaNota"
       ],
@@ -22586,7 +22589,7 @@
       "nome": "AlertaComAcaoDoc",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 133,
+      "linha": 132,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
