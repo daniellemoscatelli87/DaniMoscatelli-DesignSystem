@@ -23,6 +23,12 @@ export type ChangeEntry = {
 // optionally, the full record in detalhes (never shown on the site).
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: 'Stepper: smaller and lighter description in the side list', pt: 'Etapas (Stepper): descrição menor e mais leve na lista lateral' },
+    desc: { en: 'In the side list, the description of the step is 12 px and light, under the title.', pt: 'Na lista lateral, a descrição da etapa fica em 12 px e com peso leve, abaixo do título.' },
+    detalhes: { en: 'Rodada 15 (10/12/2026), pedido da dona do produto: "a descrição da etapa pode ter uma fonte menor e peso mais light". A descrição passa de --text-body-sm (14 px) em peso normal para --text-label (12 px) com font-light (300), no --muted-foreground; contraste de cerca de 5,5:1 no fundo do card nos dois design systems.', pt: 'Rodada 15 (10/12/2026), pedido da dona do produto: "a descrição da etapa pode ter uma fonte menor e peso mais light". A descrição passa de --text-body-sm (14 px) em peso normal para --text-label (12 px) com font-light (300), no --muted-foreground; contraste de cerca de 5,5:1 no fundo do card nos dois design systems.' },
+    page: "stepper", anchor: "stepper-modelo-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: 'Stepper: side list without the filled-in data', pt: 'Etapas (Stepper): lista lateral sem os dados preenchidos' },
     desc: { en: 'In the side list, each step shows only its icon, title and short description, as in the accordion.', pt: 'Na lista lateral, cada etapa mostra só o ícone, o título e a descrição curta, como no acordeão.' },
     detalhes: { en: 'Rodada 14 (10/12/2026), pedido da dona do produto: "essa variação do stepper deve seguir a mesma regra adotada para o anterior, a etapa mostra icone, titulo e breve descrição da etapa. Não mostra dados preenchidos". O modelo passa a se chamar Lista lateral; a propriedade resumo sai das etapas, porque nenhum modelo mostra mais o que foi preenchido (o leitor de tela também lê a descrição).', pt: 'Rodada 14 (10/12/2026), pedido da dona do produto: "essa variação do stepper deve seguir a mesma regra adotada para o anterior, a etapa mostra icone, titulo e breve descrição da etapa. Não mostra dados preenchidos". O modelo passa a se chamar Lista lateral; a propriedade resumo sai das etapas, porque nenhum modelo mostra mais o que foi preenchido (o leitor de tela também lê a descrição).' },
