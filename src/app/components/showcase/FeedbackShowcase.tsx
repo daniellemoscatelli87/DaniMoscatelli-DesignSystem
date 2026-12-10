@@ -11,6 +11,7 @@ import {
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
 import { SectionHeader } from "./shared/SectionHeader";
+import { Nota } from "../ui/nota";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { DataTable, DoDont } from "./shared/Guidance";
@@ -53,8 +54,8 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
 type AlertKind = "success" | "error" | "warning" | "info";
 const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: Bi; bg: string; border: string; iconColor: string; titleColor: string }> = {
   success: {
-    icon: CheckCircle2, title: { en: "Changes saved", pt: "Alterações salvas" },
-    msg: { en: "You can keep editing or go back to the dashboard.", pt: "Você pode continuar editando ou voltar ao painel." },
+    icon: CheckCircle2, title: { en: "Deliverables reviewed today", pt: "Entregas revisadas hoje" },
+    msg: { en: "The schedule stays as agreed.", pt: "O cronograma segue como combinado." },
     bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
     border: "border-success/20", iconColor: "text-success-text", titleColor: "text-success-text",
   },
@@ -99,12 +100,12 @@ function AlertaCompactoComFechar() {
   const { t } = useI18n();
   const [visivel, setVisivel] = useState(true);
   if (!visivel) return <Button variant="link" size="sm" className="justify-self-start" onClick={() => setVisivel(true)}>{t("Show the alert again", "Mostrar o alerta de novo")}</Button>;
-  return <UiAlert tom="sucesso" tamanho="compacto" onFechar={() => setVisivel(false)}><AlertTitle>{t("Changes saved", "Alterações salvas")}</AlertTitle></UiAlert>;
+  return <UiAlert tom="sucesso" tamanho="compacto" onFechar={() => setVisivel(false)}><AlertTitle>{t("Deliverables reviewed today.", "Entregas revisadas hoje.")}</AlertTitle></UiAlert>;
 }
 
 /* ── Toast ── */
 const toastTypes = [
-  { tipo: "success", label: { en: "Success", pt: "Sucesso" }, icon: CheckCircle, color: "text-success-text", bg: "bg-card", msg: { en: "Report exported successfully!", pt: "Relatório exportado com sucesso!" } },
+  { tipo: "success", label: { en: "Success", pt: "Sucesso" }, icon: CheckCircle, color: "text-success-text", bg: "bg-card", msg: { en: "Changes saved successfully.", pt: "Alterações salvas com sucesso." } },
   { tipo: "error", label: { en: "Error", pt: "Erro" },   icon: XCircle, color: "text-error-text", bg: "bg-card", msg: { en: "Failed to connect to server.", pt: "Falha ao conectar ao servidor." } },
   { tipo: "warning", label: { en: "Warning", pt: "Aviso" }, icon: AlertCircle,color: "text-warning-text",bg: "bg-card", msg: { en: "Low disk space — 2 GB remaining.", pt: "Pouco espaço em disco — restam 2 GB." } },
   { tipo: "loading", label: "Loading", icon: Loader2,     color: "text-info-text",   bg: "bg-card", msg: { en: "Syncing your data...", pt: "Sincronizando seus dados..." } },
@@ -230,7 +231,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
           <DoDont
             dos={[
-              t("Use the \"x\" for a message that is only news (\"Changes saved\").", "Use o \"x\" para uma mensagem que é só notícia (\"Alterações salvas\")."),
+              t("Use the \"x\" for a message that is only news (\"Deliverables reviewed today\").", "Use o \"x\" para uma mensagem que é só notícia (\"Entregas revisadas hoje\")."),
               t("Give the \"x\" a name that says what it closes when there is more than one alert on the page.", "Dê ao \"x\" um nome que diga o que ele fecha quando houver mais de um alerta na página."),
             ]}
             donts={[
@@ -299,18 +300,18 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           />
         </SubSection>
 
-        <SubSection title={t("Exceptions: title only, description only", "Exceções: só título, só descrição")}>
+        <SubSection title={t("Exception: title only", "Exceção: só título")}>
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "Only the title: when there is nothing for the person to do and a description would invent content. The title sits centred on the icon. Only the description: for a supporting note that does not report something that happened (for example, a highlight in a side panel); it stays regular, centred on the icon. Both are exceptions, not the pattern.",
-                "Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone. Só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, um destaque numa coluna lateral); fica em peso regular, centralizada na altura do ícone. As duas são exceções, não o padrão.",
+                "Only the title: when there is nothing for the person to do and a description would invent content. The title sits centred on the icon and ends with a full stop, because it is the whole message. A supporting sentence without a title (a tip, a remark) is not an alert: use the Note.",
+                "Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone e termina com ponto, porque é a mensagem inteira. Uma frase de apoio sem título (uma dica, uma observação) não é alerta: use a Nota.",
               )}
             </p>
             <div className="space-y-3">
-              <UiAlert tom="sucesso"><AlertTitle>{t("Changes saved", "Alterações salvas")}</AlertTitle></UiAlert>
-              <UiAlert tom="info"><AlertDescription>{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>{t("Deliverables reviewed today.", "Entregas revisadas hoje.")}</AlertTitle></UiAlert>
+              <Nota tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
             </div>
           </ShowcaseCard>
         </SubSection>

@@ -40,7 +40,7 @@ function DemoAvisoDoProjeto() {
           rotuloFechar={t("Close", "Fechar")}
           acoes={<>
             <BotaoDoAlerta><ArrowRight aria-hidden />{t("View deliverables", "Ver entregas")}</BotaoDoAlerta>
-            <LinkDoAlerta onClick={() => setFase("aviso")}>{t("Show the notice again", "Ver o aviso de novo")}</LinkDoAlerta>
+            <LinkDoAlerta onClick={() => setFase("aviso")}>{t("Review notice", "Rever aviso")}</LinkDoAlerta>
           </>}
         >
           {t("The schedule stays as planned.", "O cronograma segue como combinado.")}
@@ -48,12 +48,12 @@ function DemoAvisoDoProjeto() {
       ) : (
         <AlertaComAcao
           tom="aviso"
-          titulo={t("Your project will be paused on Wednesday", "Seu projeto vai ficar pausado na quarta-feira")}
+          titulo={<>{t("Your project will be paused on", "Seu projeto vai ficar pausado na")} <span className="whitespace-nowrap">{t("Wednesday", "quarta-feira")}</span></>}
           acoes={
             <BotaoDoAlerta onClick={() => fase === "aviso" && setFase("confirmando")} aria-busy={fase === "confirmando"}>
               {fase === "confirmando"
                 ? <><Loader2 aria-hidden className="animate-spin motion-reduce:animate-none" />{t("Confirming…", "Confirmando…")}</>
-                : <><ClipboardCheck aria-hidden />{t("Confirm the deliverables are approved", "Confirmar que estão aprovadas")}</>}
+                : <><ClipboardCheck aria-hidden />{t("Confirm approval", "Confirmar aprovação")}</>}
             </BotaoDoAlerta>
           }
         >
@@ -87,7 +87,7 @@ function DemoInfoFechavel() {
           rotuloFechar={t("Close", "Fechar")}
           className="h-full"
           acoes={<>
-            <BotaoDoAlerta>{t("See what changed", "Ver o que mudou")}</BotaoDoAlerta>
+            <BotaoDoAlerta>{t("See updates", "Ver novidades")}</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setAberto(false)}>{t("Not now", "Agora não")}</LinkDoAlerta>
           </>}
         >
@@ -96,7 +96,7 @@ function DemoInfoFechavel() {
       ) : (
         <div className="flex h-full min-h-[120px] flex-col items-start justify-center gap-3 rounded-lg border border-dashed border-border px-6 py-5">
           <p className="text-body-sm text-muted-foreground">{t("You closed the notice.", "Você fechou o aviso.")}</p>
-          <LinkDoAlerta onClick={() => setAberto(true)}>{t("Show again", "Mostrar de novo")}</LinkDoAlerta>
+          <LinkDoAlerta onClick={() => setAberto(true)}>{t("Show notice", "Mostrar aviso")}</LinkDoAlerta>
         </div>
       )}
     </div>
@@ -160,7 +160,7 @@ export function AlertaComAcaoDoc() {
           <AlertaComAcao tom="aviso" titulo={t("Meeting not confirmed", "Reunião sem confirmação")} acoes={<><BotaoDoAlerta>{t("Confirm meeting", "Confirmar reunião")}</BotaoDoAlerta><LinkDoAlerta>{t("Remind me later", "Lembrar depois")}</LinkDoAlerta></>}>
             {t("The kickoff meeting hasn't been confirmed yet. Without it, the research stage can't start.", "A reunião de abertura ainda não foi confirmada. Sem ela, não dá para começar a etapa de pesquisa.")}
           </AlertaComAcao>
-          <AlertaComAcao tom="erro" titulo={t("Your project is paused", "Seu projeto está pausado")} acoes={<><BotaoDoAlerta>{t("Confirm and resume", "Confirmar e retomar")}</BotaoDoAlerta><LinkDoAlerta>{t("View pending items", "Ver pendências")}</LinkDoAlerta></>}>
+          <AlertaComAcao tom="erro" titulo={t("Your project is paused", "Seu projeto está pausado")} acoes={<><BotaoDoAlerta>{t("Resume project", "Retomar projeto")}</BotaoDoAlerta><LinkDoAlerta>{t("View pending items", "Ver pendências")}</LinkDoAlerta></>}>
             {t("The team can't move to the next stage. Confirm the pending items to resume.", "A equipe não consegue avançar para a próxima etapa. Confirme as pendências para retomar.")}
           </AlertaComAcao>
         </div>
