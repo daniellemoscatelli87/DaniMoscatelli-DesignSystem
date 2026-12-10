@@ -259,7 +259,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             />
             <div className="mt-6 grid gap-3 md:grid-cols-2">
               <UiAlert tom="erro" tamanho="compacto"><AlertTitle>{t("Needs attention.", "Precisa de atenção.")}</AlertTitle><AlertDescription>{t("The tax ID does not match the company name.", "O CNPJ não confere com o nome da empresa.")}</AlertDescription></UiAlert>
-              <UiAlert tom="aviso" tamanho="compacto" icone={false}><AlertTitle>{t("Under review.", "Em análise.")}</AlertTitle><AlertDescription>{t("We are checking the documents you sent.", "Estamos conferindo os documentos enviados.")}</AlertDescription></UiAlert>
+              <UiAlert tom="aviso" tamanho="compacto" ocultarIconeNoCelular><AlertTitle>{t("Under review.", "Em análise.")}</AlertTitle><AlertDescription>{t("We are checking the documents you sent.", "Estamos conferindo os documentos enviados.")}</AlertDescription></UiAlert>
               <UiAlert tom="info" tamanho="compacto"><AlertTitle>{t("Draft saved", "Rascunho salvo")}</AlertTitle><AlertDescription>{t("You can finish it later.", "Você pode terminar depois.")}</AlertDescription></UiAlert>
               <AlertaCompactoComFechar />
             </div>
