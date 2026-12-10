@@ -144,7 +144,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
             {titulo}
           </h2>
           {explicacao && <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{explicacao}</p>}
-          {obrigatorios && <p className="mt-5 text-body-sm text-muted-foreground">{obrigatorios}</p>}
+          {obrigatorios && <p className="mt-5 text-body-sm leading-5 text-muted-foreground">{obrigatorios}</p>}
           {erro && (
             <Alert variant="error" className="mt-5">
               <XCircle aria-hidden />
@@ -307,14 +307,14 @@ function BlocoDeRevisao({ valor, titulo, nomeEtapa, resumo = [], onEditar, rotul
       <AccordionTrigger className="min-w-0 items-center py-4 hover:no-underline [&>svg]:size-5 [&>svg]:text-primary-text">
         <span className="min-w-0">
           <span className="block text-body font-bold text-foreground">{titulo}</span>
-          {texto && <span className="mt-1 block truncate text-body-sm font-normal text-muted-foreground">{texto}</span>}
+          {texto && <span className="mt-1 block truncate text-body-sm leading-5 font-normal text-muted-foreground">{texto}</span>}
         </span>
       </AccordionTrigger>
       <AccordionContent>
-        <dl className="grid gap-x-6 gap-y-3 text-body-sm @min-[30rem]/revisao:grid-cols-2">{children}</dl>
+        <dl className="grid gap-x-6 gap-y-3 text-body-sm leading-5 @min-[30rem]/revisao:grid-cols-2">{children}</dl>
         {depois}
         {onEditar && (
-          <button type="button" onClick={onEditar} className={cn("mt-4 rounded-sm text-body-sm font-semibold text-primary-text underline underline-offset-4", foco)}>
+          <button type="button" onClick={onEditar} className={cn("mt-4 rounded-sm text-body-sm leading-5 font-semibold text-primary-text underline underline-offset-4", foco)}>
             {rotuloEditar}
             {nomeEtapa && <span className="sr-only"> {nomeEtapa.toLowerCase()}</span>}
           </button>
