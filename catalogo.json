@@ -14766,13 +14766,14 @@
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 82,
+          "linha": 84,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
             "variante",
+            "borda",
             "className",
             "children"
           ],
@@ -18462,7 +18463,7 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 60,
+          "linha": 99,
           "descricao": "",
           "props": [
             "duration"

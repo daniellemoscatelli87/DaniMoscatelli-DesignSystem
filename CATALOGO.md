@@ -1146,7 +1146,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/nota.tsx](src/app/components/ui/nota.tsx)
 - **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
 - **Componentes:**
-  - `Nota` (props: `tipo`, `rotulo`, `icone`, `variante`, `className`, `children`)
+  - `Nota` (props: `tipo`, `rotulo`, `icone`, `variante`, `borda`, `className`, `children`)
 - **Onde ver:** Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Templates › Preços (`templates#template-pricing`) · Rótulos (`badges`, fora das seções)
 
 ### pagination
