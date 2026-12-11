@@ -32,7 +32,7 @@ toast.success("Registro salvo com sucesso.");
 ## Acessibilidade
 - O texto preenche cada linha até o fim e nunca é cortado.
 - Menos movimento respeitado (sem deslizar, sem linha do tempo, ícone de carregando parado).
-- **Ponto em aberto (contraste):** dentro do toaster, a biblioteca sonner (2.0.3) define as próprias variáveis `--success-text`, `--info-text`, `--warning-text` e `--error-text` em `[data-sonner-toaster][data-sonner-theme=light]`, e elas valem no lugar dos tokens do DS. Por isso o título e o ícone do aviso ficam com as cores da biblioteca. Medido no navegador (Playwright, build estático, tema claro, texto sobre o pixel do fundo do aviso): no computador, sucesso 3,8:1, erro 3,9:1, aviso 2,8:1, informação 4,0:1; no celular, títulos de 2,8:1 a 4,0:1 e descrições (em `--muted-foreground`) de cerca de 4,5:1 a 4,9:1. Os títulos ficam abaixo de 4,5:1 e precisa de correção no componente antes da publicação. A documentação não mostra números de contraste do aviso até lá.
+- **Cores e contraste:** dentro do aviso, a biblioteca sonner (2.0.3) declara as próprias `--success-text`, `--info-text`, `--warning-text` e `--error-text` em `[data-sonner-toaster][data-sonner-theme=light]`, que valiam no lugar dos tokens do DS (título de 2,8:1 a 4,0:1). O `Toaster` passa `inherit` nesses quatro nomes, e o aviso usa os tokens do DS (correção aprovada em 11/12/2026). Título medido no navegador (Playwright, build estático, texto sobre o fundo do aviso), no computador e no celular: sucesso 4,70:1, erro 5,12:1, aviso 4,88:1, informação 4,71:1.
 
 ## Testes
 - `pnpm build` sem erros e `pnpm catalogo:check` em dia.
