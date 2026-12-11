@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Nota } from "../ui/nota";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
   LayoutDashboard, Settings, LogIn, Bell, Users,
@@ -12,7 +13,7 @@ import {
   Moon, Sun, ChevronDown, Package,
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
-  ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb, Star, ArrowRight, PanelsTopLeft,
+  ShieldCheck, Rocket, BarChart, Layout, Minus, Star, ArrowRight, PanelsTopLeft,
   CircleCheck, CircleMinus, Hourglass,
 } from "lucide-react";
 import {
@@ -457,12 +458,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 
                 {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards (só cresce, em vez de vazar, quando o card fica estreito demais). No escuro, caixa neutra e só a lâmpada em amarelo */}
                 {forWhom && (
-                <div className="mb-5 flex gap-2 sm:gap-2 rounded-md border border-warning/30 bg-[var(--warning-muted)] dark:border-border dark:bg-muted px-2 sm:px-3 py-2">
-                  <Lightbulb aria-hidden className="mt-1 h-4 w-4 shrink-0 text-warning-text" />
-                  <p className="min-h-[5.5em] text-body-sm leading-snug text-foreground">
-                    <strong className="font-bold">{t("Who it's for:", "Para quem:")}</strong> {forWhom}
-                  </p>
-                </div>
+                <Nota borda tipo="dica" rotulo={t("Who it's for:", "Para quem:")} className="mb-5 min-h-24">{forWhom}</Nota>
                 )}
 
                 {/* Ocultar / expandir os recursos do plano */}
