@@ -439,7 +439,7 @@ export function InboxTemplate() {
             <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
               <IconeComBase tom="informativo">{React.createElement(n.icone)}</IconeComBase>
               <div className="min-w-0">
-                <h3 className="text-body-lg font-semibold text-foreground [text-wrap:pretty]">{bi(n.titulo)}</h3>
+                <h3 className="text-body-lg font-semibold text-foreground">{bi(n.titulo)}</h3>
                 <p className="text-body-sm text-muted-foreground">{bi(n.quando)}</p>
                 <p className="mt-4 text-body leading-relaxed text-foreground">{bi(n.corpo)}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -511,7 +511,7 @@ function Secao({ selo, titulo, children, faixa = false, className = "" }: { selo
       {(selo || titulo) && (
         <div className="mx-auto mb-8 max-w-2xl text-center">
           {selo && <p className="mb-2 text-label font-semibold uppercase tracking-[0.1em] text-primary-text">{selo}</p>}
-          {titulo && <h2 className="text-h4 font-bold tracking-tight text-foreground [text-wrap:pretty] @2xl/landing:text-h3">{titulo}</h2>}
+          {titulo && <h2 className="text-h4 font-bold tracking-tight text-foreground @2xl/landing:text-h3">{titulo}</h2>}
         </div>
       )}
       {children}
@@ -580,10 +580,10 @@ export function LandingTemplate() {
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-[var(--primary-muted)] px-3 py-1 text-label font-semibold text-primary-text">
             <Sparkles aria-hidden className="size-3.5" /> {t("New: built-in AI in the dashboard", "Novo: IA integrada ao dashboard")}
           </span>
-          <h1 className="mb-4 text-h2 font-black leading-[1.1] tracking-[-0.04em] text-foreground [text-wrap:pretty] @2xl/landing:text-display-md">
+          <h1 className="mb-4 text-h2 font-black leading-[1.1] tracking-[-0.04em] text-foreground @2xl/landing:text-display-md">
             {t("The SaaS platform that ", "A plataforma SaaS que ")}<span className="text-primary-text">{t("accelerates your growth", "acelera o seu crescimento")}</span>{t(" for real", " de verdade")}
           </h1>
-          <p className="mx-auto mb-8 max-w-lg text-body leading-relaxed text-muted-foreground [text-wrap:pretty]">
+          <p className="mx-auto mb-8 max-w-lg text-body leading-relaxed text-muted-foreground">
             {t("Real-time analytics, smart AI automations and enterprise infrastructure, all in one dashboard your team will love.", "Análises em tempo real, automações inteligentes com IA e infraestrutura de empresa, tudo em um dashboard que sua equipe vai adorar.")}
           </p>
           {inscrito ? (
@@ -656,7 +656,7 @@ export function LandingTemplate() {
           ].map(c => (
             <Card key={c.titulo} className={`gap-3 p-5 ${c.largo ? "@2xl/landing:col-span-2" : ""}`}>
               <IconeComBase tom="informativo" tamanho="sm">{c.icone}</IconeComBase>
-              <h3 className="text-body font-bold text-foreground [text-wrap:pretty]">{c.titulo}</h3>
+              <h3 className="text-body font-bold text-foreground">{c.titulo}</h3>
               <p className="text-body-sm leading-snug text-muted-foreground">{c.texto}</p>
               {c.chips.length > 0 && <div className="flex flex-wrap gap-2">{c.chips.map(ch => <span key={ch} className="ds-etiqueta-tema">{ch}</span>)}</div>}
             </Card>
