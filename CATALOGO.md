@@ -1144,9 +1144,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### nota
 
 - **Arquivo:** [src/app/components/ui/nota.tsx](src/app/components/ui/nota.tsx)
-- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
+- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Card branco (--card) com cantos --radius-lg. - Três partes: ícone, termo em destaque e descrição.
 - **Componentes:**
-  - `Nota` (props: `tipo`, `rotulo`, `icone`, `variante`, `borda`, `className`, `children`)
+  - `Nota` (props: `tipo`, `rotulo`, `icone`, `borda`, `className`, `children`)
 - **Onde ver:** Feedback › Nota (`feedback#nota`) · Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · e mais 2 seções (ver `catalogo.json`)
 
 ### pagination
@@ -1845,9 +1845,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1130](src/app/components/showcase/GraficosShowcase.tsx#L1130) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
 | Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:168](src/app/components/showcase/DataShowcase.tsx#L168) | `ConteudoDaDicaDeGrafico` | 3 |
 | Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:261](src/app/components/showcase/DataShowcase.tsx#L261) | `Button`, `ChipDeEstado`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink` | 8 |
-| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:635](src/app/components/showcase/FeedbackShowcase.tsx#L635) |  | 4 |
-| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:678](src/app/components/showcase/FeedbackShowcase.tsx#L678) | `Skeleton` | 7 |
-| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:755](src/app/components/showcase/FeedbackShowcase.tsx#L755) |  | 4 |
+| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:620](src/app/components/showcase/FeedbackShowcase.tsx#L620) |  | 4 |
+| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:663](src/app/components/showcase/FeedbackShowcase.tsx#L663) | `Skeleton` | 7 |
+| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:740](src/app/components/showcase/FeedbackShowcase.tsx#L740) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:131](src/app/components/showcase/IconsShowcase.tsx#L131) |  | 7 |
 | Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:217](src/app/components/showcase/OverlaysShowcase.tsx#L217) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |

@@ -354,7 +354,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             </p>
             <div className="space-y-3">
               <UiAlert tom="sucesso"><AlertTitle>{t("Deliverables reviewed today.", "Entregas revisadas hoje.")}</AlertTitle></UiAlert>
-              <Nota tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
+              <Nota borda tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
             </div>
           </ShowcaseCard>
           <div className="mt-3">
@@ -431,39 +431,25 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       <section id="nota">
         <SectionHeader title={t("Note", "Nota")} description={t("Short supporting text next to a content: a filling tip, a remark, a “Who it's for” in a card. It is not an alert nor a temporary notice: it does not tell about an event or a state (success, warning, error) and it does not go away. That is why it does not use the state colours. Component Nota, in ui/nota.tsx.", "Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um “Para quem” num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. Componente Nota, em ui/nota.tsx.")} />
 
-        <SubSection title={t("Box (default)", "Caixa (padrão)")}>
-          <ShowcaseCard>
-            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              {t(
-                "A box with a thin border, a light grey background and 16 px corners, in three parts: icon, highlighted term and description. On the left, the icon in a 44 px round base (light pink base, icon in the brand colour) with the bold term below it, centred; a vertical line separates this column from the description, on the right. A decorative wave in two light greys sits in the bottom right corner, behind the text.",
-                "Caixa com borda fina, fundo cinza claro e cantos de 16 px, em três partes: ícone, termo em destaque e descrição. À esquerda, o ícone numa base redonda de 44 px (base rosa clara, ícone na cor da marca) e, embaixo, o termo em negrito, centralizado; uma linha vertical separa essa coluna da descrição, à direita. Uma onda decorativa em dois tons de cinza claro fica no canto inferior direito, por trás do texto.",
-              )}
-            </p>
-            <div className="grid gap-4">
-              <Nota tipo="dica">{t("Use the name people know the company by, as on the shop front.", "Use o nome pelo qual as pessoas conhecem a empresa, como na fachada.")}</Nota>
-              <Nota tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-
-        <SubSection title={t("White", "Branca")}>
+        <SubSection title={t("Model", "Modelo")}>
           <div id="nota-branca" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "variante=\"branca\": the same content in a white card. The icon stands alone on the left, in a 40 px round base; on the right, the bold term on top and the description below, with no dividing line. The wave sits in the bottom left corner, near the icon, in the colour of the icon base. On a grey background (the page, for example) it has no border: the background already separates the card. On a white or very light background, add borda: a thin 1 px border in the border colour, so the card does not blend into the page.",
-                "variante=\"branca\": o mesmo conteúdo num card branco. O ícone fica sozinho à esquerda, numa base redonda de 40 px; à direita, o termo em negrito em cima e a descrição embaixo, sem linha de separação. A onda fica no canto inferior esquerdo, perto do ícone, na cor da base do ícone. Sobre um fundo cinza (a página, por exemplo), fica sem borda: o fundo já separa o card. Sobre um fundo branco ou muito claro, use borda: uma borda fina de 1 px na cor das bordas, para o card não se misturar com a página.",
+                "A white card with 16 px corners, in three parts: icon, highlighted term and description. The icon stands alone on the left, in a 40 px round base (light pink base, icon in the brand colour); on the right, the bold term on top and the description below, with no dividing line. A decorative wave sits in the bottom left corner, near the icon, in the colour of the icon base. On a grey background (the page, for example) it has no border: the background already separates the card. On a white or very light background (inside a card, for example), add borda: a thin 1 px border in the border colour, so the note does not blend into the background.",
+                "Card branco com cantos de 16 px, em três partes: ícone, termo em destaque e descrição. O ícone fica sozinho à esquerda, numa base redonda de 40 px (base rosa clara, ícone na cor da marca); à direita, o termo em negrito em cima e a descrição embaixo, sem linha de separação. Uma onda decorativa fica no canto inferior esquerdo, perto do ícone, na cor da base do ícone. Sobre um fundo cinza (a página, por exemplo), fica sem borda: o fundo já separa o card. Sobre um fundo branco ou muito claro (dentro de um card, por exemplo), use borda: uma borda fina de 1 px na cor das bordas, para a nota não se misturar com o fundo.",
               )}
             </p>
             <div className="grid gap-4">
               <MolduraDoExemplo rotulo={t("On the grey page: no border", "Sobre a página cinza: sem borda")}>
-                <div className="p-4 sm:p-6">
-                  <Nota variante="branca" tipo="dica">{t("Answer in your own words: there are no right answers.", "Responda com suas palavras: não há respostas certas.")}</Nota>
+                <div className="grid gap-4 p-4 sm:p-6">
+                  <Nota tipo="dica">{t("Answer in your own words: there are no right answers.", "Responda com suas palavras: não há respostas certas.")}</Nota>
+                  <Nota tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
                 </div>
               </MolduraDoExemplo>
               <MolduraDoExemplo rotulo={t("On white: with borda", "Sobre o branco: com borda")}>
                 <div className="bg-card p-4 sm:p-6">
-                  <Nota variante="branca" borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
+                  <Nota borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
                 </div>
               </MolduraDoExemplo>
             </div>
@@ -479,8 +465,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               [`tipo="observacao" ${t("(default)", "(padrão)")}`, t("A clarification. Note-pad icon; term “Remark”.", "Um esclarecimento. Ícone de bloco de anotação; termo “Observação”.")],
               ["rotulo", t("Swaps the term (“Who it's for”, “Fictitious example”). A “:” at the end is removed, because the term stands alone.", "Troca o termo (“Para quem”, “Exemplo fictício”). Um “:” no fim do termo é tirado, porque o termo fica sozinho.")],
               ["icone", t("Swaps the icon of the type (a lucide icon).", "Troca o ícone do tipo (um ícone lucide).")],
-              ["variante", t("\"caixa\" (default) or \"branca\".", "\"caixa\" (padrão) ou \"branca\".")],
-              ["borda", t("Only in the white variant: thin border, for a white or very light background.", "Só na variante branca: borda fina, para fundo branco ou muito claro.")],
+              ["borda", t("Thin border, for a white or very light background.", "Borda fina, para fundo branco ou muito claro.")],
             ]}
           />
           <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
@@ -488,7 +473,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </p>
           <div className="mt-4">
             <ShowcaseCard>
-              <Nota tipo="dica" rotulo={t("Who it's for:", "Para quem:")}>{t("Teams starting their first research project.", "Equipes começando o primeiro projeto de pesquisa.")}</Nota>
+              <Nota borda tipo="dica" rotulo={t("Who it's for:", "Para quem:")}>{t("Teams starting their first research project.", "Equipes começando o primeiro projeto de pesquisa.")}</Nota>
             </ShowcaseCard>
           </div>
         </SubSection>
@@ -498,13 +483,13 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "The note follows its own width, not the screen's. Below 28 rem (on the phone or in a price card), the box puts a 32 px icon and the term side by side at the top, a horizontal line below them and the description underneath, across the whole width. The white one keeps the icon on the left, with a 32 px base. The description is 14 px with 20 px lines, in grey, and each line goes to the end before breaking.",
-                "A nota segue a própria largura, não a da tela. Abaixo de 28 rem (no celular ou num card de preço), a caixa põe o ícone de 32 px e o termo lado a lado no topo, uma linha horizontal embaixo deles e a descrição abaixo, na largura toda. A branca mantém o ícone à esquerda, com base de 32 px. A descrição tem 14 px e linhas de 20 px, em cinza, e cada linha vai até o fim antes de quebrar.",
+                "The note follows its own width, not the screen's. Below 28 rem (on the phone or in a price card), the icon stays on the left with a 32 px base, and the paddings get smaller. The description is 14 px with 20 px lines, in grey, and each line goes to the end before breaking.",
+                "A nota segue a própria largura, não a da tela. Abaixo de 28 rem (no celular ou num card de preço), o ícone continua à esquerda, com base de 32 px, e os respiros diminuem. A descrição tem 14 px e linhas de 20 px, em cinza, e cada linha vai até o fim antes de quebrar.",
               )}
             </p>
             <div className="grid max-w-sm gap-4">
-              <Nota tipo="dica">{t("Use the name people know the company by.", "Use o nome pelo qual as pessoas conhecem a empresa.")}</Nota>
-              <Nota variante="branca" borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
+              <Nota borda tipo="dica">{t("Use the name people know the company by.", "Use o nome pelo qual as pessoas conhecem a empresa.")}</Nota>
+              <Nota borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
             </div>
           </ShowcaseCard>
         </SubSection>
@@ -523,7 +508,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           dos={[
             t("Use the Note for a tip or a remark next to a field, a step or a card.", "Use a Nota para uma dica ou observação ao lado de um campo, de uma etapa ou de um card."),
             t("Pick the type by the meaning: dica to suggest how to do it, observacao to clarify.", "Escolha o tipo pelo sentido: dica para sugerir como fazer, observacao para esclarecer."),
-            t("On a white or very light background, use the white note with borda.", "Sobre fundo branco ou muito claro, use a nota branca com borda."),
+            t("On a white or very light background, use the note with borda.", "Sobre fundo branco ou muito claro, use a nota com borda."),
           ]}
           donts={[
             t("Don't use the Note for an event or a state (saved, failed, expired): that is an Alert or a temporary notice.", "Não use a Nota para um acontecimento ou estado (salvou, falhou, venceu): isso é Alerta ou aviso temporário."),

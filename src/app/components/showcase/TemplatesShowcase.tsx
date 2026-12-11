@@ -458,7 +458,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 
                 {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards (só cresce, em vez de vazar, quando o card fica estreito demais). No escuro, caixa neutra e só a lâmpada em amarelo */}
                 {forWhom && (
-                <Nota tipo="dica" rotulo={t("Who it's for:", "Para quem:")} className="mb-5 min-h-24">{forWhom}</Nota>
+                <Nota borda tipo="dica" rotulo={t("Who it's for:", "Para quem:")} className="mb-5 min-h-24">{forWhom}</Nota>
                 )}
 
                 {/* Ocultar / expandir os recursos do plano */}
