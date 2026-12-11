@@ -13,6 +13,7 @@ import { ChipDeEstado } from "../../ui/chip-de-estado";
 import { Button } from "../../ui/button";
 import { Badge } from "../../ui/badge";
 import { Alert, AlertTitle, AlertDescription } from "../../ui/alert";
+import { Nota } from "../../ui/nota";
 import { Switch } from "../../ui/switch";
 import { Label } from "../../ui/label";
 import { SegmentedControl } from "../../ui/segmented-control";
@@ -316,7 +317,7 @@ function DemoInterativa() {
           textoDaBusca={t("Name, e-mail or city", "Nome, e-mail ou cidade")}
           filtros={r.filtros ? filtrosDeExemplo(t) : undefined}
           filtrosEm={r.filtrosPainel ? "painel" : "menu"}
-          aviso={(aba) => (aba === "arquivado" ? <Alert variant="info"><Info aria-hidden /><AlertTitle>{t("Archived records stay out of the other tabs", "Registros arquivados ficam fora das outras abas")}</AlertTitle><AlertDescription>{t("To bring one back, select it and use Change status.", "Para trazer um de volta, selecione e use Mudar situação.")}</AlertDescription></Alert> : null)}
+          aviso={(aba) => (aba === "arquivado" ? <Nota borda tipo="observacao">{t("Archived records stay out of the other tabs. To bring one back, select it and use Change status.", "Registros arquivados ficam fora das outras abas. Para trazer um de volta, selecione e use Mudar situação.")}</Nota> : null)}
           escolherColunas={r.colunas}
           selecionavel={r.selecao}
           acoesEmLote={[
@@ -751,7 +752,7 @@ function AvisosNaTabela() {
   const base = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("record", "registro"), plural: t("records", "registros") }, textos: textosDaDemo(t), nivel: 4 as const, linhas: dados, colunas: cols, paginar: false as const, porPagina: 3, buscarEm: (x: RegistroDeExemplo) => x.nome, textoDaBusca: t("Name", "Nome") };
   const cenarios: { id: string; rotulo: string; titulo: string; aviso: React.ReactNode }[] = [
     { id: "explica", rotulo: t("Explains the tab", "Explica a aba"), titulo: t("Archived records", "Registros arquivados"), aviso: (
-      <Alert variant="info"><Info aria-hidden /><AlertTitle>{t("Archived records stay out of the other tabs", "Registros arquivados ficam fora das outras abas")}</AlertTitle><AlertDescription>{t("To bring one back, open its menu and choose Restore.", "Para trazer um de volta, abra o menu dele e escolha Restaurar.")}</AlertDescription></Alert>
+      <Nota borda tipo="observacao">{t("Archived records stay out of the other tabs. To bring one back, open its menu and choose Restore.", "Registros arquivados ficam fora das outras abas. Para trazer um de volta, abra o menu dele e escolha Restaurar.")}</Nota>
     ) },
     { id: "andamento", rotulo: t("Something in progress", "Algo em andamento"), titulo: t("Imported records", "Registros importados"), aviso: (
       <Alert variant="warning"><CircleAlert aria-hidden /><AlertTitle>{t("Import in progress: 120 of 480 records", "Importação em andamento: 120 de 480 registros")}</AlertTitle><AlertDescription>{t("The list fills in by itself; you can keep working.", "A lista se completa sozinha; você pode continuar trabalhando.")}</AlertDescription></Alert>
@@ -961,7 +962,7 @@ export function SecaoTabelaMestre() {
       </div>
       <div className="space-y-4">
         <SubTitle>{t("Notices inside the table", "Avisos dentro da tabela")}</SubTitle>
-        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("The notice goes between the tabs and the search, with room above and below, so it touches neither. Use the DS Alert: a short bold title with what is happening and a description with what the person can do. It can change with the tab.", "O aviso fica entre as abas e a busca, com respiro em cima e embaixo, para não colar em nenhum dos dois. Use o Alert do DS: um título curto, em negrito, com o que está acontecendo, e a descrição com o que a pessoa pode fazer. Ele pode mudar com a aba.")}</p>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("The notice goes between the tabs and the search, with room above and below, so it touches neither. It can change with the tab. When the text only explains the tab (what it shows and how to use it), use the Note with borda: it is not an event. When it tells something that happens (an import in progress, done or with an error), use the DS Alert: a short bold title with what is happening and a description with what the person can do.", "O aviso fica entre as abas e a busca, com respiro em cima e embaixo, para não colar em nenhum dos dois. Ele pode mudar com a aba. Quando o texto só explica a aba (o que ela mostra e como usar), use a Nota com borda: não é um acontecimento. Quando conta algo que acontece (uma importação em andamento, concluída ou com erro), use o Alert do DS: um título curto, em negrito, com o que está acontecendo, e a descrição com o que a pessoa pode fazer.")}</p>
         <AvisosNaTabela />
       </div>
       <div className="space-y-4">

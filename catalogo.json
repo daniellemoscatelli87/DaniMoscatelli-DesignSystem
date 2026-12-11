@@ -425,24 +425,10 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
-          "ancora": "tm-largura",
-          "titulo": "Largura da tabela",
-          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
-          "uso": "direto",
-          "exports": [
-            "Alert",
-            "AlertTitle",
-            "AlertDescription"
-          ]
-        },
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -1302,7 +1288,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1363,7 +1349,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "BalaoDeAcoesEmLote"
@@ -2240,7 +2226,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2852,7 +2838,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3980,7 +3966,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3992,7 +3978,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -6557,7 +6543,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -10245,7 +10231,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13662,7 +13648,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -15170,6 +15156,30 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tm-largura",
+          "titulo": "Largura da tabela",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 297,
+          "uso": "direto",
+          "exports": [
+            "Nota"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 882,
+          "uso": "direto",
+          "exports": [
+            "Nota"
+          ]
+        },
+        {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
           "ancora": "alerts",
@@ -15819,7 +15829,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "direto",
           "exports": [
             "LinkVerTudo"
@@ -15926,7 +15936,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Variacao",
@@ -16869,7 +16879,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Progress"
@@ -17655,7 +17665,7 @@
           "ancora": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 292,
+          "linha": 293,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17667,7 +17677,7 @@
           "ancora": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 294,
+          "linha": 295,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17679,7 +17689,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17691,7 +17701,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17958,7 +17968,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -17974,7 +17984,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -19323,7 +19333,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19464,7 +19474,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -19524,7 +19534,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296,
+          "linha": 297,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DetalhesDaLinha"
@@ -19597,7 +19607,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 409,
+          "linha": 410,
           "descricao": "",
           "props": [
             "linhas",
@@ -19653,7 +19663,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 1132,
+          "linha": 1133,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",
@@ -19680,7 +19690,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "TabelaMestre",
@@ -23307,7 +23317,7 @@
       "nome": "BalaoSozinho",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-      "linha": 360,
+      "linha": 361,
       "descricao": "O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias.",
       "pagina": "data",
       "paginaRotulo": "Exibição de dados",
@@ -23318,7 +23328,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881
+          "linha": 882
         }
       ],
       "usaComponentes": [
@@ -28539,27 +28549,27 @@
           "titulo": "Ao tocar na linha",
           "tituloEn": "Tapping the row",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 292
+          "linha": 293
         },
         {
           "id": "tm-estado",
           "titulo": "Estado",
           "tituloEn": "State",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 294
+          "linha": 295
         },
         {
           "id": "tm-largura",
           "titulo": "Largura da tabela",
           "tituloEn": "Table width",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 296
+          "linha": 297
         },
         {
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 881
+          "linha": 882
         }
       ]
     },
