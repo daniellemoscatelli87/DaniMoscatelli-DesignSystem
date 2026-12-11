@@ -11,9 +11,11 @@ import {
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
 import { SectionHeader } from "./shared/SectionHeader";
+import { Nota } from "../ui/nota";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { DataTable, DoDont } from "./shared/Guidance";
+import { MolduraDoExemplo } from "./shared/DocDeComponente";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { EstadoVazio } from "../ui/estado-vazio";
@@ -49,63 +51,56 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
   );
 }
 
-/* ── Alert component ── */
-type AlertKind = "success" | "error" | "warning" | "info";
-const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: Bi; bg: string; border: string; iconColor: string; titleColor: string }> = {
-  success: {
-    icon: CheckCircle2, title: { en: "Changes saved", pt: "Alterações salvas" },
-    msg: { en: "You can keep editing or go back to the dashboard.", pt: "Você pode continuar editando ou voltar ao painel." },
-    bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
-    border: "border-success/20", iconColor: "text-success-text", titleColor: "text-success-text",
-  },
-  info: {
-    icon: Info, title: { en: "New features available", pt: "Novos recursos disponíveis" },
-    msg: { en: "See what changed in the dashboard under What's new.", pt: "Veja o que mudou no painel em Novidades." },
-    bg: "bg-[var(--info-muted,rgba(29,78,216,0.07))]",
-    border: "border-info/20", iconColor: "text-info-text", titleColor: "text-info-text",
-  },
-  warning: {
-    icon: AlertCircle, title: { en: "Subscription expiring", pt: "Assinatura prestes a expirar" },
-    msg: { en: "Update the payment within 3 days to avoid interruptions.", pt: "Atualize o pagamento em até 3 dias para evitar interrupções." },
-    bg: "bg-[var(--warning-muted,rgba(180,83,9,0.07))]",
-    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-warning-text",
-  },
-  error: {
-    icon: XCircle, title: { en: "No connection to the server", pt: "Sem conexão com o servidor" },
-    msg: { en: "Check your internet and try again.", pt: "Confira sua internet e tente novamente." },
-    bg: "bg-[var(--error-muted,rgba(140,27,27,0.07))]",
-    border: "border-error/20", iconColor: "text-error-text", titleColor: "text-error-text",
-  },
-};
+/* ── Alertas: textos de exemplo (fictícios), um por tom ── */
+type TomDeExemplo = "neutro" | "info" | "sucesso" | "aviso" | "erro";
+const EXEMPLOS_DE_ALERTA: { tom: TomDeExemplo; titulo: Bi; descricao: Bi }[] = [
+  { tom: "neutro", titulo: { en: "Sync scheduled", pt: "Sincronização agendada" }, descricao: { en: "The data will be updated at 6 pm.", pt: "Os dados serão atualizados às 18h." } },
+  { tom: "info", titulo: { en: "New features available", pt: "Novos recursos disponíveis" }, descricao: { en: "See what changed in the dashboard under What's new.", pt: "Veja o que mudou no painel em Novidades." } },
+  { tom: "sucesso", titulo: { en: "Deliverables reviewed today", pt: "Entregas revisadas hoje" }, descricao: { en: "The schedule stays as agreed.", pt: "O cronograma segue como combinado." } },
+  { tom: "aviso", titulo: { en: "Subscription expiring", pt: "Assinatura prestes a expirar" }, descricao: { en: "Update the payment within 3 days to avoid interruptions.", pt: "Atualize o pagamento em até 3 dias para evitar interrupções." } },
+  { tom: "erro", titulo: { en: "No connection to the server", pt: "Sem conexão com o servidor" }, descricao: { en: "Check your internet and try again.", pt: "Confira sua internet e tente novamente." } },
+];
 
-function Alert({ kind, dismissible = false }: { kind: AlertKind; dismissible?: boolean }) {
-  const { t, bi } = useI18n();
-  const [visible, setVisible] = useState(true);
-  const cfg = alertConfig[kind];
-  const Icon = cfg.icon;
-  if (!visible) return null;
-  // Componente real (ui/alert), o mesmo que o produto copia
+/* Contraste medido no navegador (Playwright, build estático, 1280 px, 11/12/2026): cor do texto sobre o pixel do fundo
+   de cada alerta, dentro do card da demonstração, nos temas claro e escuro. Título na cor de texto do tom; descrição em
+   --muted-foreground. [claro, escuro] */
+const CONTRASTE_DO_ALERTA: { tom: TomDeExemplo; titulo: [number, number]; descricao: [number, number] }[] = [
+  { tom: "neutro", titulo: [17.43, 14.55], descricao: [5.51, 6.06] },
+  { tom: "info", titulo: [5.04, 4.39], descricao: [5.07, 5.51] },
+  { tom: "sucesso", titulo: [5.04, 6.95], descricao: [5.08, 5.4] },
+  { tom: "aviso", titulo: [5.13, 8.03], descricao: [5.18, 5.15] },
+  { tom: "erro", titulo: [5.57, 5.99], descricao: [4.93, 5.48] },
+];
+
+/** Razão de contraste no formato do idioma ("5,0:1" ou "5.0:1"), com o aviso quando fica abaixo do AA. */
+function formatarContraste(n: number, lang: string, t: TFn) {
+  const v = (Math.floor(n * 10) / 10).toFixed(1);
+  return `${lang === "pt" ? v.replace(".", ",") : v}:1${n < 4.5 ? ` ${t("(below 4.5:1)", "(abaixo de 4,5:1)")}` : ""}`;
+}
+
+/** Alerta de exemplo com "x": some ao fechar e volta pelo link, para a demonstração não ficar vazia. */
+function AlertaQueFecha({ tom, titulo, descricao }: { tom: TomDeExemplo; titulo: string; descricao?: string }) {
+  const { t } = useI18n();
+  const [visivel, setVisivel] = useState(true);
+  if (!visivel) return <Button variant="link" size="sm" className="justify-self-start" onClick={() => setVisivel(true)}>{t("Show the alert again", "Mostrar o alerta de novo")}</Button>;
   return (
-    <UiAlert variant={kind} className={dismissible ? "pr-[52px]" : ""}>
-      <Icon aria-hidden />
-      <AlertTitle>{bi(cfg.title)}</AlertTitle>
-      <AlertDescription>{bi(cfg.msg)}</AlertDescription>
-      {dismissible && (
-        <button aria-label={t("Dismiss", "Dispensar")} onClick={() => setVisible(false)} className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors duration-[var(--duration-fast)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_10%,transparent)] hover:text-foreground motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-          <X className="h-4 w-4" aria-hidden />
-        </button>
-      )}
+    <UiAlert tom={tom} onFechar={() => setVisivel(false)} rotuloFechar={t("Dismiss", "Dispensar")}>
+      <AlertTitle>{titulo}</AlertTitle>
+      {descricao && <AlertDescription>{descricao}</AlertDescription>}
     </UiAlert>
   );
 }
 
-/* ── Toast ── */
-const toastTypes = [
-  { tipo: "success", label: { en: "Success", pt: "Sucesso" }, icon: CheckCircle, color: "text-success-text", bg: "bg-card", msg: { en: "Report exported successfully!", pt: "Relatório exportado com sucesso!" } },
-  { tipo: "error", label: { en: "Error", pt: "Erro" },   icon: XCircle, color: "text-error-text", bg: "bg-card", msg: { en: "Failed to connect to server.", pt: "Falha ao conectar ao servidor." } },
-  { tipo: "warning", label: { en: "Warning", pt: "Aviso" }, icon: AlertCircle,color: "text-warning-text",bg: "bg-card", msg: { en: "Low disk space — 2 GB remaining.", pt: "Pouco espaço em disco — restam 2 GB." } },
-  { tipo: "loading", label: "Loading", icon: Loader2,     color: "text-info-text",   bg: "bg-card", msg: { en: "Syncing your data...", pt: "Sincronizando seus dados..." } },
+/* ── Aviso temporário (toast): exemplos com título e descrição de até 30 caracteres cada ── */
+type TipoDoAviso = "success" | "error" | "warning" | "info" | "loading";
+const AVISOS_DE_EXEMPLO: { tipo: TipoDoAviso; rotulo: Bi; titulo: Bi; descricao?: Bi }[] = [
+  { tipo: "success", rotulo: { en: "Success", pt: "Sucesso" }, titulo: { en: "Record saved successfully.", pt: "Registro salvo com sucesso." } },
+  { tipo: "error", rotulo: { en: "Error", pt: "Erro" }, titulo: { en: "Couldn't save", pt: "Não foi possível salvar" }, descricao: { en: "Check your connection.", pt: "Verifique a conexão." } },
+  { tipo: "warning", rotulo: { en: "Warning", pt: "Aviso" }, titulo: { en: "Payment pending", pt: "Pagamento pendente" }, descricao: { en: "Update the card by Friday.", pt: "Atualize o cartão até sexta." } },
+  { tipo: "info", rotulo: { en: "Information", pt: "Informação" }, titulo: { en: "New version available", pt: "Nova versão disponível" }, descricao: { en: "Reload the page.", pt: "Recarregue a página." } },
+  { tipo: "loading", rotulo: { en: "Loading", pt: "Carregando" }, titulo: { en: "Saving changes", pt: "Salvando alterações" } },
 ];
+
 
 /* ── Skeleton ── */
 
@@ -199,25 +194,120 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── ALERTS ── */}
       {parte === "feedback" && (
       <section id="alerts">
-        <SectionHeader title={t("Alerts", "Alertas")} description={t("Status messages for feedback, warnings, and errors. All alerts follow the same pattern: icon with base, a short bold title that says what happened, a regular description that says what the person can do, and a background in the state colour. Without an action, use the plain Alert; when the reader needs to act, use the Alert with action.", "Mensagens de status para feedback, avisos e erros. Todos os alertas seguem o mesmo padrão: ícone com base, um título curto em negrito que diz o que aconteceu, uma descrição em peso regular que diz o que a pessoa pode fazer e fundo com a cor do estado. Sem ação, use o Alerta simples; quando a pessoa precisa agir, use o Alerta com ação.")} />
-        <SubSection title={t("Alert Variants", "Variantes de alerta")}>
+        <SectionHeader title={t("Alerts", "Alertas")} description={t("Messages about a state on the page: something worked, needs attention or went wrong. Every alert follows the same pattern: an icon with a base, a short bold title in the colour of the state that says what happened, a description in grey that says what the person can do, and a light background and border in the colour of the state. Without an action, use the Alert; when the person needs to act, use the Alert with action. A tip or a remark is not an alert: use the Note.", "Mensagens sobre um estado da página: algo deu certo, pede atenção ou deu errado. Todo alerta segue o mesmo padrão: ícone com base, um título curto em negrito na cor do estado, que diz o que aconteceu, uma descrição em cinza, que diz o que a pessoa pode fazer, e fundo e borda claros na cor do estado. Sem ação, use o Alerta; quando a pessoa precisa agir, use o Alerta com ação. Dica ou observação não é alerta: use a Nota.")} />
+        <SubSection title={t("Tones", "Tons")}>
           <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Choose the tone with tom. Each tone has its own icon, so the same message always has the same sign: the alert puts the icon by itself. Warning and error are read out at once by screen readers (role=\"alert\"); the others are read when the person gets there (role=\"status\").",
+                "Escolha o tom com tom. Cada tom tem o próprio ícone, para a mesma mensagem ter sempre o mesmo sinal: o alerta põe o ícone sozinho. Aviso e erro são lidos na hora pelos leitores de tela (role=\"alert\"); os outros, quando a pessoa chega até eles (role=\"status\").",
+              )}
+            </p>
             <div className="space-y-3">
-              {(Object.keys(alertConfig) as AlertKind[]).map(k => (
-                <Alert key={k} kind={k} />
+              {EXEMPLOS_DE_ALERTA.map(e => (
+                <UiAlert key={e.tom} tom={e.tom}>
+                  <AlertTitle>{bi(e.titulo)}</AlertTitle>
+                  <AlertDescription>{bi(e.descricao)}</AlertDescription>
+                </UiAlert>
               ))}
+            </div>
+          </ShowcaseCard>
+          <DataTable
+            head={[t("Tone", "Tom"), t("Icon", "Ícone"), t("When", "Quando"), t("Screen reader", "Leitor de tela")]}
+            rows={[
+              ["neutro", t("“i” in grey", "“i” em cinza"), t("A notice with no state", "Um recado sem estado"), "status"],
+              ["info", t("“i” in a circle", "“i” no círculo"), t("Useful information, no problem", "Uma informação útil, sem problema"), "status"],
+              ["sucesso", t("Check in a circle", "Check no círculo"), t("Something worked", "Algo deu certo"), "status"],
+              ["aviso", t("“!” in a circle", "“!” no círculo"), t("Something needs attention", "Algo pede atenção"), "alert"],
+              ["erro", t("“X” in a circle", "“X” no círculo"), t("Something went wrong or is blocked", "Algo deu errado ou está bloqueado"), "alert"],
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("One size: compact", "Um tamanho só: compacto")}>
+          <div id="alerta-compacto" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "The alert has a single size, compact on the computer and on the phone, so it never takes too much room: the same alert works alone on the page or inside a card, a form step or a list. The tamanho prop is still accepted, so older code keeps working, but \"padrao\" and \"compacto\" now look the same.",
+                "O alerta tem um tamanho só, compacto no computador e no celular, para nunca ocupar espaço demais: o mesmo alerta serve sozinho na página ou dentro de um card, de uma etapa de cadastro ou de uma lista. A prop tamanho continua aceita, para o código antigo seguir funcionando, mas \"padrao\" e \"compacto\" hoje têm o mesmo desenho.",
+              )}
+            </p>
+            <DataTable
+              head={[t("Part", "Parte"), t("How it looks", "Como fica")]}
+              rows={[
+                [t("Box", "Caixa"), t("12 × 16 px padding and 16 px corners. Card background with the colour of the state at 7% (9% in the warning) and border at 22%. The neutral one keeps the card background and border.", "Respiro de 12 × 16 px e cantos de 16 px. Fundo do card com a cor do estado a 7% (9% no aviso) e borda a 22%. O neutro fica com o fundo e a borda do card.")],
+                [t("Icon", "Ícone"), t("Always there, on the left: a 40 px base with 12 px corners, in the colour of the state at 18% (30% in the warning, so the light amber does not disappear), with a 20 px icon. The neutral one has a grey base and a grey icon.", "Sempre presente, à esquerda: base de 40 px com cantos de 12 px, na cor do estado a 18% (30% no aviso, para o âmbar claro não sumir), com ícone de 20 px. O neutro tem base cinza e ícone cinza.")],
+                [t("Icon on the phone", "Ícone no celular"), t("With ocultarIconeNoCelular, the icon leaves below 640 px, so the alert gets smaller.", "Com ocultarIconeNoCelular, o ícone sai abaixo de 640 px, para o alerta ficar menor.")],
+                [t("Title", "Título"), t("14 px, bold, in the text colour of the state, with 20 px lines.", "14 px, negrito, na cor de texto do estado, com linhas de 20 px.")],
+                [t("Description", "Descrição"), t("14 px, regular, in grey (--muted-foreground), 4 px below the title.", "14 px, peso regular, em cinza (--muted-foreground), 4 px abaixo do título.")],
+                [t("Alignment", "Alinhamento"), t("With a longer description, the title lines up with the top of the icon. With only the title, it sits centred on the height of the icon.", "Com descrição maior, o título fica alinhado com o topo do ícone. Só com o título, ele fica centralizado na altura do ícone.")],
+                [t("Width and height", "Largura e altura"), t("The text takes all the width left beside the icon, and each line goes to the end before breaking. The alert is always as tall as its content: in a grid, it does not stretch to the height of the alert next to it.", "O texto ocupa toda a largura que sobra ao lado do ícone, e cada linha vai até o fim antes de quebrar. O alerta tem sempre a altura do próprio conteúdo: numa grade, não estica para ficar da altura do vizinho.")],
+              ]}
+            />
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
+              <UiAlert tom="erro"><AlertTitle>{t("Tax ID does not match", "CNPJ não confere")}</AlertTitle><AlertDescription>{t("Check the company name and the number.", "Confira o nome da empresa e o número.")}</AlertDescription></UiAlert>
+              <UiAlert tom="aviso" ocultarIconeNoCelular><AlertTitle>{t("Documents under review", "Documentos em análise")}</AlertTitle><AlertDescription>{t("We'll let you know when we're done. (On the phone, this one hides the icon.)", "Avisamos quando terminarmos. (No celular, este esconde o ícone.)")}</AlertDescription></UiAlert>
+              <UiAlert tom="info"><AlertTitle>{t("Draft saved", "Rascunho salvo")}</AlertTitle><AlertDescription>{t("You can finish it later.", "Você pode terminar depois.")}</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>{t("Deliverables reviewed today.", "Entregas revisadas hoje.")}</AlertTitle></UiAlert>
             </div>
           </ShowcaseCard>
         </SubSection>
 
         <SubSection title={t("Dismissible Alerts", "Alertas dispensáveis")}>
+          <div id="alerta-fechar" className="scroll-mt-32" />
           <ShowcaseCard>
-            <div className="space-y-3">
-              {(["success", "warning"] as AlertKind[]).map(k => (
-                <Alert key={k} kind={k} dismissible />
-              ))}
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Alerts have no \"x\" by default. With onFechar, the alert shows the \"x\" in the top right corner: a 32 px button in the text colour of the state, named \"Close\" (or the name in rotuloFechar); on touch screens the tap area grows to 44 px around it. The page decides what happens and hides the alert. Use the \"x\" only when closing does not hide something the person still has to solve: a warning about a problem that is still there has no \"x\" and goes away by itself when the problem is solved. An alert with the accordion arrow never has the \"x\".",
+                "Os alertas não têm \"x\" por padrão. Com onFechar, o alerta mostra o \"x\" no canto superior direito: um botão de 32 px na cor de texto do estado, com o nome \"Fechar\" (ou o nome de rotuloFechar); nas telas de toque, a área de toque cresce para 44 px em volta dele. A página decide o que acontece e esconde o alerta. Use o \"x\" só quando fechar não esconde algo que a pessoa ainda precisa resolver: um aviso sobre um problema que continua fica sem \"x\" e some sozinho quando o problema é resolvido. Alerta com a seta do acordeão nunca tem \"x\".",
+              )}
+            </p>
+            <div className="grid gap-3">
+              <AlertaQueFecha tom="sucesso" titulo={t("Deliverables reviewed today", "Entregas revisadas hoje")} descricao={t("The schedule stays as agreed.", "O cronograma segue como combinado.")} />
+              <AlertaQueFecha tom="info" titulo={t("New features available.", "Novos recursos disponíveis.")} />
             </div>
           </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Use the \"x\" for a message that is only news (\"Deliverables reviewed today\").", "Use o \"x\" para uma mensagem que é só notícia (\"Entregas revisadas hoje\")."),
+              t("Give the \"x\" a name that says what it closes when there is more than one alert on the page.", "Dê ao \"x\" um nome que diga o que ele fecha quando houver mais de um alerta na página."),
+            ]}
+            donts={[
+              t("Don't put an \"x\" on a warning about a problem that is still open: the person would lose the warning without solving it.", "Não ponha \"x\" num aviso sobre um problema que continua aberto: a pessoa perderia o aviso sem resolver o problema."),
+              t("Don't build the \"x\" by hand: use onFechar.", "Não monte o \"x\" à mão: use onFechar."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Accordion on the phone", "Acordeão no celular")}>
+          <div id="alerta-acordeao" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "On the phone (below 640 px), a description longer than two lines starts closed: only the title shows, with an arrow on the right, and the person opens it by tapping the title. Open, the title moves up to the top of the icon and the description comes right below it. The arrow has a column of its own on the right, so the description never runs under it. While the alert is an accordion it has no \"x\". An alert with actions never becomes an accordion. The example below uses recolhivel, so it is an accordion on any screen.",
+                "No celular (abaixo de 640 px), uma descrição com mais de duas linhas começa fechada: aparece só o título, com uma seta à direita, e a pessoa abre tocando no título. Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. A seta tem uma coluna só dela, à direita, e a descrição nunca passa por baixo dela. Enquanto é acordeão, o alerta não tem \"x\". Alerta com ações nunca vira acordeão. O exemplo abaixo usa recolhivel, por isso é acordeão em qualquer tela.",
+              )}
+            </p>
+            <UiAlert tom="aviso" recolhivel>
+              <AlertTitle>{t("Your project will be paused on Wednesday", "Seu projeto vai ficar pausado na quarta-feira")}</AlertTitle>
+              <AlertDescription>{t("We haven't heard back about the latest deliverables for 3 business days. While the project is paused, the next stage waits, so the team doesn't move ahead on something that may still change.", "Faz 3 dias úteis que não recebemos seu retorno sobre as últimas entregas. Com o projeto pausado, a próxima etapa fica em espera, para a equipe não avançar em algo que ainda pode mudar.")}</AlertDescription>
+            </UiAlert>
+          </ShowcaseCard>
+          <DataTable
+            head={[t("recolhivel", "recolhivel"), t("What happens", "O que acontece")]}
+            rows={[
+              [t("Not set (default)", "Sem a prop (padrão)"), t("Accordion only on the phone, when the description goes past two lines.", "Acordeão só no celular, quando a descrição passa de duas linhas.")],
+              ["true", t("Accordion on any screen.", "Acordeão em qualquer tela.")],
+              ["false", t("Never an accordion.", "Nunca vira acordeão.")],
+            ]}
+          />
+          <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "The title becomes a button that tells screen readers whether the description is open or closed, with a 44 px tap area. The description opens and closes with the height and the fade of the motion tokens; with reduced motion it just appears.",
+              "O título vira um botão que diz aos leitores de tela se a descrição está aberta ou fechada, com área de toque de 44 px. A descrição abre e fecha com a altura e o esmaecer dos tokens de movimento; com \"menos movimento\", ela só aparece.",
+            )}
+          </p>
         </SubSection>
 
         <SubSection title={t("Message: title and description", "Mensagem: título e descrição")}>
@@ -225,15 +315,15 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "Every alert message has two parts. The title is short and bold, and says what happened. The description is regular, and says what the person can do. A single sentence, bold or regular, is not the pattern: split it into title and description.",
-                "Toda mensagem de alerta tem duas partes. O título é curto, em negrito, e diz o que aconteceu. A descrição fica em peso regular e diz o que a pessoa pode fazer. Uma frase só, em negrito ou não, não é o padrão: separe em título e descrição.",
+                "Every alert message has two parts. The title is short and bold, in the colour of the state, and says what happened. The description is regular, in grey, and says what the person can do. A single sentence, bold or regular, is not the pattern: split it into title and description.",
+                "Toda mensagem de alerta tem duas partes. O título é curto, em negrito, na cor do estado, e diz o que aconteceu. A descrição fica em peso regular, em cinza, e diz o que a pessoa pode fazer. Uma frase só, em negrito ou não, não é o padrão: separe em título e descrição.",
               )}
             </p>
             <DataTable
               head={[t("Part", "Parte"), t("What it says", "O que diz"), t("How it looks", "Como aparece"), t("Example", "Exemplo")]}
               rows={[
-                [t("Title (AlertTitle)", "Título (AlertTitle)"), t("What happened, in a few words", "O que aconteceu, em poucas palavras"), t("Bold, 15 px, tone colour", "Negrito, 15 px, na cor do tom"), t("No connection to the server", "Sem conexão com o servidor")],
-                [t("Description (AlertDescription)", "Descrição (AlertDescription)"), t("What the person can do", "O que a pessoa pode fazer"), t("Regular, 14 px, tone colour", "Regular, 14 px, na cor do tom"), t("Check your internet and try again.", "Confira sua internet e tente novamente.")],
+                [t("Title (AlertTitle)", "Título (AlertTitle)"), t("What happened, in a few words", "O que aconteceu, em poucas palavras"), t("Bold, 14 px, in the text colour of the tone", "Negrito, 14 px, na cor de texto do tom"), t("No connection to the server", "Sem conexão com o servidor")],
+                [t("Description (AlertDescription)", "Descrição (AlertDescription)"), t("What the person can do", "O que a pessoa pode fazer"), t("Regular, 14 px, in grey (--muted-foreground)", "Regular, 14 px, em cinza (--muted-foreground)"), t("Check your internet and try again.", "Confira sua internet e tente novamente.")],
               ]}
             />
             <div className="mt-6 space-y-3">
@@ -253,20 +343,23 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           />
         </SubSection>
 
-        <SubSection title={t("Exceptions: title only, description only", "Exceções: só título, só descrição")}>
+        <SubSection title={t("Exception: title only", "Exceção: só título")}>
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "Only the title: when there is nothing for the person to do and a description would invent content. The title sits centred on the icon. Only the description: for a supporting note that does not report something that happened (for example, a highlight in a side panel); it stays regular, centred on the icon. Both are exceptions, not the pattern.",
-                "Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone. Só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, um destaque numa coluna lateral); fica em peso regular, centralizada na altura do ícone. As duas são exceções, não o padrão.",
+                "Only the title: when there is nothing for the person to do and a description would invent content. The title sits centred on the height of the icon and ends with a full stop, because it is the whole message. A supporting sentence without a title (a tip, a remark) is not an alert: use the Note.",
+                "Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone e termina com ponto, porque é a mensagem inteira. Uma frase de apoio sem título (uma dica, uma observação) não é alerta: use a Nota.",
               )}
             </p>
             <div className="space-y-3">
-              <UiAlert tom="sucesso"><AlertTitle>{t("Changes saved", "Alterações salvas")}</AlertTitle></UiAlert>
-              <UiAlert tom="info"><AlertDescription>{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>{t("Deliverables reviewed today.", "Entregas revisadas hoje.")}</AlertTitle></UiAlert>
+              <Nota borda tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
             </div>
           </ShowcaseCard>
+          <div className="mt-3">
+            <VejaEm secao="feedback" ancora="nota" titulo={t("The Note has its own section", "A Nota tem seção própria")} texto={t("Types, the two looks, narrow space and accessibility of the Note are in Feedback > Note.", "Tipos, as duas aparências, espaço estreito e acessibilidade da Nota ficam em Feedback > Nota.")} rotuloBotao={t("See Note", "Ver Nota")} />
+          </div>
         </SubSection>
 
         <SubSection title={t("Text colour and weight", "Cor e peso do texto")}>
@@ -274,30 +367,29 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "The text of every alert takes the colour of its tone, in the title and in the description: error --error-text, warning --warning-text, info --info-text, success --success-text (the neutral alert keeps --foreground and --muted-foreground). The title is bold, so it stands apart from the description, which is regular; a <strong> inside the description is bold too. The same in every alert and in the alert with action. The icon base mixes the tone with the card in sRGB, so it keeps the hue of the tone.",
-                "O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um <strong> dentro da descrição também vai em negrito. Igual em todos os alertas e no alerta com ação. A base do ícone mistura o tom com o card em sRGB, para manter a matiz do tom.",
+                "The title takes the text colour of the tone: error --error-text, warning --warning-text, info --info-text, success --success-text (the neutral one uses --foreground). The description is always grey (--muted-foreground), in every tone. The title is bold, so it stands apart from the description, which is regular; a <strong> inside the description is bold, in the same grey. The same in the Alert and in the Alert with action.",
+                "O título fica na cor de texto do tom: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o neutro usa --foreground). A descrição fica sempre em cinza (--muted-foreground), em todos os tons. O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um <strong> dentro da descrição vai em negrito, no mesmo cinza. Igual no Alerta e no Alerta com ação.",
               )}
             </p>
             <DataTable
-              head={[t("Tone", "Tom"), t("Light", "Claro"), t("Dark", "Escuro")]}
-              rows={[
-                [t("Error", "Erro"), "5,6:1", "6,0:1"],
-                [t("Warning", "Aviso"), "5,1:1", "8,0:1"],
-                [t("Info", "Informação"), "5,0:1", t("4.4:1 (below 4.5:1)", "4,4:1 (abaixo de 4,5:1)")],
-                [t("Success", "Sucesso"), "5,0:1", "7,0:1"],
-              ]}
+              head={[t("Tone", "Tom"), t("Title (light · dark)", "Título (claro · escuro)"), t("Description (light · dark)", "Descrição (claro · escuro)")]}
+              rows={CONTRASTE_DO_ALERTA.map(c => [
+                c.tom,
+                `${formatarContraste(c.titulo[0], lang, t)} · ${formatarContraste(c.titulo[1], lang, t)}`,
+                `${formatarContraste(c.descricao[0], lang, t)} · ${formatarContraste(c.descricao[1], lang, t)}`,
+              ])}
             />
             <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              {t("Contrast of the text on the background of each alert, measured in the browser.", "Contraste do texto no fundo de cada alerta, medido no navegador.")}
+              {t("Contrast of each text on the background of its alert, measured in the browser. AA asks for 4.5:1. In the dark theme, the info title is just below it.", "Contraste de cada texto no fundo do seu alerta, medido no navegador. O AA pede 4,5:1. No tema escuro, o título de informação fica um pouco abaixo disso.")}
             </p>
           </ShowcaseCard>
           <DoDont
             dos={[
-              t("Write the alert text in its tone colour (the component does it).", "Escreva o texto do alerta na cor do tom (o componente já faz)."),
+              t("Leave the colours to the component: title in the tone, description in grey.", "Deixe as cores com o componente: título no tom, descrição em cinza."),
               t("Title in bold (what happened), description regular (what to do), in every alert.", "Título em negrito (o que aconteceu) e descrição em peso regular (o que fazer), em todos os alertas."),
             ]}
             donts={[
-              t("Don't write an alert text in black or grey on a coloured alert.", "Não escreva o texto de um alerta colorido em preto ou cinza."),
+              t("Don't paint the description in the tone colour or in black.", "Não pinte a descrição na cor do tom nem de preto."),
               t("Don't write the title and the description with the same weight.", "Não escreva o título e a descrição com o mesmo peso."),
             ]}
           />
@@ -308,23 +400,17 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "When a form cannot be sent (required fields missing, an invalid e-mail, a failure when sending), the message goes in an error Alert (tom=\"erro\": the X in a circle) near the send button. Like every alert, the text is in the tone colour: --error-text, the same red as the field's MensagemDeErro. With 2 errors or more, use ResumoDeErros, which lists each field with a link to it. Each field still shows its own message.",
-                "Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom=\"erro\": o X no círculo) perto do botão de envio. Como em todo alerta, o texto fica na cor do tom: --error-text, o mesmo vermelho da MensagemDeErro do campo. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.",
+                "When a form cannot be sent (required fields missing, an invalid e-mail, a failure when sending), the message goes in an error Alert (tom=\"erro\": the X in a circle) near the send button. Like every alert, the title is in the tone colour, --error-text (the same red as the field's MensagemDeErro), and the description in grey. With 2 errors or more, use ResumoDeErros, which lists each field with a link to it. Each field still shows its own message.",
+                "Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom=\"erro\": o X no círculo) perto do botão de envio. Como em todo alerta, o título fica na cor do tom, --error-text (o mesmo vermelho da MensagemDeErro do campo), e a descrição em cinza. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.",
               )}
             </p>
             <div className="space-y-3">
               <UiAlert tom="erro"><AlertTitle>{t("Could not send", "Não foi possível enviar")}</AlertTitle><AlertDescription>{t("Fill in the required fields (*) and check the e-mail and phone.", "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.")}</AlertDescription></UiAlert>
             </div>
-            <p className="mt-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              {t(
-                "Contrast of the red text on the error alert background: about 5.6:1 in the light theme and 6.0:1 in the dark one (AA asks for 4.5:1).",
-                "Contraste do texto vermelho no fundo do alerta de erro: cerca de 5,6:1 no tema claro e 6,0:1 no escuro (o AA pede 4,5:1).",
-              )}
-            </p>
           </ShowcaseCard>
           <DoDont
             dos={[
-              t("Use the error Alert (tom=\"erro\") for the form-level message, with the text in the error red.", "Use o Alert de erro (tom=\"erro\") para a mensagem do formulário, com o texto no vermelho de erro."),
+              t("Use the error Alert (tom=\"erro\") for the form-level message.", "Use o Alert de erro (tom=\"erro\") para a mensagem do formulário."),
               t("Title says what happened (\"Could not send\"); the description says what to do (\"Fill in the required fields (*)\").", "O título diz o que aconteceu (\"Não foi possível enviar\"); a descrição diz o que fazer (\"Preencha os campos obrigatórios (*)\")."),
             ]}
             donts={[
@@ -340,46 +426,192 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       </section>
       )}
 
-      {/* ── TOASTS ── */}
+      {/* ── NOTA ── */}
+      {parte === "feedback" && (
+      <section id="nota">
+        <SectionHeader title={t("Note", "Nota")} description={t("Short supporting text next to a content: a filling tip, a remark, a “Who it's for” in a card. It is not an alert nor a temporary notice: it does not tell about an event or a state (success, warning, error) and it does not go away. That is why it does not use the state colours. Component Nota, in ui/nota.tsx.", "Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um “Para quem” num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. Componente Nota, em ui/nota.tsx.")} />
+
+        <SubSection title={t("Model", "Modelo")}>
+          <div id="nota-branca" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "A white card with 16 px corners, in three parts: icon, highlighted term and description. The icon stands alone on the left, in a 40 px round base (light pink base, icon in the brand colour); on the right, the bold term on top and the description below, with no dividing line. A decorative wave sits in the bottom left corner, near the icon, in the colour of the icon base. On a grey background (the page, for example) it has no border: the background already separates the card. On a white or very light background (inside a card, for example), add borda: a thin 1 px border in the border colour, so the note does not blend into the background.",
+                "Card branco com cantos de 16 px, em três partes: ícone, termo em destaque e descrição. O ícone fica sozinho à esquerda, numa base redonda de 40 px (base rosa clara, ícone na cor da marca); à direita, o termo em negrito em cima e a descrição embaixo, sem linha de separação. Uma onda decorativa fica no canto inferior esquerdo, perto do ícone, na cor da base do ícone. Sobre um fundo cinza (a página, por exemplo), fica sem borda: o fundo já separa o card. Sobre um fundo branco ou muito claro (dentro de um card, por exemplo), use borda: uma borda fina de 1 px na cor das bordas, para a nota não se misturar com o fundo.",
+              )}
+            </p>
+            <div className="grid gap-4">
+              <MolduraDoExemplo rotulo={t("On the grey page: no border", "Sobre a página cinza: sem borda")}>
+                <div className="grid gap-4 p-4 sm:p-6">
+                  <Nota tipo="dica">{t("Answer in your own words: there are no right answers.", "Responda com suas palavras: não há respostas certas.")}</Nota>
+                  <Nota tipo="observacao">{t("You can change this later in Settings.", "Você pode mudar isso depois em Configurações.")}</Nota>
+                </div>
+              </MolduraDoExemplo>
+              <MolduraDoExemplo rotulo={t("On white: with borda", "Sobre o branco: com borda")}>
+                <div className="bg-card p-4 sm:p-6">
+                  <Nota borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
+                </div>
+              </MolduraDoExemplo>
+            </div>
+          </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Type, term and icon", "Tipo, termo e ícone")}>
+          <div id="nota-tipos" className="scroll-mt-32" />
+          <DataTable
+            head={[t("Prop", "Prop"), t("What it does", "O que faz")]}
+            rows={[
+              [`tipo="dica"`, t("A suggestion of how to do something. Light bulb icon; term “Tip”.", "Uma sugestão de como fazer. Ícone de lâmpada; termo “Dica”.")],
+              [`tipo="observacao" ${t("(default)", "(padrão)")}`, t("A clarification. Note-pad icon; term “Remark”.", "Um esclarecimento. Ícone de bloco de anotação; termo “Observação”.")],
+              ["rotulo", t("Swaps the term (“Who it's for”, “Fictitious example”). A “:” at the end is removed, because the term stands alone.", "Troca o termo (“Para quem”, “Exemplo fictício”). Um “:” no fim do termo é tirado, porque o termo fica sozinho.")],
+              ["icone", t("Swaps the icon of the type (a lucide icon).", "Troca o ícone do tipo (um ícone lucide).")],
+              ["borda", t("Thin border, for a white or very light background.", "Borda fina, para fundo branco ou muito claro.")],
+            ]}
+          />
+          <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t("The “i” stays with the info alerts, so the same sign does not have two meanings. The note takes the width of the content around it and has no close button nor action.", "O “i” fica com os alertas de informação, para o mesmo sinal não ter dois sentidos. A nota ocupa a largura do conteúdo em volta e não tem fechar nem ação.")}
+          </p>
+          <div className="mt-4">
+            <ShowcaseCard>
+              <Nota borda tipo="dica" rotulo={t("Who it's for:", "Para quem:")}>{t("Teams starting their first research project.", "Equipes começando o primeiro projeto de pesquisa.")}</Nota>
+            </ShowcaseCard>
+          </div>
+        </SubSection>
+
+        <SubSection title={t("Narrow space", "Espaço estreito")}>
+          <div id="nota-estreita" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "The note follows its own width, not the screen's. Below 28 rem (on the phone or in a price card), the icon stays on the left with a 32 px base, and the paddings get smaller. The description is 14 px with 20 px lines, in grey, and each line goes to the end before breaking.",
+                "A nota segue a própria largura, não a da tela. Abaixo de 28 rem (no celular ou num card de preço), o ícone continua à esquerda, com base de 32 px, e os respiros diminuem. A descrição tem 14 px e linhas de 20 px, em cinza, e cada linha vai até o fim antes de quebrar.",
+              )}
+            </p>
+            <div className="grid max-w-sm gap-4">
+              <Nota borda tipo="dica">{t("Use the name people know the company by.", "Use o nome pelo qual as pessoas conhecem a empresa.")}</Nota>
+              <Nota borda tipo="observacao">{t("The changes apply to the next invoices.", "As mudanças valem para as próximas faturas.")}</Nota>
+            </div>
+          </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Accessibility", "Acessibilidade")}>
+          <ShowcaseCard>
+            <ul className="m-0 grid list-disc gap-2 pl-5 text-body-sm leading-relaxed text-muted-foreground">
+              <li>{t("The term and the description are read together, as one sentence: “Tip: …”. The icon and the wave are hidden from screen readers, because they only decorate.", "O termo e a descrição são lidos juntos, como uma frase: “Dica: …”. O ícone e a onda ficam escondidos dos leitores de tela, porque só enfeitam.")}</li>
+              <li>{t("The note has no role of alert or status: it is part of the content and is read in order, like the text around it.", "A nota não tem papel de alerta nem de status: faz parte do conteúdo e é lida na ordem, como o texto em volta.")}</li>
+              <li>{t("Nothing to click: no close button and no action.", "Nada para clicar: sem fechar e sem ação.")}</li>
+            </ul>
+          </ShowcaseCard>
+        </SubSection>
+
+        <DoDont
+          dos={[
+            t("Use the Note for a tip or a remark next to a field, a step or a card.", "Use a Nota para uma dica ou observação ao lado de um campo, de uma etapa ou de um card."),
+            t("Pick the type by the meaning: dica to suggest how to do it, observacao to clarify.", "Escolha o tipo pelo sentido: dica para sugerir como fazer, observacao para esclarecer."),
+            t("On a white or very light background, use the note with borda.", "Sobre fundo branco ou muito claro, use a nota com borda."),
+          ]}
+          donts={[
+            t("Don't use the Note for an event or a state (saved, failed, expired): that is an Alert or a temporary notice.", "Não use a Nota para um acontecimento ou estado (salvou, falhou, venceu): isso é Alerta ou aviso temporário."),
+            t("Don't paint the note in success, warning or error colours, nor put the “i” of the info alerts on it.", "Não pinte a nota com as cores de sucesso, aviso ou erro, nem ponha nela o “i” dos alertas de informação."),
+            t("Don't add a close button or an action: when the person has to act, use the Alert with action.", "Não ponha fechar nem ação: quando a pessoa precisa agir, use o Alerta com ação."),
+          ]}
+        />
+      </section>
+      )}
+
+      {/* ── TOASTS (aviso temporário) ── */}
       {parte === "feedback" && (
       <section id="toasts">
-        <SectionHeader title={t("Toasts", "Toasts")} description={t("Floating notification toasts for transient feedback messages.", "Notificações flutuantes (toasts) para mensagens de feedback temporárias.")} />
+        <SectionHeader title={t("Temporary notice (toast)", "Aviso temporário (toast)")} description={t("Tells the result of an action and goes away by itself. On the computer it is a band at the top of the screen; on the phone, a bar at the bottom. Mount <Toaster /> once at the root of the app and call toast.success(), toast.error(), toast.warning(), toast.info() or toast.loading() from \"sonner\". Always choose a type: it gives the colour and the icon.", "Conta o resultado de uma ação e some sozinho. No computador, é uma faixa no topo da tela; no celular, uma barra no rodapé. Monte <Toaster /> uma vez na raiz do app e chame toast.success(), toast.error(), toast.warning(), toast.info() ou toast.loading() de \"sonner\". Escolha sempre um tipo: ele dá a cor e o ícone.")} />
         <SubSection title={t("Try it", "Experimente")}>
           <ShowcaseCard>
-            <p className="mb-3 text-body-sm text-muted-foreground">{t("Each button shows a real notification in the corner of the screen (ui/sonner).", "Cada botão mostra uma notificação de verdade no canto da tela (ui/sonner).")}</p>
+            <p className="mb-3 text-body-sm text-muted-foreground">{t("Each button shows a real notice (ui/sonner): at the top of the screen on the computer, at the bottom on the phone.", "Cada botão mostra um aviso de verdade (ui/sonner): no topo da tela no computador, no rodapé no celular.")}</p>
             <div className="flex flex-wrap gap-2">
-              {toastTypes.map(tt => (
-                <Button key={tt.tipo} variant="outline" onClick={() => {
-                  const msg = bi(tt.msg);
-                  if (tt.tipo === "success") toast.success(msg);
-                  else if (tt.tipo === "error") toast.error(msg);
-                  else if (tt.tipo === "warning") toast.warning(msg);
-                  else { const id = toast.loading(msg); setTimeout(() => toast.success(t("Done.", "Pronto."), { id }), 1800); }
+              {AVISOS_DE_EXEMPLO.map(a => (
+                <Button key={a.tipo} variant="outline" onClick={() => {
+                  const titulo = bi(a.titulo);
+                  const opcoes = a.descricao ? { description: bi(a.descricao) } : undefined;
+                  if (a.tipo === "loading") { const id = toast.loading(titulo); setTimeout(() => toast.success(t("Changes saved.", "Alterações salvas."), { id }), 1800); }
+                  else toast[a.tipo](titulo, opcoes);
                 }}>
-                  {typeof tt.label === "string" ? t("Loading", "Carregando") : bi(tt.label)}
+                  {bi(a.rotulo)}
                 </Button>
               ))}
             </div>
           </ShowcaseCard>
         </SubSection>
-        <SubSection title={t("Toast Variants", "Variantes de toast")}>
-          <ShowcaseCard>
-            <div className="space-y-2 max-w-sm">
-              {toastTypes.map(toast => {
-                const Icon = toast.icon;
-                return (
-                  <div key={toast.label} className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3" style={{ boxShadow: "var(--shadow-md)" }}>
-                    <Icon className={`h-4.5 w-4.5 shrink-0 ${toast.color} ${toast.label === "Loading" ? "animate-spin" : ""}`} style={{ height: "18px", width: "18px" }} />
-                    <span className="text-body-sm font-medium text-foreground flex-1">{bi(toast.msg)}</span>
-                    <button aria-label={t("Close", "Fechar")} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </ShowcaseCard>
+
+        <SubSection title={t("Computer and phone", "Computador e celular")}>
+          <div id="aviso-computador-celular" className="scroll-mt-32" />
+          <DataTable
+            head={[t("Screen", "Tela"), t("Where and how", "Onde e como"), t("Text", "Texto"), t("Movement", "Movimento")]}
+            rows={[
+              [
+                t("Computer and tablet (640 px and up)", "Computador e tablet (de 640 px em diante)"),
+                t("A band from edge to edge at the top of the screen, as tall as the header and covering it entirely, with the icon and the text centred and the close button (“x”) in the right corner. Border only at the bottom and a light shadow.", "Uma faixa de ponta a ponta no topo da tela, da altura do cabeçalho, cobrindo-o por inteiro, com o ícone e o texto centralizados e o Fechar (“x”) no canto direito. Borda só embaixo e sombra leve."),
+                t("One sentence, in bold, on one line: the title and the description appear together, with a full stop between them.", "Uma frase só, em negrito, numa linha: o título e a descrição aparecem juntos, com um ponto entre eles."),
+                t("Comes down from the top and, at the end of the time, leaves going up.", "Desce de cima e, no fim do tempo, some subindo."),
+              ],
+              [
+                t("Phone (below 640 px)", "Celular (abaixo de 640 px)"),
+                t("A bar at the bottom, as wide as the screen with a 16 px margin, square corners, a discreet border and a shadow, with the icon and the text on the left and the close button on the right. The icon lines up with the title, at the top.", "Uma barra no rodapé, na largura da tela com 16 px de margem, cantos retos, borda discreta e sombra, com o ícone e o texto à esquerda e o Fechar à direita. O ícone fica alinhado com o título, no alto."),
+                t("At most two lines: the title in bold on top and the description below, in grey.", "No máximo duas linhas: o título em negrito em cima e a descrição embaixo, em cinza."),
+                t("Comes up from the bottom and leaves going down.", "Sobe de baixo e some descendo."),
+              ],
+            ]}
+          />
         </SubSection>
+
+        <SubSection title={t("Colour, time and close", "Cor, tempo e fechar")}>
+          <div id="aviso-cor-e-tempo" className="scroll-mt-32" />
+          <DataTable
+            head={[t("Part", "Parte"), t("How it works", "Como funciona")]}
+            rows={[
+              [t("Colour by type", "Cor por tipo"), t("The same language as the alert, with the same meaning: success green, error red, warning amber, information blue. Light background in the colour of the type, border in the colour of the type, icon and bold text in the text colour of the type. Loading uses the information tone.", "A mesma linguagem do alerta, com o mesmo sentido: sucesso verde, erro vermelho, aviso âmbar, informação azul. Fundo claro na cor do tipo, borda na cor do tipo, ícone e texto em negrito na cor de texto do tipo. O carregando usa o tom de informação.")],
+              [t("Time line", "Linha do tempo"), t("A thin line at the foot, in the colour of the type, grows from left to right (the reading direction); when it reaches the end, the notice goes away. It stops while the mouse is over the notice. Loading has no line, because it has no deadline. By default the notice lasts 5 seconds (duration on the Toaster).", "Uma linha fina no pé, na cor do tipo, cresce da esquerda para a direita (o sentido da leitura); quando chega ao fim, o aviso some. Ela para enquanto o mouse está em cima do aviso. O carregando não tem a linha, porque não tem prazo. Por padrão, o aviso dura 5 segundos (duration no Toaster).")],
+              [t("Close (“x”)", "Fechar (“x”)"), t("Always there, in the text colour of the type: 32 px of drawing and a 44 px tap area on the phone.", "Sempre presente, na cor de texto do tipo: 32 px de desenho e 44 px de área de toque no celular.")],
+              [t("Reduced motion", "Menos movimento"), t("The notice just appears and disappears, without sliding, and the time line does not show.", "O aviso só aparece e some, sem deslizar, e a linha do tempo não aparece.")],
+              [t("Line breaks", "Quebra de linha"), t("The text fills each line to the end, like all text in the design system. The notice never cuts the text.", "O texto preenche cada linha até o fim, como todo texto do design system. O aviso nunca corta o texto.")],
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Writing: two lines on the phone", "Escrita: duas linhas no celular")}>
+          <div id="aviso-escrita" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "On the phone the notice has at most two lines: the title on one and the description on the other. Write each one with up to 30 characters, counting the spaces, so it fits on one line even on the smallest phones. The notice does not cut the text: the two lines depend on the writing. Write the title without a full stop and the description as a complete sentence, because on the computer they become a single sentence with a full stop between them. With no description, the title is the whole message and ends with a full stop.",
+                "No celular, o aviso tem no máximo duas linhas: o título numa e a descrição na outra. Escreva cada um com até 30 caracteres, contando os espaços, para caber numa linha até nos celulares menores. O aviso não corta o texto: quem garante as duas linhas é a escrita. Escreva o título sem ponto final e a descrição como frase completa, porque no computador os dois viram uma frase só, com um ponto entre eles. Sem descrição, o título é a mensagem inteira e termina com ponto.",
+              )}
+            </p>
+            <DataTable
+              head={[t("Type", "Tipo"), t("Title", "Título"), t("Description", "Descrição"), t("On the computer", "No computador")]}
+              rows={AVISOS_DE_EXEMPLO.filter(a => a.tipo !== "loading").map(a => [
+                bi(a.rotulo),
+                `${bi(a.titulo)} (${bi(a.titulo).length})`,
+                a.descricao ? `${bi(a.descricao)} (${bi(a.descricao).length})` : "—",
+                a.descricao ? `${bi(a.titulo)}. ${bi(a.descricao)}` : bi(a.titulo),
+              ])}
+            />
+            <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t("In brackets, the number of characters, counting the spaces.", "Entre parênteses, o número de caracteres, contando os espaços.")}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("Title with up to 30 characters, without a full stop: what happened (\"Couldn't save\").", "Título com até 30 caracteres, sem ponto final: o que aconteceu (\"Não foi possível salvar\")."),
+              t("Description with up to 30 characters, as a complete sentence: what to do (\"Check your connection.\").", "Descrição com até 30 caracteres, como frase completa: o que fazer (\"Verifique a conexão.\")."),
+              t("Always choose a type (success, error, warning, info or loading).", "Escolha sempre um tipo (sucesso, erro, aviso, informação ou carregando)."),
+            ]}
+            donts={[
+              t("Don't write a long sentence (\"We couldn't save your changes because the connection dropped.\"): on the phone it goes past two lines.", "Não escreva uma frase longa (\"Não foi possível salvar as alterações porque a conexão caiu.\"): no celular, ela passa de duas linhas."),
+              t("Don't end the title with a full stop when there is a description: on the computer the notice already puts one between them.", "Não termine o título com ponto quando houver descrição: no computador, o aviso já põe um entre os dois."),
+              t("Don't use the notice for something the person must still see or solve: it goes away by itself. Use an Alert.", "Não use o aviso para algo que a pessoa ainda precisa ver ou resolver: ele some sozinho. Use um Alerta."),
+            ]}
+          />
+        </SubSection>
+
       </section>
       )}
 
@@ -674,12 +906,12 @@ const feedbackTokenGroups = (t: TFn): TokenGroup[] => [
     ],
   },
   {
-    group: t("Toast / Notification Surface", "Superfície de toast / notificação"),
+    group: t("Temporary notice (toast)", "Aviso temporário (toast)"),
     tokens: [
-      { name: "--popover",           description: t("Toast background", "Fundo do toast"),       light: "#FFFFFF",             dark: "rgba(19,26,39,0.95)", isColor: true },
-      { name: "--popover-foreground",description: t("Toast text", "Texto do toast"),             light: "#131A27",             dark: "#E4E9F0",             isColor: true },
-      { name: "--border",            description: t("Toast border", "Borda do toast"),           light: "rgba(19,26,39,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
-      { name: "--shadow-md",         description: t("Toast elevation", "Elevação do toast"),       light: "0 4px 12px …" },
+      { name: "--popover",           description: t("Base of the notice, under the light tint of the type", "Base do aviso, embaixo da tinta clara do tipo"), light: "#FFFFFF", dark: "rgba(19,26,39,0.95)", isColor: true },
+      { name: "--muted-foreground",  description: t("Description on the phone", "Descrição no celular"), light: "#5A6A80", dark: "#8898B0", isColor: true },
+      { name: "--shadow-md",         description: t("Shadow of the band at the top (computer)", "Sombra da faixa do topo (computador)"), light: "0 4px 12px …" },
+      { name: "--shadow-xl",         description: t("Shadow of the bar at the bottom (phone)", "Sombra da barra do rodapé (celular)"), light: "0 16px 48px …" },
     ],
   },
 ];
