@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 159 arquivos de componentes em `src/app/components/ui/` com 484 componentes exportados · 112 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 178 tokens · 38 páginas e 294 âncoras no site (https://designsystem.danimoscatelli.com.br) · 87 propostas de componente.
+**Resumo:** 159 arquivos de componentes em `src/app/components/ui/` com 484 componentes exportados · 110 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 178 tokens · 38 páginas e 295 âncoras no site (https://designsystem.danimoscatelli.com.br) · 90 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -253,7 +253,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `exclusao-contorno` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 88 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 90 seções (ver `catalogo.json`)
 
 ### cabecalho-do-site
 
@@ -809,7 +809,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 160 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 162 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -1147,7 +1147,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
 - **Componentes:**
   - `Nota` (props: `tipo`, `rotulo`, `icone`, `variante`, `borda`, `className`, `children`)
-- **Onde ver:** Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Templates › Preços (`templates#template-pricing`) · Rótulos (`badges`, fora das seções)
+- **Onde ver:** Feedback › Nota (`feedback#nota`) · Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · e mais 2 seções (ver `catalogo.json`)
 
 ### pagination
 
@@ -1667,7 +1667,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/utils.ts](src/app/components/ui/utils.ts)
 - **Quando usar:** O tailwind-merge precisa conhecer os tokens de tamanho de texto do DS (text-body, text-caption etc.); sem isso, ele os confundiria com cores (text-primary) e jogaria um deles fora ao juntar as classes.
 - **Funções e constantes:** `cn`
-- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 13 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 15 seções (ver `catalogo.json`)
 
 ## 2. Padrões ainda só em demonstração (não importáveis)
 
@@ -1692,7 +1692,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:398](src/app/components/showcase/TemplatesShowcase.tsx#L398) | `CabecalhoDaPagina`, `GradeDeCards`, `Nota`, `Select`, `Switch` | 7 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:572](src/app/components/showcase/TemplatesShowcase.tsx#L572) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (49)
+### 2.2 Padrões nas páginas de componentes (48)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1722,8 +1722,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
-| `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:71](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L71) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
-| `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:132](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L132) | `AlertaComAcao`, `BotaoDoAlerta`, `GradeDeCards`, `LinkDoAlerta` | 1 |
+| `MolduraDoExemplo`<br>Moldura de um exemplo ao vivo, com um rótulo opcional. | Feedback › Nota (`feedback#nota`) (+4) | [src/app/components/showcase/shared/DocDeComponente.tsx:98](src/app/components/showcase/shared/DocDeComponente.tsx#L98) |  | 1 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |
 | `DrawerDemo`<br>Drawer | Overlays | [src/app/components/showcase/OverlaysShowcase.tsx:100](src/app/components/showcase/OverlaysShowcase.tsx#L100) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 2 |
 | `DataNaJanela`<br>Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. | Overlays › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:149](src/app/components/showcase/OverlaysShowcase.tsx#L149) | `Button`, `Calendar`, `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogTitle`, `Popover` +2 | 1 |
@@ -1748,7 +1747,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:178](src/app/components/showcase/StepperShowcase.tsx#L178) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal` +7 | 1 |
 | `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:315](src/app/components/showcase/StepperShowcase.tsx#L315) |  | 1 |
 
-### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (53)
+### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (52)
 
 Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, tokens). Normalmente não vão para o produto como estão; servem de referência de comportamento.
 
@@ -1789,7 +1788,6 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `DemoHeader`<br>Demonstração: janela com rolagem própria | Header global | [src/app/components/showcase/HeaderShowcase.tsx:166](src/app/components/showcase/HeaderShowcase.tsx#L166) |  | 39 |
 | `CardOpcao`<br>Cards de explicação, com atalho para a demonstração | Header global | [src/app/components/showcase/HeaderShowcase.tsx:553](src/app/components/showcase/HeaderShowcase.tsx#L553) | `AcoesDoCard` | 3 |
 | `PartesDoComponente`<br>As partes da página de um componente, na ordem padrão, com o índice "Nesta página" no topo. prefixo: o começo das âncoras de cada parte (por exemplo, "header-global-landing" → "header-global-landing-anatomia"). | Header global › Header global (`header-global#header-global`) (+3) | [src/app/components/showcase/shared/DocDeComponente.tsx:49](src/app/components/showcase/shared/DocDeComponente.tsx#L49) |  | 2 |
-| `MolduraDoExemplo`<br>Moldura de um exemplo ao vivo, com um rótulo opcional. | Header global › Header global (`header-global#header-global`) (+3) | [src/app/components/showcase/shared/DocDeComponente.tsx:98](src/app/components/showcase/shared/DocDeComponente.tsx#L98) |  | 1 |
 | `ContextosDeUso`<br>Contextos de uso: onde usar (com ícone) e, em separado, onde não usar. | Header global › Header global (`header-global#header-global`) (+3) | [src/app/components/showcase/shared/DocDeComponente.tsx:108](src/app/components/showcase/shared/DocDeComponente.tsx#L108) | `IconeComBase` | 2 |
 | `AnatomiaInterativa`<br>Anatomia: o exemplo ao vivo e a lista numerada das partes. Ao apontar (mouse ou foco) uma parte da lista, ela ganha um contorno no exemplo; no toque, um toque fixa o destaque e outro solta. | Header global › Header global (`header-global#header-global`) (+3) | [src/app/components/showcase/shared/DocDeComponente.tsx:162](src/app/components/showcase/shared/DocDeComponente.tsx#L162) |  | 3 |
 | `TabelaDeAtributos`<br>Tabela de atributos: nome, uso (obrigatório, opcional, condicional), o que faz e o padrão. Vira lista no celular. | Header global › Header global (`header-global#header-global`) (+3) | [src/app/components/showcase/shared/DocDeComponente.tsx:237](src/app/components/showcase/shared/DocDeComponente.tsx#L237) | `ChipDeEstado`, `TabelaAdaptavel` | 1 |
@@ -1837,7 +1835,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Motion Design › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:970](src/app/components/showcase/MotionShowcase.tsx#L970) |  | 6 |
 | Motion Design › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1254](src/app/components/showcase/MotionShowcase.tsx#L1254) |  | 7 |
 | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1601](src/app/components/showcase/MotionShowcase.tsx#L1601) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:157](src/app/components/showcase/CatalogoShowcase.tsx#L157) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:158](src/app/components/showcase/CatalogoShowcase.tsx#L158) | `Input` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610) | `Card`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:949](src/app/components/showcase/CardShowcase.tsx#L949) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards`, `ItemDaGrade` +1 | 3 |
 | Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1095](src/app/components/showcase/CardShowcase.tsx#L1095) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
@@ -1847,9 +1845,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1130](src/app/components/showcase/GraficosShowcase.tsx#L1130) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
 | Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:168](src/app/components/showcase/DataShowcase.tsx#L168) | `ConteudoDaDicaDeGrafico` | 3 |
 | Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:261](src/app/components/showcase/DataShowcase.tsx#L261) | `Button`, `ChipDeEstado`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink` | 8 |
-| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:435](src/app/components/showcase/FeedbackShowcase.tsx#L435) |  | 4 |
-| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:478](src/app/components/showcase/FeedbackShowcase.tsx#L478) | `Skeleton` | 7 |
-| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:555](src/app/components/showcase/FeedbackShowcase.tsx#L555) |  | 4 |
+| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:635](src/app/components/showcase/FeedbackShowcase.tsx#L635) |  | 4 |
+| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:678](src/app/components/showcase/FeedbackShowcase.tsx#L678) | `Skeleton` | 7 |
+| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:755](src/app/components/showcase/FeedbackShowcase.tsx#L755) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:131](src/app/components/showcase/IconsShowcase.tsx#L131) |  | 7 |
 | Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:217](src/app/components/showcase/OverlaysShowcase.tsx#L217) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
@@ -2089,8 +2087,8 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:527](src/app/components/showcase/CardShowcase.tsx#L527)
 - **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610)
 - **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1280](src/app/components/showcase/CardShowcase.tsx#L1280)
-- **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:205](src/app/components/showcase/FeedbackShowcase.tsx#L205)
-- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:384](src/app/components/showcase/FeedbackShowcase.tsx#L384)
+- **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:196](src/app/components/showcase/FeedbackShowcase.tsx#L196)
+- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:423](src/app/components/showcase/FeedbackShowcase.tsx#L423)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:143](src/app/components/showcase/GridShowcase.tsx#L143)
 - **Grid e espaçamento: como usar** — Grid e espaçamento › Como usar (`grid#grid-uso`) · [src/app/components/showcase/GridShowcase.tsx:244](src/app/components/showcase/GridShowcase.tsx#L244)
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:287](src/app/components/showcase/GridShowcase.tsx#L287)
@@ -2209,6 +2207,9 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 | [Ações do card: links no celular](propostas/2026-12-10-acoes-em-link.md) | `AcoesDoCard (nova prop linksNoCelular) e o novo LinkDaAcao, em src/app/components/ui/acoes-do-card.tsx; classes .ds-acoes-do-card-links (+ __largo, __estreito) no theme.css (bloco @ds-css-puro:cards-acao)` | proposta |
 | [Alerta: "x" opcional e tamanho compacto](propostas/2026-12-10-alerta-compacto-e-fechar.md) | `Alert em src/app/components/ui/alert.tsx (novas props onFechar, rotuloFechar e tamanho)` | proposta |
+| [Alerta revisado: cores, ícone, acordeão e Alerta com ação](propostas/2026-12-11-alerta-revisao.md) | `Alert em src/app/components/ui/alert.tsx e AlertaComAcao (com BotaoDoAlerta e LinkDoAlerta) em src/app/components/ui/alerta-com-acao.tsx` | proposta |
+| [Aviso temporário (toast) redesenhado](propostas/2026-12-11-aviso-temporario.md) | `Toaster em src/app/components/ui/sonner.tsx (com toast de "sonner")` | proposta |
+| [Nota](propostas/2026-12-11-nota.md) | `Nota em src/app/components/ui/nota.tsx` | proposta |
 
 ## 6. Páginas e âncoras do site
 
@@ -2232,7 +2233,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-states` Estados · `card-animacao` Animação · `card-shine` Shine Border · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card · `card-acao` A ação no card · `card-publicacao` Card de publicação
 - **Gráficos** (`graficos`): `graficos-catalogo` Catálogo completo · `graficos-catalogo-comparacao` · `graficos-catalogo-tempo` · `graficos-catalogo-composicao` · `graficos-catalogo-relacoes` · `graficos-catalogo-distribuicao` · `graficos-catalogo-geografia` · `graficos-cores` Cores dos gráficos · `graficos-escolher` Como escolher · `graficos-rosca` Rosca · `graficos-recomendados` Gráficos recomendados · `graficos-inteligencia` Design de inteligência · `graficos-componentes` Componentes e props · `graficos-acessibilidade` Acessibilidade dos gráficos · `card-de-resultado` Card de resultado · `resumo-de-resultado` Resumo de resultado · `barras-destaque-e-funil` Escala em ordem e funil · `barras-com-link` Barras ordenadas com link
 - **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `charts` Gráficos · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `data-tokens` Tokens · `grade-de-miniaturas` Grade de miniaturas
-- **Feedback** (`feedback`): `alerts` Alertas · `titulo-e-descricao` Mensagem do alerta · `alerta-com-acao` Alerta com ação · `toasts` Toasts · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
+- **Feedback** (`feedback`): `alerts` Alertas · `titulo-e-descricao` Mensagem do alerta · `alerta-com-acao` Alerta com ação · `nota` Nota · `toasts` Avisos temporários · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens
 - **Overlays** (`overlays`): `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `janelas-e-cabecalho` Janela e busca de comandos · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `tooltip-menu-da-conta` 6. Tooltip do menu da conta · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha (breadcrumb)

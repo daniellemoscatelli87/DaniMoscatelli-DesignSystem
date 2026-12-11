@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ClipboardCheck, Loader2 } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "../ui/alerta-com-acao";
-import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
+import { Button } from "../ui/button";
+import { Callout, DataTable, DoDont, Mono } from "./shared/Guidance";
 
 /**
  * Documentation for Alerta com ação.
@@ -39,8 +40,8 @@ function DemoAvisoDoProjeto() {
           titulo={t("Deliverables reviewed today", "Entregas revisadas hoje")}
           rotuloFechar={t("Close", "Fechar")}
           acoes={<>
-            <BotaoDoAlerta><ArrowRight aria-hidden />{t("View deliverables", "Ver entregas")}</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setFase("aviso")}>{t("Review notice", "Rever aviso")}</LinkDoAlerta>
+            <BotaoDoAlerta><ArrowRight aria-hidden />{t("View deliverables", "Ver entregas")}</BotaoDoAlerta>
           </>}
         >
           {t("The schedule stays as planned.", "O cronograma segue como combinado.")}
@@ -78,7 +79,7 @@ function DemoInfoFechavel() {
     area.current?.querySelector<HTMLElement>(aberto ? '[data-slot="botao-do-alerta"]' : "button")?.focus();
   }, [aberto]);
   return (
-    <div ref={area} className="h-full">
+    <div ref={area} className="grid">
       {aberto ? (
         <AlertaComAcao
           tom="info"
@@ -86,35 +87,27 @@ function DemoInfoFechavel() {
           onFechar={() => setAberto(false)}
           rotuloFechar={t("Close", "Fechar")}
           acoes={<>
-            <BotaoDoAlerta>{t("See updates", "Ver novidades")}</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setAberto(false)}>{t("Not now", "Agora não")}</LinkDoAlerta>
+            <BotaoDoAlerta>{t("See updates", "Ver novidades")}</BotaoDoAlerta>
           </>}
         >
           {t("Deliverables now show their stage in the list. You can change this in settings.", "As entregas agora mostram a etapa na lista. Você pode mudar isso nas configurações.")}
         </AlertaComAcao>
       ) : (
-        <div className="flex h-full min-h-[120px] flex-col items-start justify-center gap-3 rounded-lg border border-dashed border-border px-6 py-5">
-          <p className="text-body-sm text-muted-foreground">{t("You closed the notice.", "Você fechou o aviso.")}</p>
-          <LinkDoAlerta onClick={() => setAberto(true)}>{t("Show notice", "Mostrar aviso")}</LinkDoAlerta>
-        </div>
+        <Button variant="link" size="sm" className="justify-self-start" onClick={() => setAberto(true)}>{t("Show the alert again", "Mostrar o alerta de novo")}</Button>
       )}
     </div>
   );
 }
 
-const CONTRASTES: { tom: TomDoAlerta; nome: [string, string]; token: string; valor: string; contraste: string }[] = [
-  { tom: "info", nome: ["Info", "Info"], token: "--info-text", valor: "#366E97", contraste: "6.3:1 · 5.2:1|6,3:1 · 5,2:1" },
-  { tom: "sucesso", nome: ["Success", "Sucesso"], token: "--success-text", valor: "#327650", contraste: "6.4:1 · 6.4:1|6,4:1 · 6,4:1" },
-  { tom: "aviso", nome: ["Warning", "Aviso"], token: "--warning-text", valor: "#935E0A", contraste: "6.4:1 · 5.2:1|6,4:1 · 5,2:1" },
-  { tom: "erro", nome: ["Error", "Erro"], token: "--error-text", valor: "#B82828", contraste: "6.7:1 · 6.1:1|6,7:1 · 6,1:1" },
+/* Contraste medido no navegador (Playwright, build estático, 1280 px, 11/12/2026): texto do botão sobre o pixel do fundo
+   do botão e texto do link sobre o pixel do fundo do alerta, nos temas claro e escuro. [claro, escuro] */
+const CONTRASTES: { tom: TomDoAlerta; nome: [string, string]; botao: [number, number]; link: [number, number] }[] = [
+  { tom: "info", nome: ["Info", "Informação"], botao: [6.29, 5.22], link: [5.04, 4.48] },
+  { tom: "sucesso", nome: ["Success", "Sucesso"], botao: [6.35, 6.38], link: [5.04, 7.1] },
+  { tom: "aviso", nome: ["Warning", "Aviso"], botao: [6.37, 5.21], link: [5.13, 8.22] },
+  { tom: "erro", nome: ["Error", "Erro"], botao: [6.74, 6.11], link: [5.57, 6.11] },
 ];
-
-const BORDA_DO_TOM: Record<TomDoAlerta, string> = {
-  info: "border-info",
-  sucesso: "border-success",
-  aviso: "border-warning",
-  erro: "border-error",
-};
 
 const exemploDeCodigo = `import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } from "@/app/components/ui/alerta-com-acao";
 
@@ -122,8 +115,8 @@ const exemploDeCodigo = `import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } f
   tom="aviso"
   titulo="Reunião sem confirmação"
   acoes={<>
-    <BotaoDoAlerta onClick={confirmar}>Confirmar reunião</BotaoDoAlerta>
     <LinkDoAlerta onClick={adiar}>Lembrar depois</LinkDoAlerta>
+    <BotaoDoAlerta onClick={confirmar}>Confirmar reunião</BotaoDoAlerta>
   </>}
 >
   A reunião de abertura ainda não foi confirmada.
@@ -132,14 +125,19 @@ const exemploDeCodigo = `import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } f
 export function AlertaComAcaoDoc() {
   const { t, lang } = useI18n();
   const forte = "font-semibold text-foreground";
+  const razao = (n: number) => {
+    const v = (Math.floor(n * 10) / 10).toFixed(1);
+    return `${lang === "pt" ? v.replace(".", ",") : v}:1${n < 4.5 ? ` ${t("(below 4.5:1)", "(abaixo de 4,5:1)")}` : ""}`;
+  };
+  const par = (v: [number, number]) => `${razao(v[0])} · ${razao(v[1])}`;
   return (
     <div className="space-y-10">
       <div>
         <h3 className="font-[family-name:var(--font-display)] text-h4 font-semibold tracking-[-0.01em] text-foreground">{t("Alert with action", "Alerta com ação")}</h3>
         <p className="mt-1 max-w-3xl text-body leading-relaxed text-muted-foreground">
           {t(
-            "A notice that asks the reader to act: icon with base, title, description and, below the text, one primary action filled in the tone and, if needed, a secondary action styled as a link. Component",
-            "Aviso que pede uma ação de quem lê: ícone com base, título, descrição e, embaixo do texto, uma ação principal cheia no tom e, se precisar, uma secundária em forma de link. Componente",
+            "A notice that asks the reader to act. The same look as the Alert (icon with a base, title in the colour of the tone, description in grey) with the actions below the text: one primary action filled in the tone and, if needed, a secondary one as a link, in the text colour of the tone. Component",
+            "Aviso que pede uma ação de quem lê. O mesmo desenho do Alerta (ícone com base, título na cor do tom, descrição em cinza), com as ações embaixo do texto: uma ação principal cheia no tom e, se precisar, uma secundária em forma de link, na cor de texto do tom. Componente",
           )} <Mono>AlertaComAcao</Mono>, {t("with", "com")} <Mono>BotaoDoAlerta</Mono> {t("and", "e")} <Mono>LinkDoAlerta</Mono>, {t("in", "em")} <Mono>ui/alerta-com-acao.tsx</Mono>.
         </p>
       </div>
@@ -156,19 +154,36 @@ export function AlertaComAcaoDoc() {
           <AlertaComAcao tom="sucesso" titulo={t("Deliverables reviewed today", "Entregas revisadas hoje")} acoes={<BotaoDoAlerta><ArrowRight aria-hidden />{t("View deliverables", "Ver entregas")}</BotaoDoAlerta>}>
             {t("The schedule stays as planned.", "O cronograma segue como combinado.")}
           </AlertaComAcao>
-          <AlertaComAcao tom="aviso" titulo={t("Meeting not confirmed", "Reunião sem confirmação")} acoes={<><BotaoDoAlerta>{t("Confirm meeting", "Confirmar reunião")}</BotaoDoAlerta><LinkDoAlerta>{t("Remind me later", "Lembrar depois")}</LinkDoAlerta></>}>
+          <AlertaComAcao tom="aviso" titulo={t("Meeting not confirmed", "Reunião sem confirmação")} acoes={<><LinkDoAlerta>{t("Remind me later", "Lembrar depois")}</LinkDoAlerta><BotaoDoAlerta>{t("Confirm meeting", "Confirmar reunião")}</BotaoDoAlerta></>}>
             {t("The kickoff meeting hasn't been confirmed yet. Without it, the research stage can't start.", "A reunião de abertura ainda não foi confirmada. Sem ela, não dá para começar a etapa de pesquisa.")}
           </AlertaComAcao>
-          <AlertaComAcao tom="erro" titulo={t("Your project is paused", "Seu projeto está pausado")} acoes={<><BotaoDoAlerta>{t("Resume project", "Retomar projeto")}</BotaoDoAlerta><LinkDoAlerta>{t("View pending items", "Ver pendências")}</LinkDoAlerta></>}>
+          <AlertaComAcao tom="erro" titulo={t("Your project is paused", "Seu projeto está pausado")} acoes={<><LinkDoAlerta>{t("View pending items", "Ver pendências")}</LinkDoAlerta><BotaoDoAlerta>{t("Resume project", "Retomar projeto")}</BotaoDoAlerta></>}>
             {t("The team can't move to the next stage. Confirm the pending items to resume.", "A equipe não consegue avançar para a próxima etapa. Confirme as pendências para retomar.")}
           </AlertaComAcao>
         </div>
       </div>
 
       <div>
+        <Rotulo>{t("Anatomy", "Anatomia")}</Rotulo>
+        <DataTable
+          head={[t("Part", "Parte"), t("How it looks", "Como fica")]}
+          rows={[
+            [t("Box, icon and text", "Caixa, ícone e texto"), t("As in the Alert, a single compact size: 12 × 16 px padding, a 40 px icon base on the left, a 14 px bold title in the text colour of the tone and a 14 px regular description in grey (--muted-foreground), 4 px below the title. With a longer description, the title lines up with the top of the icon. On the phone, the icon can leave (ocultarIconeNoCelular).", "Como no Alerta, um tamanho só, compacto: respiro de 12 × 16 px, base do ícone de 40 px à esquerda, título de 14 px em negrito na cor de texto do tom e descrição de 14 px, peso regular, em cinza (--muted-foreground), 4 px abaixo do título. Com descrição maior, o título fica alinhado com o topo do ícone. No celular, o ícone pode sair (ocultarIconeNoCelular).")],
+            [t("Topics and steps", "Tópicos e etapas"), t("The description can have topics (<ul>) or steps (<ol>), with grey markers and 4 px between items.", "A descrição pode ter tópicos (<ul>) ou etapas (<ol>), com marcadores em cinza e 4 px entre os itens.")],
+            [t("Where the actions go", "Lugar das ações"), t("Always below the text, never beside it, in the text column, lined up with the title (never with the icon), on the computer and on the phone. Fixed order: the link (secondary) on the left and the filled button (primary) on the right.", "Sempre embaixo do texto, nunca ao lado, na coluna do texto, alinhadas com o título (nunca com o ícone), no computador e no celular. Ordem fixa: o link (secundária) à esquerda e o botão cheio (principal) à direita.")],
+            [t("Primary button", "Botão principal"), t("A pill filled in the tone, with the same background as the icon base; text and icon in the text colour of the tone, a little deeper. 32 px high on every screen; on touch screens the tap area grows to 44 px around it, without showing. The label never wraps.", "Uma cápsula cheia no tom, com o mesmo fundo da base do ícone; texto e ícone na cor de texto do tom, um pouco mais funda. 32 px de altura em todas as telas; nas telas de toque, a área de toque cresce para 44 px por fora, sem aparecer. O rótulo nunca quebra de linha.")],
+            [t("Link", "Link"), t("Underlined, in the text colour of the tone (blue alert, blue link; red alert, red link). Same 32 px height as the button, with the same 44 px tap area.", "Sublinhado, na cor de texto do tom (alerta azul, link azul; alerta vermelho, link vermelho). A mesma altura do botão, 32 px, com a mesma área de toque de 44 px.")],
+            [t("Three dots", "Três pontinhos"), t("An action never goes under the other, not even on the phone. When the link and the button do not fit side by side, the link goes into a round 32 px button with three vertical dots (“More actions”), filled in the same colour as the button, in the place of the link, to the left of the button. It opens the design system menu. When there is room again, the link comes back.", "Uma ação nunca fica embaixo da outra, nem no celular. Quando o link e o botão não cabem lado a lado, o link vai para um botão redondo de 32 px com três pontinhos verticais (“Mais ações”), cheio na mesma cor do botão, no lugar do link, à esquerda do botão. Ele abre o menu do design system. Quando há espaço de novo, o link volta.")],
+            [t("Close (“x”)", "Fechar (“x”)"), t("Optional (onFechar), in the text colour of the tone, as in the Alert.", "Opcional (onFechar), na cor de texto do tom, como no Alerta.")],
+            [t("Accordion", "Acordeão"), t("An alert with actions never becomes an accordion. Without actions, it behaves like the Alert.", "Alerta com ações nunca vira acordeão. Sem ações, ele se comporta como o Alerta.")],
+          ]}
+        />
+      </div>
+
+      <div>
         <Rotulo>{t("With topics and steps (example texts)", "Com tópicos e etapas (textos de exemplo)")}</Rotulo>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <AlertaComAcao tom="aviso" titulo={t("Billing details missing", "Faltam dados para a cobrança")} acoes={<><BotaoDoAlerta>{t("Complete details", "Completar dados")}</BotaoDoAlerta><LinkDoAlerta>{t("Later", "Depois")}</LinkDoAlerta></>}>
+          <AlertaComAcao tom="aviso" titulo={t("Billing details missing", "Faltam dados para a cobrança")} acoes={<><LinkDoAlerta>{t("Later", "Depois")}</LinkDoAlerta><BotaoDoAlerta>{t("Complete details", "Completar dados")}</BotaoDoAlerta></>}>
             <p>{t("To issue the next invoice, fill in:", "Para emitir a próxima nota, preencha:")}</p>
             <ul>
               <li>{t("Company tax ID", "CNPJ da empresa")}</li>
@@ -186,58 +201,62 @@ export function AlertaComAcaoDoc() {
       </div>
 
       <div>
+        <Rotulo>{t("When the actions do not fit (narrow space)", "Quando as ações não cabem (espaço estreito)")}</Rotulo>
+        <div className="max-w-xs">
+          <AlertaComAcao tom="aviso" titulo={t("Meeting not confirmed", "Reunião sem confirmação")} acoes={<><LinkDoAlerta>{t("Remind me later", "Lembrar depois")}</LinkDoAlerta><BotaoDoAlerta>{t("Confirm meeting", "Confirmar reunião")}</BotaoDoAlerta></>}>
+            {t("Without it, the research stage can't start.", "Sem ela, a etapa de pesquisa não começa.")}
+          </AlertaComAcao>
+        </div>
+        <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+          {t("The same alert in a narrow column: the link went into the three dots, on the left of the button. Open it to see “Remind me later”.", "O mesmo alerta numa coluna estreita: o link foi para os três pontinhos, à esquerda do botão. Abra para ver “Lembrar depois”.")}
+        </p>
+      </div>
+
+      <div>
         <Rotulo>{t("Usage rules", "Regras de uso")}</Rotulo>
         <DoDont
           dos={[
-            t("Put the actions below the text, never beside it.", "Coloque as ações embaixo do texto, nunca ao lado."),
-            t("On phones (below 640 px) there is one left edge: the smaller icon base sits on the title line, centred with it, and the description, the button and the link all start at the card's padding, in line with the icon. Button and link sit side by side, centred with each other, and only wrap when they do not fit. From 640 px, the icon has its own column and everything else sits in the text column (the component does this).", "No celular (abaixo de 640 px) há uma borda esquerda só: a base do ícone, menor, fica na linha do título, centralizada com ele, e a descrição, o botão e o link começam todos no respiro do card, alinhados com o ícone. Botão e link ficam lado a lado, centralizados um com o outro, e só quebram de linha quando não cabem. A partir de 640 px, o ícone tem a coluna dele e o resto fica na coluna do texto (o componente já faz isso)."),
-            t("Use a single primary action (BotaoDoAlerta), filled in the tone: the same background as the icon base, with the state's text colour a little deeper. It has the design system button height (40 px), with the alert's 14 px text.", "Use uma só ação principal (BotaoDoAlerta), cheia no tom: o mesmo fundo da base do ícone, com a cor de texto do estado um pouco mais funda. Ela tem a altura dos botões do design system (40 px), com o texto de 14 px do alerta."),
-            t("If a second action is needed, use the link (LinkDoAlerta).", "Se precisar de uma segunda ação, use o link (LinkDoAlerta)."),
-            t("Keep the title in bold and the description regular; use <strong> only for what the reader must see: bold, in the tone colour.", "Deixe o título em negrito e a descrição em peso regular; destaque com <strong> só o que a pessoa precisa ver: negrito, na cor do tom."),
+            t("Put the actions below the text, never beside it: the link on the left and the button on the right.", "Coloque as ações embaixo do texto, nunca ao lado: o link à esquerda e o botão à direita."),
+            t("Use a single primary action (BotaoDoAlerta), filled in the tone, and, if a second one is needed, the link (LinkDoAlerta).", "Use uma só ação principal (BotaoDoAlerta), cheia no tom, e, se precisar de uma segunda, o link (LinkDoAlerta)."),
+            t("Write labels of at most 2 words, on one line (\"Confirm meeting\").", "Escreva rótulos de no máximo 2 palavras, numa linha só (\"Confirmar reunião\")."),
+            t("Keep the title in bold and the description regular; use <strong> only for what the reader must see.", "Deixe o título em negrito e a descrição em peso regular; destaque com <strong> só o que a pessoa precisa ver."),
             t("Use role=\"alert\" for warning and error and role=\"status\" for info and success (the component does this).", "Use role=\"alert\" em aviso e erro e role=\"status\" em info e sucesso (o componente já faz isso)."),
           ]}
           donts={[
-            t("Vary text size inside the card: only the title is 15 px; description, note and buttons are 14 px.", "Variar o tamanho do texto dentro do card: só o título tem 15 px; descrição, nota e botões têm 14 px."),
-            t("Use an outline button or a solid button in the state colour, or more than one button.", "Usar botão de contorno ou cheio na cor forte do estado, ou mais de um botão."),
-            t("Use the state colour for the button text: the text uses the state's text colour with 30% of --foreground (table below).", "Usar a cor do estado no texto do botão: o texto usa a cor de texto do estado com 30% de --foreground (tabela abaixo)."),
-            t("Use the alert with action only to inform: without an action, use the plain Alert.", "Usar o alerta com ação só para informar: sem ação, use o Alerta simples."),
+            t("Put one action under the other: when they do not fit, the component moves the link to the three dots.", "Pôr uma ação embaixo da outra: quando não cabem, o componente leva o link para os três pontinhos."),
+            t("Use an outline button, a button in the strong state colour, or more than one button.", "Usar botão de contorno, botão na cor forte do estado ou mais de um botão."),
+            t("Put a list of requirements (what is done and what is missing) inside the alert: it is a status; show it outside the alert.", "Pôr dentro do alerta uma lista de requisitos (o que já foi cumprido e o que falta): ela é um status; mostre-a fora do alerta."),
+            t("Use the alert with action only to inform: without an action, use the Alert.", "Usar o alerta com ação só para informar: sem ação, use o Alerta."),
           ]}
         />
       </div>
 
       <div>
-        <Rotulo>{t("Button text and contrast on its filled background", "Texto do botão e contraste no fundo cheio")}</Rotulo>
-        <Panel className="divide-y divide-border">
-          {CONTRASTES.map(c => (
-            <div key={c.tom} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
-              <span aria-hidden className={`h-6 w-6 shrink-0 rounded-sm border-[1.5px] ${BORDA_DO_TOM[c.tom]}`} style={{ backgroundColor: `var(${c.token})` }} />
-              <span className="min-w-[7.5rem] text-body-sm font-semibold text-foreground">{t(c.nome[0], c.nome[1])}</span>
-              <Mono>{c.token}</Mono>
-              <span className="text-body-sm text-muted-foreground">{c.valor}</span>
-              <span className="text-body-sm font-semibold text-foreground sm:ml-auto">{c.contraste.split("|")[lang === "pt" ? 1 : 0]} {t("on the button (light · dark)", "no botão (claro · escuro)")}</span>
-            </div>
-          ))}
-        </Panel>
+        <Rotulo>{t("Contrast of the actions", "Contraste das ações")}</Rotulo>
+        <DataTable
+          head={[t("Tone", "Tom"), t("Button text on its background (light · dark)", "Texto do botão no fundo dele (claro · escuro)"), t("Link on the alert (light · dark)", "Link no alerta (claro · escuro)")]}
+          rows={CONTRASTES.map(c => [t(c.nome[0], c.nome[1]), par(c.botao), par(c.link)])}
+        />
         <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-          <Mono>--info-text</Mono>, <Mono>--success-text</Mono>, <Mono>--warning-text</Mono> {t("and", "e")} <Mono>--error-text</Mono> {t(
-            "are new: only for text and icons on light backgrounds. In the dark theme they point to",
-            "são novos: servem só para texto e ícone sobre fundo claro. No tema escuro, apontam para",
-          )} <Mono>--info</Mono>, <Mono>--success</Mono>, <Mono>--warning</Mono> {t("and", "e")} <Mono>--error</Mono>. {t("The link uses", "O link usa")} <Mono>--foreground</Mono>, {t("with a 35% underline that turns solid on hover.", "com sublinhado a 35% que fica inteiro no hover.")}
+          {t(
+            "Measured in the browser; AA asks for 4.5:1, and in the dark theme the info link is just below it. The button text uses the text colour of the tone with 30% of --foreground, because the text colour alone was below 4.5:1 on that background. The link uses the text colour of the tone, with a 35% underline that turns solid on hover.",
+            "Medido no navegador; o AA pede 4,5:1, e no tema escuro o link de informação fica um pouco abaixo disso. O texto do botão usa a cor de texto do tom com 30% de --foreground, porque só a cor de texto ficava abaixo de 4,5:1 nesse fundo. O link usa a cor de texto do tom, com sublinhado a 35% que fica inteiro no hover.",
+          )}
         </p>
       </div>
 
       <div className="space-y-3">
         <Rotulo>{t("When to use", "Quando usar")}</Rotulo>
         <Callout title={t("All alerts follow this pattern", "Todos os alertas seguem este padrão")}>
-          {t("The plain Alert", "O Alerta simples")} (<Mono>Alert</Mono>) {t(
-            "has the same look: icon with base, 15 px title and everything else at 14 px. Use the",
-            "tem a mesma aparência: ícone com base, título de 15 px e o resto em 14 px. Use o",
-          )} <strong className={forte}>{t("plain Alert", "Alerta simples")}</strong> {t(
+          {t("The Alert", "O Alerta")} (<Mono>Alert</Mono>) {t(
+            "has the same look: icon with a base, title in the colour of the tone and description in grey, all at 14 px. Use the",
+            "tem a mesma aparência: ícone com base, título na cor do tom e descrição em cinza, tudo em 14 px. Use o",
+          )} <strong className={forte}>{t("Alert", "Alerta")}</strong> {t(
             "to report a state without asking for anything (changes saved, upload failed). Use the",
             "para informar um estado sem pedir nada (alterações salvas, falha ao enviar). Use o",
           )} <strong className={forte}>{t("Alert with action", "Alerta com ação")}</strong> {t(
-            "when the reader needs to do something to solve or avoid the problem. For short-lived feedback on an action, use a toast.",
-            "quando a pessoa precisa fazer algo para resolver ou evitar o problema. Para retorno passageiro de uma ação, use o toast.",
+            "when the reader needs to do something to solve or avoid the problem. For short-lived feedback on an action, use the temporary notice (toast).",
+            "quando a pessoa precisa fazer algo para resolver ou evitar o problema. Para retorno passageiro de uma ação, use o aviso temporário (toast).",
           )}
         </Callout>
       </div>
