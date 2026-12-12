@@ -3806,7 +3806,7 @@
         {
           "nome": "mascaraTelefone",
           "tipo": "utilitário",
-          "linha": 216,
+          "linha": 218,
           "descricao": "(41) 99999-9999 ou (41) 3333-3333, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3814,7 +3814,7 @@
         {
           "nome": "mascaraCnpj",
           "tipo": "utilitário",
-          "linha": 225,
+          "linha": 227,
           "descricao": "12.345.678/0001-90, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3822,7 +3822,7 @@
         {
           "nome": "cnpjValido",
           "tipo": "utilitário",
-          "linha": 235,
+          "linha": 237,
           "descricao": "Confere os dígitos verificadores do CNPJ (só o formato; não consulta a Receita).",
           "props": [],
           "reexportaDe": null
@@ -3830,7 +3830,7 @@
         {
           "nome": "CampoDeTelefone",
           "tipo": "componente",
-          "linha": 255,
+          "linha": 257,
           "descricao": "Telefone: o país fica fixo dentro do campo, antes do número (\"+55\", que não entra no valor), e o DDD e o número ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo.",
           "props": [
             "valor",
@@ -3843,7 +3843,7 @@
         {
           "nome": "normalizarLinkedin",
           "tipo": "utilitário",
-          "linha": 263,
+          "linha": 265,
           "descricao": "O endereço do perfil do LinkedIn sem a parte fixa: aceita o que a pessoa colar (\"https://www.linkedin.com/in/ana-lima/\", \"linkedin.com/in/ana-lima\" ou só \"ana-lima\") e devolve só \"ana-lima\". Sem espaços e sem barra no fim.",
           "props": [],
           "reexportaDe": null
@@ -3851,7 +3851,7 @@
         {
           "nome": "CampoDeLinkedin",
           "tipo": "componente",
-          "linha": 277,
+          "linha": 279,
           "descricao": "LinkedIn: a parte fixa \"linkedin.com/in/\" fica dentro do campo, antes do que a pessoa digita, e não entra no valor; a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).",
           "props": [
             "valor",
@@ -3863,7 +3863,7 @@
         {
           "nome": "normalizarSite",
           "tipo": "utilitário",
-          "linha": 282,
+          "linha": 284,
           "descricao": "O endereço do site sem o \"http://\" ou \"https://\" do começo e sem espaços.",
           "props": [],
           "reexportaDe": null
@@ -3871,7 +3871,7 @@
         {
           "nome": "CampoDeSite",
           "tipo": "componente",
-          "linha": 291,
+          "linha": 293,
           "descricao": "Site (URL): o \"https://\" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço com \"http://\" ou \"https://\" também funciona. O valor é o endereço sem o começo; o endereço completo é `https://${valor}`.",
           "props": [
             "valor",
@@ -3883,7 +3883,7 @@
         {
           "nome": "CampoDeCnpj",
           "tipo": "componente",
-          "linha": 296,
+          "linha": 298,
           "descricao": "CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.",
           "props": [
             "valor",
