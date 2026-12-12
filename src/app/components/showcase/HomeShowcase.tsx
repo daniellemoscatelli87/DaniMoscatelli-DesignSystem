@@ -1,6 +1,6 @@
 import React from "react";
 import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, Frame, TextCursorInput, Inbox, Newspaper, PanelTop, LayoutPanelTop, ListOrdered } from "lucide-react";
-import { Mouse } from "lucide-react";
+import { Mouse, AppWindow } from "lucide-react";
 import { useI18n, type Bi } from "../../i18n";
 import { EtiquetaComMarcador } from "../ui/etiqueta";
 import logoVermelho from "../../../imports/LogoVermelho.png";
@@ -46,6 +46,7 @@ const explore: { label: Bi; items: CardItem[] }[] = [
       { icon: Frame, title: { en: "Frames & states", pt: "Molduras e estados" }, desc: { en: "Site footer, account frame, empty, final and error states, logo.", pt: "Rodapé do site, moldura de conta, estados vazio, final e de erro, logo." }, target: { page: "molduras" } },
       { icon: TextCursorInput, title: { en: "Fields", pt: "Campos" }, desc: { en: "Standard field, e-mail, state and city, masks, search, chips and the adaptive table.", pt: "Campo padrão, e-mail, estado e cidade, máscaras, busca, chips e a tabela adaptável." }, target: { page: "campos" } },
       { icon: ListOrdered, title: { en: "Steps (Stepper)", pt: "Etapas (Stepper)" }, desc: { en: "The standard stepper, its states, Back and Continue, four other models and the content of each step.", pt: "O stepper padrão, os estados, Voltar e Continuar, quatro outros modelos e o conteúdo de cada etapa." }, target: { page: "stepper" } },
+      { icon: AppWindow, title: { en: "Dialogs and sheets", pt: "Janelas e folhas" }, desc: { en: "Large dialog, full screen, side panel and bottom sheet: one anatomy, a header that shrinks on scroll and the change of model by screen.", pt: "Janela grande, tela cheia, painel lateral e folha inferior: uma anatomia só, cabeçalho que encolhe ao rolar e a troca de modelo pela tela." }, target: { page: "sobreposicoes" } },
       { icon: Inbox, title: { en: "Admin area pieces", pt: "Peças da área administrativa" }, desc: { en: "Inbox, conversation, month agenda, step-by-step sign-up and board.", pt: "Caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro." }, target: { page: "pecas-admin" } },
       { icon: Newspaper, title: { en: "Site sections", pt: "Seções do site" }, desc: { en: "Testimonials, articles, logos, quotes, pillars, simulation, long text, social media links and highlight pills.", pt: "Depoimentos, artigos, logos, citações, pilares, simulação, texto longo, links de redes sociais e pílulas de destaque." }, target: { page: "secoes-site" } },
       { icon: Mouse, title: { en: "Landing page navigation", pt: "Navegação de landing page" }, desc: { en: "Curves, parallax, anchor menu, reading bar and sticky section.", pt: "Curvas, parallax, menu de âncoras, barra de leitura e seção fixa." }, target: { page: "navegacao-landing" } },

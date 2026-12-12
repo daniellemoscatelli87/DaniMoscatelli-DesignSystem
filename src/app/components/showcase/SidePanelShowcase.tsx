@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, X } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, X, FoldVertical } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
@@ -283,6 +283,7 @@ export function SidePanelShowcase() {
                 [Keyboard, t("Closes with Esc, with the close button, by clicking the backdrop and, in forms, with the success state's Close button.", "Fecha com Esc, com o botão fechar, clicando no fundo e, em formulários, com o botão Fechar do estado de sucesso.")],
                 [Lock, t("While open: focus trapped inside, page scroll locked, aria-modal dialog with title and description.", "Enquanto aberto: foco preso dentro, rolagem da página travada, diálogo aria-modal com título e descrição.")],
                 [CheckCircle2, t("On close: focus returns to the element that opened it; a form keeps its draft unless the task was completed.", "Ao fechar: o foco volta ao elemento que abriu; um formulário mantém o rascunho, a menos que a tarefa tenha sido concluída.")],
+                [FoldVertical, t("Header that shrinks on scroll (compactOnScroll): with extra content under the title, such as the progress of a sign-up, scrolling the body leaves only that content; back at the top, the header returns. The panel is the \"lateral\" model of Dialogs and sheets and has the same anatomy.", "Cabeçalho que encolhe ao rolar (compactOnScroll): com conteúdo extra embaixo do título, como o progresso de um cadastro, rolar o corpo deixa só esse conteúdo; de volta ao topo, o cabeçalho volta. O painel é o modelo \"lateral\" de Janelas e folhas e tem a mesma anatomia.")],
                 [Smartphone, t("Mobile: full width and height; the action bar stays above the keyboard; inputs use 16 px to avoid zoom.", "Celular: largura e altura totais; a barra de ação fica acima do teclado; campos com 16 px para evitar zoom.")],
               ].map(([Icon, text], i) => {
                 const I = Icon as React.ElementType;
