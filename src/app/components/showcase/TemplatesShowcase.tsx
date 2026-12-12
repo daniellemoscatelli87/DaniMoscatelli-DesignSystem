@@ -15,6 +15,7 @@ import {
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
   ShieldCheck, Rocket, BarChart, Layout, Minus, Star, ArrowRight, PanelsTopLeft,
   CircleCheck, CircleMinus, Hourglass,
+  LockKeyhole,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar,
@@ -151,9 +152,14 @@ function AuthTemplate() {
               minLength={entrar ? undefined : 8}
               autoComplete={entrar ? "current-password" : "new-password"}
               textosDaSenha={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }}
-              acaoDoRotulo={entrar ? <Button variant="link" type="button" className="h-auto p-0 text-body-sm">{t("Forgot it?", "Esqueceu?")}</Button> : undefined}
               ajuda={entrar ? undefined : t("Use at least 8 characters.", "Use pelo menos 8 caracteres.")}
             />
+            {entrar && (
+              <Button variant="link" type="button" size="sm" className="!mt-1 gap-2 px-0 has-[>svg]:px-0">
+                <LockKeyhole aria-hidden />
+                {t("I forgot my password", "Esqueci minha senha")}
+              </Button>
+            )}
             <Button type="submit" className="w-full">
               <LogIn aria-hidden />
               {entrar ? t("Sign in", "Entrar") : t("Create account", "Criar conta")}

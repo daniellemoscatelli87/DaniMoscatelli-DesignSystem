@@ -38,7 +38,7 @@ const P = {
 const itens: Item[] = [
   { nome: "accordion", en: "Expandable sections with a title; one or several open at a time.", pt: "Seções que abrem e fecham pelo título; uma ou várias abertas ao mesmo tempo.", pagina: P.overlays },
   { nome: "alert-dialog", en: "Confirmation dialog for important or destructive actions; requires an answer.", pt: "Diálogo de confirmação para ações importantes ou destrutivas; exige uma resposta.", pagina: P.overlays },
-  { nome: "alert", en: "Inline message with icon, title and description, in neutral, info, success, warning and error tones; optional close and a collapsible description on phones.", pt: "Mensagem no meio da página com ícone, título e descrição, nos tons neutro, informação, sucesso, aviso e erro; “x” opcional e descrição que recolhe no celular.", pagina: { ...P.feedback, ancora: "alerts" } },
+  { nome: "alert", en: "Inline message with icon, title and description, in neutral, info, success, warning and error tones; optional close; an accordion with “Learn more” only for long errors; links in the colour of the alert.", pt: "Mensagem no meio da página com ícone, título e descrição, nos tons neutro, informação, sucesso, aviso e erro; “x” opcional; acordeão com “Saiba mais” só para erros longos; links na cor do alerta.", pagina: { ...P.feedback, ancora: "alerts" } },
   { nome: "aspect-ratio", en: "Keeps an image or video in a fixed proportion (for example 4:5).", pt: "Mantém imagem ou vídeo numa proporção fixa (por exemplo 4:5)." },
   { nome: "avatar-circles", en: "Row of overlapping avatars with a counter.", pt: "Fileira de avatares sobrepostos com contador.", pagina: P.rotulos },
   { nome: "avatar", en: "Photo or initials of a person or store.", pt: "Foto ou iniciais de uma pessoa ou loja.", pagina: P.rotulos },
@@ -142,7 +142,7 @@ export function CatalogoShowcase() {
     const termo = busca.trim().toLowerCase();
     return itens
       .filter(i => arquivos.includes(i.nome))
-      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).toLowerCase().includes(termo));
+      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).replace(/\u00A0/g, " ").toLowerCase().includes(termo));
   }, [busca, t]);
   const semPagina = itens.filter(i => arquivos.includes(i.nome) && !i.pagina).length;
   const total = itens.filter(i => arquivos.includes(i.nome)).length;

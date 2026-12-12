@@ -32,3 +32,9 @@ Regras aplicadas em todo o DS, nos componentes, nas demonstrações e nos templa
 - **Hover é cinza:** borda `--border-strong` e fundo `--accent`; rosa só para selecionado (`--primary-suave`).
 - **Templates antigos** (Dashboard, Configurações, Caixa de entrada) usam a casca do painel: menu lateral que vira gaveta abaixo de 56rem. A Landing se adapta pela própria largura: menu em folha inferior, números 2 × 2, um card por linha, um card por plano e formulário embaixo da lista de confiança.
 - **Textos de acessibilidade em português** nos componentes (Fechar, Anterior, Próxima, Mais páginas, Paginação, Trilha de navegação).
+
+## Sem viúvas (regra da dona do produto, 12/12/2026)
+
+- Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção ("e", "a", "o", "ou", "de", "no", "para", "com"…). Vale para tudo no DS: componentes, documentação, exemplos e templates.
+- Como: a palavra curta fica presa à seguinte por um espaço que não quebra. `semViuvas` / `semViuvasNos` (`ui/utils.ts`; `ui/sem-viuvas.ts` só reexporta). Os componentes de texto (Alert, AlertaComAcao, MolduraDeConta, CabecalhoDaPagina, EstadoVazio, Campo, EtapaDoCadastro) já aplicam; o `t()` e todo texto visível da documentação também (`src/app/semViuvasNaDocumentacao.ts`). Texto escrito à mão fora deles usa `semViuvas`.
+- Continua valendo a quebra normal (sem `text-wrap: pretty` nem `balance`).

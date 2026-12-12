@@ -117,7 +117,7 @@ function DemoCadastro() {
         <EtapaDoCadastro
           titulo={t("Tell us about you", "Conte quem é você")}
           tituloRef={titulo}
-          obrigatorios={t("* Required fields", "* Campos obrigatórios")}
+          obrigatorios={t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).")}
           onSubmit={e => { e.preventDefault(); ir(1); }}
           lateral={<LateralDaEtapa icone={<ShieldCheck />} titulo={t("Your data is safe", "Seus dados estão seguros")} paragrafos={[t("We only use these details to contact you about projects.", "Usamos esses dados só para falar com você sobre projetos.")]} />}
           barra={<BarraDaEtapa className="static" />}

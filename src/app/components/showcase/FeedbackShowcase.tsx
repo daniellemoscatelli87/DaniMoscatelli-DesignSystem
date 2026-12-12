@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
+import { AlertaComAcao, LinkDoAlerta } from "../ui/alerta-com-acao";
 import { SectionHeader } from "./shared/SectionHeader";
 import { Nota } from "../ui/nota";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
@@ -18,6 +19,7 @@ import { DataTable, DoDont } from "./shared/Guidance";
 import { MolduraDoExemplo } from "./shared/DocDeComponente";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
+import { MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, CampoDoCadastro } from "../ui/cadastro-em-etapas";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { GrupoDeChipsFiltraveis } from "../ui/chip-filtravel";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -280,34 +282,97 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           />
         </SubSection>
 
-        <SubSection title={t("Accordion on the phone", "Acordeão no celular")}>
+        <SubSection title={t("Accordion: only for long errors", "Acordeão: só para erros longos")}>
           <div id="alerta-acordeao" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "On the phone (below 640 px), a description longer than two lines starts closed: only the title shows, with an arrow on the right, and the person opens it by tapping the title. Open, the title moves up to the top of the icon and the description comes right below it. The arrow has a column of its own on the right, so the description never runs under it. While the alert is an accordion it has no \"x\". An alert with actions never becomes an accordion. The example below uses recolhivel, so it is an accordion on any screen.",
-                "No celular (abaixo de 640 px), uma descrição com mais de duas linhas começa fechada: aparece só o título, com uma seta à direita, e a pessoa abre tocando no título. Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. A seta tem uma coluna só dela, à direita, e a descrição nunca passa por baixo dela. Enquanto é acordeão, o alerta não tem \"x\". Alerta com ações nunca vira acordeão. O exemplo abaixo usa recolhivel, por isso é acordeão em qualquer tela.",
+                "Most alerts stay open, with no accordion, on the computer and on the phone. The accordion is only for an error that needs a lot of explanation, and it is switched on with recolhivel. Closed, it shows the title and, below it, a \"Learn more\" link with a down arrow, which invites the person to open it. Open, the description comes right below the title and the link becomes \"Show less\", at the end. The link has the look of the alert link: underlined, in the text colour of the state. While the alert is an accordion it has no \"x\". An alert with actions never becomes an accordion.",
+                "A maioria dos alertas fica aberta, sem acordeão, no computador e no celular. O acordeão é só para um erro que precisa de muita explicação, e é ligado com recolhivel. Fechado, ele mostra o título e, embaixo, o link \"Saiba mais\" com a seta para baixo, que convida a pessoa a abrir. Aberto, a descrição vem logo abaixo do título e o link vira \"Ver menos\", no fim. O link tem o desenho do link do alerta: sublinhado, na cor de texto do estado. Enquanto é acordeão, o alerta não tem \"x\". Alerta com ações nunca vira acordeão.",
               )}
             </p>
-            <UiAlert tom="aviso" recolhivel>
-              <AlertTitle>{t("Your project will be paused on Wednesday", "Seu projeto vai ficar pausado na quarta-feira")}</AlertTitle>
-              <AlertDescription>{t("We haven't heard back about the latest deliverables for 3 business days. While the project is paused, the next stage waits, so the team doesn't move ahead on something that may still change.", "Faz 3 dias úteis que não recebemos seu retorno sobre as últimas entregas. Com o projeto pausado, a próxima etapa fica em espera, para a equipe não avançar em algo que ainda pode mudar.")}</AlertDescription>
+            <UiAlert tom="erro" recolhivel rotulosDoAcordeao={{ abrir: t("Learn more", "Saiba mais"), fechar: t("Show less", "Ver menos") }}>
+              <AlertTitle>{t("We couldn't import the spreadsheet", "Não foi possível importar a planilha")}</AlertTitle>
+              <AlertDescription>
+                <p>{t("3 rows have problems:", "3 linhas têm problemas:")}</p>
+                <ul>
+                  <li>{t("Row 4: the date is empty", "Linha 4: a data está vazia")}</li>
+                  <li>{t("Row 9: the amount has letters", "Linha 9: o valor tem letras")}</li>
+                  <li>{t("Row 15: the e-mail is missing the @", "Linha 15: falta o @ no e-mail")}</li>
+                </ul>
+                <p>{t("Fix these rows in the spreadsheet and import it again.", "Corrija essas linhas na planilha e importe de novo.")}</p>
+              </AlertDescription>
             </UiAlert>
           </ShowcaseCard>
           <DataTable
             head={[t("recolhivel", "recolhivel"), t("What happens", "O que acontece")]}
             rows={[
-              [t("Not set (default)", "Sem a prop (padrão)"), t("Accordion only on the phone, when the description goes past two lines.", "Acordeão só no celular, quando a descrição passa de duas linhas.")],
-              ["true", t("Accordion on any screen.", "Acordeão em qualquer tela.")],
-              ["false", t("Never an accordion.", "Nunca vira acordeão.")],
+              [t("Not set (default)", "Sem a prop (padrão)"), t("The alert stays open, with no accordion, on any screen.", "O alerta fica aberto, sem acordeão, em qualquer tela.")],
+              ["true", t("Accordion on any screen, with \"Learn more\" (only for an error that needs a lot of explanation).", "Acordeão em qualquer tela, com \"Saiba mais\" (só para um erro que precisa de muita explicação).")],
             ]}
           />
           <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "The title becomes a button that tells screen readers whether the description is open or closed, with a 44 px tap area. The description opens and closes with the height and the fade of the motion tokens; with reduced motion it just appears.",
-              "O título vira um botão que diz aos leitores de tela se a descrição está aberta ou fechada, com área de toque de 44 px. A descrição abre e fecha com a altura e o esmaecer dos tokens de movimento; com \"menos movimento\", ela só aparece.",
+              "The link tells screen readers whether the description is open or closed, with a 44 px tap area. The description opens and closes with the height and the fade of the motion tokens; with reduced motion it just appears.",
+              "O link diz aos leitores de tela se a descrição está aberta ou fechada, com área de toque de 44 px. A descrição abre e fecha com a altura e o esmaecer dos tokens de movimento; com \"menos movimento\", ela só aparece.",
             )}
           </p>
+          <DoDont
+            dos={[
+              t("Leave the alert open: most messages fit in a title and a short description.", "Deixe o alerta aberto: a maioria das mensagens cabe num título e numa descrição curta."),
+              t("Use the accordion for an error that needs a lot of detail, keeping the title visible and the \"Learn more\" link.", "Use o acordeão num erro que precisa de muito detalhe, com o título à mostra e o link \"Saiba mais\"."),
+            ]}
+            donts={[
+              t("Don't hide a short message in an accordion: the person would have to open it to read two lines.", "Não esconda uma mensagem curta num acordeão: a pessoa teria de abrir para ler duas linhas."),
+              t("Don't open the accordion by the title alone, with no link: the person may not notice there is more to read.", "Não abra o acordeão só pelo título, sem o link: a pessoa pode não perceber que há mais para ler."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Long description: in topics", "Descrição longa: em tópicos")}>
+          <div id="alerta-topicos" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "When the description explains several problems (an error with details, a list of things to fix), it always follows the same order, so the person finds each part without reading everything: 1) a context sentence that says how many and where (\"3 rows have problems:\"); 2) the topics, one per problem, short and with no full stop (\"Row 4: the date is empty\"); 3) a sentence that says what to do (\"Fix these rows in the spreadsheet and import it again.\"). The topics use the alert's own list (ul or ol inside the description), with the bullet in the colour of the description. See the accordion example above.",
+                "Quando a descrição explica vários problemas (um erro com detalhes, uma lista de pendências), ela segue sempre a mesma ordem, para a pessoa achar cada parte sem ler tudo: 1) uma frase de contexto, que diz quantos e onde (\"3 linhas têm problemas:\"); 2) os tópicos, um por problema, curtos e sem ponto final (\"Linha 4: a data está vazia\"); 3) uma frase que diz o que fazer (\"Corrija essas linhas na planilha e importe de novo.\"). Os tópicos usam a lista do próprio alerta (ul ou ol dentro da descrição), com o marcador na cor da descrição. Veja o exemplo do acordeão acima.",
+              )}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("One topic per problem, starting with the place (row, field, item) and then what is wrong.", "Um tópico por problema, começando pelo lugar (linha, campo, item) e depois o que está errado."),
+              t("End with a sentence that says what to do.", "Terminar com uma frase que diz o que fazer."),
+            ]}
+            donts={[
+              t("Don't put several problems in one running sentence: the person has to read everything to find theirs.", "Não junte vários problemas numa frase corrida: a pessoa precisa ler tudo para achar o dela."),
+              t("Don't use topics for a message of one or two sentences.", "Não use tópicos numa mensagem de uma ou duas frases."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Link inside an alert", "Link dentro do alerta")}>
+          <div id="alerta-link" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "A link inside any alert follows the colours of the alert: underlined, in the text colour of the state (blue alert, blue link; red alert, red link), never in the colour of the brand. It is the LinkDoAlerta, from the alert with action. When the only action is a secondary one, the alert has just the link, below the text and lined up with the title, with no filled button. The text can lead into it, ending with \"or:\".",
+                "Um link dentro de qualquer alerta segue as cores do alerta: sublinhado, na cor de texto do estado (alerta azul, link azul; alerta vermelho, link vermelho), nunca na cor da marca. É o LinkDoAlerta, do alerta com ação. Quando a única ação é secundária, o alerta tem só o link, embaixo do texto e alinhado com o título, sem botão cheio. O texto pode levar até ele, terminando em \"ou:\".",
+              )}
+            </p>
+            <div className="grid gap-3 md:grid-cols-2">
+              <AlertaComAcao tom="info" titulo={t("Your answers were recovered", "Seus dados foram recuperados")} acoes={<LinkDoAlerta>{t("Start over", "Começar do zero")}</LinkDoAlerta>}>
+                {t("Continue where you left off or:", "Continue de onde parou ou:")}
+              </AlertaComAcao>
+              <AlertaComAcao tom="erro" titulo={t("Payment not approved", "Pagamento não aprovado")} acoes={<LinkDoAlerta>{t("Change card", "Trocar cartão")}</LinkDoAlerta>}>
+                {t("Try again in a few minutes or:", "Tente de novo em alguns minutos ou:")}
+              </AlertaComAcao>
+            </div>
+          </ShowcaseCard>
+          <DoDont
+            dos={[t("Use the LinkDoAlerta, in the text colour of the state.", "Use o LinkDoAlerta, na cor de texto do estado.")]}
+            donts={[t("Don't use the brand-coloured link (Button variant=\"link\") inside an alert: it breaks the colour of the message.", "Não use o link na cor da marca (Button variant=\"link\") dentro de um alerta: ele quebra a cor da mensagem.")]}
+          />
         </SubSection>
 
         <SubSection title={t("Message: title and description", "Mensagem: título e descrição")}>
@@ -640,6 +705,15 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Form with more than 5 steps", "Formulário com mais de 5 etapas")}>
+          <div id="progress-etapas" className="scroll-mt-32 space-y-4">
+            <p className="text-body-sm text-muted-foreground">
+              {t("Up to 5 steps, the form uses the Stepper. With more than 5, it uses this Progress bar: the name of the step on top, with “Step X of N” below it on the phone and to its right on the computer; the track stays light gray and the bar fills as the steps are done. Many steps side by side get cramped and hard to read. The step-by-step form (MolduraDoCadastro) switches by itself.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+            </p>
+            <DemoProgressoDoCadastro />
+          </div>
+        </SubSection>
+
         <SubSection title={t("Indeterminate / Loading", "Indeterminado / Carregando")}>
           <ShowcaseCard>
             <div className="space-y-4">
@@ -951,6 +1025,27 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
 ];
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+
+/* Formulário com mais de 5 etapas: a moldura do cadastro troca o Stepper pela Barra de progresso sozinha. */
+function DemoProgressoDoCadastro() {
+  const { t } = useI18n();
+  const etapas = [{ titulo: t("Your details", "Seus dados") }, { titulo: t("Address", "Endereço") }, { titulo: t("Experience", "Experiência") }, { titulo: t("Areas", "Áreas") }, { titulo: t("Availability", "Disponibilidade") }, { titulo: t("Portfolio", "Portfólio") }, { titulo: t("Review", "Revisão") }];
+  const [atual, setAtual] = useState(2);
+  const ultima = atual === etapas.length - 1;
+  return (
+    <MolduraDoCadastro etapas={etapas} atual={atual} rotulo={t("Registration steps", "Etapas do cadastro")}>
+      <EtapaDoCadastro
+        titulo={etapas[atual].titulo}
+        obrigatorios={t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).")}
+        onSubmit={(e) => { e.preventDefault(); setAtual((a) => (a + 1) % etapas.length); }}
+        barra={<BarraDaEtapa onVoltar={atual > 0 ? () => setAtual((a) => a - 1) : undefined} rotuloContinuar={ultima ? t("Start over", "Recomeçar") : t("Continue", "Continuar")} />}
+      >
+        <CampoDoCadastro rotulo={etapas[atual].titulo} obrigatorio placeholder={t("Type here", "Digite aqui")} />
+      </EtapaDoCadastro>
+    </MolduraDoCadastro>
+  );
+}
+
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>

@@ -57,7 +57,7 @@ function DemoCampos() {
   return (
     <ShowcaseCard>
       <form noValidate onSubmit={e => { e.preventDefault(); setEnviado(true); }} className="grid gap-6">
-        <p className="text-body-sm text-muted-foreground">{t("* Required fields", "* Campos obrigatórios")}</p>
+        <p className="text-body-sm text-muted-foreground">{t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).").split("*").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} className="text-primary-text">*</span>, parte]))}</p>
         {erros.length >= 2 && <ResumoDeErros erros={erros} titulo={t(`Check ${erros.length} fields before continuing`, `Confira ${erros.length} campos antes de continuar`)} />}
         <GradeDeCampos>
           <Campo id="demo-nome" rotulo={t("Full name", "Nome completo")} obrigatorio autoComplete="name" value={nome} onChange={e => setNome(e.target.value)} erro={erroNome} />
