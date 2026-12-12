@@ -19,6 +19,7 @@ import { DataTable, DoDont } from "./shared/Guidance";
 import { MolduraDoExemplo } from "./shared/DocDeComponente";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
+import { MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, CampoDoCadastro } from "../ui/cadastro-em-etapas";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { GrupoDeChipsFiltraveis } from "../ui/chip-filtravel";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -704,6 +705,15 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Form with more than 5 steps", "Formulário com mais de 5 etapas")}>
+          <div id="progress-etapas" className="scroll-mt-32 space-y-4">
+            <p className="text-body-sm text-muted-foreground">
+              {t("Up to 5 steps, the form uses the Stepper. With more than 5, it uses this Progress bar: “Step X of N” and the name of the step on top, and the bar fills as the steps are done. Many steps side by side get cramped and hard to read. The step-by-step form (MolduraDoCadastro) switches by itself.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+            </p>
+            <DemoProgressoDoCadastro />
+          </div>
+        </SubSection>
+
         <SubSection title={t("Indeterminate / Loading", "Indeterminado / Carregando")}>
           <ShowcaseCard>
             <div className="space-y-4">
@@ -1015,6 +1025,27 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
 ];
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+
+/* Formulário com mais de 5 etapas: a moldura do cadastro troca o Stepper pela Barra de progresso sozinha. */
+function DemoProgressoDoCadastro() {
+  const { t } = useI18n();
+  const etapas = [{ titulo: t("Your details", "Seus dados") }, { titulo: t("Address", "Endereço") }, { titulo: t("Experience", "Experiência") }, { titulo: t("Areas", "Áreas") }, { titulo: t("Availability", "Disponibilidade") }, { titulo: t("Portfolio", "Portfólio") }, { titulo: t("Review", "Revisão") }];
+  const [atual, setAtual] = useState(2);
+  const ultima = atual === etapas.length - 1;
+  return (
+    <MolduraDoCadastro etapas={etapas} atual={atual} rotulo={t("Registration steps", "Etapas do cadastro")}>
+      <EtapaDoCadastro
+        titulo={etapas[atual].titulo}
+        obrigatorios={t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).")}
+        onSubmit={(e) => { e.preventDefault(); setAtual((a) => (a + 1) % etapas.length); }}
+        barra={<BarraDaEtapa onVoltar={atual > 0 ? () => setAtual((a) => a - 1) : undefined} rotuloContinuar={ultima ? t("Start over", "Recomeçar") : t("Continue", "Continuar")} />}
+      >
+        <CampoDoCadastro rotulo={etapas[atual].titulo} obrigatorio placeholder={t("Type here", "Digite aqui")} />
+      </EtapaDoCadastro>
+    </MolduraDoCadastro>
+  );
+}
+
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>
