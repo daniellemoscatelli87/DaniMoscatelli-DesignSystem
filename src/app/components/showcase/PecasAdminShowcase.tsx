@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { CalendarPlus, Rocket, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { Briefcase, CalendarPlus, ClipboardCheck, Rocket, ShieldCheck, Sparkles, Target, User } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
 import { CaixaDeEntrada, type ItemDaCaixa } from "../ui/caixa-de-entrada";
@@ -46,7 +46,7 @@ function DemoCaixa() {
               <BalaoDaConversa autor="outro" nome={item.titulo} quando={item.quando} naoLida={item.lida === false}>{item.resumo} {t("Could you tell me how it works?", "Pode me contar como funciona?")}</BalaoDaConversa>
               <BalaoDaConversa autor="eu" nome="Dani" quando="10:05" estado="aberto">{t("Of course! I'll send the details by e-mail.", "Claro! Envio os detalhes por e-mail.")}</BalaoDaConversa>
             </Conversa>
-            <form onSubmit={e => { e.preventDefault(); setEstado("enviando"); window.setTimeout(() => setEstado("feito"), 1200); }} className="grid gap-3">
+            <form onSubmit={e => { e.preventDefault(); setEstado("enviando"); window.setTimeout(() => setEstado("feito"), 1200); }} className="grid gap-y-(--espaco-entre-campos)">
               <Campo rotulo={t("Reply", "Responder")}>{p => <Textarea {...p} rows={3} className="bg-card text-body" />}</Campo>
               <Panel><BotaoDeEnvio type="submit" estado={estado} onVoltar={() => setEstado("parado")}>{t("Send reply", "Enviar resposta")}</BotaoDeEnvio></Panel>
             </form>
@@ -96,7 +96,7 @@ function DemoAgenda() {
 
 function DemoCadastro() {
   const { t } = useI18n();
-  const etapas = [{ titulo: t("You", "Você") }, { titulo: t("Expertise", "Atuação") }, { titulo: t("Review", "Revisão") }];
+  const etapas = [{ titulo: t("You", "Você"), icone: <User /> }, { titulo: t("Expertise", "Atuação"), icone: <Briefcase /> }, { titulo: t("Review", "Revisão"), icone: <ClipboardCheck /> }];
   const [atual, setAtual] = useState(0);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -112,7 +112,7 @@ function DemoCadastro() {
     );
   }
   return (
-    <MolduraDoCadastro etapas={etapas} atual={atual} onIrPara={ir} rotulo={t("Partner sign-up steps", "Etapas do cadastro de parceiro")}>
+    <MolduraDoCadastro variante="icones" etapas={etapas} atual={atual} onIrPara={ir} rotulo={t("Partner sign-up steps", "Etapas do cadastro de parceiro")}>
       {atual === 0 && (
         <EtapaDoCadastro
           titulo={t("Tell us about you", "Conte quem é você")}

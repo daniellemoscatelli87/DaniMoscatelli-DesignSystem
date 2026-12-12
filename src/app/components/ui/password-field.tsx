@@ -14,6 +14,11 @@ import { cn } from "./utils";
  *   (ponto → check) e o leitor de tela ouve "atendido" ou "não atendido", então a cor nunca é o único sinal. Nada ali
  *   parece um controle: o círculo vazado de antes lembrava um botão de rádio.
  * - Confirmação: avisa "As senhas não coincidem" (erro) ou "As senhas coincidem" (sucesso) depois que a pessoa digita.
+ * - Lugar na tela (PasswordConfirm): com espaço (31rem ou mais de largura do próprio bloco, a mesma medida da
+ *   GradeDeCampos), Senha e Confirmar senha ficam lado a lado, cada uma com a largura de uma coluna da grade (a mesma de
+ *   um campo como Nome completo), com a força e as dicas embaixo da Senha. Sem espaço, uma embaixo da outra. O espaço
+ *   entre elas segue os tokens do espaço entre campos. Dentro de uma GradeDeCampos, ocupa a linha inteira.
+ * - A caixa "Para criar sua senha, use:" é cinza clara (--muted), sem borda: é uma orientação, não um aviso.
  * - Erros do formulário (opcionais): erroSenha e erroConfirmacao marcam o campo (aria-invalid) e mostram o
  *   texto com ícone logo abaixo dele, ligado por aria-describedby; idSenha e idConfirmacao permitem levar o foco ao campo
  *   (por exemplo, pelo resumo de erros do cadastro). Sem essas props, nada muda.
@@ -141,8 +146,9 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
   const coincidem = mostrarConf && confirmacao === senha;
 
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
-      <div className="flex flex-col gap-2">
+    <div data-slot="senha-com-confirmacao" className={cn("@container/senha col-span-full min-w-0", className)}>
+    <div className="grid items-start gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @min-[31rem]/senha:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-2">
         <PasswordInput
           id={idSenha}
           label={textos.senha}
@@ -171,7 +177,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         </p>
 
         {/* Dicas de preenchimento */}
-        <div id={dicasId} className="rounded-md border border-primary/15 bg-primary/5 p-4">
+        <div id={dicasId} className="rounded-md bg-muted p-4">
           <p className="mb-2 text-body-sm font-semibold text-foreground">{textos.dicaTitulo}</p>
           <ul className="flex flex-col gap-1">
             {regras.map((r, i) => (
@@ -192,7 +198,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
       </div>
 
       {!semConfirmacao && (
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <PasswordInput
             id={idConfirmacao}
             label={textos.confirmar}
@@ -218,6 +224,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
           </p>
         </div>
       )}
+    </div>
     </div>
   );
 }
