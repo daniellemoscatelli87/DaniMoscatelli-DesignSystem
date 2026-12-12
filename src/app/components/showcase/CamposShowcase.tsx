@@ -53,7 +53,8 @@ function DemoCampos() {
   const erroNome = enviado && nome.trim().length < 2 ? t("Enter your full name.", "Informe seu nome completo.") : null;
   const erroCnpj = cnpj && cnpj.replace(/\D/g, "").length === 14 && !cnpjValido(cnpj) ? t("This CNPJ doesn't exist. Check the numbers.", "Este CNPJ não existe. Confira os números.") : null;
   const erroEmail = enviado && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? t("Enter an e-mail like name@example.com.", "Informe um e-mail como nome@exemplo.com.") : null;
-  const erros = [erroNome && { id: "demo-nome", rotulo: t("Full name", "Nome completo"), mensagem: erroNome }, erroEmail && { id: "demo-email", rotulo: "E-mail", mensagem: erroEmail }].filter(Boolean) as { id: string; rotulo: string; mensagem: string }[];
+  const erroLocal = enviado && (!uf || !cidade) ? (!uf ? t("Choose the state and then the city.", "Escolha o estado e depois a cidade.") : t("Choose the city.", "Escolha a cidade.")) : null;
+  const erros = [erroNome && { id: "demo-nome", rotulo: t("Full name", "Nome completo"), mensagem: erroNome }, erroEmail && { id: "demo-email", rotulo: "E-mail", mensagem: erroEmail }, erroLocal && { id: "demo-local", rotulo: t("State and city", "Estado e cidade"), mensagem: erroLocal }].filter(Boolean) as { id: string; rotulo: string; mensagem: string }[];
   return (
     <ShowcaseCard>
       <form noValidate onSubmit={e => { e.preventDefault(); setEnviado(true); }} className="grid gap-6">
@@ -68,7 +69,7 @@ function DemoCampos() {
             {p => <Textarea {...p} rows={3} className="bg-card text-body" />}
           </Campo>
         </GradeDeCampos>
-        <CampoEstadoCidade uf={uf} cidade={cidade} onChange={(u, c) => { setUf(u); setCidade(c); }} carregarCidades={carregarCidadesDeExemplo} obrigatorio />
+        <div id="demo-local" tabIndex={-1} className="outline-none"><CampoEstadoCidade uf={uf} cidade={cidade} onChange={(u, c) => { setUf(u); setCidade(c); }} carregarCidades={carregarCidadesDeExemplo} obrigatorio erro={erroLocal} /></div>
         <Panel><Button type="submit">{t("Check form", "Conferir formulário")}</Button></Panel>
       </form>
     </ShowcaseCard>
@@ -251,20 +252,27 @@ function BordaDoCampo() {
   const { t } = useI18n();
   return (
     <div className="space-y-4">
-      <SubTitle>{t("Field border", "Borda do campo")}</SubTitle>
+      <SubTitle>{t("Field border and states", "Borda e estados do campo")}</SubTitle>
       <p className="text-body-sm text-muted-foreground">
         {t(
-          "Every field has the same soft border: light grey, 2 px, on a white field. It is a token, so a change reaches every field at once.",
-          "Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez.",
+          "Every field has the same soft border: light grey, 2 px, on a white field. It is a token, so a change reaches every field at once. The states change that same border, never a second ring outside: when the field is selected, the border turns dark grey and the background light grey; with an error, the border turns red and the label too, with the message below. Hovering changes nothing. It is the same in every type of field: text, text area, select, combobox, date, password, state and city, code, search, checkbox and radio.",
+          "Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez. Os estados mudam essa mesma borda, nunca um segundo anel por fora: com o campo selecionado, a borda fica cinza escura e o fundo, cinza claro; com erro, a borda fica vermelha, o rótulo também, e a mensagem vem embaixo. Passar o mouse não muda nada. É igual em todo tipo de campo: texto, área de texto, seleção, combobox, data, senha, UF e cidade, código, busca, caixa de marcar e opção.",
         )}
       </p>
+      <div role="group" aria-label={t("Field states", "Estados do campo")} className="grid gap-6 sm:grid-cols-3">
+        <Campo rotulo={t("At rest", "Em repouso")} placeholder={t("Your name", "Seu nome")} autoComplete="off" />
+        {/* Mostra o estado selecionado sem precisar do foco: as mesmas cores do foco, fixas, só nesta demonstração. */}
+        <Campo rotulo={t("Selected", "Selecionado")} defaultValue="Ana Lima" autoComplete="off" className="border-[var(--campo-borda-foco)] bg-[var(--campo-fundo-foco)] dark:bg-[var(--campo-fundo-foco)]" ajuda={t("Click a field to see it for real.", "Clique num campo para ver de verdade.")} />
+        <Campo rotulo={t("With error", "Com erro")} obrigatorio placeholder={t("Your e-mail", "Seu e-mail")} autoComplete="off" erro={t("Enter your e-mail.", "Informe seu e-mail.")} />
+      </div>
       <DataTable
         head={[t("Token or state", "Token ou estado"), t("Value", "Valor"), t("Where", "Onde")]}
         rows={[
           [<Mono>--input-borda</Mono>, t("#E9E9EC (light) · graphite 700 (dark)", "#E9E9EC (claro) · grafite 700 (escuro)"), t("Form fields only: text field, text area, select, combobox, date, phone, e-mail, search, password, code, checkbox, radio, the field of the field with button and the rating scale boxes and the panel search button. Class border-input-borda.", "Só campos de formulário: campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, código, caixa de marcar, opção (radio), o campo do campo com botão e as caixas da escala de notas e o botão de busca do painel. Classe border-input-borda.")],
           [<Mono>--input-borda-largura</Mono>, "2 px", t("Width of the same fields. Class border-(length:--input-borda-largura); in plain CSS, var(--input-borda-largura).", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura).")],
-          [t("Focus", "Foco"), t("Border in --ring and 2 px ring outside", "Borda em --ring e anel de 2 px por fora"), t("Keyboard focus, unchanged.", "Foco pelo teclado, sem mudança.")],
-          [t("Error", "Erro"), t("2 px border in --error, error background and message", "Borda de 2 px em --error, fundo de erro e mensagem"), t("aria-invalid; the message says how to fix it.", "aria-invalid; a mensagem diz como corrigir.")],
+          [t("Selected (in focus)", "Selecionado (em foco)"), t("The border itself in --campo-borda-foco (graphite 500 in light, graphite 300 in dark) and the background in --campo-fundo-foco (light grey). No ring outside.", "A própria borda em --campo-borda-foco (grafite 500 no claro, grafite 300 no escuro) e o fundo em --campo-fundo-foco (cinza claro). Sem anel por fora."), t("While the person types or chooses (also with the select list open). Graphite, not the brand colour, so it is never confused with the error. Contrast of the border: 7.5:1 on white.", "Enquanto a pessoa digita ou escolhe (também com a lista da seleção aberta). Grafite, e não a cor da marca, para nunca ser confundido com o erro. Contraste da borda: 7,5:1 no branco.")],
+          [t("Error", "Erro"), t("The border itself in --error, 2 px; the background stays white; label in the error colour; message below the field", "A própria borda em --error, com 2 px; o fundo continua branco; rótulo na cor do erro; mensagem embaixo do campo"), t("aria-invalid, on every empty required field after the person taps the button; the message says how to fix it. In focus, the border stays red.", "aria-invalid, em todo campo obrigatório vazio depois que a pessoa toca no botão; a mensagem diz como corrigir. Em foco, a borda continua vermelha.")],
+          [t("Hover", "Passar o mouse"), t("No change", "Nada muda"), t("The field only changes when it is selected or has an error.", "O campo só muda quando é selecionado ou tem erro.")],
           [t("Disabled", "Desativado"), t("--border-strong border and 50% opacity", "Borda --border-strong e opacidade de 50%"), t("The field cannot be used.", "O campo não pode ser usado.")],
           [<Mono>--input</Mono>, "#B0B8C4", t("Outline button, chip, toggle and the switch when off (they are not fields). Cards, menus, buttons, the ordered choice, form option boxes and the field-with-button capsule keep their own outline.", "Botão de contorno, chip, alternador e interruptor desligado (não são campos). Cards, menus, botões, a escolha ordenada, as caixas de opções de formulário e a cápsula do campo com botão continuam com o próprio contorno.")],
         ]}
@@ -272,8 +280,8 @@ function BordaDoCampo() {
       <p className="text-body-sm text-muted-foreground">
         <span className="font-semibold text-foreground">{t("Accessibility. ", "Acessibilidade. ")}</span>
         {t(
-          "The border contrast is 1.21:1 on white, below the 3:1 of WCAG 1.4.11 (non-text contrast), by design choice. That is why the field always has a visible label above it, the focus ring and the error state are strong, and the error never depends on colour alone (it has a message).",
-          "O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, o anel de foco e o estado de erro são fortes e o erro nunca depende só da cor (tem mensagem).",
+          "The border contrast is 1.21:1 on white, below the 3:1 of WCAG 1.4.11 (non-text contrast), by design choice. That is why the field always has a visible label above it, the selected and error borders are strong (7.5:1 and 6.5:1 on white), the selected state also changes the background, and the error never depends on colour alone (it has a message).",
+          "O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, as bordas de selecionado e de erro são fortes (7,5:1 e 6,5:1 no branco), o selecionado também muda o fundo e o erro nunca depende só da cor (tem mensagem).",
         )}
       </p>
     </div>

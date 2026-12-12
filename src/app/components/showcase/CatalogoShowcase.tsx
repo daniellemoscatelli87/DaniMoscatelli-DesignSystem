@@ -82,7 +82,7 @@ const itens: Item[] = [
   { nome: "icones-complementares", en: "Simple signs drawn in the DS in the Lucide stroke, such as the exclamation mark alone (ExclamationMark).", pt: "Sinais simples desenhados no DS no traço da Lucide, como o ponto de exclamação sozinho (ExclamationMark).", pagina: P.icones },
   { nome: "icones-preservados", en: "Brand icons kept as files (for example social networks).", pt: "Ícones de marcas guardados como arquivo (por exemplo redes sociais).", pagina: P.icones },
   { nome: "input-otp", en: "Field for verification codes, one box per digit.", pt: "Campo de código de verificação, uma caixa por dígito." },
-  { nome: "input", en: "Text field: 40 px, visible border and focus ring.", pt: "Campo de texto: 40 px, borda visível e anel de foco.", pagina: P.form },
+  { nome: "input", en: "Text field: 40 px, soft border; selected, dark grey border and light grey background; error, red border.", pt: "Campo de texto: 40 px, borda suave; selecionado, borda cinza escura e fundo cinza claro; erro, borda vermelha.", pagina: P.form },
   { nome: "label", en: "Field label linked to the field.", pt: "Rótulo de campo, ligado ao campo." },
   { nome: "link-de-rede-social", en: "White pill link to a social network: brand icon in its official colour, text and soft shadow; group centred.", pt: "Link em pílula branca para uma rede social: ícone da marca na cor oficial, texto e sombra suave; grupo centralizado.", pagina: { ...P.secoes, ancora: "secoes-redes-sociais" } },
   { nome: "lucide-catalogo", en: "Searchable list of Lucide icons.", pt: "Lista pesquisável dos ícones Lucide.", pagina: P.icones },

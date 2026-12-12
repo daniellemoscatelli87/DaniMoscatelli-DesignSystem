@@ -59,8 +59,8 @@ function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Bus
             if (e.key === "Enter") e.preventDefault();
           }}
           className={cn(
-            "flex h-10 w-full min-w-0 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground transition-[color,box-shadow] outline-none placeholder:text-muted-foreground toque:h-11",
-            "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "flex h-10 w-full min-w-0 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground transition-[color,background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none outline-none placeholder:text-muted-foreground toque:h-11",
+            "focus-visible:border-[var(--campo-borda-foco)] focus-visible:bg-[var(--campo-fundo-foco)] dark:focus-visible:bg-[var(--campo-fundo-foco)]",
             "[&::-webkit-search-cancel-button]:appearance-none",
           )}
           {...props}
