@@ -294,7 +294,11 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               <AlertTitle>{t("We couldn't import the spreadsheet", "Não foi possível importar a planilha")}</AlertTitle>
               <AlertDescription>
                 <p>{t("3 rows have problems:", "3 linhas têm problemas:")}</p>
-                <p>{t("Row 4: the date is empty. Row 9: the amount has letters. Row 15: the e-mail is missing the @.", "Linha 4: a data está vazia. Linha 9: o valor tem letras. Linha 15: falta o @ no e-mail.")}</p>
+                <ul>
+                  <li>{t("Row 4: the date is empty", "Linha 4: a data está vazia")}</li>
+                  <li>{t("Row 9: the amount has letters", "Linha 9: o valor tem letras")}</li>
+                  <li>{t("Row 15: the e-mail is missing the @", "Linha 15: falta o @ no e-mail")}</li>
+                </ul>
                 <p>{t("Fix these rows in the spreadsheet and import it again.", "Corrija essas linhas na planilha e importe de novo.")}</p>
               </AlertDescription>
             </UiAlert>
@@ -320,6 +324,28 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             donts={[
               t("Don't hide a short message in an accordion: the person would have to open it to read two lines.", "Não esconda uma mensagem curta num acordeão: a pessoa teria de abrir para ler duas linhas."),
               t("Don't open the accordion by the title alone, with no link: the person may not notice there is more to read.", "Não abra o acordeão só pelo título, sem o link: a pessoa pode não perceber que há mais para ler."),
+            ]}
+          />
+        </SubSection>
+
+        <SubSection title={t("Long description: in topics", "Descrição longa: em tópicos")}>
+          <div id="alerta-topicos" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "When the description explains several problems (an error with details, a list of things to fix), it always follows the same order, so the person finds each part without reading everything: 1) a context sentence that says how many and where (\"3 rows have problems:\"); 2) the topics, one per problem, short and with no full stop (\"Row 4: the date is empty\"); 3) a sentence that says what to do (\"Fix these rows in the spreadsheet and import it again.\"). The topics use the alert's own list (ul or ol inside the description), with the bullet in the colour of the description. See the accordion example above.",
+                "Quando a descrição explica vários problemas (um erro com detalhes, uma lista de pendências), ela segue sempre a mesma ordem, para a pessoa achar cada parte sem ler tudo: 1) uma frase de contexto, que diz quantos e onde (\"3 linhas têm problemas:\"); 2) os tópicos, um por problema, curtos e sem ponto final (\"Linha 4: a data está vazia\"); 3) uma frase que diz o que fazer (\"Corrija essas linhas na planilha e importe de novo.\"). Os tópicos usam a lista do próprio alerta (ul ou ol dentro da descrição), com o marcador na cor da descrição. Veja o exemplo do acordeão acima.",
+              )}
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={[
+              t("One topic per problem, starting with the place (row, field, item) and then what is wrong.", "Um tópico por problema, começando pelo lugar (linha, campo, item) e depois o que está errado."),
+              t("End with a sentence that says what to do.", "Terminar com uma frase que diz o que fazer."),
+            ]}
+            donts={[
+              t("Don't put several problems in one running sentence: the person has to read everything to find theirs.", "Não junte vários problemas numa frase corrida: a pessoa precisa ler tudo para achar o dela."),
+              t("Don't use topics for a message of one or two sentences.", "Não use tópicos numa mensagem de uma ou duas frases."),
             ]}
           />
         </SubSection>

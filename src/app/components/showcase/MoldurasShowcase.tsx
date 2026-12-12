@@ -1,6 +1,6 @@
 import { VejaEm } from "./shared/VejaEm";
 import React, { useRef, useState } from "react";
-import { FolderOpen, Mail, Monitor, Plus, SearchX, Smartphone } from "lucide-react";
+import { FolderOpen, LockKeyhole, LogIn, Mail, Monitor, Plus, SearchX, Smartphone } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, Moldura, ConteudoFalso } from "./shared/SectionBlock";
 import { Callout } from "./shared/Guidance";
@@ -13,6 +13,8 @@ import { LinkDeTexto, LinkDeVoltar, LinkPularConteudo } from "../ui/links";
 import { Button } from "../ui/button";
 import { Campo } from "../ui/campo";
 import { PasswordInput } from "../ui/password-field";
+import { Checkbox } from "../ui/checkbox";
+import { Label } from "../ui/label";
 import { SegmentedControl } from "../ui/segmented-control";
 import { RodapeSite } from "../ui/rodape-site";
 import { GradeDeCards, ItemDaGrade } from "../ui/grade-de-cards";
@@ -76,20 +78,31 @@ function DemoCabecalho() {
 function DemoConta() {
   const { t } = useI18n();
   const [senha, setSenha] = useState("");
+  const [lembrar, setLembrar] = useState(true);
   return (
     <Moldura>
       <MolduraDeConta
         telaCheia={false}
-        selo={t("Admin area", "Área administrativa")}
+        selo={t("Restricted area", "Área restrita")}
         titulo={t("Sign in", "Entrar")}
-        descricao={t("Use your administrator e-mail and password.", "Use o e-mail e a senha de administrador.")}
+        descricao={t("Access your account to continue on the platform.", "Acesse sua conta para continuar na plataforma.")}
         inicioHref="#molduras-conta"
-        rodape={<Button variant="link" className="h-11 px-0">{t("I forgot my password", "Esqueci minha senha")}</Button>}
       >
         <form className="grid gap-4" onSubmit={e => e.preventDefault()}>
           <Campo rotulo={t("E-mail", "E-mail")} type="email" autoComplete="username" placeholder="nome@exemplo.com" />
-          <PasswordInput label={t("Password", "Senha")} value={senha} onValueChange={setSenha} textos={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }} />
-          <Button type="submit" size="lg" className="w-full">{t("Sign in", "Entrar")}</Button>
+          {/* "Esqueci minha senha" logo abaixo da senha: link com ícone, 32 px de desenho e 44 px de toque no celular. */}
+          <div className="grid justify-items-start gap-1">
+            <PasswordInput label={t("Password", "Senha")} value={senha} onValueChange={setSenha} textos={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }} className="w-full" />
+            <Button type="button" variant="link" size="sm" className="gap-2 px-0 has-[>svg]:px-0">
+              <LockKeyhole aria-hidden />
+              {t("I forgot my password", "Esqueci minha senha")}
+            </Button>
+          </div>
+          <div className="flex items-center gap-2">
+            <Checkbox id="moldura-conta-lembrar" checked={lembrar} onCheckedChange={v => setLembrar(v === true)} />
+            <Label htmlFor="moldura-conta-lembrar">{t("Stay signed in", "Permanecer conectado")}</Label>
+          </div>
+          <Button type="submit" size="lg" className="w-full"><LogIn aria-hidden />{t("Sign in", "Entrar")}</Button>
         </form>
       </MolduraDeConta>
     </Moldura>
@@ -135,22 +148,29 @@ export function MoldurasShowcase() {
         id="molduras-conta"
         titulo={t("Account frame", "Moldura de conta")}
         quando={t(
-          "Sign in, set or reset password, expired link, no access: one narrow card in the middle of the page with the logo, an optional seal, the title, a supporting sentence, the form and the links below.",
-          "Entrar, criar ou redefinir senha, link expirado, sem acesso: um card estreito no meio da página com o logo, um selo opcional, o título, uma frase de apoio, o formulário e os links embaixo.",
+          "Sign in, set or reset password, expired link, no access: the official logo centred at the top, and below it one narrow card with an optional tag, the title and a supporting sentence (all centred), then the form and the links below.",
+          "Entrar, criar ou redefinir senha, link expirado, sem acesso: o logo oficial centralizado no topo e, embaixo, um card estreito com a etiqueta opcional, o título e uma frase de apoio (tudo centralizado), depois o formulário e os links.",
         )}
         arquivo="ui/moldura-de-conta.tsx"
         nomes={["MolduraDeConta"]}
-        api={`<MolduraDeConta selo="Área administrativa" titulo="Entrar" descricao="Use o e-mail e a senha de administrador."
-  rodape={<Button variant="link">Esqueci minha senha</Button>}>
-  <form>…</form>
+        api={`<MolduraDeConta selo="Área restrita" titulo="Entrar" descricao="Acesse sua conta para continuar na plataforma.">
+  <form>
+    <Campo rotulo="E-mail" type="email" />
+    <PasswordInput label="Senha" />
+    <Button variant="link" size="sm"><LockKeyhole aria-hidden /> Esqueci minha senha</Button>
+    <Checkbox /> Permanecer conectado
+    <Button type="submit" size="lg" className="w-full"><LogIn aria-hidden /> Entrar</Button>
+    <Alert tom="erro">…</Alert>
+  </form>
 </MolduraDeConta>`}
         faca={[
-          t("One primary button, full width, at the end of the form.", "Um botão primário, na largura toda, no fim do formulário."),
-          t("Errors in an Alert with tom=\"erro\" inside the form.", "Erros num Alert com tom=\"erro\" dentro do formulário."),
+          t("Logo, tag, title and sentence centred; fields, buttons and alerts aligned to the left, full width.", "Logo, etiqueta, título e frase centralizados; campos, botões e alertas alinhados à esquerda, na largura toda."),
+          t("\"I forgot my password\" right below the password field, as a link with an icon.", "\"Esqueci minha senha\" logo abaixo do campo de senha, como link com ícone."),
+          t("One primary button, full width, with an icon, at the end of the form; the error alert goes below it.", "Um botão primário na largura toda, com ícone, no fim do formulário; o alerta de erro vem abaixo dele."),
         ]}
         naoFaca={[
-          t("Don't centre the text: logo, title and fields share the left edge.", "Não centralize o texto: logo, título e campos dividem a borda esquerda."),
-          t("Don't add menus or the site footer around it.", "Não ponha menu nem o rodapé do site em volta."),
+          t("Don't centre the fields or the field labels.", "Não centralize os campos nem os rótulos dos campos."),
+          t("Don't put the logo inside the card or add menus and the site footer around it.", "Não ponha o logo dentro do card nem menu e rodapé do site em volta."),
         ]}
       >
         <DemoConta />

@@ -306,6 +306,30 @@ export function FoundationShowcase() {
           ))}
         </div>
 
+        {/* ── Sem viúvas ── */}
+        <div id="sem-viuvas" className="scroll-mt-32 space-y-3">
+          <div className="flex items-center gap-3">
+            <h3 className="text-body-sm font-bold text-foreground uppercase tracking-[0.07em]">{t("No widows", "Sem viúvas")}</h3>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "A line never ends with a short loose word: an article, a preposition or a conjunction (a, an, the, of, to, in, and, or…; in Portuguese, e, a, o, ou, de, do, da, no, na, em, para, com…). The short word stays tied to the next one and the two change lines together. It applies to every text: titles, descriptions, alerts, labels, help texts, buttons, documentation and examples. The DS text components (alerts, account frame, page header, empty states, fields and the steps of a form) already apply it; in text written by hand outside them, use semViuvas (ui/sem-viuvas.ts), which ties the short word to the next with a non-breaking space.",
+              "Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção (e, a, o, ou, de, do, da, no, na, em, para, com…). A palavra curta fica presa à seguinte, e as duas mudam de linha juntas. Vale para todo texto: títulos, descrições, alertas, rótulos, textos de ajuda, botões, documentação e exemplos. Os componentes de texto do DS (alertas, moldura de conta, cabeçalho da página, estados vazios, campos e as etapas do cadastro) já aplicam a regra; em texto escrito à mão fora deles, use semViuvas (ui/sem-viuvas.ts), que prende a palavra curta à seguinte com um espaço que não quebra.",
+            )}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-error-text">{t("Don't", "Não faça")}</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">{t("We couldn't import the", "Não foi possível importar a")}<br />{t("spreadsheet", "planilha")}</p>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-success-text">{t("Do", "Faça")}</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">{t("We couldn't import", "Não foi possível importar")}<br />{t("the spreadsheet", "a planilha")}</p>
+            </div>
+          </div>
+        </div>
+
         {/* ── Plus Jakarta Sans — escala ── */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
