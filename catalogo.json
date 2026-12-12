@@ -9,7 +9,7 @@
     "componentesExportados": 498,
     "templatesEPadroesSoEmDemonstracao": 116,
     "secoesComMarcacaoAMao": 48,
-    "tokens": 182,
+    "tokens": 183,
     "paginas": 39,
     "ancoras": 297,
     "propostas": 94
@@ -442,7 +442,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -1392,7 +1392,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BarraDeNumeros"
@@ -1883,21 +1883,21 @@
     {
       "arquivo": "src/app/components/ui/button.tsx",
       "nome": "button",
-      "quandoUsar": "Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).",
+      "quandoUsar": "Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Foco pelo teclado: um contorno só, grafite (--anel-de-foco), encostado no botão, sem halo colorido; o contorno do botão não muda de cor. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "buttonVariants",
           "tipo": "utilitário",
-          "linha": 16,
-          "descricao": "",
+          "linha": 19,
+          "descricao": "No foco, o contorno cinza some e fica só o contorno grafite de foco (sem linha dupla).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 110,
+          "linha": 113,
           "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
@@ -1905,7 +1905,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 128,
+          "linha": 131,
           "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
@@ -2522,6 +2522,18 @@
           ]
         },
         {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-focus",
+          "titulo": "Foco",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 466,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
           "ancora": "gradient-anim-bg",
@@ -3103,7 +3115,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3538,7 +3550,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "MolduraDoCadastro",
@@ -4157,7 +4169,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -4501,7 +4513,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CampoDeEmail"
@@ -5510,7 +5522,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "Card",
@@ -6833,7 +6845,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "ChipDeEstado"
@@ -6928,7 +6940,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel"
@@ -8785,7 +8797,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EstadoVazio",
@@ -9033,7 +9045,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 418,
+          "linha": 416,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -9471,7 +9483,7 @@
           "ancora": "a11y-motion",
           "titulo": "Motion",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 547,
+          "linha": 545,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10082,7 +10094,7 @@
           "ancora": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 428,
+          "linha": 426,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10094,7 +10106,7 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 468,
+          "linha": 466,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11468,7 +11480,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "GradeDeCards"
@@ -13055,7 +13067,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 418,
+          "linha": 416,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -16137,7 +16149,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "IconeComBase"
@@ -17025,7 +17037,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "Progress"
@@ -19030,7 +19042,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -19085,7 +19097,7 @@
         {
           "nome": "useSobreposicaoCompacta",
           "tipo": "utilitário",
-          "linha": 77,
+          "linha": 78,
           "descricao": "Diz se o cabeçalho da sobreposição está encolhido (para peças próprias que queiram reagir a isso).",
           "props": [],
           "reexportaDe": null
@@ -19093,7 +19105,7 @@
         {
           "nome": "Sobreposicao",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 91,
           "descricao": "Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).",
           "props": [
             "open",
@@ -19109,7 +19121,7 @@
         {
           "nome": "SobreposicaoGatilho",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 149,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19117,7 +19129,7 @@
         {
           "nome": "SobreposicaoFechar",
           "tipo": "componente",
-          "linha": 151,
+          "linha": 154,
           "descricao": "Botão ou link que fecha (respeita a confirmação e o bloqueio).",
           "props": [
             "onClick",
@@ -19128,7 +19140,7 @@
         {
           "nome": "SobreposicaoConteudo",
           "tipo": "componente",
-          "linha": 225,
+          "linha": 228,
           "descricao": "A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.",
           "props": [
             "modelo",
@@ -19145,7 +19157,7 @@
         {
           "nome": "SobreposicaoCabecalho",
           "tipo": "componente",
-          "linha": 360,
+          "linha": 363,
           "descricao": "Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.",
           "props": [
             "estado",
@@ -19160,7 +19172,7 @@
         {
           "nome": "SobreposicaoRecolhivel",
           "tipo": "componente",
-          "linha": 422,
+          "linha": 425,
           "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
           "props": [
             "children",
@@ -19171,7 +19183,7 @@
         {
           "nome": "SobreposicaoCorpo",
           "tipo": "componente",
-          "linha": 432,
+          "linha": 435,
           "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.",
           "props": [
             "className",
@@ -19182,7 +19194,7 @@
         {
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
-          "linha": 475,
+          "linha": 478,
           "descricao": "Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras.",
           "props": [
             "className"
@@ -19192,7 +19204,7 @@
         {
           "nome": "SobreposicaoRodape",
           "tipo": "componente",
-          "linha": 490,
+          "linha": 493,
           "descricao": "Nota discreta embaixo das ações (cadeado + \"Ambiente seguro.\"), centralizada.",
           "props": [
             "className"
@@ -19215,7 +19227,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, fora das seções",
           "exports": [
             "Sobreposicao",
@@ -19600,7 +19612,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19766,7 +19778,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -20818,7 +20830,7 @@
           "ancora": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 428,
+          "linha": 426,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20830,7 +20842,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 445,
+          "linha": 443,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20842,7 +20854,7 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 468,
+          "linha": 466,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20854,7 +20866,7 @@
           "ancora": "a11y-keyboard",
           "titulo": "Teclado",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 492,
+          "linha": 490,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20866,7 +20878,7 @@
           "ancora": "a11y-forms",
           "titulo": "Formulários e rótulos",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 504,
+          "linha": 502,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20878,7 +20890,7 @@
           "ancora": "a11y-structure",
           "titulo": "Estrutura e ARIA",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 523,
+          "linha": 521,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20890,7 +20902,7 @@
           "ancora": "a11y-motion",
           "titulo": "Motion",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 547,
+          "linha": 545,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20902,7 +20914,7 @@
           "ancora": "a11y-checklist",
           "titulo": "Checklist",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 561,
+          "linha": 559,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21605,7 +21617,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 517,
+          "linha": 519,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21892,7 +21904,7 @@
       "nome": "ContrastTable",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 68,
+      "linha": 69,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21903,7 +21915,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 445
+          "linha": 443
         }
       ],
       "usaComponentes": [],
@@ -21913,7 +21925,7 @@
       "nome": "ContrastChecker",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 122,
+      "linha": 123,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21924,7 +21936,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 445
+          "linha": 443
         }
       ],
       "usaComponentes": [],
@@ -21934,7 +21946,7 @@
       "nome": "FocusDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 185,
+      "linha": 186,
       "descricao": "Focus",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21945,17 +21957,19 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 468
+          "linha": 466
         }
       ],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 3
+      "usaComponentes": [
+        "Button"
+      ],
+      "elementosFeitosAMao": 1
     },
     {
       "nome": "TabsDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 213,
+      "linha": 211,
       "descricao": "Keyboard: roving tablist",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21966,7 +21980,7 @@
           "ancora": "a11y-keyboard",
           "titulo": "Teclado",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 492
+          "linha": 490
         }
       ],
       "usaComponentes": [],
@@ -21976,7 +21990,7 @@
       "nome": "FormDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 269,
+      "linha": 267,
       "descricao": "Forms",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21987,7 +22001,7 @@
           "ancora": "a11y-forms",
           "titulo": "Formulários e rótulos",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 504
+          "linha": 502
         }
       ],
       "usaComponentes": [],
@@ -21997,7 +22011,7 @@
       "nome": "MotionDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 332,
+      "linha": 330,
       "descricao": "Motion",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -22008,7 +22022,7 @@
           "ancora": "a11y-motion",
           "titulo": "Motion",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 547
+          "linha": 545
         }
       ],
       "usaComponentes": [],
@@ -22018,7 +22032,7 @@
       "nome": "Checklist",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 383,
+      "linha": 381,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -22029,7 +22043,7 @@
           "ancora": "a11y-checklist",
           "titulo": "Checklist",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 561
+          "linha": 559
         }
       ],
       "usaComponentes": [],
@@ -24758,7 +24772,7 @@
       "nome": "DemoDeEstados",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 400,
+      "linha": 402,
       "descricao": "",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -24788,7 +24802,7 @@
       "nome": "EsbocoDaAnatomia",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 469,
+      "linha": 471,
       "descricao": "Anatomia: a caixa desenhada com as mesmas classes, parada na página",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -24804,7 +24818,7 @@
       "nome": "Miniatura",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 497,
+      "linha": 499,
       "descricao": "Miniatura de cada modelo, para o comparativo",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -26716,6 +26730,13 @@
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
+        "nome": "--anel-de-foco",
+        "claro": "var(--campo-borda-foco)",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
         "nome": "--switch-background",
         "claro": "var(--graphite-400)",
         "escuro": null,
@@ -27005,7 +27026,7 @@
         "titulo": "Contraste",
         "resumo": "Contraste mínimo (WCAG 2.2 AA)",
         "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-        "linha": 445
+        "linha": 443
       },
       {
         "ancora": "a11y-motion",
@@ -27014,7 +27035,7 @@
         "titulo": "Motion",
         "resumo": "Respeitar a preferência por menos movimento",
         "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-        "linha": 547
+        "linha": 545
       },
       {
         "ancora": "motion-tokens",
@@ -27101,7 +27122,7 @@
         "ancora": "a11y-checklist",
         "titulo": "Checklist",
         "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-        "linha": 561
+        "linha": 559
       },
       {
         "pagina": "cards",
@@ -28135,49 +28156,49 @@
           "id": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 428
+          "linha": 426
         },
         {
           "id": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 445
+          "linha": 443
         },
         {
           "id": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 468
+          "linha": 466
         },
         {
           "id": "a11y-keyboard",
           "titulo": "Teclado",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 492
+          "linha": 490
         },
         {
           "id": "a11y-forms",
           "titulo": "Formulários e rótulos",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 504
+          "linha": 502
         },
         {
           "id": "a11y-structure",
           "titulo": "Estrutura e ARIA",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 523
+          "linha": 521
         },
         {
           "id": "a11y-motion",
           "titulo": "Motion",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 547
+          "linha": 545
         },
         {
           "id": "a11y-checklist",
           "titulo": "Checklist",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 561
+          "linha": 559
         }
       ]
     },

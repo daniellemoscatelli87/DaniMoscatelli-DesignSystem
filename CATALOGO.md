@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 163 arquivos de componentes em `src/app/components/ui/` com 498 componentes exportados · 116 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 182 tokens · 39 páginas e 297 âncoras no site (https://designsystem.danimoscatelli.com.br) · 94 propostas de componente.
+**Resumo:** 163 arquivos de componentes em `src/app/components/ui/` com 498 componentes exportados · 116 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 183 tokens · 39 páginas e 297 âncoras no site (https://designsystem.danimoscatelli.com.br) · 94 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -248,12 +248,12 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### button
 
 - **Arquivo:** [src/app/components/ui/button.tsx](src/app/components/ui/button.tsx)
-- **Quando usar:** Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).
+- **Quando usar:** Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Foco pelo teclado: um contorno só, grafite (--anel-de-foco), encostado no botão, sem halo colorido; o contorno do botão não muda de cor. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).
 - **Componentes:**
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `exclusao-contorno` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 93 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 94 seções (ver `catalogo.json`)
 
 ### cabecalho-do-site
 
@@ -1789,9 +1789,9 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+5) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:45](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L45) |  | 2 |
 | `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Parallax (`navegacao-landing#nav-parallax`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:97](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L97) |  | 2 |
 | `DetalhesDoItem`<br>3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular O estado do pedido fica acima do título. | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:225](src/app/components/showcase/SobreposicoesShowcase.tsx#L225) | `Button`, `Card`, `ChipDeEstado`, `LinhaDeDado`, `Sobreposicao`, `SobreposicaoAcoes`, `SobreposicaoCabecalho`, `SobreposicaoConteudo` +3 | 1 |
-| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:400](src/app/components/showcase/SobreposicoesShowcase.tsx#L400) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
-| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:469](src/app/components/showcase/SobreposicoesShowcase.tsx#L469) | `Button`, `Progress`, `Skeleton` | 4 |
-| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:497](src/app/components/showcase/SobreposicoesShowcase.tsx#L497) |  | 8 |
+| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:402](src/app/components/showcase/SobreposicoesShowcase.tsx#L402) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
+| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:471](src/app/components/showcase/SobreposicoesShowcase.tsx#L471) | `Button`, `Progress`, `Skeleton` | 4 |
+| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:499](src/app/components/showcase/SobreposicoesShowcase.tsx#L499) |  | 8 |
 | `ContactPanelDemo`<br>Variante: formulário de contato do site | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:41](src/app/components/showcase/SidePanelShowcase.tsx#L41) | `Button`, `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelClose`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader` +1 | 9 |
 | `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:34](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L34) | `Button`, `Campo`, `GradeDeCampos` | 1 |
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:178](src/app/components/showcase/StepperShowcase.tsx#L178) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal` +7 | 1 |
@@ -1815,13 +1815,13 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `HierarchyDemo`<br>Button hierarchy | Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) | [src/app/components/showcase/UsabilityShowcase.tsx:220](src/app/components/showcase/UsabilityShowcase.tsx#L220) | `Button` | 1 |
 | `Descoberta` | Tom de voz e UX writing | [src/app/components/showcase/EscritaDeInteligencia.tsx:32](src/app/components/showcase/EscritaDeInteligencia.tsx#L32) |  | 4 |
 | `EscritaDeInteligencia` | Tom de voz e UX writing | [src/app/components/showcase/EscritaDeInteligencia.tsx:75](src/app/components/showcase/EscritaDeInteligencia.tsx#L75) | `Dica`, `GradeDeCards` | 8 |
-| `ContrastTable` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:68](src/app/components/showcase/AccessibilityShowcase.tsx#L68) |  | 3 |
-| `ContrastChecker` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:122](src/app/components/showcase/AccessibilityShowcase.tsx#L122) |  | 1 |
-| `FocusDemo`<br>Focus | Acessibilidade › Foco (`accessibility#a11y-focus`) | [src/app/components/showcase/AccessibilityShowcase.tsx:185](src/app/components/showcase/AccessibilityShowcase.tsx#L185) |  | 3 |
-| `TabsDemo`<br>Keyboard: roving tablist | Acessibilidade › Teclado (`accessibility#a11y-keyboard`) | [src/app/components/showcase/AccessibilityShowcase.tsx:213](src/app/components/showcase/AccessibilityShowcase.tsx#L213) |  | 2 |
-| `FormDemo`<br>Forms | Acessibilidade › Formulários e rótulos (`accessibility#a11y-forms`) | [src/app/components/showcase/AccessibilityShowcase.tsx:269](src/app/components/showcase/AccessibilityShowcase.tsx#L269) |  | 1 |
-| `MotionDemo`<br>Motion | Acessibilidade › Motion (`accessibility#a11y-motion`) | [src/app/components/showcase/AccessibilityShowcase.tsx:332](src/app/components/showcase/AccessibilityShowcase.tsx#L332) |  | 2 |
-| `Checklist` | Acessibilidade › Checklist (`accessibility#a11y-checklist`) | [src/app/components/showcase/AccessibilityShowcase.tsx:383](src/app/components/showcase/AccessibilityShowcase.tsx#L383) |  | 2 |
+| `ContrastTable` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:69](src/app/components/showcase/AccessibilityShowcase.tsx#L69) |  | 3 |
+| `ContrastChecker` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:123](src/app/components/showcase/AccessibilityShowcase.tsx#L123) |  | 1 |
+| `FocusDemo`<br>Focus | Acessibilidade › Foco (`accessibility#a11y-focus`) | [src/app/components/showcase/AccessibilityShowcase.tsx:186](src/app/components/showcase/AccessibilityShowcase.tsx#L186) | `Button` | 1 |
+| `TabsDemo`<br>Keyboard: roving tablist | Acessibilidade › Teclado (`accessibility#a11y-keyboard`) | [src/app/components/showcase/AccessibilityShowcase.tsx:211](src/app/components/showcase/AccessibilityShowcase.tsx#L211) |  | 2 |
+| `FormDemo`<br>Forms | Acessibilidade › Formulários e rótulos (`accessibility#a11y-forms`) | [src/app/components/showcase/AccessibilityShowcase.tsx:267](src/app/components/showcase/AccessibilityShowcase.tsx#L267) |  | 1 |
+| `MotionDemo`<br>Motion | Acessibilidade › Motion (`accessibility#a11y-motion`) | [src/app/components/showcase/AccessibilityShowcase.tsx:330](src/app/components/showcase/AccessibilityShowcase.tsx#L330) |  | 2 |
+| `Checklist` | Acessibilidade › Checklist (`accessibility#a11y-checklist`) | [src/app/components/showcase/AccessibilityShowcase.tsx:381](src/app/components/showcase/AccessibilityShowcase.tsx#L381) |  | 2 |
 | `GradientControls`<br>Inline control panel — lives inside the card, outside the preview | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:158](src/app/components/showcase/BackgroundsShowcase.tsx#L158) | `Dica` | 1 |
 | `GradientAnimCard`<br>Dedicated card for Gradient Animation — combines preview + controls + docs | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:208](src/app/components/showcase/BackgroundsShowcase.tsx#L208) | `Button`, `Dica`, `SegmentedControl` | 3 |
 | `BigBangCard`<br>BIG BANG CARD — previews with controls | Fundos › Vórtice (`backgrounds#vortex-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1112](src/app/components/showcase/BackgroundsShowcase.tsx#L1112) | `SegmentedControl` | 3 |
@@ -1995,6 +1995,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--input-borda-largura` | `2px` | igual |  |
 | `--campo-borda-foco` | `--graphite-500 (#495669)` | `--graphite-300 (#8898B0)` | foco no escuro: 5,6:1 no card escuro |
 | `--campo-fundo-foco` | `color-mix(in srgb, var(--graphite-50) 60%, var(--card))` | `color-mix(in srgb, var(--graphite-700) 55%, transparent)` |  |
+| `--anel-de-foco` | `--campo-borda-foco (#495669)` | igual |  |
 | `--switch-background` | `--graphite-400 (#627288)` | igual | interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho |
 | `--ring` | `rgba(212, 77, 77, 0.35)` | `rgba(212, 77, 77, 0.4)` |  |
 | `--destructive` | `--crimson-400 (#D44D4D)` | igual |  |
@@ -2146,8 +2147,8 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:143](src/app/components/showcase/GridShowcase.tsx#L143)
 - **Grid e espaçamento: como usar** — Grid e espaçamento › Como usar (`grid#grid-uso`) · [src/app/components/showcase/GridShowcase.tsx:244](src/app/components/showcase/GridShowcase.tsx#L244)
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:287](src/app/components/showcase/GridShowcase.tsx#L287)
-- **Contraste mínimo (WCAG 2.2 AA)** — Acessibilidade › Contraste (`accessibility#a11y-contrast`) · [src/app/components/showcase/AccessibilityShowcase.tsx:445](src/app/components/showcase/AccessibilityShowcase.tsx#L445)
-- **Respeitar a preferência por menos movimento** — Acessibilidade › Motion (`accessibility#a11y-motion`) · [src/app/components/showcase/AccessibilityShowcase.tsx:547](src/app/components/showcase/AccessibilityShowcase.tsx#L547)
+- **Contraste mínimo (WCAG 2.2 AA)** — Acessibilidade › Contraste (`accessibility#a11y-contrast`) · [src/app/components/showcase/AccessibilityShowcase.tsx:443](src/app/components/showcase/AccessibilityShowcase.tsx#L443)
+- **Respeitar a preferência por menos movimento** — Acessibilidade › Motion (`accessibility#a11y-motion`) · [src/app/components/showcase/AccessibilityShowcase.tsx:545](src/app/components/showcase/AccessibilityShowcase.tsx#L545)
 - **Durações e curvas oficiais de movimento** — Motion Design › Tokens de movimento (`motion#motion-tokens`) · [src/app/components/showcase/MotionShowcase.tsx:1034](src/app/components/showcase/MotionShowcase.tsx#L1034)
 - **Ações destrutivas: confirmação e desfazer** — Usabilidade › Ações destrutivas (`usability#ux-destructive`) · [src/app/components/showcase/UsabilityShowcase.tsx:378](src/app/components/showcase/UsabilityShowcase.tsx#L378)
 - **Gráficos: como escolher** — Gráficos › Como escolher (`graficos#graficos-escolher`) · [src/app/components/showcase/GraficosShowcase.tsx:862](src/app/components/showcase/GraficosShowcase.tsx#L862)

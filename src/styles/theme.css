@@ -182,6 +182,10 @@
      - passar o mouse não muda nada. */
   --campo-borda-foco:    var(--graphite-500);
   --campo-fundo-foco:    color-mix(in srgb, var(--graphite-50) 60%, var(--card));
+  /* Contorno de foco dos botões (teclado): um contorno só, de 2 px, encostado no botão, na cor da borda do campo
+     selecionado, sem halo colorido por fora. Grafite, e não a cor da marca: aparece igual em botão cheio, de contorno ou
+     link e nunca se confunde com erro (7,5:1 no branco). O contorno do botão não muda de cor no foco. */
+  --anel-de-foco:        var(--campo-borda-foco);
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
   --ring:             rgba(212, 77, 77, 0.35);
 
