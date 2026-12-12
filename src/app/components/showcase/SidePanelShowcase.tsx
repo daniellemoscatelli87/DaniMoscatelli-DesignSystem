@@ -3,11 +3,12 @@ import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePoin
 import { useI18n } from "../../i18n";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
-  SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
+  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
 } from "@/app/components/ui/side-panel";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
+import { Button } from "../ui/button";
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
@@ -89,7 +90,6 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
       <SidePanelContent closeLabel={t("Close contact form", "Fechar formulário de contato")}>
         {!sent && (
           <SidePanelHeader
-            eyebrow={t("Contact & Partnerships", "Contato & Parcerias")}
             title={t("Start a conversation", "Inicie uma conversa")}
             description={t(
               "Fill in the details below and I will get in touch soon to schedule a conversation and present a proposal for your challenge.",
@@ -189,10 +189,11 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
         {!sent && (
           <>
             <SidePanelActions>
-              <button type="submit" form="ds-contact-form" disabled={sending} className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-body-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-md)] transition-all hover:bg-[var(--primary-hover)] hover:shadow-[var(--shadow-lg)] disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                {sending ? t("Sending…", "Enviando…") : t("Request a meeting", "Solicitar reunião")}
-                {!sending && <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
-              </button>
+              <SidePanelClose asChild><Button variant="secondary" disabled={sending}>{t("Cancel", "Cancelar")}</Button></SidePanelClose>
+              <Button type="submit" form="ds-contact-form" carregando={sending} textoCarregando={t("Sending…", "Enviando…")}>
+                {t("Request meeting", "Solicitar reunião")}
+                <ArrowRight aria-hidden />
+              </Button>
             </SidePanelActions>
             <SidePanelFooter>
               <Lock aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}
@@ -212,7 +213,7 @@ export function SidePanelShowcase() {
       group: t("Side panel — surface", "Painel lateral — superfície"),
       tokens: [
         { name: "--card", description: t("Panel background", "Fundo do painel"), light: "#FFFFFF", dark: "rgba(19,26,39,.75)", isColor: true },
-        { name: "--painel-lateral-faixa", description: t("Header and action bar band (gradient into the content)", "Faixa do cabeçalho e da barra de ação (degradê no conteúdo)"), light: "#EDF0F5", dark: "#1C2333", isColor: true },
+        { name: "--painel-lateral-faixa", description: t("Header and action bar band (gradient into the content)", "Faixa do cabeçalho e da barra de ação (degradê no conteúdo)"), light: "#F6F8FA", dark: "#1C2333", isColor: true },
         { name: "--shadow-xl", description: t("Panel elevation", "Elevação do painel"), light: "0 16px 48px …" },
         { name: "--sobreposicao", description: t("Backdrop behind the panel", "Fundo escurecido atrás do painel"), light: "graphite-950 50%" },
         { name: "radius", description: t("Left corners from the tablet up", "Cantos esquerdos a partir do tablet"), light: "24px (rounded-l-xl)" },
@@ -245,9 +246,9 @@ export function SidePanelShowcase() {
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-lg border border-border bg-card" style={{ boxShadow: "var(--shadow-lg)" }}>
               {[
-                ["1", t("Header", "Cabeçalho"), t("Eyebrow label, title, description and close button, on a band that fades into the body. Fixed.", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo."), "faixa-topo"],
+                ["1", t("Header", "Cabeçalho"), t("Title, description and close button (and the item's state above the title, when there is one; never a small label). Fixed. When the body scrolls, the description goes away, the title gets smaller and a band that fades into the body appears.", "Título, texto de apoio e botão fechar (e o estado do item acima do título, quando houver; nunca um rótulo pequeno). Fixo. Quando o corpo rola, o texto de apoio sai, o título diminui e aparece uma faixa que se dissolve no corpo."), "faixa-topo"],
                 ["2", t("Body", "Corpo"), t("Scrolls on its own. Holds the form or the content.", "Rola sozinho. Guarda o formulário ou o conteúdo."), "bg-muted/30 min-h-[120px]"],
-                ["3", t("Action bar", "Barra de ação"), t("One primary button, full width, on the mirrored band; the body scrolls under its gradient. Fixed.", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo."), "faixa-base"],
+                ["3", t("Action bar", "Barra de ação"), t("Secondary on the left and primary on the right, side by side (also on the phone), labels of up to two words. Fixed. While there is content below, the body scrolls under its mirrored band.", "Secundário à esquerda e principal à direita, lado a lado (também no celular), rótulos de até duas palavras. Fixo. Enquanto há conteúdo abaixo, o corpo rola por baixo da faixa espelhada dela."), "faixa-base"],
                 ["4", t("Security note", "Nota de segurança"), t("Optional: lock + \"Secure environment.\", centred, on the same band, with no line and no brand name.", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca."), "faixa-cheia"],
               ].map(([n, title, desc, bg]) => (
                 // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
@@ -283,7 +284,7 @@ export function SidePanelShowcase() {
                 [Keyboard, t("Closes with Esc, with the close button, by clicking the backdrop and, in forms, with the success state's Close button.", "Fecha com Esc, com o botão fechar, clicando no fundo e, em formulários, com o botão Fechar do estado de sucesso.")],
                 [Lock, t("While open: focus trapped inside, page scroll locked, aria-modal dialog with title and description.", "Enquanto aberto: foco preso dentro, rolagem da página travada, diálogo aria-modal com título e descrição.")],
                 [CheckCircle2, t("On close: focus returns to the element that opened it; a form keeps its draft unless the task was completed.", "Ao fechar: o foco volta ao elemento que abriu; um formulário mantém o rascunho, a menos que a tarefa tenha sido concluída.")],
-                [FoldVertical, t("Header that shrinks on scroll (compactOnScroll): with extra content under the title, such as the progress of a sign-up, scrolling the body leaves only that content; back at the top, the header returns. The panel is the \"lateral\" model of Dialogs and sheets and has the same anatomy.", "Cabeçalho que encolhe ao rolar (compactOnScroll): com conteúdo extra embaixo do título, como o progresso de um cadastro, rolar o corpo deixa só esse conteúdo; de volta ao topo, o cabeçalho volta. O painel é o modelo \"lateral\" de Janelas e folhas e tem a mesma anatomia.")],
+                [FoldVertical, t("Header that shrinks on scroll: the description disappears and the title gets smaller; extra content under the title, such as the progress of a sign-up, stays. Back at the top, the header returns (compactOnScroll={false} turns it off). The bands of the header and of the action bar only appear when content scrolls under them. The panel is the \"lateral\" model of Dialogs and sheets and has the same anatomy.", "Cabeçalho que encolhe ao rolar: some a descrição e o título fica menor; o conteúdo extra embaixo do título, como o progresso de um cadastro, continua. De volta ao topo, o cabeçalho volta (compactOnScroll={false} desliga). As faixas do cabeçalho e da barra de ação só aparecem quando há conteúdo rolando por baixo delas. O painel é o modelo \"lateral\" de Janelas e folhas e tem a mesma anatomia.")],
                 [Smartphone, t("Mobile: full width and height; the action bar stays above the keyboard; inputs use 16 px to avoid zoom.", "Celular: largura e altura totais; a barra de ação fica acima do teclado; campos com 16 px para evitar zoom.")],
               ].map(([Icon, text], i) => {
                 const I = Icon as React.ElementType;
@@ -359,9 +360,12 @@ export function SidePanelShowcase() {
 <SidePanel>
   <SidePanelTrigger asChild><button>Contato</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar formulário de contato">
-    <SidePanelHeader eyebrow="Contato & Parcerias" title="Inicie uma conversa" description="…" />
+    <SidePanelHeader title="Inicie uma conversa" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
-    <SidePanelActions><button type="submit" form="contato">Solicitar reunião</button></SidePanelActions>
+    <SidePanelActions>
+      <SidePanelClose asChild><Button variant="secondary">Cancelar</Button></SidePanelClose>
+      <Button type="submit" form="contato">Solicitar reunião</Button>
+    </SidePanelActions>
     <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>

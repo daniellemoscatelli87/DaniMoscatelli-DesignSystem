@@ -27,7 +27,6 @@ import { BarraDeNumeros } from "../ui/barra-de-numeros";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Card, CardContent } from "../ui/card";
 import { IconeComBase } from "../ui/painel-dados";
-import { EtiquetaComMarcador } from "../ui/etiqueta";
 import {
   MolduraDoCadastro, ProgressoDoCadastro, AvisoDeObrigatorios, EtapaDoCadastro, BarraDaEtapa, LinhaDeDado,
 } from "../ui/cadastro-em-etapas";
@@ -61,20 +60,21 @@ function DemoDoModelo({ modelo, rotulo, icone }: { modelo: ModeloDeSobreposicao;
     <Sobreposicao>
       <Abrir icone={icone}>{rotulo}</Abrir>
       <SobreposicaoConteudo modelo={modelo} rotuloFechar={t("Close", "Fechar")}>
-        <SobreposicaoCabecalho etiqueta={t("Example", "Exemplo")} titulo={rotulo} descricao={textos[modelo]} />
+        <SobreposicaoCabecalho titulo={rotulo} descricao={textos[modelo]} />
         <SobreposicaoCorpo>
           <div className="space-y-4 pb-4 text-body leading-relaxed text-muted-foreground">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <p key={n}>
                 {t(
-                  "The body is the only area that scrolls. The header and the action bar stay fixed, and the content passes under their gradients.",
-                  "O corpo é a única área que rola. O cabeçalho e a barra de ações ficam fixos, e o conteúdo passa por baixo dos degradês deles.",
+                  "The body is the only area that scrolls. The header and the action bar stay fixed; their gradient only appears when content passes under them, and the header shrinks while you scroll.",
+                  "O corpo é a única área que rola. O cabeçalho e a barra de ações ficam fixos; o degradê deles só aparece quando há conteúdo passando por baixo, e o cabeçalho encolhe enquanto você rola.",
                 )}
               </p>
             ))}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Close", "Fechar")}</Button></SobreposicaoFechar>
           <SobreposicaoFechar asChild><Button>{t("Got it", "Entendi")}</Button></SobreposicaoFechar>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
@@ -141,7 +141,7 @@ function CadastroEmJanela() {
     >
       <Abrir icone={<ClipboardList aria-hidden />}>{t("Open the sign-up", "Abrir o cadastro")}</Abrir>
       <SobreposicaoConteudo modelo="grande" alturaFixa modeloNoCelular="lateral" rotuloFechar={t("Close sign-up", "Fechar cadastro")}>
-        <SobreposicaoCabecalho etiqueta={t("Partners", "Parceiros")} titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={!enviado}>
+        <SobreposicaoCabecalho titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={!enviado}>
           {!enviado && (
             <>
               <ProgressoDoCadastro etapas={etapas} atual={atual} rotulo={t("Sign-up steps", "Etapas do cadastro")} />
@@ -212,17 +212,31 @@ function CadastroEmJanela() {
   );
 }
 
-/* ── 3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular ── */
-function DetalhesDoItem() {
+/* ── 3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular ──
+   O estado do pedido fica acima do título. "Comprovante" é um botão link com ícone, em duas variações: no cabeçalho,
+   como barra de ferramentas, ou no fim do conteúdo do pedido. */
+function DetalhesDoItem({ comprovante = "cabecalho" }: { comprovante?: "cabecalho" | "conteudo" }) {
   const { t } = useI18n();
+  const botaoComprovante = (
+    <Button variant="link" className="h-auto px-0 has-[>svg]:px-0"><FileText aria-hidden />{t("Receipt", "Comprovante")}</Button>
+  );
   return (
     <Sobreposicao>
-      <Abrir icone={<Eye aria-hidden />}>{t("See order details", "Ver detalhes do pedido")}</Abrir>
+      <Abrir icone={<Eye aria-hidden />}>{comprovante === "cabecalho" ? t("Receipt in the header", "Comprovante no cabeçalho") : t("Receipt in the content", "Comprovante no conteúdo")}</Abrir>
       <SobreposicaoConteudo modelo="grande" modeloNoCelular="inferior" rotuloFechar={t("Close details", "Fechar detalhes")}>
-        <SobreposicaoCabecalho etiqueta={t("Order", "Pedido")} titulo={t("Order 1042", "Pedido 1042")} descricao={t("Placed on 3 March at 14:20.", "Feito em 3 de março, às 14h20.")} />
+        <SobreposicaoCabecalho
+          estado={<ChipDeEstado tom="sucesso">{t("Delivered", "Entregue")}</ChipDeEstado>}
+          titulo={t("Order 1042", "Pedido 1042")}
+          descricao={t("Placed on 3 March at 14:20.", "Feito em 3 de março, às 14h20.")}
+        >
+          {comprovante === "cabecalho" && (
+            <div role="toolbar" aria-label={t("Order actions", "Ações do pedido")} className="flex flex-wrap items-center gap-4">
+              {botaoComprovante}
+            </div>
+          )}
+        </SobreposicaoCabecalho>
         <SobreposicaoCorpo>
-          <div className="space-y-6 pb-4">
-            <ChipDeEstado tom="sucesso">{t("Delivered", "Entregue")}</ChipDeEstado>
+          <div className="flex flex-col gap-6 pb-4">
             <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <LinhaDeDado rotulo={t("Customer", "Cliente")} valor="Ana Lima" />
               <LinhaDeDado rotulo={t("Payment", "Pagamento")} valor={t("Card, 2 instalments", "Cartão, 2 parcelas")} />
@@ -230,10 +244,11 @@ function DetalhesDoItem() {
               <LinhaDeDado rotulo={t("Delivery", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
               <LinhaDeDado rotulo={t("Notes", "Observações")} vazio={t("None", "Nenhuma")} />
             </dl>
+            {comprovante === "conteudo" && <div className="flex border-t border-border pt-4">{botaoComprovante}</div>}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
-          <Button variant="secondary"><FileText aria-hidden />{t("Receipt", "Comprovante")}</Button>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Close", "Fechar")}</Button></SobreposicaoFechar>
           <Button><PencilLine aria-hidden />{t("Edit", "Editar")}</Button>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
@@ -254,7 +269,7 @@ function AnaliseEmJanela() {
     <Sobreposicao>
       <Abrir icone={<BarChart3 aria-hidden />}>{t("Open the analysis", "Abrir a análise")}</Abrir>
       <SobreposicaoConteudo modelo="extra-grande" modeloNoCelular="tela-cheia" rotuloFechar={t("Close analysis", "Fechar análise")}>
-        <SobreposicaoCabecalho etiqueta={t("Report", "Relatório")} titulo={t("Where new contacts come from", "De onde vêm os novos contatos")} descricao={t("Last 30 days, compared with the previous 30.", "Últimos 30 dias, comparados com os 30 anteriores.")} />
+        <SobreposicaoCabecalho titulo={t("Where new contacts come from", "De onde vêm os novos contatos")} descricao={t("Last 30 days, compared with the previous 30.", "Últimos 30 dias, comparados com os 30 anteriores.")} />
         <SobreposicaoCorpo>
           <div className="space-y-8 pb-6">
             <BarraDeNumeros itens={[
@@ -302,8 +317,8 @@ function EdicaoNoPainel() {
       textosDaConfirmacao={{
         titulo: t("Leave without saving?", "Sair sem salvar?"),
         descricao: t("The changes to this contact will be lost.", "As alterações neste contato vão se perder."),
-        ficar: t("Keep editing", "Continuar editando"),
-        sair: t("Leave without saving", "Sair sem salvar"),
+        ficar: t("Continue", "Continuar"),
+        sair: t("Leave", "Sair"),
       }}
     >
       <Abrir icone={<PencilLine aria-hidden />}>{t("Edit a contact", "Editar um contato")}</Abrir>
@@ -365,7 +380,8 @@ function ConfiguracoesNaFolha() {
           </ul>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
-          <SobreposicaoFechar asChild><Button>{t("Done", "Pronto")}</Button></SobreposicaoFechar>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Cancel", "Cancelar")}</Button></SobreposicaoFechar>
+          <SobreposicaoFechar asChild><Button>{t("Save", "Salvar")}</Button></SobreposicaoFechar>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
     </Sobreposicao>
@@ -430,6 +446,7 @@ function DemoDeEstados() {
           </SobreposicaoCorpo>
           {(estado === "erro" || estado === "validacao" || estado === "processando") && (
             <SobreposicaoAcoes>
+              <SobreposicaoFechar asChild><Button variant="secondary" disabled={processando}>{t("Cancel", "Cancelar")}</Button></SobreposicaoFechar>
               {estado === "erro" && <Button><RefreshCw aria-hidden />{t("Try again", "Tentar de novo")}</Button>}
               {estado === "validacao" && <Button>{t("Import", "Importar")}</Button>}
               {estado === "processando" && <Button carregando={processando} textoCarregando={t("Importing…", "Importando…")}>{t("Import", "Importar")}</Button>}
@@ -448,7 +465,6 @@ function EsbocoDaAnatomia() {
     <div className="flex justify-center bg-muted p-4 sm:p-8">
       <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-xl)]">
         <div data-parte="cabecalho" className="ds-painel-lateral__topo ds-painel-lateral__topo--sobre relative z-10 px-4 pt-4 pr-14">
-          <div data-parte="etiqueta" className="mb-2 w-fit"><EtiquetaComMarcador tamanho="p">{t("Partners", "Parceiros")}</EtiquetaComMarcador></div>
           <p data-parte="titulo" className="text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Become a partner", "Quero ser parceiro")}</p>
           <p data-parte="descricao" className="mt-1 text-label text-muted-foreground">{t("Optional supporting text.", "Texto de apoio opcional.")}</p>
           <div data-parte="extra" className="mt-4 space-y-2">
@@ -460,7 +476,7 @@ function EsbocoDaAnatomia() {
         <div data-parte="corpo" className="ds-painel-lateral__corpo space-y-3 px-4">
           {[1, 2].map((n) => <div key={n} className="space-y-2"><Skeleton className="h-4 w-1/2" /><Skeleton className="h-10 w-full" /></div>)}
         </div>
-        <div data-parte="acoes" className="ds-painel-lateral__acoes flex justify-end gap-3 px-4">
+        <div data-parte="acoes" className="ds-painel-lateral__acoes flex justify-between gap-3 px-4 *:min-w-0 *:flex-1">
           <Button size="sm" variant="secondary" tabIndex={-1}>{t("Back", "Voltar")}</Button>
           <Button size="sm" tabIndex={-1}>{t("Continue", "Continuar")}</Button>
         </div>
@@ -495,7 +511,7 @@ export function SobreposicoesShowcase() {
   const { t } = useI18n();
   const modelos: { id: ModeloDeSobreposicao; nome: string; icone: React.ReactNode; medidas: string; uso: string }[] = [
     { id: "grande", nome: t("Large dialog", "Janela grande"), icone: <AppWindow aria-hidden />, medidas: t("840 px × up to 90% of the height", "840 px × até 90% da altura"), uso: t("Forms, step-by-step flows, details of an item.", "Formulários, fluxos em etapas, detalhes de um item.") },
-    { id: "extra-grande", nome: t("Extra large dialog", "Janela extra grande"), icone: <Maximize2 aria-hidden />, medidas: t("1200 px × up to the screen minus 64 px", "1200 px × até a tela menos 64 px"), uso: t("Wide tables, comparisons, analysis.", "Tabelas largas, comparações, análises.") },
+    { id: "extra-grande", nome: t("Extra large dialog", "Janela extra grande"), icone: <Maximize2 aria-hidden />, medidas: t("1200 px × up to 90% of the height", "1200 px × até 90% da altura"), uso: t("Wide tables, comparisons, analysis.", "Tabelas largas, comparações, análises.") },
     { id: "tela-cheia", nome: t("Full-screen dialog", "Tela cheia"), icone: <Smartphone aria-hidden />, medidas: t("The whole screen", "A tela inteira"), uso: t("Long, immersive journeys; editors.", "Jornadas longas e imersivas; editores.") },
     { id: "lateral", nome: t("Side panel", "Painel lateral"), icone: <PanelRight aria-hidden />, medidas: t("540 px (640 px wide variant); full width on the phone", "540 px (640 px na versão larga); largura toda no celular"), uso: t("Complementary tasks: contact, editing, filters.", "Tarefas complementares: contato, edição, filtros.") },
     { id: "inferior", nome: t("Bottom sheet", "Folha inferior"), icone: <PanelBottom aria-hidden />, medidas: t("Up to 92% of the height; 640 px centred on the computer", "Até 92% da altura; 640 px centralizada no computador"), uso: t("Quick choices and settings, especially on the phone.", "Escolhas e ajustes rápidos, sobretudo no celular.") },
@@ -509,7 +525,7 @@ export function SobreposicoesShowcase() {
         ? {
             ...m,
             nome: t("Large and extra large dialog", "Janela grande e extra grande"),
-            medidas: t("840 px × up to 90% of the height, or 1200 px × up to the screen minus 64 px", "840 px × até 90% da altura, ou 1200 px × até a tela menos 64 px"),
+            medidas: t("840 px or 1200 px × up to 90% of the height", "840 px ou 1200 px × até 90% da altura"),
             uso: t("Forms, step-by-step flows and details of an item; the extra large one for wide tables, comparisons and analysis.", "Formulários, fluxos em etapas e detalhes de um item; a extra grande para tabelas largas, comparações e análises."),
             codigos: ["grande", "extra-grande"],
           }
@@ -565,14 +581,13 @@ export function SobreposicoesShowcase() {
               rotulo={t("Large dialog, phone width", "Janela grande, na largura do celular")}
               exemplo={<EsbocoDaAnatomia />}
               partes={[
-                { nome: t("Header", "Cabeçalho"), descricao: t("Fixed. A light band that fades over the body; the content scrolls under the gradient.", "Fixo. Uma faixa clara que se dissolve sobre o corpo; o conteúdo rola por baixo do degradê."), seletor: '[data-parte="cabecalho"]' },
-                { nome: t("Tag", "Etiqueta"), descricao: t("Optional. Tag with marker, size P on the phone and M from 640 px.", "Opcional. Etiqueta com marcador, tamanho P no celular e M a partir de 640 px."), seletor: '[data-parte="etiqueta"]' },
-                { nome: t("Title", "Título"), descricao: t("Required. 20 px on the phone, 32 px from 640 px. It names the window for screen readers.", "Obrigatório. 20 px no celular, 32 px a partir de 640 px. Dá o nome da janela para os leitores de tela."), seletor: '[data-parte="titulo"]' },
-                { nome: t("Description", "Descrição"), descricao: t("Optional. One short sentence about what the window is for.", "Opcional. Uma frase curta sobre para que serve a janela."), seletor: '[data-parte="descricao"]' },
+                { nome: t("Header", "Cabeçalho"), descricao: t("Fixed. Clean while nothing scrolls under it; a light band that fades over the body appears only when the content passes under it. No tag above the title.", "Fixo. Limpo enquanto nada rola por baixo; a faixa clara que se dissolve sobre o corpo só aparece quando o conteúdo passa por baixo dele. Sem etiqueta acima do título."), seletor: '[data-parte="cabecalho"]' },
+                { nome: t("Title", "Título"), descricao: t("Required. 20 px on the phone, 32 px from 640 px; 18 px and 20 px when the header shrinks. It names the window for screen readers.", "Obrigatório. 20 px no celular, 32 px a partir de 640 px; 18 px e 20 px quando o cabeçalho encolhe. Dá o nome da janela para os leitores de tela."), seletor: '[data-parte="titulo"]' },
+                { nome: t("Description", "Descrição"), descricao: t("Optional. One short sentence about what the window is for. Disappears when the header shrinks.", "Opcional. Uma frase curta sobre para que serve a janela. Some quando o cabeçalho encolhe."), seletor: '[data-parte="descricao"]' },
                 { nome: t("Extra header content", "Conteúdo extra do cabeçalho"), descricao: t("Optional. For example the progress of a sign-up; it stays visible when the header shrinks.", "Opcional. Por exemplo, o progresso de um cadastro; continua visível quando o cabeçalho encolhe."), seletor: '[data-parte="extra"]' },
                 { nome: t("Close button", "Botão fechar"), descricao: t("Always present, top right, 36 px (44 px of touch area).", "Sempre presente, no canto superior direito, com 36 px (44 px de área de toque)."), seletor: '[data-parte="fechar"]' },
                 { nome: t("Body", "Corpo"), descricao: t("The only area that scrolls.", "A única área que rola."), seletor: '[data-parte="corpo"]' },
-                { nome: t("Actions", "Ações"), descricao: t("Optional, fixed at the bottom. The main action on the right, the secondary one before it; only one filled button.", "Opcional, fixa na base. A ação principal à direita e a secundária antes dela; só um botão cheio."), seletor: '[data-parte="acoes"]' },
+                { nome: t("Actions", "Ações"), descricao: t("Fixed at the bottom: the secondary action on the left and the main one on the right, always side by side (on the phone they split the width); labels of up to two words; only one filled button.", "Fixas na base: a ação secundária à esquerda e a principal à direita, sempre lado a lado (no celular, dividem a largura); rótulos de até duas palavras; só um botão cheio."), seletor: '[data-parte="acoes"]' },
                 { nome: t("Footer note", "Nota do rodapé"), descricao: t("Optional. A discreet note under the actions, such as \"Secure environment.\".", "Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\"."), seletor: '[data-parte="rodape"]' },
               ]}
             />
@@ -593,7 +608,7 @@ export function SobreposicoesShowcase() {
                 atributos={[
                   { prop: "modelo", nome: t("Model", "Modelo"), uso: "opcional", descricao: t("\"grande\", \"extra-grande\", \"tela-cheia\", \"lateral\" or \"inferior\".", "\"grande\", \"extra-grande\", \"tela-cheia\", \"lateral\" ou \"inferior\"."), padrao: "\"grande\"" },
                   { prop: "modeloNoCelular", nome: t("Model on phone and tablet", "Modelo no celular e no tablet"), uso: "opcional", descricao: t("Another model below 1024 px: \"tela-cheia\", \"lateral\" or \"inferior\".", "Outro modelo abaixo de 1024 px: \"tela-cheia\", \"lateral\" ou \"inferior\".") },
-                  { prop: "alturaFixa", nome: t("Fixed height", "Altura fixa"), uso: "opcional", descricao: t("Large and extra large dialogs always at the maximum height, so they do not jump when the content changes (steps). Without it, they follow the content.", "Janelas grande e extra grande sempre na altura máxima, para não pularem quando o conteúdo muda (etapas). Sem ela, acompanham o conteúdo."), padrao: "false" },
+                  { prop: "alturaFixa", nome: t("Fixed height", "Altura fixa"), uso: "condicional", descricao: t("Only for sign-ups in steps (Stepper or progress bar): large and extra large dialogs always at the maximum height (90% of the screen), so they do not change size between steps. Every other window follows the content up to 90% of the screen.", "Só para cadastro em etapas (Stepper ou barra de progresso): janelas grande e extra grande sempre na altura máxima (90% da tela), para não mudarem de tamanho entre as etapas. As outras janelas acompanham o conteúdo até 90% da tela."), padrao: "false" },
                   { prop: "lado", nome: t("Side", "Lado"), uso: "opcional", descricao: t("Side panel: \"direita\" or \"esquerda\".", "Painel lateral: \"direita\" ou \"esquerda\"."), padrao: "\"direita\"" },
                   { prop: "larguraDoLateral", nome: t("Side panel width", "Largura do painel lateral"), uso: "opcional", descricao: t("\"md\" (500/540 px) or \"lg\" (560/640 px).", "\"md\" (500/540 px) ou \"lg\" (560/640 px)."), padrao: "\"md\"" },
                   { prop: "rotuloFechar", nome: t("Close label", "Nome do fechar"), uso: "opcional", descricao: t("What screen readers say for the X (\"Close sign-up\").", "O que os leitores de tela dizem no X (\"Fechar cadastro\")."), padrao: "\"Fechar\"" },
@@ -603,10 +618,10 @@ export function SobreposicoesShowcase() {
                 legenda={t("SobreposicaoCabecalho (the header)", "SobreposicaoCabecalho (o cabeçalho)")}
                 atributos={[
                   { prop: "titulo", nome: t("Title", "Título"), uso: "obrigatorio", descricao: t("Short; says what the window is.", "Curto; diz o que é a janela.") },
-                  { prop: "etiqueta", nome: t("Tag", "Etiqueta"), uso: "opcional", descricao: t("Context above the title (P on the phone, M from 640 px).", "Contexto acima do título (P no celular, M a partir de 640 px).") },
+                  { prop: "estado", nome: t("State", "Estado"), uso: "opcional", descricao: t("Only in the details of an item: its state (ChipDeEstado) above the title. Windows have no tag (pre-title).", "Só nos detalhes de um item: o estado dele (ChipDeEstado) acima do título. Janelas não têm etiqueta (pré-título).") },
                   { prop: "descricao", nome: t("Description", "Descrição"), uso: "opcional", descricao: t("One sentence of support.", "Uma frase de apoio.") },
                   { prop: "children", nome: t("Extra content", "Conteúdo extra"), uso: "opcional", descricao: t("Under the title: progress, tabs of the window. Parts in SobreposicaoRecolhivel disappear when the header shrinks.", "Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.") },
-                  { prop: "compactarAoRolar", nome: t("Shrink on scroll", "Encolher ao rolar"), uso: "condicional", descricao: t("With extra content: when the body scrolls, only the extra content stays (for example, the step name and the bar).", "Com conteúdo extra: quando o corpo rola, fica só o conteúdo extra (por exemplo, o nome da etapa e a barra)."), padrao: "false" },
+                  { prop: "compactarAoRolar", nome: t("Shrink on scroll", "Encolher ao rolar"), uso: "opcional", descricao: t("When the body scrolls, the description and the state disappear and the title gets smaller; the extra content stays (for example, the step name and the bar). false keeps the header whole.", "Quando o corpo rola, somem a descrição e o estado e o título fica menor; o conteúdo extra continua (por exemplo, o nome da etapa e a barra). false mantém o cabeçalho inteiro."), padrao: "true" },
                 ]}
               />
             </div>
@@ -634,8 +649,8 @@ export function SobreposicoesShowcase() {
           combinacoes: (
             <TabelaDeCombinacoes
               combinacoes={[
-                { nome: t("Sign-up in steps", "Cadastro em etapas"), atributos: ['modelo="grande"', "alturaFixa", 'modeloNoCelular="lateral"', "compactarAoRolar", "confirmarAoFechar"], quando: t("Long forms: progress in the header, which shrinks on scroll; asks before closing when something was filled in.", "Formulários longos: progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido."), exemplo: <div className="p-4"><CadastroEmJanela /></div> },
-                { nome: t("Details of an item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"'], quando: t("Reading information with one or two actions. On the phone it rises from the bottom, within thumb reach.", "Leitura de informações com uma ou duas ações. No celular sobe da parte de baixo, ao alcance do polegar."), exemplo: <div className="p-4"><DetalhesDoItem /></div> },
+                { nome: t("Sign-up in steps", "Cadastro em etapas"), atributos: ['modelo="grande"', "alturaFixa", 'modeloNoCelular="lateral"', "confirmarAoFechar"], quando: t("Long forms: fixed height, so the window does not change size between steps; progress in the header, which shrinks on scroll; asks before closing when something was filled in.", "Formulários longos: altura fixa, para a janela não mudar de tamanho entre as etapas; progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido."), exemplo: <div className="p-4"><CadastroEmJanela /></div> },
+                { nome: t("Details of an item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "estado"], quando: t("Reading information with Close and one main action. The state of the item above the title. On the phone it rises from the bottom, within thumb reach. A secondary action that is not about closing (Receipt) is a link button: in the header, as a toolbar, or at the end of the content; the two variations are here to compare.", "Leitura de informações com Fechar e uma ação principal. O estado do item acima do título. No celular sobe da parte de baixo, ao alcance do polegar. Uma ação de apoio que não fecha a janela (Comprovante) é um botão link: no cabeçalho, como barra de ferramentas, ou no fim do conteúdo; as duas variações estão aqui para comparar."), exemplo: <div className="flex flex-wrap gap-3 p-4"><DetalhesDoItem comprovante="cabecalho" /><DetalhesDoItem comprovante="conteudo" /></div> },
                 { nome: t("Analysis", "Análise"), atributos: ['modelo="extra-grande"', 'modeloNoCelular="tela-cheia"'], quando: t("Numbers, charts and wide tables, without leaving the list that originated them.", "Números, gráficos e tabelas largas, sem sair da lista que os originou."), exemplo: <div className="p-4"><AnaliseEmJanela /></div> },
                 { nome: t("Editing a record", "Edição de um registro"), atributos: ['modelo="lateral"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Changing a row of a list while still seeing the list. Asks before discarding changes; does not close while saving.", "Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva."), exemplo: <div className="p-4"><EdicaoNoPainel /></div> },
                 { nome: t("Settings", "Configurações"), atributos: ['modelo="inferior"'], quando: t("A few switches or choices. Closes by dragging the handle down, by the X or by Esc.", "Poucos interruptores ou escolhas. Fecha ao arrastar a alça para baixo, no X ou no Esc."), exemplo: <div className="p-4"><ConfiguracoesNaFolha /></div> },
@@ -652,11 +667,11 @@ export function SobreposicoesShowcase() {
                 rows={[
                   [t("Opening", "Abrir"), t("The page darkens (300 ms) while the box comes in: large dialogs grow from 95% and rise 16 px (250 ms); the full screen and the bottom sheet rise from the bottom (400 ms); the side panel slides from the side (300 ms). Focus goes to the first field or to the box.", "A página escurece (300 ms) enquanto a caixa entra: as janelas grandes crescem de 95% e sobem 16 px (250 ms); a tela cheia e a folha inferior sobem da parte de baixo (400 ms); o painel lateral desliza da lateral (300 ms). O foco vai para o primeiro campo ou para a caixa.")],
                   [t("While open", "Aberta"), t("The page behind does not scroll and cannot be clicked; the focus stays inside; the header and the actions stay fixed and only the body scrolls.", "A página de trás não rola nem recebe clique; o foco fica dentro; o cabeçalho e as ações ficam fixos e só o corpo rola.")],
-                  [t("Scrolling", "Rolar"), t("With compactarAoRolar, after 24 px the header keeps only the extra content; it comes back near the top.", "Com compactarAoRolar, depois de 24 px o cabeçalho guarda só o conteúdo extra; volta perto do topo.")],
+                  [t("Scrolling", "Rolar"), t("After 24 px the header shrinks: the description and the state disappear, the title gets smaller and the extra content stays; it comes back near the top. The band of the header appears when the content passes under it; the band of the actions, while there is content below. Without scrolling, both stay clean.", "Depois de 24 px o cabeçalho encolhe: somem a descrição e o estado, o título fica menor e o conteúdo extra continua; volta perto do topo. A faixa do cabeçalho aparece quando o conteúdo passa por baixo dele; a das ações, enquanto há conteúdo abaixo. Sem rolagem, os dois ficam limpos.")],
                   [t("Closing", "Fechar"), t("Esc, click on the dark background, the X, a Cancel or Close button and, in the bottom sheet, dragging the handle down. The focus goes back to what opened the window.", "Esc, clique no fundo escuro, o X, um botão Cancelar ou Fechar e, na folha inferior, arrastar a alça para baixo. O foco volta para o que abriu a janela.")],
-                  [t("Unsaved data", "Dados não salvos"), t("With confirmarAoFechar, any way of closing asks \"Leave without saving?\". \"Keep editing\" is the main button; leaving is the secondary one.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\". \"Continuar preenchendo\" é o botão principal; sair é o secundário.")],
+                  [t("Unsaved data", "Dados não salvos"), t("With confirmarAoFechar, any way of closing asks \"Leave without saving?\". \"Continue\" is the main button, on the right; \"Leave\" is the secondary one, on the left; side by side also on the phone. The title already says what is lost, so each label has one word.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\". \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; lado a lado também no celular. O título já diz o que se perde, então cada rótulo tem uma palavra.")],
                   [t("Process running", "Processo em andamento"), t("With bloquearFechamento, nothing closes until it ends; the button shows that it is working.", "Com bloquearFechamento, nada fecha até terminar; o botão mostra que está trabalhando.")],
-                  [t("Less motion", "Menos movimento"), t("The box appears without sliding and the header shrinks without animation.", "A caixa aparece sem deslizar e o cabeçalho encolhe sem animação.")],
+                  [t("Less motion", "Menos movimento"), t("The box appears without sliding, the header shrinks without animation and the bands appear without fading.", "A caixa aparece sem deslizar, o cabeçalho encolhe sem animação e as faixas aparecem sem esmaecer.")],
                 ]}
               />
             </div>
@@ -664,13 +679,15 @@ export function SobreposicoesShowcase() {
           responsividade: (
             <div className="space-y-6">
               <DataTable
-                head={[t("Model", "Modelo"), t("Phone", "Celular"), t("Tablet", "Tablet"), t("Computer", "Computador")]}
+                head={[t("Model", "Modelo"), t("Phone (under 640 px)", "Celular (até 639 px)"), t("Tablet (640 to 1023 px)", "Tablet (640 a 1023 px)"), t("Computer (1024 px or more)", "Computador (1024 px ou mais)")]}
                 rows={[
-                  [t("Large dialog", "Janela grande"), t("Screen width minus 32 px on each side; better with modeloNoCelular", "Largura da tela menos 32 px de cada lado; melhor com modeloNoCelular"), t("Up to 840 px, centred", "Até 840 px, centralizada"), t("840 px, up to 90% of the height", "840 px, até 90% da altura")],
-                  [t("Extra large", "Extra grande"), t("Use modeloNoCelular=\"tela-cheia\"", "Use modeloNoCelular=\"tela-cheia\""), t("Screen minus 32 px on each side", "Tela menos 32 px de cada lado"), t("1200 px, up to the screen minus 32 px above and below", "1200 px, até a tela menos 32 px em cima e embaixo")],
-                  [t("Full screen", "Tela cheia"), t("Whole screen", "Tela inteira"), t("Whole screen", "Tela inteira"), t("Whole screen", "Tela inteira")],
-                  [t("Side panel", "Painel lateral"), t("Whole screen", "Tela inteira"), "500 / 560 px", "540 / 640 px"],
-                  [t("Bottom sheet", "Folha inferior"), t("Full width, up to 92% of the height", "Largura toda, até 92% da altura"), t("640 px, centred", "640 px, centralizada"), t("640 px, centred", "640 px, centralizada")],
+                  [t("Large dialog", "Janela grande"), t("Screen width minus 32 px on each side, up to 90% of the height; prefer modeloNoCelular=\"lateral\" (forms) or \"inferior\" (details)", "Largura da tela menos 32 px de cada lado, até 90% da altura; prefira modeloNoCelular=\"lateral\" (formulários) ou \"inferior\" (detalhes)"), t("Screen minus 32 px on each side (up to 840 px), centred; with modeloNoCelular, that model", "Tela menos 32 px de cada lado (até 840 px), centralizada; com modeloNoCelular, aquele modelo"), t("840 px, centred, up to 90% of the height (920 px at most)", "840 px, centralizada, até 90% da altura (920 px no máximo)")],
+                  [t("Extra large", "Extra grande"), t("Use modeloNoCelular=\"tela-cheia\"", "Use modeloNoCelular=\"tela-cheia\""), t("Screen minus 32 px on each side, up to 90% of the height; with modeloNoCelular, that model", "Tela menos 32 px de cada lado, até 90% da altura; com modeloNoCelular, aquele modelo"), t("1200 px (or the screen minus 32 px on each side), up to 90% of the height", "1200 px (ou a tela menos 32 px de cada lado), até 90% da altura")],
+                  [t("Full screen", "Tela cheia"), t("Whole screen, square corners", "Tela inteira, cantos retos"), t("Whole screen", "Tela inteira"), t("Whole screen", "Tela inteira")],
+                  [t("Side panel", "Painel lateral"), t("Whole screen (width and height), square corners", "Tela inteira (largura e altura), cantos retos"), t("500 px (560 px wide variant) up to 767 px; 540 px (640 px) from 768 px; full height, rounded inner corners", "500 px (560 px na versão larga) até 767 px; 540 px (640 px) a partir de 768 px; altura toda, cantos de dentro arredondados"), t("540 px (640 px wide variant), full height", "540 px (640 px na versão larga), altura toda")],
+                  [t("Bottom sheet", "Folha inferior"), t("Full width, up to 92% of the height, rounded top corners, handle to drag", "Largura toda, até 92% da altura, cantos de cima arredondados, alça para arrastar"), t("640 px, centred at the bottom, up to 92% of the height", "640 px, centralizada embaixo, até 92% da altura"), t("640 px, centred at the bottom, up to 92% of the height", "640 px, centralizada embaixo, até 92% da altura")],
+                  [t("Actions (every model)", "Ações (todos os modelos)"), t("Side by side, splitting the width; one action alone takes the whole width", "Lado a lado, dividindo a largura; uma ação sozinha ocupa a largura toda"), t("Secondary on the left, main on the right", "Secundária à esquerda, principal à direita"), t("Secondary on the left, main on the right", "Secundária à esquerda, principal à direita")],
+                  [t("Header (every model)", "Cabeçalho (todos os modelos)"), t("Title 20 px (18 px when it shrinks), description 12 px", "Título 20 px (18 px ao encolher), descrição 12 px"), t("Title 32 px (20 px when it shrinks), description 14 px", "Título 32 px (20 px ao encolher), descrição 14 px"), t("Title 32 px (20 px when it shrinks), description 14 px", "Título 32 px (20 px ao encolher), descrição 14 px")],
                 ]}
               />
               <TextoDaParte>
@@ -699,7 +716,8 @@ export function SobreposicoesShowcase() {
             <BoasPraticas
               faca={[
                 t("Choose the model by the task, not by the content: the same form can be a large dialog on the computer and a side panel on the phone.", "Escolha o modelo pela tarefa, não pelo conteúdo: o mesmo formulário pode ser janela grande no computador e painel lateral no celular."),
-                t("Keep one filled button per window, on the right of the actions.", "Mantenha um só botão cheio por janela, à direita das ações."),
+                t("Keep one filled button per window, on the right of the actions, with the secondary action on the left; labels of up to two words.", "Mantenha um só botão cheio por janela, à direita das ações, com a secundária à esquerda; rótulos de até duas palavras."),
+                t("Header with title and description only; in the details of an item, its state can go above the title.", "Cabeçalho só com título e descrição; nos detalhes de um item, o estado dele pode ficar acima do título."),
                 t("Ask before closing whenever something filled in would be lost.", "Pergunte antes de fechar sempre que algo preenchido for se perder."),
                 t("Use a dedicated page when the content needs its own address, is very long or is the main task of the area.", "Use uma página própria quando o conteúdo precisa de endereço, é muito longo ou é a tarefa principal da área."),
               ]}
@@ -708,6 +726,8 @@ export function SobreposicoesShowcase() {
                 t("Hide the X or remove the other ways of closing.", "Esconder o X ou tirar as outras formas de fechar."),
                 t("Put navigation to other pages inside the window.", "Colocar navegação para outras páginas dentro da janela."),
                 t("Use full screen for a short task: it hides the context for nothing.", "Usar tela cheia para uma tarefa curta: esconde o contexto à toa."),
+                t("Put a tag (pre-title) above the title: it adds weight and height to the header.", "Pôr etiqueta (pré-título) acima do título: pesa e aumenta a altura do cabeçalho."),
+                t("Stack the two actions one below the other, also on the phone.", "Empilhar as duas ações uma embaixo da outra, também no celular."),
               ]}
             />
           ),
@@ -717,7 +737,7 @@ export function SobreposicoesShowcase() {
               <GradeDeCards colunas={{ base: 1, md: 2 }}>
                 {[
                   { icone: <ClipboardList aria-hidden />, titulo: t("Sign-up in 9 steps", "Cadastro em 9 etapas"), texto: t("Large dialog on the computer, side panel on the phone; progress in the header, which shrinks on scroll.", "Janela grande no computador, painel lateral no celular; progresso no cabeçalho, que encolhe ao rolar."), demo: <CadastroEmJanela /> },
-                  { icone: <Eye aria-hidden />, titulo: t("Details of an order", "Detalhes de um pedido"), texto: t("Large dialog sized by the content; bottom sheet on the phone.", "Janela grande do tamanho do conteúdo; folha inferior no celular."), demo: <DetalhesDoItem /> },
+                  { icone: <Eye aria-hidden />, titulo: t("Details of an order", "Detalhes de um pedido"), texto: t("Large dialog sized by the content; bottom sheet on the phone. Two variations for the receipt: in the header, as a toolbar, or at the end of the content.", "Janela grande do tamanho do conteúdo; folha inferior no celular. Duas variações para o comprovante: no cabeçalho, como barra de ferramentas, ou no fim do conteúdo."), demo: <div className="flex flex-wrap justify-end gap-3"><DetalhesDoItem comprovante="cabecalho" /><DetalhesDoItem comprovante="conteudo" /></div> },
                   { icone: <BarChart3 aria-hidden />, titulo: t("Analysis of numbers", "Análise de números"), texto: t("Extra large dialog; full screen on the phone.", "Janela extra grande; tela cheia no celular."), demo: <AnaliseEmJanela /> },
                   { icone: <PencilLine aria-hidden />, titulo: t("Editing a contact", "Edição de um contato"), texto: t("Side panel that asks before discarding changes.", "Painel lateral que pergunta antes de descartar alterações."), demo: <EdicaoNoPainel /> },
                   { icone: <SlidersHorizontal aria-hidden />, titulo: t("Notification settings", "Configuração de avisos"), texto: t("Bottom sheet with switches; drag the handle to close.", "Folha inferior com interruptores; arraste a alça para fechar."), demo: <ConfiguracoesNaFolha /> },
@@ -744,11 +764,13 @@ export function SobreposicoesShowcase() {
               rows={[
                 [t("Header side spacing", "Respiro lateral do cabeçalho, corpo e ações"), t("16 px on the phone, 32 px from 640 px", "16 px no celular, 32 px a partir de 640 px")],
                 [t("Header top spacing", "Respiro de cima do cabeçalho"), t("16 px on the phone, 20 px from 640 px", "16 px no celular, 20 px a partir de 640 px")],
-                [t("Header gradient", "Degradê do cabeçalho"), t("24 px, over the body", "24 px, por cima do corpo")],
-                [t("Tag → title", "Etiqueta → título"), "8 px"],
-                [t("Title → extra content", "Título → conteúdo extra"), t("16 px (0 when shrunk)", "16 px (0 quando encolhido)")],
-                [t("Tag", "Etiqueta"), t("P (24 px) on the phone, M (28 px) from 640 px", "P (24 px) no celular, M (28 px) a partir de 640 px")],
-                [t("Title", "Título"), t("20 px (text-h4) on the phone, 32 px (text-h2) from 640 px", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px")],
+                [t("Header gradient", "Degradê do cabeçalho"), t("24 px, over the body; only when the content passes under it", "24 px, por cima do corpo; só quando o conteúdo passa por baixo")],
+                [t("Actions gradient", "Degradê das ações"), t("32 px, over the body; only while there is content below", "32 px, por cima do corpo; só enquanto há conteúdo abaixo")],
+                [t("Last content → buttons", "Último conteúdo → botões"), "32 px"],
+                [t("State → title", "Estado → título"), "12 px"],
+                [t("Title → extra content", "Título → conteúdo extra"), t("16 px (12 px when shrunk)", "16 px (12 px quando encolhido)")],
+                [t("Title", "Título"), t("20 px (text-h4) on the phone, 32 px (text-h2) from 640 px; shrunk: 18 px (text-subtitle) and 20 px (text-h4)", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px; encolhido: 18 px (text-subtitle) e 20 px (text-h4)")],
+                [t("Height", "Altura"), t("follows the content up to 90% of the screen; fixed (alturaFixa) only in sign-ups in steps", "acompanha o conteúdo até 90% da tela; fixa (alturaFixa) só em cadastro em etapas")],
                 [t("Step name (extra content)", "Nome da etapa (conteúdo extra)"), t("16 px (text-body) on the phone, 18 px (text-subtitle) from 640 px: always smaller than the title", "16 px (text-body) no celular, 18 px (text-subtitle) a partir de 640 px: sempre menor que o título")],
                 [t("\"Step X of N\"", "\"Etapa X de N\""), t("12 px (text-label), uppercase", "12 px (text-label), em maiúsculas")],
                 [t("Description", "Descrição"), t("12 px (text-label) on the phone, 14 px (text-body-sm) from 640 px", "12 px (text-label) no celular, 14 px (text-body-sm) a partir de 640 px")],
@@ -756,7 +778,7 @@ export function SobreposicoesShowcase() {
                 [t("Corners", "Cantos"), t("16 px (rounded-2xl) on dialogs and the bottom sheet; 24 px (rounded-xl) on the inner side of the side panel", "16 px (rounded-2xl) nas janelas e na folha inferior; 24 px (rounded-xl) no lado de dentro do painel lateral")],
                 [t("Elevation", "Elevação"), "--shadow-xl"],
                 [t("Background", "Fundo"), "bg-sobreposicao"],
-                [t("Header band", "Faixa do cabeçalho e das ações"), "--painel-lateral-faixa"],
+                [t("Header band", "Faixa do cabeçalho e das ações"), t("--painel-lateral-faixa (half of graphite 50 with white), fading to white", "--painel-lateral-faixa (metade do grafite 50 com o branco), até o branco no degradê")],
                 [t("Motion", "Movimento"), "--duration-normal, --duration-slow, --ease-out"],
                 [t("Shrink on scroll", "Encolher ao rolar"), t("after 24 px; back below 4 px", "depois de 24 px; volta abaixo de 4 px")],
                 [t("Change of model", "Troca de modelo"), t("below 1024 px", "abaixo de 1024 px")],

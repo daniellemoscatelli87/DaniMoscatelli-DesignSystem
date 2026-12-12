@@ -5,7 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { XIcon } from "lucide-react";
 
 import { cn, semViuvasNos } from "./utils";
-import { EtiquetaComMarcador } from "./etiqueta";
+import { ligarFaixasDaJanela } from "./ligar-faixas-da-janela";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,15 +33,24 @@ import {
  * Troca de modelo pela tela: `modeloNoCelular` usa outro modelo abaixo de 1024 px (celular e tablet). Exemplo: o
  * cadastro em etapas abre na janela grande no computador e no painel lateral (tela inteira) no celular.
  *
+ * Altura: as janelas grande e extra grande acompanham o conteúdo até 90% da tela. Cadastro em etapas (Stepper ou barra
+ * de progresso) usa `alturaFixa`: a janela fica sempre na altura máxima, para não mudar de tamanho entre as etapas.
+ *
  * Anatomia (sempre nesta ordem):
- *   SobreposicaoCabecalho  fixo. Etiqueta (opcional), título (obrigatório), descrição (opcional), botão fechar
- *                          (sempre) e um conteúdo extra opcional (por exemplo, a barra de progresso de um cadastro).
- *                          Com `compactarAoRolar`, encolhe quando a pessoa rola o corpo: some a etiqueta, o título,
- *                          a descrição e o que estiver em SobreposicaoRecolhivel; fica só o conteúdo extra (a barra e
- *                          o nome da etapa). Volta ao tamanho cheio quando a pessoa volta ao topo.
+ *   SobreposicaoCabecalho  fixo. Título (obrigatório), descrição (opcional), botão fechar (sempre) e um conteúdo extra
+ *                          opcional (por exemplo, a barra de progresso de um cadastro). Sem etiqueta (pré-título)
+ *                          dentro de janelas: o título já diz o contexto. Numa janela de detalhes de um item, o estado
+ *                          dele (ChipDeEstado) pode ficar acima do título (`estado`).
+ *                          Encolhe quando a pessoa rola o corpo: somem a descrição, o estado e o que estiver em
+ *                          SobreposicaoRecolhivel, e o título fica menor; o conteúdo extra continua. Volta ao tamanho
+ *                          cheio quando a pessoa volta ao topo.
  *   SobreposicaoCorpo      a única área que rola.
- *   SobreposicaoAcoes      fixa na base (opcional): a ação principal à direita, a secundária antes dela.
+ *   SobreposicaoAcoes      fixa na base: a secundária à esquerda e a principal à direita, sempre lado a lado (no
+ *                          celular, dividindo a largura), com rótulos de até duas palavras.
  *   SobreposicaoRodape     nota discreta embaixo das ações (opcional), como "Ambiente seguro.".
+ *
+ * Faixas: o cabeçalho e as ações só ganham a faixa clara com degradê quando há conteúdo passando por baixo deles (o
+ * corpo foi rolado, ou ainda há conteúdo abaixo). Sem rolagem, ficam limpos (ligarFaixasDaJanela).
  *
  * Comportamento (Radix Dialog): fundo escurecido com desfoque, foco preso dentro da caixa, rolagem da página travada,
  * fecha por Esc, clique fora ou no X e devolve o foco a quem abriu. Com `confirmarAoFechar` (dados preenchidos,
@@ -103,8 +112,8 @@ function Sobreposicao({ open, defaultOpen, onOpenChange, confirmarAoFechar = fal
   const tx = {
     titulo: "Sair sem salvar?",
     descricao: "O que você preencheu nesta janela vai se perder.",
-    ficar: "Continuar preenchendo",
-    sair: "Sair sem salvar",
+    ficar: "Continuar",
+    sair: "Sair",
     ...textosDaConfirmacao,
   };
 
@@ -156,7 +165,7 @@ const MODELOS: Record<ModeloDeSobreposicao, string> = {
     "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(840px,calc(100vw-4rem))] max-h-[min(90dvh,920px)] rounded-2xl " +
     "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95 data-[state=open]:slide-in-from-bottom-4",
   "extra-grande":
-    "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(1200px,calc(100vw-4rem))] max-h-[calc(100dvh-4rem)] rounded-2xl " +
+    "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(1200px,calc(100vw-4rem))] max-h-[90dvh] rounded-2xl " +
     "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95 data-[state=open]:slide-in-from-bottom-4",
   "tela-cheia":
     "inset-0 h-dvh w-full rounded-none data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
@@ -199,8 +208,9 @@ type SobreposicaoConteudoProps = React.ComponentProps<typeof DialogPrimitive.Con
   /** Outro modelo abaixo de 1024 px (celular e tablet). */
   modeloNoCelular?: Exclude<ModeloDeSobreposicao, "grande" | "extra-grande">;
   /**
-   * Altura fixa, para conteúdos que mudam de tamanho (etapas): a grande fica com 90% da tela (até 920 px) e a extra grande
-   * com a tela toda menos 32 px em cima e embaixo. Sem ela, as duas acompanham o conteúdo até esse limite.
+   * Altura fixa, só para cadastro em etapas (Stepper ou barra de progresso): a grande fica com 90% da tela (até 920 px)
+   * e a extra grande com 90% da tela, sem mudar de tamanho entre as etapas. Sem ela, as duas acompanham o conteúdo até
+   * esse limite.
    */
   alturaFixa?: boolean;
   /** Lado do painel lateral. */
@@ -246,7 +256,9 @@ function SobreposicaoConteudo({
           MODELOS[efetivo],
           DURACAO[efetivo],
           efetivo === "grande" && alturaFixa && "h-[min(90dvh,920px)]",
-          efetivo === "extra-grande" && alturaFixa && "h-[calc(100dvh-4rem)]",
+          efetivo === "extra-grande" && alturaFixa && "h-[90dvh]",
+          // Folha inferior: a alça fica por cima do cabeçalho, para a faixa dele chegar à borda de cima (nos cantos).
+          inferior && "[&>.ds-painel-lateral__topo]:pt-8 sm:[&>.ds-painel-lateral__topo]:pt-9",
           lateral && LARGURAS_DO_LATERAL[larguraDoLateral],
           lateral &&
             (lado === "direita"
@@ -291,7 +303,7 @@ function AlcaDaFolha({ caixaRef }: { caixaRef: React.RefObject<HTMLDivElement | 
     <div
       aria-hidden
       data-slot="sobreposicao-alca"
-      className="flex shrink-0 cursor-grab touch-none justify-center pt-2 pb-1 active:cursor-grabbing"
+      className="absolute inset-x-0 top-0 z-20 flex h-4 cursor-grab touch-none justify-center pt-2 active:cursor-grabbing"
       onPointerDown={(e) => {
         inicio.current = { y: e.clientY, t: performance.now() };
         (e.target as HTMLElement).setPointerCapture(e.pointerId);
@@ -316,15 +328,25 @@ function AlcaDaFolha({ caixaRef }: { caixaRef: React.RefObject<HTMLDivElement | 
 }
 
 type SobreposicaoCabecalhoProps = {
-  /** Etiqueta acima do título (EtiquetaComMarcador: P no celular, M a partir de 640 px). */
+  /**
+   * @deprecated Janelas não têm etiqueta (pré-título): o título já diz o contexto. Ignorada; use só título e descrição.
+   */
   etiqueta?: React.ReactNode;
+  /**
+   * Estado do item numa janela de detalhes (um ChipDeEstado, como "Entregue"), acima do título. Some quando o
+   * cabeçalho encolhe.
+   */
+  estado?: React.ReactNode;
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
-  /** Encolhe ao rolar o corpo: fica só o conteúdo extra (children). Use quando há conteúdo extra. */
+  /**
+   * Encolhe ao rolar o corpo (padrão): somem a descrição, o estado e o que estiver em SobreposicaoRecolhivel, e o
+   * título fica menor; o conteúdo extra (children) continua. `false` mantém o cabeçalho sempre inteiro.
+   */
   compactarAoRolar?: boolean;
   /**
    * Conteúdo extra embaixo do título, que continua visível quando o cabeçalho encolhe (por exemplo, o progresso). Ocupa a
-   * largura toda, até a mesma margem do corpo; quando o cabeçalho encolhe, a primeira linha dele fica ao lado do X.
+   * largura toda, até a mesma margem do corpo.
    */
   children?: React.ReactNode;
   className?: string;
@@ -332,10 +354,10 @@ type SobreposicaoCabecalhoProps = {
 };
 
 /**
- * Cabeçalho fixo, numa faixa clara que se dissolve em degradê sobre o corpo (o conteúdo rola por baixo do degradê).
- * Título 20 px no celular e 32 px a partir de 640 px; etiqueta P no celular e M a partir de 640 px.
+ * Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e
+ * conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
  */
-function SobreposicaoCabecalho({ etiqueta, titulo, descricao, compactarAoRolar = false, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
+function SobreposicaoCabecalho({ estado, titulo, descricao, compactarAoRolar = true, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
   const ctx = React.useContext(Contexto);
   const compacto = compactarAoRolar && !!ctx?.rolado;
   return (
@@ -345,27 +367,32 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, compactarAoRolar =
       data-compactavel={compactarAoRolar ? "" : undefined}
       className={cn("ds-painel-lateral__topo ds-painel-lateral__topo--sobre group/sobreposicao relative z-10 shrink-0 px-4 pt-4 pr-14 sm:px-8 sm:pt-5 sm:pr-16", className)}
     >
-      <Recolhivel compacto={compacto}>
-        {etiqueta && (
-          <div className="mb-2">
-            <EtiquetaComMarcador tamanho="auto-p">{etiqueta}</EtiquetaComMarcador>
-          </div>
+      {estado && (
+        <Recolhivel compacto={compacto}>
+          <div data-slot="sobreposicao-estado" className="flex pb-3">{estado}</div>
+        </Recolhivel>
+      )}
+      <DialogPrimitive.Title
+        className={cn(
+          "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+          compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h2",
         )}
-        <DialogPrimitive.Title className="text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground sm:text-h2">
-          {semViuvasNos(titulo)}
-        </DialogPrimitive.Title>
-        {descricao ? (
-          <DialogPrimitive.Description className="mt-1 text-label leading-snug text-muted-foreground sm:text-body-sm">
+      >
+        {semViuvasNos(titulo)}
+      </DialogPrimitive.Title>
+      {descricao ? (
+        <Recolhivel compacto={compacto}>
+          <DialogPrimitive.Description className="pt-1 text-label leading-snug text-muted-foreground sm:text-body-sm">
             {semViuvasNos(descricao)}
           </DialogPrimitive.Description>
-        ) : (
-          <DialogPrimitive.Description className="sr-only">{titulo}</DialogPrimitive.Description>
-        )}
-      </Recolhivel>
+        </Recolhivel>
+      ) : (
+        <DialogPrimitive.Description className="sr-only">{titulo}</DialogPrimitive.Description>
+      )}
       {children && (
         <div
           data-slot="sobreposicao-cabecalho-extra"
-          className={cn("-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8", compacto ? "mt-0" : "mt-4")}
+          className={cn("-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8", compacto ? "mt-3" : "mt-4")}
         >
           {children}
         </div>
@@ -399,13 +426,24 @@ function SobreposicaoRecolhivel({ children, className }: { children: React.React
 
 /**
  * Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo,
- * com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.
+ * com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe. Liga as
+ * faixas do cabeçalho e das ações à rolagem (ligarFaixasDaJanela).
  */
 const SobreposicaoCorpo = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(function SobreposicaoCorpo({ className, onScroll, ...props }, ref) {
   const ctx = React.useContext(Contexto);
+  const interno = React.useRef<HTMLDivElement | null>(null);
+  const juntarRefs = React.useCallback(
+    (el: HTMLDivElement | null) => {
+      interno.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  React.useEffect(() => ligarFaixasDaJanela(interno.current), []);
   return (
     <div
-      ref={ref}
+      ref={juntarRefs}
       data-slot="sobreposicao-corpo"
       className={cn("ds-painel-lateral__corpo flex-1 overflow-y-auto overscroll-contain px-4 sm:px-8", className)}
       onScroll={(e) => {
@@ -428,9 +466,24 @@ const SobreposicaoCorpo = React.forwardRef<HTMLDivElement, React.ComponentProps<
   );
 });
 
-/** Ações fixas na base: a principal à direita, a secundária antes dela; o conteúdo rola por baixo do degradê. */
+/**
+ * Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a
+ * lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras. Uma ação só
+ * fica à direita (no celular, na largura toda). O conteúdo rola por baixo do degradê, que só aparece quando ainda há
+ * conteúdo abaixo.
+ */
 function SobreposicaoAcoes({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sobreposicao-acoes" className={cn("ds-painel-lateral__acoes flex shrink-0 flex-wrap items-center justify-end gap-3 px-4 sm:px-8", className)} {...props} />;
+  return (
+    <div
+      data-slot="sobreposicao-acoes"
+      className={cn(
+        "ds-painel-lateral__acoes flex shrink-0 flex-nowrap items-center justify-between gap-3 px-4 sm:px-8",
+        "*:min-w-0 max-sm:*:flex-1 [&>:only-child]:ml-auto",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 /** Nota discreta embaixo das ações (cadeado + "Ambiente seguro."), centralizada. */

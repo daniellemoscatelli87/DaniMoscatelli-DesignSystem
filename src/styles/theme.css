@@ -3265,15 +3265,14 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:painel-lateral:inicio
-   Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
-   se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
-   transparente; embaixo, o espelho: do transparente à cor cheia, e o conteúdo rola por baixo do degradê, que o
-   apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
-   mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
-   montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
+   Faixas das janelas (Sobreposição, ui/sobreposicao.tsx, e SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de
+   ação ganham uma faixa clara que se dissolve em degradê no conteúdo, sem linha divisória, só quando há conteúdo
+   passando por baixo deles. Em cima, a faixa vai da cor cheia (na borda da janela) ao transparente; embaixo, o
+   espelho: do transparente à cor cheia. Estas classes são a única fonte desse desenho: a Sobreposição e o SidePanel em
+   React aplicam as mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também
+   servem para montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems.
    - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
-   - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
-     para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
+   - .ds-painel-lateral__corpo: no corpo rolável.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
      então a rolagem e o toque no degradê continuam chegando ao conteúdo. A faixa é levemente translúcida e o que
      rola por baixo fica desfocado atrás dos botões; o desfoque some no alto junto com o degradê. Com "menos
@@ -3281,10 +3280,16 @@
      Sheet montado com estas classes e a barra das etapas de um cadastro).
    - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
      mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
+   Faixas só com rolagem: com data-faixas="rolagem" na caixa da janela (o pai do corpo), as faixas dependem de
+   data-faixa-topo (o corpo foi rolado: há conteúdo por baixo do cabeçalho) e data-faixa-base (ainda há conteúdo
+   abaixo, por baixo das ações). Sem rolagem, o cabeçalho e as ações ficam limpos. A função ligarFaixasDaJanela
+   (ui/ligar-faixas-da-janela.ts) põe e tira esses atributos; a Sobreposição já usa. Sem data-faixas, as faixas ficam
+   sempre visíveis. As faixas aparecem e somem com um esmaecer (--duration-normal), sem movimento com "menos movimento".
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
-  --painel-lateral-faixa: var(--graphite-50);
+  /* Cor da faixa: um cinza bem claro (metade do grafite 50 com o branco do card), que vai até o branco no degradê; no
+     escuro, um grafite um tom acima do fundo do painel. */
+  --painel-lateral-faixa: color-mix(in srgb, var(--graphite-50) 50%, var(--card));
   /* Barra de ação: a mesma cor a 85% (como o cabeçalho do site ao rolar) e o desfoque de quem fica por baixo. */
   --painel-lateral-faixa-vidro: color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent);
   --painel-lateral-desfoque: 12px;
@@ -3295,8 +3300,20 @@
 
 @layer components {
   .ds-painel-lateral__topo {
+    position: relative;
+    isolation: isolate;
     padding-bottom: var(--space-8);
+  }
+  /* A faixa do cabeçalho: uma camada por trás do conteúdo dele, que aparece e some esmaecendo. */
+  .ds-painel-lateral__topo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    transition: opacity var(--duration-normal, 250ms) var(--ease-out, ease-out);
+    pointer-events: none;
   }
   /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê de 24 px fica por cima do
      corpo, como o da barra de ação, e o conteúdo rola por baixo dele; assim o cabeçalho ocupa menos altura. Só o que
@@ -3304,8 +3321,10 @@
   .ds-painel-lateral__topo.ds-painel-lateral__topo--sobre {
     padding-bottom: var(--space-6);
     margin-bottom: calc(-1 * var(--space-6));
-    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-6)), transparent 100%);
     pointer-events: none;
+  }
+  .ds-painel-lateral__topo--sobre::before {
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-6)), transparent 100%);
   }
   .ds-painel-lateral__topo--sobre > * { pointer-events: auto; }
   .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: calc(var(--space-6) + var(--space-2)); }
@@ -3314,27 +3333,38 @@
      botões fica no pé da janela, mesmo quando o formulário é curto. */
   .ds-painel-lateral__corpo:has(> [data-slot="moldura-do-cadastro"][data-janela]) { display: flex; flex-direction: column; padding-bottom: 0; }
   .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
+  /* Com as faixas ligadas à rolagem, o último conteúdo fica a 32 px dos botões: no fim da rolagem, a faixa some e nada
+     fica por baixo dela. */
+  [data-faixas="rolagem"] > .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-8) - var(--space-3)); }
   .ds-painel-lateral__acoes {
     position: relative;
     z-index: 10;
+    isolation: isolate;
     margin-top: calc(-1 * var(--space-8));
     padding-top: calc(var(--space-8) + var(--space-3));
     padding-bottom: var(--space-3);
-    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) calc(100% - var(--space-8)), transparent 100%);
     pointer-events: none;
   }
-  /* Desfoque atrás dos botões: cobre a barra inteira, por baixo dos botões, e some no alto com o mesmo degradê. */
-  .ds-painel-lateral__acoes::before {
+  /* Desfoque atrás dos botões (::before) e a cor da faixa (::after): cobrem a barra inteira, por baixo dos botões, e
+     somem no alto com o mesmo degradê. */
+  .ds-painel-lateral__acoes::before,
+  .ds-painel-lateral__acoes::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    transition: opacity var(--duration-normal, 250ms) var(--ease-out, ease-out);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes::before {
     -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
     backdrop-filter: blur(var(--painel-lateral-desfoque));
     -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
     mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
-    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes::after {
+    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) calc(100% - var(--space-8)), transparent 100%);
   }
   .ds-painel-lateral__acoes > * { pointer-events: auto; }
   .ds-painel-lateral__rodape {
@@ -3343,18 +3373,34 @@
     justify-content: center;
     gap: var(--space-1);
     padding-block: 0 var(--space-3);
-    background: var(--painel-lateral-faixa-vidro);
+    background-color: var(--painel-lateral-faixa-vidro);
     color: var(--muted-foreground);
     font-size: var(--text-caption, 0.6875rem);
     line-height: 1.5;
     text-align: center;
+    transition: background-color var(--duration-normal, 250ms) var(--ease-out, ease-out);
   }
   .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+  /* Faixas só com rolagem (data-faixas="rolagem" na caixa da janela). */
+  [data-faixas="rolagem"]:not([data-faixa-topo]) > .ds-painel-lateral__topo::before { opacity: 0; }
+  [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__acoes::before,
+  [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__acoes::after { opacity: 0; }
+  [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__rodape { background-color: transparent; }
+  /* A barra das etapas de um cadastro dentro da janela (BarraDaEtapa): a faixa só aparece quando ela está presa ao pé,
+     com o formulário rolando por baixo. */
+  [data-faixas="rolagem"] [data-slot="barra-da-etapa"]:not([data-presa])::before,
+  [data-faixas="rolagem"] [data-slot="barra-da-etapa"]:not([data-presa])::after { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-painel-lateral__topo::before,
+    .ds-painel-lateral__acoes::before,
+    .ds-painel-lateral__acoes::after,
+    .ds-painel-lateral__rodape { transition: none; }
+  }
   /* Com "menos transparência": faixa sólida e sem desfoque. */
   @media (prefers-reduced-transparency: reduce) {
-    .ds-painel-lateral__acoes { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
+    .ds-painel-lateral__acoes::after { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
     .ds-painel-lateral__acoes::before { display: none; }
-    .ds-painel-lateral__rodape { background: var(--painel-lateral-faixa); }
+    .ds-painel-lateral__rodape { background-color: var(--painel-lateral-faixa); }
   }
 }
 /* @ds-css-puro:painel-lateral:fim */

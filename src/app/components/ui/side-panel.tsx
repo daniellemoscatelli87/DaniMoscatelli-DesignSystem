@@ -3,8 +3,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 
-import { cn } from "./utils";
-import { Sobreposicao, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCabecalho, SobreposicaoCorpo, SobreposicaoRodape } from "./sobreposicao";
+import { Sobreposicao, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCabecalho, SobreposicaoCorpo, SobreposicaoAcoes, SobreposicaoRodape } from "./sobreposicao";
 
 /**
  * SidePanel (painel lateral / gaveta): o modelo "lateral" da Sobreposição (ui/sobreposicao.tsx), com nomes próprios.
@@ -13,11 +12,12 @@ import { Sobreposicao, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCab
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
  * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
- * - cabeçalho e barra de ação numa faixa clara que se dissolve em degradê no conteúdo, sem linha divisória; o
- *   conteúdo rola por baixo do degradê da barra de ação (classes .ds-painel-lateral__… do theme.css);
+ * - cabeçalho e barra de ação ganham uma faixa clara que se dissolve em degradê no conteúdo, sem linha divisória, só
+ *   quando há conteúdo rolando por baixo deles; sem rolagem, ficam limpos (classes .ds-painel-lateral__… do theme.css);
  * - fecha por Esc, clique fora ou botão; prende o foco, trava a rolagem da página e devolve
  *   o foco ao elemento que abriu (tudo pelo Radix Dialog); com confirmarAoFechar, pergunta antes de fechar;
- * - o cabeçalho pode encolher ao rolar (compactOnScroll), ficando só o conteúdo extra (por exemplo, o progresso).
+ * - o cabeçalho encolhe ao rolar: some a descrição e o título fica menor (compactOnScroll={false} desliga);
+ * - sem etiqueta (pré-título) no cabeçalho: título e descrição.
  */
 
 type SidePanelProps = React.ComponentProps<typeof Sobreposicao>;
@@ -60,18 +60,18 @@ function SidePanelContent({ width = "md", side = "right", closeLabel = "Fechar",
 }
 
 /**
- * Cabeçalho fixo: etiqueta (P no celular, M a partir de 640 px), título (20 px no celular, 32 px a partir de 640 px),
- * texto de apoio e um conteúdo extra opcional em `children` (por exemplo, o progresso de um cadastro). Com
- * `compactOnScroll`, encolhe quando a pessoa rola o corpo e fica só o conteúdo extra.
+ * Cabeçalho fixo: título (20 px no celular, 32 px a partir de 640 px), texto de apoio e um conteúdo extra opcional em
+ * `children` (por exemplo, o progresso de um cadastro). Encolhe quando a pessoa rola o corpo (some o texto de apoio e o
+ * título fica menor); `compactOnScroll={false}` desliga. `eyebrow` não é mais mostrado: janelas não têm etiqueta.
  */
 function SidePanelHeader({
-  eyebrow,
   title,
   description,
   compactOnScroll,
   children,
   className,
 }: {
+  /** @deprecated Janelas não têm etiqueta (pré-título). Ignorada. */
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
@@ -80,7 +80,7 @@ function SidePanelHeader({
   className?: string;
 }) {
   return (
-    <SobreposicaoCabecalho data-slot="side-panel-header" etiqueta={eyebrow} titulo={title} descricao={description} compactarAoRolar={compactOnScroll} className={className}>
+    <SobreposicaoCabecalho data-slot="side-panel-header" titulo={title} descricao={description} compactarAoRolar={compactOnScroll} className={className}>
       {children}
     </SobreposicaoCabecalho>
   );
@@ -92,11 +92,12 @@ const SidePanelBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div
 });
 
 /**
- * Barra de ação fixa na base (botão principal), sem linha em cima: a faixa espelha o cabeçalho, do transparente à cor
- * cheia, e o conteúdo rola por baixo do degradê. Só o botão recebe o clique; o degradê deixa passar rolagem e toque.
+ * Barra de ação fixa na base, sem linha em cima: a secundária à esquerda e a principal à direita, sempre lado a lado
+ * (no celular, dividindo a largura). A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo. Só os
+ * botões recebem o clique; o degradê deixa passar rolagem e toque. É a SobreposicaoAcoes.
  */
-function SidePanelActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="side-panel-actions" className={cn("ds-painel-lateral__acoes shrink-0 px-4 sm:px-8", className)} {...props} />;
+function SidePanelActions(props: React.ComponentProps<"div">) {
+  return <SobreposicaoAcoes data-slot="side-panel-actions" {...props} />;
 }
 
 /**
