@@ -452,7 +452,7 @@ function EsbocoDaAnatomia() {
           <p data-parte="titulo" className="text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Become a partner", "Quero ser parceiro")}</p>
           <p data-parte="descricao" className="mt-1 text-label text-muted-foreground">{t("Optional supporting text.", "Texto de apoio opcional.")}</p>
           <div data-parte="extra" className="mt-4 space-y-2">
-            <p className="text-subtitle font-bold leading-tight text-foreground">{t("Contact details", "Dados de contato")}</p>
+            <p className="text-body font-bold leading-tight text-foreground">{t("Contact details", "Dados de contato")}</p>
             <Progress value={11} aria-label={t("Example progress", "Progresso de exemplo")} className="bg-disabled" />
           </div>
         </div>
@@ -747,8 +747,13 @@ export function SobreposicoesShowcase() {
                 [t("Header gradient", "Degradê do cabeçalho"), t("24 px, over the body", "24 px, por cima do corpo")],
                 [t("Tag → title", "Etiqueta → título"), "8 px"],
                 [t("Title → extra content", "Título → conteúdo extra"), t("16 px (0 when shrunk)", "16 px (0 quando encolhido)")],
+                [t("Tag", "Etiqueta"), t("P (24 px) on the phone, M (28 px) from 640 px", "P (24 px) no celular, M (28 px) a partir de 640 px")],
                 [t("Title", "Título"), t("20 px (text-h4) on the phone, 32 px (text-h2) from 640 px", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px")],
-                [t("Corners", "Cantos"), t("24 px (rounded-2xl) on dialogs and the bottom sheet; 24 px on the inner side of the side panel", "24 px (rounded-2xl) nas janelas e na folha inferior; 24 px no lado de dentro do painel lateral")],
+                [t("Step name (extra content)", "Nome da etapa (conteúdo extra)"), t("16 px (text-body) on the phone, 18 px (text-subtitle) from 640 px: always smaller than the title", "16 px (text-body) no celular, 18 px (text-subtitle) a partir de 640 px: sempre menor que o título")],
+                [t("\"Step X of N\"", "\"Etapa X de N\""), t("12 px (text-label), uppercase", "12 px (text-label), em maiúsculas")],
+                [t("Description", "Descrição"), t("12 px (text-label) on the phone, 14 px (text-body-sm) from 640 px", "12 px (text-label) no celular, 14 px (text-body-sm) a partir de 640 px")],
+                [t("Progress bar", "Barra de progresso"), t("the full width of the area, up to the body margin", "a largura toda da área, até a margem do corpo")],
+                [t("Corners", "Cantos"), t("16 px (rounded-2xl) on dialogs and the bottom sheet; 24 px (rounded-xl) on the inner side of the side panel", "16 px (rounded-2xl) nas janelas e na folha inferior; 24 px (rounded-xl) no lado de dentro do painel lateral")],
                 [t("Elevation", "Elevação"), "--shadow-xl"],
                 [t("Background", "Fundo"), "bg-sobreposicao"],
                 [t("Header band", "Faixa do cabeçalho e das ações"), "--painel-lateral-faixa"],

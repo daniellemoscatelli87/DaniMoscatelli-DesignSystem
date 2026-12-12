@@ -16774,7 +16774,7 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
           "linha": 494,
-          "uso": "na página, dentro de outro exemplo",
+          "uso": "na página, fora das seções",
           "exports": [
             "Progress"
           ]
