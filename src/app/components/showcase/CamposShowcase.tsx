@@ -5,7 +5,8 @@ import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
 import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
 import { DataTable, Mono, SubTitle } from "./shared/Guidance";
 import { LinhaDeLista } from "../ui/linha-de-lista";
-import { Campo, CampoDeCnpj, CampoDeTelefone, GradeDeCampos, ResumoDeErros, cnpjValido } from "../ui/campo";
+import { Campo, CampoDeCnpj, CampoDeLinkedin, CampoDeSite, CampoDeTelefone, GradeDeCampos, ResumoDeErros, cnpjValido } from "../ui/campo";
+import { CampoDeCep, type EnderecoDoCep } from "../ui/campo-de-cep";
 import { CampoDeEmail } from "../ui/campo-de-email";
 import { CampoEstadoCidade } from "../ui/campo-estado-cidade";
 import { CampoDeBusca } from "../ui/campo-de-busca";
@@ -53,11 +54,11 @@ function DemoCampos() {
   const erroNome = enviado && nome.trim().length < 2 ? t("Enter your full name.", "Informe seu nome completo.") : null;
   const erroCnpj = cnpj && cnpj.replace(/\D/g, "").length === 14 && !cnpjValido(cnpj) ? t("This CNPJ doesn't exist. Check the numbers.", "Este CNPJ não existe. Confira os números.") : null;
   const erroEmail = enviado && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? t("Enter an e-mail like name@example.com.", "Informe um e-mail como nome@exemplo.com.") : null;
-  const erroLocal = enviado && (!uf || !cidade) ? (!uf ? t("Choose the state and then the city.", "Escolha o estado e depois a cidade.") : t("Choose the city.", "Escolha a cidade.")) : null;
-  const erros = [erroNome && { id: "demo-nome", rotulo: t("Full name", "Nome completo"), mensagem: erroNome }, erroEmail && { id: "demo-email", rotulo: "E-mail", mensagem: erroEmail }, erroLocal && { id: "demo-local", rotulo: t("State and city", "Estado e cidade"), mensagem: erroLocal }].filter(Boolean) as { id: string; rotulo: string; mensagem: string }[];
+  const erroLocal = enviado && (!uf || !cidade) ? (!uf ? t("Choose the state (UF) and then the city.", "Escolha a UF e depois a cidade.") : t("Choose the city.", "Escolha a cidade.")) : null;
+  const erros = [erroNome && { id: "demo-nome", rotulo: t("Full name", "Nome completo"), mensagem: erroNome }, erroEmail && { id: "demo-email", rotulo: "E-mail", mensagem: erroEmail }, erroLocal && { id: "demo-local", rotulo: t("State (UF) and city", "UF e cidade"), mensagem: erroLocal }].filter(Boolean) as { id: string; rotulo: string; mensagem: string }[];
   return (
     <ShowcaseCard>
-      <form noValidate onSubmit={e => { e.preventDefault(); setEnviado(true); }} className="grid gap-6">
+      <form noValidate onSubmit={e => { e.preventDefault(); setEnviado(true); }} className="grid gap-y-(--espaco-entre-campos)">
         <p className="text-body-sm text-muted-foreground">{t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).").split("*").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} className="text-primary-text">*</span>, parte]))}</p>
         {erros.length >= 2 && <ResumoDeErros erros={erros} titulo={t(`Check ${erros.length} fields before continuing`, `Confira ${erros.length} campos antes de continuar`)} />}
         <GradeDeCampos>
@@ -248,6 +249,101 @@ function DemoEndereco() {
 /* Borda do campo: o mesmo contorno suave em todo campo do DS (texto, área de texto, seleção, combobox, data, telefone,
    e-mail, busca, senha, código, caixa de marcar, opção e o campo do campo com botão). Só campos: cards, menus,
    botões, a cápsula do campo com botão, caixas de opções e chips continuam com o próprio contorno. */
+/* Campos com formato próprio: o que fica fixo dentro do campo não entra no valor; embaixo, o valor que o formulário
+   recebe, só para a demonstração. */
+function DemoFormatos() {
+  const { t } = useI18n();
+  const [tel, setTel] = useState("");
+  const [email, setEmail] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [site, setSite] = useState("");
+  const valores: [string, string][] = [
+    [t("Phone", "Telefone"), tel ? `+55 ${tel}` : "—"],
+    ["E-mail", email || "—"],
+    ["LinkedIn", linkedin ? `https://www.linkedin.com/in/${linkedin}` : "—"],
+    [t("Website", "Site"), site ? `https://${site}` : "—"],
+  ];
+  return (
+    <ShowcaseCard>
+      <div className="grid gap-y-(--espaco-entre-campos)">
+        <GradeDeCampos>
+          <CampoDeTelefone rotulo={t("Phone", "Telefone")} valor={tel} onValorChange={setTel} />
+          <CampoDeEmail rotulo="E-mail" valor={email} onValorChange={setEmail} />
+          <CampoDeLinkedin rotulo="LinkedIn" opcional valor={linkedin} onValorChange={setLinkedin} />
+          <CampoDeSite rotulo={t("Website", "Site")} opcional valor={site} onValorChange={setSite} />
+        </GradeDeCampos>
+        <div className="rounded-md border border-border p-4">
+          <p className="m-0 text-body-sm font-semibold text-foreground">{t("What the form receives", "O que o formulário recebe")}</p>
+          <dl className="m-0 mt-2 grid gap-x-4 gap-y-1 text-body-sm sm:grid-cols-[auto_minmax(0,1fr)]">
+            {valores.map(([rotulo, valor]) => (
+              <React.Fragment key={rotulo}>
+                <dt className="text-muted-foreground">{rotulo}</dt>
+                <dd className="m-0 min-w-0 break-words font-[family-name:var(--font-mono)] text-foreground">{valor}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </ShowcaseCard>
+  );
+}
+
+/* Exemplo do CampoDeCep sem chamar serviço nenhum: qualquer CEP de 8 números devolve um endereço de exemplo depois de
+   600 ms, e 00000-000 mostra o CEP não encontrado. No produto, passe a busca de verdade (por exemplo, buscaNoViaCep()). */
+function buscaDeCepDeExemplo(cep: string, sinal: AbortSignal) {
+  return new Promise<EnderecoDoCep | null>((resolve, reject) => {
+    const espera = window.setTimeout(() => resolve(cep === "00000000" ? null : { cep, logradouro: "Rua das Araucárias (exemplo)", bairro: "Centro", cidade: "Curitiba", uf: "PR" }), 600);
+    sinal.addEventListener("abort", () => { window.clearTimeout(espera); reject(new DOMException("abortado", "AbortError")); });
+  });
+}
+
+function DemoCep() {
+  const { t } = useI18n();
+  const [cep, setCep] = useState("");
+  const [rua, setRua] = useState("");
+  const [numero, setNumero] = useState("");
+  const [complemento, setComplemento] = useState("");
+  const [bairro, setBairro] = useState("");
+  const [uf, setUf] = useState("");
+  const [cidade, setCidade] = useState("");
+  const preencher = (e: EnderecoDoCep) => { setRua(e.logradouro); setBairro(e.bairro); setUf(e.uf); setCidade(e.cidade); };
+  return (
+    <ShowcaseCard>
+      <GradeDeCampos className="max-w-2xl">
+        <CampoDeCep inteiro valor={cep} onValorChange={setCep} buscar={buscaDeCepDeExemplo} onEndereco={preencher} ajuda={t("Type any 8 numbers, like 80000-000. 00000-000 shows the not-found state.", "Digite 8 números quaisquer, como 80000-000. 00000-000 mostra o CEP não encontrado.")} />
+        <Campo rotulo={t("Street", "Endereço")} inteiro autoComplete="address-line1" value={rua} onChange={e => setRua(e.target.value)} placeholder={t("Street, avenue…", "Rua, avenida…")} />
+        <Campo rotulo={t("Number", "Número")} inputMode="numeric" autoComplete="off" value={numero} onChange={e => setNumero(e.target.value)} />
+        <Campo rotulo={t("Complement", "Complemento")} opcional autoComplete="address-line2" value={complemento} onChange={e => setComplemento(e.target.value)} placeholder={t("Apartment, room…", "Apartamento, sala…")} />
+        <Campo rotulo={t("Neighbourhood", "Bairro")} inteiro autoComplete="off" value={bairro} onChange={e => setBairro(e.target.value)} />
+        <CampoEstadoCidade className="col-span-full" uf={uf} cidade={cidade} onChange={(u, c) => { setUf(u); setCidade(c); }} carregarCidades={carregarCidadesDeExemplo} />
+      </GradeDeCampos>
+    </ShowcaseCard>
+  );
+}
+
+/* O espaço entre campos: um padrão só, por token, que muda com o tamanho da tela. */
+function EspacoEntreCampos() {
+  const { t } = useI18n();
+  return (
+    <div className="space-y-4">
+      <SubTitle>{t("Space between fields", "Espaço entre campos")}</SubTitle>
+      <p className="text-body-sm text-muted-foreground">
+        {t(
+          "Every form uses the same space between fields, from two tokens: one between a field and the next (one under the other) and one between two fields side by side. They grow on the computer, where the screen has more room, and are always multiples of 8. GradeDeCampos already uses them; in a form without the grid, use gap-y-(--espaco-entre-campos) or space-y-(--espaco-entre-campos).",
+          "Todo formulário usa o mesmo espaço entre campos, por dois tokens: um entre um campo e o próximo (um embaixo do outro) e outro entre dois campos lado a lado. Eles crescem no computador, onde a tela tem mais espaço, e são sempre múltiplos de 8. A GradeDeCampos já usa os dois; num formulário sem a grade, use gap-y-(--espaco-entre-campos) ou space-y-(--espaco-entre-campos).",
+        )}
+      </p>
+      <DataTable
+        head={[t("Token", "Token"), t("Phone and tablet", "Celular e tablet"), t("Computer (1024 px or more)", "Computador (1024 px ou mais)"), t("Where", "Onde")]}
+        rows={[
+          [<Mono>--espaco-entre-campos</Mono>, "24 px", "32 px", t("Between a field and the next, one under the other (label, field, help and error count as one field).", "Entre um campo e o próximo, um embaixo do outro (rótulo, campo, ajuda e erro contam como um campo só).")],
+          [<Mono>--espaco-entre-colunas-de-campos</Mono>, "16 px", "24 px", t("Between two fields side by side (for example, number and complement, or UF and city).", "Entre dois campos lado a lado (por exemplo, número e complemento, ou UF e cidade).")],
+        ]}
+      />
+    </div>
+  );
+}
+
 function BordaDoCampo() {
   const { t } = useI18n();
   return (
@@ -294,10 +390,10 @@ function CamposShowcaseBase() {
     <div className="space-y-20">
       <SectionBlock
         id="campos-campo"
-        titulo={t("Field, e-mail, state and city, masks", "Campo, e-mail, estado e cidade, máscaras")}
+        titulo={t("Field, e-mail, UF and city, masks", "Campo, e-mail, UF e cidade, máscaras")}
         quando={t(
-          "Campo is the standard field: label, control, help and error always in the same order and linked for screen readers. CampoDeEmail suggests the domain, CampoEstadoCidade pairs state and city, and phone and CNPJ get the mask while typing.",
-          "Campo é o campo padrão: rótulo, controle, ajuda e erro sempre na mesma ordem e ligados para leitores de tela. CampoDeEmail sugere o domínio, CampoEstadoCidade junta estado e cidade, e telefone e CNPJ ganham a máscara enquanto a pessoa digita.",
+          "Campo is the standard field: label, control, help and error always in the same order and linked for screen readers. CampoDeEmail suggests the domain, CampoEstadoCidade pairs the state (UF) and the city side by side, and phone and CNPJ get the mask while typing. The space between fields is the same in every form.",
+          "Campo é o campo padrão: rótulo, controle, ajuda e erro sempre na mesma ordem e ligados para leitores de tela. CampoDeEmail sugere o domínio, CampoEstadoCidade junta a UF e a cidade lado a lado, e telefone e CNPJ ganham a máscara enquanto a pessoa digita. O espaço entre campos é o mesmo em todo formulário.",
         )}
         arquivo="ui/campo.tsx · ui/campo-de-email.tsx · ui/campo-estado-cidade.tsx"
         nomes={["Campo", "GradeDeCampos", "MensagemDeErro", "ResumoDeErros", "CampoDeEmail", "CampoEstadoCidade", "CampoDeTelefone", "CampoDeCnpj"]}
@@ -317,7 +413,57 @@ function CamposShowcaseBase() {
         ]}
       >
         <DemoCampos />
+        <EspacoEntreCampos />
         <BordaDoCampo />
+      </SectionBlock>
+
+      <SectionBlock
+        id="campos-formatos"
+        titulo={t("Phone, e-mail, LinkedIn and website", "Telefone, e-mail, LinkedIn e site")}
+        quando={t(
+          "Fields with their own format. What is always the same stays fixed inside the field, before what the person types, and does not go into the value: the country (+55) in the phone, linkedin.com/in/ in LinkedIn and https:// in the website. The example is inside the field, so no help text is needed below. The phone gets the area-code mask while typing; LinkedIn and the website accept the full address pasted and keep only what matters. The e-mail checks the format when the person leaves the field and suggests the most used providers (gmail.com, hotmail.com, outlook.com, yahoo.com.br and icloud.com).",
+          "Campos com formato próprio. O que é sempre igual fica fixo dentro do campo, antes do que a pessoa digita, e não entra no valor: o país (+55) no telefone, linkedin.com/in/ no LinkedIn e https:// no site. O exemplo fica dentro do campo, então não precisa de ajuda embaixo. O telefone ganha a máscara do DDD enquanto a pessoa digita; o LinkedIn e o site aceitam o endereço inteiro colado e guardam só o que importa. O e-mail confere o formato quando a pessoa sai do campo e sugere os provedores mais usados (gmail.com, hotmail.com, outlook.com, yahoo.com.br e icloud.com).",
+        )}
+        arquivo="ui/campo.tsx · ui/campo-de-email.tsx"
+        nomes={["CampoDeTelefone", "CampoDeLinkedin", "CampoDeSite", "CampoDeEmail", "normalizarLinkedin", "normalizarSite", "emailValido"]}
+        api={`<CampoDeTelefone rotulo="Telefone" valor={tel} onValorChange={setTel} />            // +55 fixo; valor "(41) 99999-9999"
+<CampoDeLinkedin rotulo="LinkedIn" valor={perfil} onValorChange={setPerfil} />      // valor "ana-lima"
+<CampoDeSite rotulo="Site" valor={site} onValorChange={setSite} />                  // valor "www.exemplo.com.br"
+<CampoDeEmail rotulo="E-mail" valor={email} onValorChange={setEmail} />             // confere o formato ao sair`}
+        faca={[
+          t("Keep the example inside the field and the label above it.", "Deixe o exemplo dentro do campo e o rótulo em cima."),
+          t("Save the full address by joining the fixed part: https://www.linkedin.com/in/ + value.", "Guarde o endereço completo juntando a parte fixa: https://www.linkedin.com/in/ + valor."),
+        ]}
+        naoFaca={[
+          t("Don't repeat the format in a help text below (“Include the area code”).", "Não repita o formato numa ajuda embaixo (“Informe o número com DDD”)."),
+          t("Don't put the fixed part in the value or in the placeholder.", "Não ponha a parte fixa no valor nem no placeholder."),
+        ]}
+      >
+        <DemoFormatos />
+      </SectionBlock>
+
+      <SectionBlock
+        id="campos-cep"
+        titulo={t("CEP that fills in the address", "CEP que preenche o endereço")}
+        quando={t(
+          "In every form with a CEP (Brazilian postcode): the person types the 8 numbers and the street, neighbourhood, city and state (UF) fill in by themselves; the fields stay editable. Beside the CEP, the link “Não sei meu CEP” opens the Correios postcode search in a new tab. While it searches, the field shows it; if the CEP does not exist or the search fails, the message says what to do (check the numbers or fill in by hand). The product does the search: pass buscar (for example buscaNoViaCep()).",
+          "Em todo formulário com CEP: a pessoa digita os 8 números e o endereço, o bairro, a cidade e a UF se preenchem sozinhos; os campos continuam editáveis. Ao lado do CEP, o link “Não sei meu CEP” abre a busca de CEP dos Correios em nova aba. Enquanto procura, o campo mostra; se o CEP não existir ou a busca falhar, a mensagem diz o que fazer (conferir os números ou preencher à mão). Quem busca é o produto: passe buscar (por exemplo, buscaNoViaCep()).",
+        )}
+        arquivo="ui/campo-de-cep.tsx · ui/campo-estado-cidade.tsx"
+        nomes={["CampoDeCep", "buscaNoViaCep", "mascaraCep", "cepCompleto", "CampoEstadoCidade"]}
+        api={`<CampoDeCep valor={cep} onValorChange={setCep} buscar={buscaNoViaCep()}
+  onEndereco={e => { setRua(e.logradouro); setBairro(e.bairro); setUf(e.uf); setCidade(e.cidade); }} />
+<CampoEstadoCidade uf={uf} cidade={cidade} onChange={(uf, cidade) => …} />`}
+        faca={[
+          t("Put the CEP first, before the street, so the rest fills in by itself.", "Ponha o CEP primeiro, antes do endereço, para o resto se preencher sozinho."),
+          t("Leave the filled fields editable and ask for the number and complement.", "Deixe os campos preenchidos editáveis e peça o número e o complemento."),
+        ]}
+        naoFaca={[
+          t("Don't block the form when the CEP is not found: the person fills in by hand.", "Não trave o formulário quando o CEP não for encontrado: a pessoa preenche à mão."),
+          t("Don't open the Correios search in the same tab: the person would lose what was typed.", "Não abra a busca dos Correios na mesma aba: a pessoa perderia o que digitou."),
+        ]}
+      >
+        <DemoCep />
       </SectionBlock>
 
       <SectionBlock

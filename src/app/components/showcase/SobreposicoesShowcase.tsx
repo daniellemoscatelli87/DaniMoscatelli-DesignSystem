@@ -15,7 +15,8 @@ import {
   SobreposicaoCorpo, SobreposicaoAcoes, SobreposicaoRodape, type ModeloDeSobreposicao,
 } from "../ui/sobreposicao";
 import { Button } from "../ui/button";
-import { Campo, GradeDeCampos } from "../ui/campo";
+import { Campo, CampoDeTelefone, GradeDeCampos } from "../ui/campo";
+import { CampoDeEmail } from "../ui/campo-de-email";
 import { Switch } from "../ui/switch";
 import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -88,7 +89,7 @@ const ETAPAS_DO_CADASTRO: { titulo: [string, string]; campos: CampoDaEtapa[] }[]
   { titulo: ["Contact details", "Dados de contato"], campos: [
     { id: "nome", rotulo: ["What is your full name?", "Qual é o seu nome completo?"], obrigatorio: true },
     { id: "email", rotulo: ["What is your work e-mail?", "Qual é o seu e-mail profissional?"], obrigatorio: true, tipo: "email" },
-    { id: "telefone", rotulo: ["What is your phone or WhatsApp number?", "Qual é o seu telefone ou WhatsApp para contato?"], obrigatorio: true, tipo: "tel", ajuda: ["Include the area code.", "Informe o número com DDD."] },
+    { id: "telefone", rotulo: ["What is your phone or WhatsApp number?", "Qual é o seu telefone ou WhatsApp para contato?"], obrigatorio: true, tipo: "tel" },
   ] },
   { titulo: ["Where you work", "Onde você atua"], campos: [
     { id: "cidade", rotulo: ["Which city and state do you live in?", "Em qual cidade e estado você mora?"], obrigatorio: true },
@@ -181,7 +182,12 @@ function CadastroEmJanela() {
               >
                 {etapa.campos.length ? (
                   <GradeDeCampos>
-                    {etapa.campos.map((c) => (
+                    {etapa.campos.map((c) => {
+                      const base = { id: `cad-${c.id}`, inteiro: true, rotulo: t(...c.rotulo), obrigatorio: c.obrigatorio, erro: erros[c.id] };
+                      const definir = (valor: string) => setValores((v) => ({ ...v, [c.id]: valor }));
+                      if (c.tipo === "tel") return <CampoDeTelefone key={c.id} {...base} valor={valores[c.id] ?? ""} onValorChange={definir} />;
+                      if (c.tipo === "email") return <CampoDeEmail key={c.id} {...base} valor={valores[c.id] ?? ""} onValorChange={definir} />;
+                      return (
                       <Campo
                         key={c.id}
                         id={`cad-${c.id}`}
@@ -194,7 +200,8 @@ function CadastroEmJanela() {
                         value={valores[c.id] ?? ""}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setValores((v) => ({ ...v, [c.id]: e.target.value }))}
                       />
-                    ))}
+                      );
+                    })}
                   </GradeDeCampos>
                 ) : (
                   <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -329,7 +336,7 @@ function EdicaoNoPainel() {
             <Campo id="ed-nome" inteiro rotulo={t("Name", "Nome")} obrigatorio value={dados.nome} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDados((d) => ({ ...d, nome: e.target.value }))} />
             <Campo id="ed-email" inteiro type="email" rotulo={t("E-mail", "E-mail")} obrigatorio value={dados.email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDados((d) => ({ ...d, email: e.target.value }))} />
           </GradeDeCampos>
-          <label className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-border p-4">
+          <label className="mt-(--espaco-entre-campos) flex items-center justify-between gap-4 rounded-lg border border-border p-4">
             <span>
               <span className="block text-body-sm font-semibold text-foreground">{t("Active contact", "Contato ativo")}</span>
               <span className="block text-body-sm text-muted-foreground">{t("Receives the monthly newsletter.", "Recebe a newsletter do mês.")}</span>

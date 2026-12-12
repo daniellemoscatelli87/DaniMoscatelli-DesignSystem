@@ -255,6 +255,8 @@ const ptLabels: Record<string, string> = {
   "Logo component": "Componente do logo",
   "Fields": "Campos",
   "Field and masks": "Campo e máscaras",
+  "Phone, LinkedIn and website": "Telefone, LinkedIn e site",
+  "CEP and address": "CEP e endereço",
   "Search and copy": "Busca e copiar",
   "Several e-mails": "Vários e-mails",
   "Time field": "Campo de horário",
@@ -681,6 +683,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "campos", label: "Fields", icon: TextCursorInput,
         items: [
           { id: "campos-campo",   label: "Field and masks",     sectionId: "campos" },
+          { id: "campos-formatos", label: "Phone, LinkedIn and website", sectionId: "campos" },
+          { id: "campos-cep",     label: "CEP and address",     sectionId: "campos" },
           { id: "campos-busca",   label: "Search and copy",     sectionId: "campos" },
           { id: "campos-horario", label: "Time field",          sectionId: "campos" },
           { id: "campos-emails",  label: "Several e-mails",     sectionId: "campos" },

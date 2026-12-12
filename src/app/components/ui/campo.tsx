@@ -26,8 +26,9 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * Altura do campo: 44 px no toque (variante toque) e 40 px no computador.
  *
  * Também aqui: MensagemDeErro, GradeDeCampos (um campo por linha; dois só quando cada um fica com 240 px ou mais),
- * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj e
- * cnpjValido (os mesmos do DS Dani Moscatelli).
+ * ResumoDeErros (com 2 erros ou mais) e os campos com formato próprio: CampoDeTelefone (país + DDD), CampoDeCnpj,
+ * CampoDeLinkedin (linkedin.com/in/), CampoDeSite (https://), com mascaraTelefone, mascaraCnpj, cnpjValido,
+ * normalizarLinkedin e normalizarSite.
  */
 
 type PropsDoControle = { id: string; "aria-invalid"?: true; "aria-describedby"?: string; required?: boolean };
@@ -165,11 +166,15 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
   return <p data-slot="anuncio-de-erros" role="status" aria-live="assertive" className="sr-only">{texto}</p>;
 }
 
-/** Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). */
+/**
+ * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
+ * campos é o padrão de todo formulário (--espaco-entre-campos: 24 px, e 32 px do desktop em diante; lado a lado,
+ * --espaco-entre-colunas-de-campos: 16 px, e 24 px do desktop em diante).
+ */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div data-slot="grade-de-campos" className={cn("@container/campos min-w-0", className)}>
-      <div className="grid gap-x-4 gap-y-6 @min-[31rem]/campos:grid-cols-2">{children}</div>
+      <div className="grid gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @min-[31rem]/campos:grid-cols-2">{children}</div>
     </div>
   );
 }
@@ -241,9 +246,50 @@ function cnpjValido(valor: string) {
 
 type CampoComMascaraProps = Omit<CampoProps, "value" | "onChange" | "children"> & { valor: string; onValorChange: (valor: string) => void };
 
-/** Telefone com DDD; teclado numérico no celular. */
-function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", ...props }: CampoComMascaraProps) {
-  return <Campo type="tel" inputMode="tel" autoComplete="tel" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+/**
+ * Telefone: o país fica fixo dentro do campo, antes do número ("+55", que não entra no valor), e o DDD e o número
+ * ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo. O exemplo fica
+ * dentro do campo, então não precisa de ajuda embaixo dizendo para informar o DDD. Teclado de telefone no celular.
+ * O valor é o número com a máscara, sem o país; o país vai em `pais` (padrão "+55").
+ */
+function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", pais = "+55", ...props }: CampoComMascaraProps & { pais?: string }) {
+  return <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+}
+
+/**
+ * O endereço do perfil do LinkedIn sem a parte fixa: aceita o que a pessoa colar ("https://www.linkedin.com/in/ana-lima/",
+ * "linkedin.com/in/ana-lima" ou só "ana-lima") e devolve só "ana-lima". Sem espaços e sem barra no fim.
+ */
+function normalizarLinkedin(valor: string) {
+  return valor
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.|br\.)?linkedin\.com\/(in\/)?/i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\s+/g, "")
+    .replace(/\/+$/, "");
+}
+
+/**
+ * LinkedIn: a parte fixa "linkedin.com/in/" fica dentro do campo, antes do que a pessoa digita, e não entra no valor;
+ * a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).
+ * O valor é só o nome do perfil; o endereço completo é `https://www.linkedin.com/in/${valor}`.
+ */
+function CampoDeLinkedin({ valor, onValorChange, placeholder = "seu-perfil", ...props }: CampoComMascaraProps) {
+  return <Campo type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} prefixo="linkedin.com/in/" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(normalizarLinkedin(e.target.value))} {...props} />;
+}
+
+/** O endereço do site sem o "http://" ou "https://" do começo e sem espaços. */
+function normalizarSite(valor: string) {
+  return valor.trim().replace(/^https?:\/\//i, "").replace(/\s+/g, "");
+}
+
+/**
+ * Site (URL): o "https://" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço
+ * com "http://" ou "https://" também funciona. O valor é o endereço sem o começo; o endereço completo é
+ * `https://${valor}`.
+ */
+function CampoDeSite({ valor, onValorChange, placeholder = "www.suaempresa.com.br", ...props }: CampoComMascaraProps) {
+  return <Campo type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} prefixo="https://" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(normalizarSite(e.target.value))} {...props} />;
 }
 
 /** CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário. */
@@ -251,5 +297,5 @@ function CampoDeCnpj({ valor, onValorChange, placeholder = "00.000.000/0000-00",
   return <Campo inputMode="numeric" autoComplete="off" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraCnpj(e.target.value))} {...props} />;
 }
 
-export { Campo, MensagemDeErro, irAoPrimeiroErro, AnuncioDeErros, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj, cnpjValido };
+export { Campo, MensagemDeErro, irAoPrimeiroErro, AnuncioDeErros, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, CampoDeLinkedin, CampoDeSite, mascaraTelefone, mascaraCnpj, cnpjValido, normalizarLinkedin, normalizarSite };
 export type { ErroDoResumo, PropsDoControle as PropsDoControleDoCampo };
