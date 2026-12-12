@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 162 arquivos de componentes em `src/app/components/ui/` com 495 componentes exportados · 115 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 180 tokens · 39 páginas e 295 âncoras no site (https://designsystem.danimoscatelli.com.br) · 92 propostas de componente.
+**Resumo:** 163 arquivos de componentes em `src/app/components/ui/` com 498 componentes exportados · 116 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 182 tokens · 39 páginas e 297 âncoras no site (https://designsystem.danimoscatelli.com.br) · 94 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -312,12 +312,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Campo` (props: `rotulo`, `ajuda`, `erro`, `icone`, `obrigatorio`, `inteiro`, `depois`, `classeDoBloco`, `className`, `id`, `children`, `required`, `opcional`, `acaoDoRotulo`, `textosDaSenha`, `manterAjudaNoErro`, `type`)
   - `MensagemDeErro` (props: `id`, `children`, `className`): Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …
   - `AnuncioDeErros` (props: `quantidade`, `vez`, `textos`): Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir ("Confira 2 campos marcados em vermelho."). Invisível na tela (as mensagens já estão embaixo de cada campo).
-  - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais).
+  - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px, e 32 px do desktop em diante;
   - `ResumoDeErros` (props: `erros`, `titulo`, `onIrPara`, `className`): Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.
-  - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`): Telefone com DDD; teclado numérico no celular.
+  - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`, `pais`): Telefone: o país fica fixo dentro do campo, antes do número ("+55", que não entra no valor), e o DDD e o número ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo.
+  - `CampoDeLinkedin` (props: `valor`, `onValorChange`, `placeholder`): LinkedIn: a parte fixa "linkedin.com/in/" fica dentro do campo, antes do que a pessoa digita, e não entra no valor; a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).
+  - `CampoDeSite` (props: `valor`, `onValorChange`, `placeholder`): Site (URL): o "https://" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço com "http://" ou "https://" também funciona. O valor é o endereço sem o começo; o endereço completo é `https://${valor}`.
   - `CampoDeCnpj` (props: `valor`, `onValorChange`, `placeholder`): CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.
-- **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Cartões de escolha (`campos#campos-escolha`) · e mais 15 seções (ver `catalogo.json`)
+- **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`, `normalizarLinkedin`, `normalizarSite`
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Telefone, LinkedIn e site (`campos#campos-formatos`) · e mais 17 seções (ver `catalogo.json`)
 
 ### campo-com-botao
 
@@ -344,14 +346,23 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeBusca` (props: `valor`, `onValorChange`, `onBusca`, `atraso`, `rotulo`, `resultados`, `textos`, `rotuloVisivel`, `placeholder`, `className`, `id`)
 - **Onde ver:** Campos › Busca e copiar (`campos#campos-busca`)
 
+### campo-de-cep
+
+- **Arquivo:** [src/app/components/ui/campo-de-cep.tsx](src/app/components/ui/campo-de-cep.tsx)
+- **Quando usar:** CampoDeCep (CEP que preenche o endereço): O campo de CEP de um formulário com endereço: a pessoa digita os 8 números e o endereço, o bairro, a cidade e a UF se preenchem sozinhos. Ao lado do campo, o link "Não sei meu CEP" abre a busca de CEP dos Correios em nova aba.
+- **Componentes:**
+  - `CampoDeCep` (props: `rotulo`, `valor`, `onValorChange`, `buscar`, `onEndereco`, `linkDaBusca`, `textos`, `erro`, `ajuda`, `placeholder`, `onBlur`, `className`)
+- **Funções e constantes:** `ENDERECO_BUSCA_CEP_CORREIOS`, `mascaraCep`, `cepCompleto`, `buscaNoViaCep`
+- **Onde ver:** Campos › CEP e endereço (`campos#campos-cep`)
+
 ### campo-de-email
 
 - **Arquivo:** [src/app/components/ui/campo-de-email.tsx](src/app/components/ui/campo-de-email.tsx)
-- **Quando usar:** CampoDeEmail (e-mail com sugestão de domínio): O Campo de e-mail com sugestões de domínio: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com", "ana@…" com os domínios mais comuns no Brasil; um toque completa o e-mail. Serve, por exemplo, a uma gaveta de contato e a um cadastro, sem cópias da sugestão em cada produto.
+- **Quando usar:** CampoDeEmail (e-mail com sugestão de domínio): O Campo de e-mail com formato próprio e sugestões de domínio: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com", "ana@…" com os provedores mais usados (gmail.com, hotmail.com, outlook.com, yahoo.com.br e icloud.com); um toque completa o e-mail. Serve, por exemplo, a uma gaveta de contato e a um cadastro, sem cópias da sugestão em cada produto.
 - **Componentes:**
-  - `CampoDeEmail` (props: `valor`, `onValorChange`, `dominios`, `textos`, `onFocus`, `onBlur`, `placeholder`, `className`, `classeDoBloco`, `classeDoCampo`, `inteiro`)
-- **Funções e constantes:** `DOMINIOS_COMUNS`, `sugestoesDeEmail`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`)
+  - `CampoDeEmail` (props: `valor`, `onValorChange`, `dominios`, `conferirFormato`, `textos`, `onFocus`, `onBlur`, `erro`, `placeholder`, `className`, `classeDoBloco`, `classeDoCampo`, `inteiro`)
+- **Funções e constantes:** `DOMINIOS_COMUNS`, `emailValido`, `sugestoesDeEmail`
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Telefone, LinkedIn e site (`campos#campos-formatos`) · Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`) · e mais 1 seções (ver `catalogo.json`)
 
 ### campo-de-emails
 
@@ -381,11 +392,11 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### campo-estado-cidade
 
 - **Arquivo:** [src/app/components/ui/campo-estado-cidade.tsx](src/app/components/ui/campo-estado-cidade.tsx)
-- **Quando usar:** CampoEstadoCidade (estado e cidade, em par): Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Use no lugar de dois <select> nativos.
+- **Quando usar:** CampoEstadoCidade (UF e cidade, em par): Dois Selects do DS sempre lado a lado: primeiro a UF (as 27 siglas, de AC a TO), depois a cidade daquela UF. Use no lugar de dois <select> nativos.
 - **Componentes:**
   - `CampoEstadoCidade` (props: `uf`, `cidade`, `onChange`, `carregarCidades`, `erro`, `obrigatorio`, `desabilitado`, `textos`, `className`)
 - **Funções e constantes:** `ESTADOS_DO_BRASIL`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`)
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › CEP e endereço (`campos#campos-cep`)
 
 ### card
 
@@ -811,7 +822,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 163 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 165 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -1725,7 +1736,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:404](src/app/components/showcase/TemplatesShowcase.tsx#L404) | `CabecalhoDaPagina`, `GradeDeCards`, `Nota`, `Select`, `Switch` | 7 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:578](src/app/components/showcase/TemplatesShowcase.tsx#L578) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (53)
+### 2.2 Padrões nas páginas de componentes (54)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1768,18 +1779,19 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `SecaoEscopo`<br>Uma seção "Onde podemos atuar" de exemplo, com a entrada ao rolar (subir). | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
 | `SecaoArtigos`<br>Cabeçalho de uma seção "Insights & Artigos", com o desfoque; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
 | `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:49](src/app/components/showcase/shared/CardComLuzDocs.tsx#L49) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
-| `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:44](src/app/components/showcase/CamposShowcase.tsx#L44) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
-| `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:203](src/app/components/showcase/CamposShowcase.tsx#L203) | `Calendar` | 1 |
-| `BordaDoCampo`<br>Borda do campo: o mesmo contorno suave em todo campo do DS (texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, código, caixa de marcar, opção e o campo do campo com botão). | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:251](src/app/components/showcase/CamposShowcase.tsx#L251) | `Campo` | 1 |
+| `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:45](src/app/components/showcase/CamposShowcase.tsx#L45) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
+| `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:204](src/app/components/showcase/CamposShowcase.tsx#L204) | `Calendar` | 1 |
+| `DemoFormatos`<br>Campos com formato próprio: o que fica fixo dentro do campo não entra no valor; embaixo, o valor que o formulário recebe, só para a demonstração. | Campos › Telefone, LinkedIn e site (`campos#campos-formatos`) | [src/app/components/showcase/CamposShowcase.tsx:254](src/app/components/showcase/CamposShowcase.tsx#L254) | `CampoDeEmail`, `CampoDeLinkedin`, `CampoDeSite`, `CampoDeTelefone`, `GradeDeCampos` | 1 |
+| `BordaDoCampo` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:347](src/app/components/showcase/CamposShowcase.tsx#L347) | `Campo` | 1 |
 | `Palco`<br>Palco cinza das demonstrações: a cápsula branca flutua sobre o fundo da página, como no site. | Campos › Campo com botão (`campos#campo-com-botao`) | [src/app/components/showcase/shared/SecaoCampoComBotao.tsx:25](src/app/components/showcase/shared/SecaoCampoComBotao.tsx#L25) |  | 1 |
 | `DemoCaixa`<br>Peças da área administrativa: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo. | Peças da área administrativa › Caixa de entrada (`pecas-admin#admin-caixa`) | [src/app/components/showcase/PecasAdminShowcase.tsx:24](src/app/components/showcase/PecasAdminShowcase.tsx#L24) | `Avatar`, `AvatarFallback`, `BalaoDaConversa`, `BotaoDeEnvio`, `CaixaDeEntrada`, `Campo`, `ChipDeEstado`, `Conversa` +1 | 1 |
 | `SecaoBeneficiosDosDoisLados` | Seções do site › Benefícios dos dois lados (`secoes-site#secoes-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
 | `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+5) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:45](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L45) |  | 2 |
 | `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Parallax (`navegacao-landing#nav-parallax`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:97](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L97) |  | 2 |
-| `DetalhesDoItem`<br>3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular O estado do pedido fica acima do título. | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:218](src/app/components/showcase/SobreposicoesShowcase.tsx#L218) | `Button`, `Card`, `ChipDeEstado`, `LinhaDeDado`, `Sobreposicao`, `SobreposicaoAcoes`, `SobreposicaoCabecalho`, `SobreposicaoConteudo` +3 | 1 |
-| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:393](src/app/components/showcase/SobreposicoesShowcase.tsx#L393) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
-| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:462](src/app/components/showcase/SobreposicoesShowcase.tsx#L462) | `Button`, `Progress`, `Skeleton` | 4 |
-| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:490](src/app/components/showcase/SobreposicoesShowcase.tsx#L490) |  | 8 |
+| `DetalhesDoItem`<br>3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular O estado do pedido fica acima do título. | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:225](src/app/components/showcase/SobreposicoesShowcase.tsx#L225) | `Button`, `Card`, `ChipDeEstado`, `LinhaDeDado`, `Sobreposicao`, `SobreposicaoAcoes`, `SobreposicaoCabecalho`, `SobreposicaoConteudo` +3 | 1 |
+| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:400](src/app/components/showcase/SobreposicoesShowcase.tsx#L400) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
+| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:469](src/app/components/showcase/SobreposicoesShowcase.tsx#L469) | `Button`, `Progress`, `Skeleton` | 4 |
+| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:497](src/app/components/showcase/SobreposicoesShowcase.tsx#L497) |  | 8 |
 | `ContactPanelDemo`<br>Variante: formulário de contato do site | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:41](src/app/components/showcase/SidePanelShowcase.tsx#L41) | `Button`, `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelClose`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader` +1 | 9 |
 | `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:34](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L34) | `Button`, `Campo`, `GradeDeCampos` | 1 |
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:178](src/app/components/showcase/StepperShowcase.tsx#L178) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal` +7 | 1 |
@@ -1989,6 +2001,8 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--destructive-foreground` | `#FFFFFF` | igual |  |
 | `--sobreposicao` | `color-mix(in srgb, var(--graphite-950) 50%, transparent)` | igual |  |
 | `--espaco-abaixo-do-cabecalho` | `--space-8 (32px)` | igual |  |
+| `--espaco-entre-campos` | `--space-6 (24px)` | igual |  |
+| `--espaco-entre-colunas-de-campos` | `--space-4 (16px)` | igual |  |
 | `--marca-linkedin` | `#0A66C2` | igual |  |
 | `--marca-instagram` | `#E1306C` | igual |  |
 | `--marca-whatsapp` | `#25D366` | igual |  |
@@ -2250,6 +2264,8 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Alerta revisado: cores, ícone, acordeão e Alerta com ação](propostas/2026-12-11-alerta-revisao.md) | `Alert em src/app/components/ui/alert.tsx e AlertaComAcao (com BotaoDoAlerta e LinkDoAlerta) em src/app/components/ui/alerta-com-acao.tsx` | proposta |
 | [Aviso temporário (toast) redesenhado](propostas/2026-12-11-aviso-temporario.md) | `Toaster em src/app/components/ui/sonner.tsx (com toast de "sonner")` | proposta |
 | [Nota](propostas/2026-12-11-nota.md) | `Nota em src/app/components/ui/nota.tsx` | proposta |
+| [Campo de CEP que preenche o endereço](propostas/2026-12-12-campo-de-cep.md) | `CampoDeCep, buscaNoViaCep, mascaraCep, cepCompleto em src/app/components/ui/campo-de-cep.tsx` | em revisão |
+| [Campos com formato próprio e espaço entre campos](propostas/2026-12-12-campos-com-formato.md) | — | em revisão |
 | [Sem viúvas (12/12/2026)](propostas/2026-12-12-sem-viuvas.md) | — | sem status |
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 
@@ -2281,7 +2297,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Overlays** (`overlays`): `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `janelas-e-cabecalho` Janela e busca de comandos · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `tooltip-menu-da-conta` 6. Tooltip do menu da conta · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha (breadcrumb)
 - **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo
-- **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-lista-opcoes` Lista de opções · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
+- **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-formatos` Telefone, LinkedIn e site · `campos-cep` CEP e endereço · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-lista-opcoes` Lista de opções · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
 - **Peças da área administrativa** (`pecas-admin`): `admin-caixa` Caixa de entrada · `admin-conversa` Conversa · `admin-agenda` Agenda do mês · `admin-etapas` Etapas e cadastro · `admin-quadro` Quadro · `quadro-link-esticado` Quadro com link esticado
 - **Seções do site** (`secoes-site`): `secoes-depoimentos` Card de depoimento · `secoes-artigos` Card de artigo · `secoes-logos` Faixa de logos · `secoes-citacao` Citação · `secoes-pilares` Pilares · `secoes-beneficios` Benefícios dos dois lados · `secoes-convite` Card de convite · `secoes-flutuantes` Cartão flutuante e luzes · `secoes-simulacao` Simulação em etapas · `secoes-ecossistema` Diagrama do ecossistema · `secoes-numeros` Números e cards de navegação · `secoes-saiba-prosa` Saiba mais e texto longo · `secoes-carrossel-depoimentos` Carrossel de depoimentos · `secoes-redes-sociais` Links de redes sociais · `secoes-pilulas-destaque` Pílulas de destaque · `secoes-card-rede-social` Card de rede social · `secoes-botao-whatsapp` Botão do WhatsApp
 - **Navegação de landing page** (`navegacao-landing`): `nav-exemplo` Página de exemplo · `nav-curva` Curva entre seções · `nav-parallax` Parallax · `nav-menu-ancoras` Menu de âncoras · `nav-progresso` Progresso de leitura · `nav-secao-fixa` Seção fixa · `nav-surgir` Surgir ao rolar e voltar ao topo · `nav-classes` Classes de CSS puro
