@@ -279,7 +279,7 @@ function FormDemo() {
       <form
         noValidate
         onSubmit={e => { e.preventDefault(); setTouched(true); if (!error) setSent(true); }}
-        className="max-w-sm space-y-3"
+        className="max-w-sm space-y-(--espaco-entre-campos)"
       >
         <div>
           <label htmlFor={id} className="block text-body-sm font-medium text-foreground mb-1">

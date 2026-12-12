@@ -1078,6 +1078,13 @@
      celular e no tablet; 64 px do desktop (1024 px, o mesmo ponto do grid de 12 colunas) em diante. Uso: a classe
      .ds-abaixo-do-cabecalho, pt-[var(--espaco-abaixo-do-cabecalho)] ou a prop abaixoDoCabecalho da PaginaDeErro. */
   --espaco-abaixo-do-cabecalho: var(--space-8);
+  /* Espaço entre campos: um padrão só para todo formulário, do fim de um campo (ou da mensagem embaixo dele) ao
+     rótulo do próximo. 24 px no celular e no tablet; 32 px do desktop (1024 px) em diante. Entre dois campos lado a
+     lado: 16 px no celular e no tablet; 24 px do desktop em diante. Dentro do campo, rótulo, controle e mensagem ficam
+     a 8 px. Uso: a GradeDeCampos já aplica; num formulário próprio, gap-y-(--espaco-entre-campos),
+     space-y-(--espaco-entre-campos) e gap-x-(--espaco-entre-colunas-de-campos). */
+  --espaco-entre-campos: var(--space-6);
+  --espaco-entre-colunas-de-campos: var(--space-4);
 }
 /* tablet: 8 colunas */
 @media (min-width: 640px) {
@@ -1094,6 +1101,8 @@
     --grid-margin: 32px;
     --section-space: 80px;
     --espaco-abaixo-do-cabecalho: var(--space-16);
+    --espaco-entre-campos: var(--space-8);
+    --espaco-entre-colunas-de-campos: var(--space-6);
   }
 }
 

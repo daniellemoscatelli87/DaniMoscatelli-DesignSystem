@@ -108,11 +108,11 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
               <button type="button" onClick={() => setOpen(false)} className="mt-4 rounded-full bg-muted px-6 py-2 text-label font-semibold text-foreground transition-colors hover:bg-accent">{t("Close", "Fechar")}</button>
             </div>
           ) : (
-            <form id="ds-contact-form" noValidate onSubmit={submit} className="flex flex-col gap-2">
+            <form id="ds-contact-form" noValidate onSubmit={submit} className="flex flex-col gap-y-(--espaco-entre-campos)">
               <input className={field} aria-invalid={!!invalid.nome} placeholder={t("Full name *", "Nome completo *")} aria-label={t("Full name", "Nome completo")} autoComplete="name" value={values.nome} onChange={set("nome")} />
               <input className={field} aria-invalid={!!invalid.email} type="email" placeholder={t("Corporate e-mail *", "E-mail corporativo *")} aria-label={t("Corporate e-mail", "E-mail corporativo")} autoComplete="email" value={values.email} onChange={set("email")} />
               <input className={field} aria-invalid={!!invalid.telefone} type="tel" placeholder={t("Phone / WhatsApp *", "Telefone / WhatsApp *")} aria-label={t("Phone / WhatsApp", "Telefone / WhatsApp")} autoComplete="tel" value={values.telefone} onChange={set("telefone")} />
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-y-(--espaco-entre-campos) gap-x-(--espaco-entre-colunas-de-campos) sm:grid-cols-2">
                 <input className={field} aria-invalid={!!invalid.empresa} placeholder={t("Company name *", "Nome da Empresa *")} aria-label={t("Company name", "Nome da Empresa")} autoComplete="organization" value={values.empresa} onChange={set("empresa")} />
                 <input className={field} aria-invalid={!!invalid.cargo} placeholder={t("Role *", "Cargo / Função *")} aria-label={t("Role", "Cargo / Função")} autoComplete="organization-title" value={values.cargo} onChange={set("cargo")} />
               </div>
@@ -156,7 +156,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
 
               <textarea className={`${field} h-[90px] resize-none`} aria-invalid={!!invalid.mensagem} rows={3} aria-label={t("Tell us about your challenge", "Conte um pouco sobre seu desafio")} placeholder={t("Tell us a bit about your challenge (which goals, pains or ideas would you like to work on with us?) *", "Conte um pouco sobre seu desafio (Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?) *")} value={values.mensagem} onChange={set("mensagem")} />
 
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-y-(--espaco-entre-campos) gap-x-(--espaco-entre-colunas-de-campos) sm:grid-cols-2">
                 <div className={`flex flex-col justify-center rounded-md border bg-muted/40 px-3 py-2 ${invalid.dias ? "border-error" : "border-input"}`}>
                   <div className="mb-1 flex items-center justify-between">
                     <span className="text-label font-semibold text-foreground">{t("Best weekday *", "Melhor dia da semana *")}</span>

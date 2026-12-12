@@ -18,7 +18,7 @@ export function EscolhaObrigatoriaDemo({ pergunta, opcoes }: { pergunta: string;
       noValidate
       data-demo="escolha-obrigatoria"
       onSubmit={e => { e.preventDefault(); if (!valor) { setErro(true); return; } setEnviado(true); }}
-      className="flex max-w-xl flex-col gap-6"
+      className="flex max-w-xl flex-col gap-y-(--espaco-entre-campos)"
     >
       {erro && <MensagemDeErro>Confira o que falta antes de continuar.</MensagemDeErro>}
       <fieldset className="min-w-0">

@@ -88,7 +88,7 @@ function DemoConta() {
         descricao={t("Access your account to continue on the platform.", "Acesse sua conta para continuar na plataforma.")}
         inicioHref="#molduras-conta"
       >
-        <form className="grid gap-4" onSubmit={e => e.preventDefault()}>
+        <form className="grid gap-y-(--espaco-entre-campos)" onSubmit={e => e.preventDefault()}>
           <Campo rotulo={t("E-mail", "E-mail")} type="email" autoComplete="username" placeholder="nome@exemplo.com" />
           {/* "Esqueci minha senha" logo abaixo da senha: link com ícone, 32 px de desenho e 44 px de toque no celular. */}
           <div className="grid justify-items-start gap-1">

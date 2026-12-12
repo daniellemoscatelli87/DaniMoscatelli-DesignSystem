@@ -37,7 +37,7 @@ function ListaDeOpcoesDemo() {
   return (
     <form
       noValidate
-      className="max-w-md space-y-4"
+      className="max-w-md space-y-(--espaco-entre-campos)"
       onSubmit={(e) => { e.preventDefault(); setErro(valor ? "" : t("Choose how you prefer to be contacted.", "Escolha como prefere receber o retorno.")); }}
     >
       <div className="space-y-2">

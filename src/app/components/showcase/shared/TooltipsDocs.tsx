@@ -279,7 +279,7 @@ function DemoValidacao() {
         ref={form}
         noValidate
         data-demo="validacao"
-        className="grid max-w-md gap-6"
+        className="grid max-w-md gap-y-(--espaco-entre-campos)"
         onSubmit={e => {
           e.preventDefault();
           setTentou(true);

@@ -140,7 +140,7 @@ function AuthTemplate() {
             acoes={<Button variant="outline" onClick={() => setEnviado(false)}>{t("Back", "Voltar")}</Button>}
           />
         ) : (
-          <form className="space-y-5" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
+          <form className="space-y-(--espaco-entre-campos)" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
             {!entrar && <Campo id={`${pre}-nome`} rotulo={t("Full name", "Nome completo")} icone={<User />} required autoComplete="name" placeholder="Dani Moscatelli" />}
             <Campo id={`${pre}-email`} rotulo={t("E-mail", "E-mail")} type="email" icone={<Mail />} required autoComplete="email" placeholder="nome@exemplo.com" />
             <Campo
@@ -647,14 +647,14 @@ function ContactTemplate() {
               <Button variant="outline" onClick={() => setSent(false)}>{t("Send another message", "Enviar outra mensagem")}</Button>
             </div>
           ) : (
-            <form onSubmit={handleSend} className="space-y-4 max-w-md">
+            <form onSubmit={handleSend} className="space-y-(--espaco-entre-campos) max-w-md">
               <div>
                 <h3 className="text-body font-bold text-foreground mb-1">{t("New message", "Nova mensagem")}</h3>
                 <p className="text-label text-muted-foreground">{t("Fill out the form below and we will get back to you shortly.", "Preencha o formulário abaixo e retornaremos em breve.")}</p>
               </div>
 
               {/* Nome e e-mail: um por linha no celular, lado a lado a partir de 28rem */}
-              <div className="grid gap-4 @md/contato:grid-cols-2">
+              <div className="grid gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @md/contato:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="ct-nome">{t("Name", "Nome")}</Label>
                   <div className="relative">
