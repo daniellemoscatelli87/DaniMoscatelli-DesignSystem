@@ -54,7 +54,8 @@ import {
  *
  * Comportamento (Radix Dialog): fundo escurecido com desfoque, foco preso dentro da caixa, rolagem da página travada,
  * fecha por Esc, clique fora ou no X e devolve o foco a quem abriu. Com `confirmarAoFechar` (dados preenchidos,
- * alterações não salvas), qualquer forma de fechar pergunta antes ("Sair sem salvar?"); com `bloquearFechamento`
+ * alterações não salvas), qualquer forma de fechar pergunta antes ("Sair sem salvar?", com o foco já em "Continuar", a
+ * ação segura; Esc também continua); com `bloquearFechamento`
  * (um envio em andamento), nenhuma fecha até terminar. Movimento pelos tokens do DS; com "menos movimento", a caixa
  * aparece sem deslizar e o cabeçalho encolhe sem animação.
  */
@@ -109,6 +110,7 @@ function Sobreposicao({ open, defaultOpen, onOpenChange, confirmarAoFechar = fal
   }, [bloquearFechamento, confirmarAoFechar, mudar]);
 
   const ctx = React.useMemo(() => ({ rolado, setRolado, pedirParaFechar }), [rolado, pedirParaFechar]);
+  const idDoContinuar = React.useId();
   const tx = {
     titulo: "Sair sem salvar?",
     descricao: "O que você preencheu nesta janela vai se perder.",
@@ -128,14 +130,15 @@ function Sobreposicao({ open, defaultOpen, onOpenChange, confirmarAoFechar = fal
         {children}
       </DialogPrimitive.Root>
       <AlertDialog open={confirmando} onOpenChange={setConfirmando}>
-        <AlertDialogContent>
+        {/* O foco começa na ação segura ("Continuar"), nunca na que perde o que foi preenchido; Esc também continua. */}
+        <AlertDialogContent onOpenAutoFocus={(e) => { e.preventDefault(); document.getElementById(idDoContinuar)?.focus(); }}>
           <AlertDialogHeader>
             <AlertDialogTitle>{tx.titulo}</AlertDialogTitle>
             <AlertDialogDescription>{tx.descricao}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => { setConfirmando(false); mudar(false); }}>{tx.sair}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => setConfirmando(false)}>{tx.ficar}</AlertDialogAction>
+            <AlertDialogAction id={idDoContinuar} onClick={() => setConfirmando(false)}>{tx.ficar}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

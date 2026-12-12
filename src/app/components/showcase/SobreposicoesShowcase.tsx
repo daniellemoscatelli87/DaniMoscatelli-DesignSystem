@@ -217,8 +217,10 @@ function CadastroEmJanela() {
    como barra de ferramentas, ou no fim do conteúdo do pedido. */
 function DetalhesDoItem({ comprovante = "cabecalho" }: { comprovante?: "cabecalho" | "conteudo" }) {
   const { t } = useI18n();
+  /* No toque, o botão link mantém a área de 44 px, mas as margens negativas fazem ela não ocupar lugar: no cabeçalho, o
+     Comprovante fica colado à descrição e o conteúdo começa no ritmo normal, sem vão. */
   const botaoComprovante = (
-    <Button variant="link" className="h-auto px-0 has-[>svg]:px-0"><FileText aria-hidden />{t("Receipt", "Comprovante")}</Button>
+    <Button variant="link" className="h-auto px-0 has-[>svg]:px-0 max-sm:-my-3 pointer-coarse:-my-3"><FileText aria-hidden />{t("Receipt", "Comprovante")}</Button>
   );
   return (
     <Sobreposicao>
@@ -230,7 +232,7 @@ function DetalhesDoItem({ comprovante = "cabecalho" }: { comprovante?: "cabecalh
           descricao={t("Placed on 3 March at 14:20.", "Feito em 3 de março, às 14h20.")}
         >
           {comprovante === "cabecalho" && (
-            <div role="toolbar" aria-label={t("Order actions", "Ações do pedido")} className="flex flex-wrap items-center gap-4">
+            <div role="toolbar" aria-label={t("Order actions", "Ações do pedido")} className="-mt-1 flex flex-wrap items-center gap-4">
               {botaoComprovante}
             </div>
           )}
@@ -244,7 +246,7 @@ function DetalhesDoItem({ comprovante = "cabecalho" }: { comprovante?: "cabecalh
               <LinhaDeDado rotulo={t("Delivery", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
               <LinhaDeDado rotulo={t("Notes", "Observações")} vazio={t("None", "Nenhuma")} />
             </dl>
-            {comprovante === "conteudo" && <div className="flex border-t border-border pt-4">{botaoComprovante}</div>}
+            {comprovante === "conteudo" && <div className="flex border-t border-border pt-4 max-sm:pt-7 pointer-coarse:pt-7">{botaoComprovante}</div>}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>

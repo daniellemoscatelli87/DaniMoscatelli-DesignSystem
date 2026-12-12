@@ -6,15 +6,18 @@ import { LoaderCircle } from "lucide-react";
 import { cn } from "./utils";
 
 // Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula.
+// Foco pelo teclado: um contorno só, grafite (--anel-de-foco), encostado no botão, sem halo colorido; o contorno do
+// botão não muda de cor.
 // Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo),
 // todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).
 
 // Secundário (contorno), o mesmo desenho para variant="secondary" e o apelido variant="outline".
 const varianteSecundaria =
-  "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input-fundo/30 dark:border-input dark:hover:bg-input-fundo/50";
+  "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input-fundo/30 dark:border-input dark:hover:bg-input-fundo/50 focus-visible:border-transparent dark:focus-visible:border-transparent";
+// No foco, o contorno cinza some e fica só o contorno grafite de foco (sem linha dupla).
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-button font-semibold transition-all disabled:cursor-not-allowed disabled:shadow-none disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground disabled:hover:bg-disabled disabled:hover:text-disabled-foreground dark:disabled:bg-disabled dark:disabled:hover:bg-disabled dark:disabled:border-transparent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error",
+  "inline-flex items-center justify-center gap-2 rounded-md text-button font-semibold transition-all disabled:cursor-not-allowed disabled:shadow-none disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground disabled:hover:bg-disabled disabled:hover:text-disabled-foreground dark:disabled:bg-disabled dark:disabled:hover:bg-disabled dark:disabled:border-transparent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--anel-de-foco)] focus-visible:ring-offset-0 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error",
   {
     variants: {
       variant: {

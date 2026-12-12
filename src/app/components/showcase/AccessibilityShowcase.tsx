@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { PageHeader, PageSection } from "./GetStartedShowcase";
 import { useI18n } from "../../i18n";
+import { Button } from "../ui/button";
 import { Callout, DataTable, DoDont, Mono, Panel, PrincipleGrid, SubTitle, display } from "./shared/Guidance";
 import { GradeDeCards } from "../ui/grade-de-cards";
 
@@ -190,12 +191,9 @@ function FocusDemo() {
         {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the ring.", "para percorrer estes controles e observar o anel de foco.")}
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <button className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Primary", "Primário")}
-        </button>
-        <button className="h-10 px-4 rounded-full border border-border bg-card text-foreground text-body-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Secondary", "Secundário")}
-        </button>
+        {/* Os botões do DS: um contorno só, grafite, encostado no botão (--anel-de-foco). */}
+        <Button>{t("Primary", "Primário")}</Button>
+        <Button variant="secondary">{t("Secondary", "Secundário")}</Button>
         <a href="#a11y-focus" onClick={e => e.preventDefault()} className="text-body-sm font-medium text-primary-text underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {t("Text link", "Link de texto")}
         </a>
