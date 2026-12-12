@@ -708,7 +708,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
         <SubSection title={t("Form with more than 5 steps", "Formulário com mais de 5 etapas")}>
           <div id="progress-etapas" className="scroll-mt-32 space-y-4">
             <p className="text-body-sm text-muted-foreground">
-              {t("Up to 5 steps, the form uses the Stepper. With more than 5, it uses this Progress bar: “Step X of N” and the name of the step on top, and the bar fills as the steps are done. Many steps side by side get cramped and hard to read. The step-by-step form (MolduraDoCadastro) switches by itself.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+              {t("Up to 5 steps, the form uses the Stepper. With more than 5, it uses this Progress bar: the name of the step on top, with “Step X of N” below it on the phone and to its right on the computer; the track stays light gray and the bar fills as the steps are done. Many steps side by side get cramped and hard to read. The step-by-step form (MolduraDoCadastro) switches by itself.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
             </p>
             <DemoProgressoDoCadastro />
           </div>

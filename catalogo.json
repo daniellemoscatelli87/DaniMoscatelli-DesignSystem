@@ -3191,7 +3191,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 39,
+          "linha": 40,
           "descricao": "O Campo do DS com o nome usado no DS FindLook.",
           "props": [],
           "reexportaDe": null
@@ -3199,7 +3199,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 71,
+          "linha": 72,
           "descricao": "",
           "props": [
             "etapas",
@@ -3221,7 +3221,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 182,
+          "linha": 184,
           "descricao": "",
           "props": [
             "titulo",
@@ -3241,7 +3241,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 235,
+          "linha": 237,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3259,7 +3259,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 312,
+          "linha": 314,
           "descricao": "",
           "props": [
             "icone",
@@ -3275,7 +3275,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 332,
+          "linha": 334,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3287,7 +3287,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 355,
+          "linha": 357,
           "descricao": "",
           "props": [
             "valor",
@@ -3304,7 +3304,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 379,
+          "linha": 381,
           "descricao": "",
           "props": [
             "rotulo",
