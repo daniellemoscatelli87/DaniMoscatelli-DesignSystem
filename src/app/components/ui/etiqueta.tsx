@@ -9,8 +9,8 @@ import { cn } from "./utils";
  * a mesma API nos dois design systems (Dani Moscatelli e FindLook):
  *
  * - EtiquetaComMarcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a foto
- *   de um card ("Mais recente", uma por card, sempre no tamanho do celular). Fundo branco, borda graphite-200, sombra
- *   pequena, texto graphite-700 em negrito e caixa alta, e um marcador antes do texto: o ponto de 8 px na cor da marca
+ *   de um card ("Mais recente", uma por card, sempre no tamanho do celular). Fundo branco, borda graphite-200, sem
+ *   sombra, texto graphite-700 em negrito e caixa alta, e um marcador antes do texto: o ponto de 8 px na cor da marca
  *   (padrão, parado, nunca pisca) ou um ícone Lucide. variante="contorno": só borda clara e texto, para fundo escuro.
  *   Substitui o antigo selo de destaque e o Selo (tag do hero).
  * - EtiquetaDeSecao: acima do título de uma seção, uma por seção, sem ponto e sem clique. Fundo e borda no tom claro
@@ -25,8 +25,11 @@ import { cn } from "./utils";
  *   com marcador  P 24 px · 11 px · 0,14em · 8 px de respiro · ponto de 6 px
  *                 M 28 px · 11 px · 0,18em · 12 px de respiro (o do celular)
  *                 G 32 px · 12 px · 0,2em · 16 px (o do computador)
- *   de seção      celular 25 px · 11 px · 0,18em · 12 px de respiro   computador 30 px · 12 px · 0,2em · 16 px
+ *   de seção      celular 26 px · 11 px · 0,18em · 12 px de respiro   computador 30 px · 12 px · 0,2em · 16 px
  *   de tema       24 px · 12 px · 8 px de respiro (um tamanho só)
+ * Nenhuma etiqueta tem sombra. O texto fica no meio da altura, com o mesmo espaço acima e abaixo (a linha do texto
+ * tem altura inteira, e a sobra da pílula se divide por igual). Etiqueta com marcador nunca vai dentro de uma janela:
+ * lá, o estado do item é um ChipDeEstado acima do título.
  *
  * Uma fonte só do desenho: as classes .ds-etiqueta-marcador, .ds-etiqueta-secao e .ds-etiqueta-tema do theme.css
  * (bloco "@ds-css-puro"); as páginas em HTML puro usam as mesmas classes (HTML pronto em htmlDaEtiqueta…).
@@ -45,15 +48,15 @@ export type EtiquetaComMarcadorProps = React.ComponentProps<"span"> & {
    * 14 px na cor da marca. Um marcador só, nunca os dois.
    */
   marcador?: "ponto" | React.ReactElement;
-  /** "clara" (padrão): fundo branco com borda e sombra. "contorno": só borda clara e texto, para fundo escuro. */
+  /** "clara" (padrão): fundo branco com borda, sem sombra. "contorno": só borda clara e texto, para fundo escuro. */
   variante?: "clara" | "contorno";
   /**
    * Três tamanhos fixos e dois que mudam com a tela:
-   * - "p": 24 px, para cabeçalhos compactos (o de uma janela, no celular);
+   * - "p": 24 px, para lugares compactos (um card estreito, uma lista densa);
    * - "m": 28 px, para o destaque sobre a foto de um card ("pequena" é o nome antigo do mesmo tamanho);
    * - "g": 32 px;
    * - "auto" (padrão): M no celular e G a partir de 640 px (a etiqueta de abertura de uma página);
-   * - "auto-p": P no celular e M a partir de 640 px (a etiqueta do cabeçalho de uma janela).
+   * - "auto-p": P no celular e M a partir de 640 px, para lugares compactos.
    */
   tamanho?: TamanhoDaEtiqueta;
 };

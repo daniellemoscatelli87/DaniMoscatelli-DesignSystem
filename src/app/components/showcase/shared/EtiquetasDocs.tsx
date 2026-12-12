@@ -210,8 +210,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         id="etiqueta-com-marcador"
         titulo={t("Tag with marker", "Etiqueta com marcador")}
         quando={t(
-          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. c) above the title of a window (dialog, side panel, bottom sheet), in size P on phones. White background, thin graphite-200 border, a small shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). Every hero tag has the same type size, height and colour.",
-          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. c) acima do título de uma janela (janela, painel lateral, folha inferior), no tamanho P no celular. Fundo branco, borda fina graphite-200, sombra pequena, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor.",
+          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. Never inside a window (dialog, side panel, bottom sheet): there, the state of the item is a status tag above the title. White background, thin graphite-200 border, no shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). Every hero tag has the same type size, height and colour.",
+          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. Nunca dentro de uma janela (janela, painel lateral, folha inferior): lá, o estado do item é uma etiqueta de estado acima do título. Fundo branco, borda fina graphite-200, sem sombra, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor.",
         )}
         arquivo="ui/etiqueta.tsx · styles/theme.css (.ds-etiqueta-marcador)"
         nomes={["EtiquetaComMarcador", "htmlDaEtiquetaComMarcador"]}
@@ -258,8 +258,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
           <Subtitulo>{t("Variations", "Variações")}</Subtitulo>
 
           <Apoio>{t(
-            "Marker: the dot (default) or a Lucide icon. Size: automatic (phone and computer) or small (always the phone size, over photos). Background: light (default) or outline, for a dark background: only the light border and the text, no background or shadow. The same tag in the light and dark themes.",
-            "Marcador: o ponto (padrão) ou um ícone Lucide. Tamanho: automático (celular e computador) ou pequeno (sempre o do celular, sobre fotos). Fundo: claro (padrão) ou contorno, para fundo escuro: só a borda clara e o texto, sem fundo nem sombra. A mesma etiqueta nos temas claro e escuro.",
+            "Marker: the dot (default) or a Lucide icon. Size: automatic (phone and computer) or small (always the phone size, over photos). Background: light (default) or outline, for a dark background: only the light border and the text, no background. No type of tag has a shadow, and the text always sits in the middle of the height, with the same space above and below. The same tag in the light and dark themes.",
+            "Marcador: o ponto (padrão) ou um ícone Lucide. Tamanho: automático (celular e computador) ou pequeno (sempre o do celular, sobre fotos). Fundo: claro (padrão) ou contorno, para fundo escuro: só a borda clara e o texto, sem fundo. Nenhum tipo de etiqueta tem sombra, e o texto fica sempre no meio da altura, com o mesmo espaço acima e abaixo. A mesma etiqueta nos temas claro e escuro.",
           )}</Apoio>
 
         </div>
@@ -292,12 +292,12 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
             [t("Text", "Texto"), t("11 px, bold, uppercase, 0.14em", "11 px, negrito, caixa alta, 0,14em"), t("11 px, bold, uppercase, 0.18em", "11 px, negrito, caixa alta, 0,18em"), t("12 px, bold, uppercase, 0.2em", "12 px, negrito, caixa alta, 0,2em")],
             [t("Side padding", "Respiro dos lados"), "8 px", "12 px", "16 px"],
             [t("Marker", "Marcador"), t("6 px dot or 12 px icon", "ponto de 6 px ou ícone de 12 px"), t("8 px dot or 14 px icon", "ponto de 8 px ou ícone de 14 px"), t("8 px dot or 14 px icon", "ponto de 8 px ou ícone de 14 px")],
-            [t("Where", "Onde"), t("Compact headers, like a window's on the phone", "Cabeçalhos compactos, como o de uma janela no celular"), t("Phones; over the photo of a card", "Celular; sobre a foto de um card"), t("From 640 px", "A partir de 640 px")],
+            [t("Where", "Onde"), t("Compact places, like a narrow card or a dense list", "Lugares compactos, como um card estreito ou uma lista densa"), t("Phones; over the photo of a card", "Celular; sobre a foto de um card"), t("From 640 px", "A partir de 640 px")],
           ]}
         />
         <Apoio>{t(
-          "Automatic sizes follow the screen: \"auto\" (the default) is M on phones and G from 640 px; \"auto-p\" is P on phones and M from 640 px, for the header of a window.",
-          "Os tamanhos automáticos acompanham a tela: \"auto\" (o padrão) é M no celular e G a partir de 640 px; \"auto-p\" é P no celular e M a partir de 640 px, para o cabeçalho de uma janela.",
+          "Automatic sizes follow the screen: \"auto\" (the default) is M on phones and G from 640 px; \"auto-p\" is P on phones and M from 640 px, for compact places.",
+          "Os tamanhos automáticos acompanham a tela: \"auto\" (o padrão) é M no celular e G a partir de 640 px; \"auto-p\" é P no celular e M a partir de 640 px, para lugares compactos.",
         )}</Apoio>
 
         <Subtitulo>{t("States", "Estados")}</Subtitulo>
@@ -390,7 +390,7 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         <DataTable
           head={[t("Measure", "Medida"), t("Phone (up to 639 px)", "Celular (até 639 px)"), t("Computer (640 px or more)", "Computador (640 px ou mais)")]}
           rows={[
-            [t("Height", "Altura"), "25 px", "30 px"],
+            [t("Height", "Altura"), "26 px", "30 px"],
             [t("Text", "Texto"), t("11 px, bold, uppercase, 0.18em", "11 px, negrito, caixa alta, 0,18em"), t("12 px, bold, uppercase, 0.2em", "12 px, negrito, caixa alta, 0,2em")],
             [t("Side padding", "Respiro dos lados"), "12 px", "16 px"],
             [t("Colours, light", "Cores, claro"), t("background brand 50, border brand 100, text --primary-text", "fundo tom 50 da marca, borda tom 100, texto --primary-text"), t("the same", "as mesmas")],

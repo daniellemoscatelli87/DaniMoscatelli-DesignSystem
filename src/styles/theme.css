@@ -1572,21 +1572,23 @@
   /* ── Etiquetas: os tipos, cada um com as situações em que é usado. Uma fonte só: EtiquetaComMarcador, EtiquetaDeSecao e EtiquetaDeTema
      (ui/etiqueta.tsx) montam o HTML e aplicam estas classes. Celular primeiro; o tamanho de computador vale a partir
      de 640 px (o mesmo corte do celular no DS). O letter-spacing deixa um espaço depois da última letra: a margem
-     negativa do texto (__texto) devolve esse espaço, para o texto ficar no centro da pílula. ── */
+     negativa do texto (__texto) devolve esse espaço, para o texto ficar no centro da pílula. Etiqueta não tem sombra:
+     é plana, só fundo e borda. O texto fica no meio da altura, com o mesmo espaço acima e abaixo: a linha do texto
+     tem altura inteira (16 px no texto de 11 px, 18 px no de 12 px), e a sobra da pílula se divide por igual. No texto
+     de 12 px, 1 px a mais em cima: nesse tamanho as maiúsculas desenham meio pixel acima do meio (medido). ── */
 
   /* Etiqueta com marcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a
      foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
      <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Nova plataforma</span></span>
      Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
-     Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
+     Fundo branco a 95%, borda graphite-200, sem sombra, texto graphite-700 em negrito e caixa alta, ponto de 8 px
      na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
      32 px, texto de 12 px, 0,2em, 16 px de respiro. ds-etiqueta-marcador--contorno: só borda clara e texto, sem
-     fundo nem sombra, para fundos escuros. */
+     fundo, para fundos escuros. */
   .ds-etiqueta-marcador {
     --ds-etq-fundo: color-mix(in srgb, var(--card) 95%, transparent);
     --ds-etq-borda: var(--graphite-200);
     --ds-etq-texto: var(--graphite-700);
-    --ds-etq-sombra: var(--shadow-sm);
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -1598,7 +1600,7 @@
     border: 1px solid var(--ds-etq-borda);
     border-radius: 9999px;
     background-color: var(--ds-etq-fundo);
-    box-shadow: var(--ds-etq-sombra);
+    box-shadow: none;
     color: var(--ds-etq-texto);
     font-family: var(--font-sans);
     font-size: var(--text-caption, 0.6875rem);
@@ -1618,7 +1620,6 @@
     --ds-etq-fundo: transparent;
     --ds-etq-borda: color-mix(in srgb, var(--graphite-200) 40%, transparent);
     --ds-etq-texto: var(--graphite-200);
-    --ds-etq-sombra: none;
   }
   .ds-etiqueta-marcador__ponto {
     flex: none;
@@ -1628,8 +1629,10 @@
     background-color: var(--primary);
   }
   .ds-etiqueta-marcador__icone { flex: none; width: 14px; height: 14px; color: var(--primary); }
-  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
-  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
+  /* Linha do texto com altura inteira (16 px no texto de 11 px; 18 px no de 12 px, abaixo): a sobra da pílula se
+     divide por igual acima e abaixo, sem meio pixel, e o overflow (para as reticências, último recurso) não corta o
+     acento das maiúsculas (CENÁRIO). */
+  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1rem; margin-inline-end: -0.18em; }
   @media (min-width: 640px) {
     .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) {
       min-height: 32px;
@@ -1637,7 +1640,7 @@
       font-size: var(--text-label, 0.75rem);
       letter-spacing: 0.2em;
     }
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) .ds-etiqueta__texto { margin-inline-end: -0.2em; line-height: 1.125rem; padding-top: 1px; }
   }
   /* Tamanhos fixos. P: 24 px, texto de 11 px, 0,14em, 8 px de respiro e ponto de 6 px, para cabeçalhos compactos
      (o de uma janela, no celular). M (--m; --pequena é o nome antigo do mesmo tamanho): 28 px em qualquer tela, para o
@@ -1648,7 +1651,7 @@
     font-size: var(--text-label, 0.75rem);
     letter-spacing: 0.2em;
   }
-  .ds-etiqueta-marcador.ds-etiqueta-marcador--g .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g .ds-etiqueta__texto { margin-inline-end: -0.2em; line-height: 1.125rem; padding-top: 1px; }
   .ds-etiqueta-marcador.ds-etiqueta-marcador--p {
     min-height: 24px;
     padding: 0 var(--space-2);
@@ -1672,20 +1675,20 @@
      RECONHECIMENTO").
      <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
      Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
-     negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
-     25 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
+     negrito e caixa alta, sem sombra. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
+     26 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
   .ds-etiqueta-secao {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     max-width: 100%;
-    min-height: 25px;
+    min-height: 26px;
     margin: 0;
     padding: 0 var(--space-3);
     border: 1px solid var(--etiqueta-secao-borda);
     border-radius: 9999px;
     background-color: var(--etiqueta-secao-fundo);
-    box-shadow: var(--shadow-xs);
+    box-shadow: none;
     color: var(--primary-text);
     font-family: var(--font-sans);
     font-size: var(--text-caption, 0.6875rem);
@@ -1704,7 +1707,7 @@
       font-size: var(--text-label, 0.75rem);
       letter-spacing: 0.2em;
     }
-    .ds-etiqueta-secao .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+    .ds-etiqueta-secao .ds-etiqueta__texto { margin-inline-end: -0.2em; line-height: 1.125rem; padding-top: 1px; }
   }
 
   /* Etiqueta de tema: a área, o segmento ou o assunto de um item ("Pesquisa", "Jornadas", "Varejo e comércio"). Várias
