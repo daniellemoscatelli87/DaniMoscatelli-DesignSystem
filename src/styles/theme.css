@@ -187,7 +187,9 @@
      link e nunca se confunde com erro (7,5:1 no branco). O contorno do botão não muda de cor no foco. */
   --anel-de-foco:        var(--campo-borda-foco);
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
-  --ring:             rgba(212, 77, 77, 0.35);
+  /* Anel de foco de tudo o que não é campo (links, abas, chips, cards clicáveis, botões feitos em CSS): o mesmo
+     contorno grafite dos botões, para o foco ser um sinal só em todo o DS. Nunca rosa: o rosa é da marca e do erro. */
+  --ring:             var(--anel-de-foco);
 
   --radius: 0.75rem;
 
@@ -320,7 +322,8 @@
   --campo-borda-foco:  var(--graphite-300);   /* foco no escuro: 5,6:1 no card escuro */
   --campo-fundo-foco:  color-mix(in srgb, var(--graphite-700) 55%, transparent);
   --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
-  --ring:             rgba(212, 77, 77, 0.4);
+  --anel-de-foco:      var(--campo-borda-foco);   /* grafite 300 no escuro */
+  --ring:              var(--anel-de-foco);
 
   --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -551,6 +554,18 @@
 }
 
 /* ── Base styles ── */
+/* Contorno só no teclado: quem toca ou clica não vê contorno de foco em nenhum botão (cheio, de contorno, suave, link,
+   de ícone, chip, aba, interruptor), nem quando uma janela abre e o foco vai para um botão. O contorno grafite
+   (--anel-de-foco) aparece só para quem navega pelo teclado. data-ds-entrada no <html> diz o último jeito de usar a
+   página; quem põe é ui/ligar-contorno-so-no-teclado.ts (o Button do DS liga sozinho). Fora de camada e com
+   !important para valer também sobre o contorno de cada componente. Campos de texto não entram: a borda grafite do
+   campo selecionado continua. */
+html[data-ds-entrada="ponteiro"] :is(button, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [data-slot="button"]):focus-visible {
+  outline: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -1996,6 +2011,7 @@
   .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
   .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
   .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  html[data-ds-entrada="ponteiro"] .ds-carrossel-depoimentos__botao:focus-visible { box-shadow: none; }
   .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
   .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
   .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
@@ -3300,7 +3316,9 @@
    espelho: do transparente à cor cheia. Estas classes são a única fonte desse desenho: a Sobreposição e o SidePanel em
    React aplicam as mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também
    servem para montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems.
-   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê. Com
+     .ds-painel-lateral__topo--sobre (o cabeçalho das janelas), o degradê e o desfoque têm 48 px e ficam por cima do
+     corpo, para o texto que rola sumir bem antes do título.
    - .ds-painel-lateral__corpo: no corpo rolável.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
      então a rolagem e o toque no degradê continuam chegando ao conteúdo. A faixa é levemente translúcida e o que
@@ -3344,19 +3362,35 @@
     transition: opacity var(--duration-normal, 250ms) var(--ease-out, ease-out);
     pointer-events: none;
   }
-  /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê de 24 px fica por cima do
-     corpo, como o da barra de ação, e o conteúdo rola por baixo dele; assim o cabeçalho ocupa menos altura. Só o que
-     está dentro do cabeçalho recebe o clique. */
+  /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê e o desfoque, de 48 px,
+     ficam por cima do corpo, como os da barra de ação, e o conteúdo rola por baixo deles; assim o cabeçalho ocupa menos
+     altura e o texto que sobe começa a sumir bem antes do título, sem ficar colado nele. Em repouso, o conteúdo começa
+     32 px abaixo do texto do cabeçalho (a faixa só aparece depois que o corpo rola). Só o que está dentro do cabeçalho
+     recebe o clique. */
   .ds-painel-lateral__topo.ds-painel-lateral__topo--sobre {
-    padding-bottom: var(--space-6);
-    margin-bottom: calc(-1 * var(--space-6));
+    padding-bottom: var(--space-12);
+    margin-bottom: calc(-1 * var(--space-12));
     pointer-events: none;
   }
   .ds-painel-lateral__topo--sobre::before {
-    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-6)), transparent 100%);
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-12)), transparent 100%);
+  }
+  /* Desfoque do que rola por baixo do cabeçalho: cheio atrás do texto e sumindo nos 48 px do degradê. */
+  .ds-painel-lateral__topo--sobre::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
+    backdrop-filter: blur(var(--painel-lateral-desfoque));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--space-12)), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--space-12)), transparent 100%);
+    transition: opacity var(--duration-normal, 250ms) var(--ease-out, ease-out);
+    pointer-events: none;
   }
   .ds-painel-lateral__topo--sobre > * { pointer-events: auto; }
-  .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: calc(var(--space-6) + var(--space-2)); }
+  .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: var(--space-8); }
   .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
   /* Cadastro em etapas dentro da janela (MolduraDoCadastro dentroDeJanela): a etapa ocupa o corpo todo e a barra de
      botões fica no pé da janela, mesmo quando o formulário é curto. */
@@ -3411,7 +3445,8 @@
   }
   .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
   /* Faixas só com rolagem (data-faixas="rolagem" na caixa da janela). */
-  [data-faixas="rolagem"]:not([data-faixa-topo]) > .ds-painel-lateral__topo::before { opacity: 0; }
+  [data-faixas="rolagem"]:not([data-faixa-topo]) > .ds-painel-lateral__topo::before,
+  [data-faixas="rolagem"]:not([data-faixa-topo]) > .ds-painel-lateral__topo::after { opacity: 0; }
   [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__acoes::before,
   [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__acoes::after { opacity: 0; }
   [data-faixas="rolagem"]:not([data-faixa-base]) > .ds-painel-lateral__rodape { background-color: transparent; }
@@ -3421,6 +3456,7 @@
   [data-faixas="rolagem"] [data-slot="barra-da-etapa"]:not([data-presa])::after { opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
     .ds-painel-lateral__topo::before,
+    .ds-painel-lateral__topo--sobre::after,
     .ds-painel-lateral__acoes::before,
     .ds-painel-lateral__acoes::after,
     .ds-painel-lateral__rodape { transition: none; }
@@ -3428,7 +3464,8 @@
   /* Com "menos transparência": faixa sólida e sem desfoque. */
   @media (prefers-reduced-transparency: reduce) {
     .ds-painel-lateral__acoes::after { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
-    .ds-painel-lateral__acoes::before { display: none; }
+    .ds-painel-lateral__acoes::before,
+    .ds-painel-lateral__topo--sobre::after { display: none; }
     .ds-painel-lateral__rodape { background-color: var(--painel-lateral-faixa); }
   }
 }

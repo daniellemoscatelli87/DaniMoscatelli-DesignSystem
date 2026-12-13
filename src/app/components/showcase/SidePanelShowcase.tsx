@@ -3,7 +3,7 @@ import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePoin
 import { useI18n } from "../../i18n";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
-  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
+  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions,
 } from "@/app/components/ui/side-panel";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -26,7 +26,8 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
 }
 
 const field =
-  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
+  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-[var(--campo-borda-foco)] focus:bg-[var(--campo-fundo-foco)] aria-[invalid=true]:border-error";
+// Selecionado como nos campos do DS: a própria borda fica grafite e o fundo cinza claro, sem anel por fora.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function maskPhone(v: string) {
@@ -140,7 +141,7 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
                         <input type="radio" name="ds-tipo" className="h-4 w-4 accent-[var(--primary)]" checked={values.tipo === "Outro"} onChange={() => setValues(v => ({ ...v, tipo: "Outro" }))} />
                         <span className="text-body-sm font-medium text-foreground">{t("Other:", "Outro:")}</span>
                       </label>
-                      <input className="min-w-0 flex-1 rounded-sm border-(length:--input-borda-largura) border-input-borda bg-card px-2 py-1 text-body-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary" placeholder={t("Which? Describe briefly...", "Qual? Descreva brevemente...")} aria-label={t("Other business type", "Outro tipo de negócio")} value={values.outro} onFocus={() => setValues(v => ({ ...v, tipo: "Outro" }))} onChange={set("outro")} />
+                      <input className="min-w-0 flex-1 rounded-sm border-(length:--input-borda-largura) border-input-borda bg-card px-2 py-1 text-body-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[var(--campo-borda-foco)]" placeholder={t("Which? Describe briefly...", "Qual? Descreva brevemente...")} aria-label={t("Other business type", "Outro tipo de negócio")} value={values.outro} onFocus={() => setValues(v => ({ ...v, tipo: "Outro" }))} onChange={set("outro")} />
                     </div>
                   </div>
                 )}
@@ -188,16 +189,14 @@ function ContactPanelDemo({ triggerLabel, outline = false }: { triggerLabel?: st
         </SidePanelBody>
         {!sent && (
           <>
-            <SidePanelActions>
+            {/* Formulário com dados pessoais (nome, e-mail, telefone): leva a nota "Ambiente seguro.". */}
+            <SidePanelActions ambienteSeguro={t("Secure environment.", "Ambiente seguro.")}>
               <SidePanelClose asChild><Button variant="secondary" disabled={sending}>{t("Cancel", "Cancelar")}</Button></SidePanelClose>
               <Button type="submit" form="ds-contact-form" carregando={sending} textoCarregando={t("Sending…", "Enviando…")}>
                 {t("Request meeting", "Solicitar reunião")}
                 <ArrowRight aria-hidden />
               </Button>
             </SidePanelActions>
-            <SidePanelFooter>
-              <Lock aria-hidden /> {t("Secure environment.", "Ambiente seguro.")}
-            </SidePanelFooter>
           </>
         )}
       </SidePanelContent>
@@ -249,7 +248,7 @@ export function SidePanelShowcase() {
                 ["1", t("Header", "Cabeçalho"), t("Title, description and close button (and the item's state above the title, when there is one; never a small label). Fixed. When the body scrolls, the description goes away, the title gets smaller and a band that fades into the body appears.", "Título, texto de apoio e botão fechar (e o estado do item acima do título, quando houver; nunca um rótulo pequeno). Fixo. Quando o corpo rola, o texto de apoio sai, o título diminui e aparece uma faixa que se dissolve no corpo."), "faixa-topo"],
                 ["2", t("Body", "Corpo"), t("Scrolls on its own. Holds the form or the content.", "Rola sozinho. Guarda o formulário ou o conteúdo."), "bg-muted/30 min-h-[120px]"],
                 ["3", t("Action bar", "Barra de ação"), t("Secondary on the left and primary on the right, side by side (also on the phone), labels of up to two words. Fixed. While there is content below, the body scrolls under its mirrored band.", "Secundário à esquerda e principal à direita, lado a lado (também no celular), rótulos de até duas palavras. Fixo. Enquanto há conteúdo abaixo, o corpo rola por baixo da faixa espelhada dela."), "faixa-base"],
-                ["4", t("Security note", "Nota de segurança"), t("Optional: lock + \"Secure environment.\", centred, on the same band, with no line and no brand name.", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca."), "faixa-cheia"],
+                ["4", t("Security note", "Nota de segurança"), t("Optional and off by default (ambienteSeguro): lock + \"Secure environment.\", centred, on the same band, with no line and no brand name. Only when the panel asks for personal or payment data.", "Opcional e desligada por padrão (ambienteSeguro): cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca. Só quando o painel pede dados pessoais ou de pagamento."), "faixa-cheia"],
               ].map(([n, title, desc, bg]) => (
                 // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
                 <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
@@ -355,18 +354,18 @@ export function SidePanelShowcase() {
       <section id="sidepanel-usage">
         <SectionHeader title={t("Usage", "Uso")} description={t("Composition of the component in code.", "Composição do componente em código.")} />
         <ShowcaseCard>
-          <pre className="text-label leading-relaxed text-muted-foreground whitespace-pre-wrap break-words"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter } from "@/app/components/ui/side-panel";
+          <pre className="text-label leading-relaxed text-muted-foreground whitespace-pre-wrap break-words"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions } from "@/app/components/ui/side-panel";
 
 <SidePanel>
   <SidePanelTrigger asChild><button>Contato</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar formulário de contato">
     <SidePanelHeader title="Inicie uma conversa" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
-    <SidePanelActions>
+    {/* ambienteSeguro: só porque o formulário pede dados pessoais */}
+    <SidePanelActions ambienteSeguro>
       <SidePanelClose asChild><Button variant="secondary">Cancelar</Button></SidePanelClose>
       <Button type="submit" form="contato">Solicitar reunião</Button>
     </SidePanelActions>
-    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>

@@ -155,6 +155,22 @@ function FormShowcaseBase() {
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Focus: outline only with the keyboard", "Foco: contorno só pelo teclado")}>
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Whoever taps or clicks a button sees no border or outline on it, in any variant (filled, outline, soft, link, icon), not even when a window opens and the focus goes to one of its buttons. The single graphite outline (--anel-de-foco), touching the button, appears only for whoever moves through the page with the keyboard (Tab). It comes ready in the Button and in the windows; whoever moves the focus by code uses focarSemContornoAoClicar.",
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (cheio, contorno, suave, link, ícone), nem quando uma janela abre e o foco vai para um dos botões dela. O contorno grafite único (--anel-de-foco), encostado no botão, aparece só para quem anda pela página com o teclado (Tab). Já vem pronto no Button e nas janelas; quem move o foco pelo código usa focarSemContornoAoClicar.",
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button>{t("Click me", "Clique aqui")}</Button>
+              <Button variant="secondary">{t("Then press Tab", "Depois aperte Tab")}</Button>
+              <Button variant="suave">{t("Soft", "Suave")}</Button>
+            </div>
+          </ShowcaseCard>
+        </SubSection>
+
         <SubSection title={t("Soft (light pink)", "Suave (rosa clarinho)")}>
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>
@@ -550,8 +566,8 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
       { name: "--input-borda-largura", description: t("Width of the field border", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(19,26,39,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(19,26,39,0.60)", isColor: true },
-      { name: "--anel-de-foco",     description: t("Keyboard focus outline of buttons: one graphite outline touching the button, no coloured halo (7.5:1 on white)", "Contorno de foco dos botões pelo teclado: um contorno só, grafite, encostado no botão, sem halo colorido (7,5:1 no branco)"), light: "#495669", dark: "#8898B0", isColor: true },
-      { name: "--ring",             description: t("Focus ring of links, rows and other controls", "Anel de foco de links, linhas e outros controles"),                  light: "rgba(212,77,77,0.35)",dark: "rgba(212,77,77,0.40)", isColor: true },
+      { name: "--anel-de-foco",     description: t("Keyboard focus outline of buttons: one graphite outline touching the button, no coloured halo (7.5:1 on white). Only for keyboard users: tapping or clicking shows no outline", "Contorno de foco dos botões pelo teclado: um contorno só, grafite, encostado no botão, sem halo colorido (7,5:1 no branco). Só para quem usa o teclado: ao tocar ou clicar, nenhum contorno"), light: "#495669", dark: "#8898B0", isColor: true },
+      { name: "--ring",             description: t("Focus ring of links, rows and other controls: the same graphite as --anel-de-foco, never pink", "Anel de foco de links, linhas e outros controles: o mesmo grafite do --anel-de-foco, nunca rosa"), light: "#495669", dark: "#8898B0", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(19,26,39,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(19,26,39,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
       { name: "--foreground",       description: t("Input text", "Texto do input"),                  light: "#131A27",             dark: "#E4E9F0", isColor: true },

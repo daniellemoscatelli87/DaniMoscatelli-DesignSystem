@@ -13,7 +13,7 @@ import {
   Moon, Sun, ChevronDown, Package,
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
-  ShieldCheck, Rocket, BarChart, Layout, Minus, Star, ArrowRight, PanelsTopLeft,
+  ShieldCheck, Rocket, BarChart, Layout, Minus, PanelsTopLeft,
   CircleCheck, CircleMinus, Hourglass,
   LockKeyhole,
 } from "lucide-react";

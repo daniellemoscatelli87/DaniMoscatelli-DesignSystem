@@ -9,10 +9,11 @@ import { useI18n } from "../../i18n";
 import { Dica } from "../ui/tooltip";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { SectionHeader } from "./shared/SectionHeader";
+import { IconeIlustrado } from "../ui/icone-ilustrado";
 
 const {
   Zap, Bell, Settings, Search, Check, Plus, Download, Filter,
-  MoreHorizontal, AlertCircle, CheckCircle, Clock,
+  MoreHorizontal, AlertCircle, CheckCircle, Clock, Package, Mail, CalendarCheck,
 } = LucideIcons;
 
 /* ─────────────────────────────────────────────
@@ -223,6 +224,45 @@ export function IconsShowcase() {
                 <Clock className="w-3.5 h-3.5" strokeWidth={2} /> {t("Pending", "Pendente")}
               </span>
             </div>
+          </ShowcaseCard>
+        </SubSection>
+      </section>
+
+      {/* ── ÍCONE ILUSTRADO ── */}
+      <section id="icone-ilustrado">
+        <SectionHeader
+          title={t("Illustrated icon", "Ícone ilustrado")}
+          description={t(
+            "An icon of the DS family drawn at illustration size: the icon in the brand text colour over a soft blob in the light highlight colour, with an optional badge in the corner (a check, for example) and three optional sparkle strokes. It gives a face to a window or to a details block (an order delivered, a sign-up approved) without drawing an illustration by hand. Component: IconeIlustrado (ui/icone-ilustrado.tsx).",
+            "Um ícone da família do DS em tamanho de ilustração: o ícone na cor de texto da marca sobre uma mancha suave na cor de destaque clara, com um selo opcional no canto (um check, por exemplo) e três traços de brilho opcionais. Dá rosto a uma janela ou a um bloco de detalhes (um pedido entregue, um cadastro aprovado) sem desenhar uma ilustração à mão. Componente: IconeIlustrado (ui/icone-ilustrado.tsx).",
+          )}
+        />
+        <SubSection title={t("Variations", "Variações")}>
+          <ShowcaseCard>
+            <div className="flex flex-wrap items-end gap-8">
+              {[
+                { el: <IconeIlustrado icone={<Package />} selo={<Check />} />, rotulo: t("md, with badge (default)", "md, com selo (padrão)") },
+                { el: <IconeIlustrado icone={<Mail />} />, rotulo: t("md, no badge", "md, sem selo") },
+                { el: <IconeIlustrado icone={<CalendarCheck />} brilhos={false} />, rotulo: t("md, no sparkles", "md, sem brilhos") },
+                { el: <IconeIlustrado tamanho="sm" icone={<Package />} selo={<Check />} />, rotulo: t("sm, with badge", "sm, com selo") },
+              ].map((v) => (
+                <div key={v.rotulo} className="flex flex-col items-center gap-3">
+                  {v.el}
+                  <span className="text-label text-muted-foreground">{v.rotulo}</span>
+                </div>
+              ))}
+            </div>
+          </ShowcaseCard>
+        </SubSection>
+        <SubSection title={t("How to use", "Como usar")}>
+          <ShowcaseCard>
+            <ul className="m-0 list-disc space-y-2 pl-5 text-body-sm leading-relaxed text-muted-foreground">
+              <li>{t("Beside the title of a window (SobreposicaoCabecalho ilustracao, together with the item state) or at the top of a block; never in place of a button.", "Ao lado do título de uma janela (SobreposicaoCabecalho ilustracao, junto com o estado do item) ou no topo de um bloco; nunca no lugar de um botão.")}</li>
+              <li>{t("The badge repeats what the text already says (the item state); it is never the only way to know the state.", "O selo repete o que o texto já diz (o estado do item); nunca é a única forma de saber o estado.")}</li>
+              <li>{t("Decorative: hidden from screen readers; the title beside it says what it shows.", "Decorativo: escondido dos leitores de tela; o título ao lado diz o que ele mostra.")}</li>
+              <li>{t("Enters with a slight growth and the badge right after (--duration-slow, --ease-back); with reduced motion, it appears still.", "Entra com um leve crescimento e o selo logo depois (--duration-slow, --ease-back); com \"menos movimento\", aparece parado.")}</li>
+              <li>{t("Sizes: md (128 × 88 px) and sm (96 × 64 px). Tokens: --primary-muted (blob), --primary-text (icon and sparkles), --primary and --primary-foreground (badge), with a ring in the card colour.", "Tamanhos: md (128 × 88 px) e sm (96 × 64 px). Tokens: --primary-muted (mancha), --primary-text (ícone e brilhos), --primary e --primary-foreground (selo), com um anel na cor do card.")}</li>
+            </ul>
           </ShowcaseCard>
         </SubSection>
       </section>

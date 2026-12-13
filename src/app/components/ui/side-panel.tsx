@@ -11,7 +11,8 @@ import { Sobreposicao, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCab
  * Padrão de um formulário de contato em sites e landing pages, generalizado:
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
- * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
+ * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais a nota "Ambiente seguro." opcional,
+ *   desligada por padrão, só para dados pessoais ou de pagamento);
  * - cabeçalho e barra de ação ganham uma faixa clara que se dissolve em degradê no conteúdo, sem linha divisória, só
  *   quando há conteúdo rolando por baixo deles; sem rolagem, ficam limpos (classes .ds-painel-lateral__… do theme.css);
  * - fecha por Esc, clique fora ou botão; prende o foco, trava a rolagem da página e devolve
@@ -94,15 +95,17 @@ const SidePanelBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div
 /**
  * Barra de ação fixa na base, sem linha em cima: a secundária à esquerda e a principal à direita, sempre lado a lado
  * (no celular, dividindo a largura). A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo. Só os
- * botões recebem o clique; o degradê deixa passar rolagem e toque. É a SobreposicaoAcoes.
+ * botões recebem o clique; o degradê deixa passar rolagem e toque. É a SobreposicaoAcoes: `ambienteSeguro` (desligado
+ * por padrão) põe o cadeado com "Ambiente seguro." embaixo, só em painéis com dados pessoais ou de pagamento.
  */
-function SidePanelActions(props: React.ComponentProps<"div">) {
+function SidePanelActions(props: React.ComponentProps<typeof SobreposicaoAcoes>) {
   return <SobreposicaoAcoes data-slot="side-panel-actions" {...props} />;
 }
 
 /**
- * Nota discreta abaixo da barra de ação: cadeado + "Ambiente seguro.", centralizada, na mesma faixa da barra (sem
- * linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).
+ * Nota discreta abaixo da barra de ação, centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de
+ * marca ao lado (classe .ds-painel-lateral__rodape do theme.css). Para "Ambiente seguro.", prefira
+ * SidePanelActions ambienteSeguro: a nota é opcional e só vale onde há dados pessoais ou de pagamento.
  */
 function SidePanelFooter(props: React.ComponentProps<"div">) {
   return <SobreposicaoRodape data-slot="side-panel-footer" {...props} />;

@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { XIcon } from "lucide-react";
+import { LockIcon, XIcon } from "lucide-react";
 
 import { cn, semViuvasNos } from "./utils";
 import { ligarFaixasDaJanela } from "./ligar-faixas-da-janela";
+import { focarSemContornoAoClicar } from "./ligar-contorno-so-no-teclado";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -46,8 +47,10 @@ import {
  *                          cheio quando a pessoa volta ao topo.
  *   SobreposicaoCorpo      a única área que rola.
  *   SobreposicaoAcoes      fixa na base: a secundária à esquerda e a principal à direita, sempre lado a lado (no
- *                          celular, dividindo a largura), com rótulos de até duas palavras.
- *   SobreposicaoRodape     nota discreta embaixo das ações (opcional), como "Ambiente seguro.".
+ *                          celular, dividindo a largura), com rótulos de até duas palavras. `ambienteSeguro` (desligado
+ *                          por padrão) põe embaixo delas o cadeado com "Ambiente seguro.": só em janelas que pedem
+ *                          dados pessoais ou de pagamento.
+ *   SobreposicaoRodape     nota discreta embaixo das ações (opcional), para outro aviso curto.
  *
  * Faixas: o cabeçalho e as ações só ganham a faixa clara com degradê quando há conteúdo passando por baixo deles (o
  * corpo foi rolado, ou ainda há conteúdo abaixo). Sem rolagem, ficam limpos (ligarFaixasDaJanela).
@@ -130,8 +133,9 @@ function Sobreposicao({ open, defaultOpen, onOpenChange, confirmarAoFechar = fal
         {children}
       </DialogPrimitive.Root>
       <AlertDialog open={confirmando} onOpenChange={setConfirmando}>
-        {/* O foco começa na ação segura ("Continuar"), nunca na que perde o que foi preenchido; Esc também continua. */}
-        <AlertDialogContent onOpenAutoFocus={(e) => { e.preventDefault(); document.getElementById(idDoContinuar)?.focus(); }}>
+        {/* O foco começa na ação segura ("Continuar"), nunca na que perde o que foi preenchido; Esc também continua.
+            Quem abriu com toque ou clique não vê contorno; quem usa o teclado vê o contorno grafite. */}
+        <AlertDialogContent onOpenAutoFocus={(e) => { e.preventDefault(); focarSemContornoAoClicar(document.getElementById(idDoContinuar)); }}>
           <AlertDialogHeader>
             <AlertDialogTitle>{tx.titulo}</AlertDialogTitle>
             <AlertDialogDescription>{tx.descricao}</AlertDialogDescription>
@@ -343,6 +347,11 @@ type SobreposicaoCabecalhoProps = {
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
   /**
+   * Ilustração à direita do título e da descrição (um IconeIlustrado, como a caixa com check de um pedido entregue).
+   * Opcional e decorativa; some quando o cabeçalho encolhe. Use junto com `estado`, que deixa o canto do X livre.
+   */
+  ilustracao?: React.ReactNode;
+  /**
    * Encolhe ao rolar o corpo (padrão): somem a descrição, o estado e o que estiver em SobreposicaoRecolhivel, e o
    * título fica menor; o conteúdo extra (children) continua. `false` mantém o cabeçalho sempre inteiro.
    */
@@ -360,7 +369,7 @@ type SobreposicaoCabecalhoProps = {
  * Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e
  * conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
  */
-function SobreposicaoCabecalho({ estado, titulo, descricao, compactarAoRolar = true, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
+function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compactarAoRolar = true, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
   const ctx = React.useContext(Contexto);
   const compacto = compactarAoRolar && !!ctx?.rolado;
   return (
@@ -375,23 +384,41 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, compactarAoRolar = t
           <div data-slot="sobreposicao-estado" className="flex pb-3">{estado}</div>
         </Recolhivel>
       )}
-      <DialogPrimitive.Title
-        className={cn(
-          "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-          compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h2",
+      <div data-slot="sobreposicao-titulo-e-ilustracao" className={cn(ilustracao && "flex items-center gap-4")}>
+        <div className={cn(ilustracao && "min-w-0 flex-1")}>
+          <DialogPrimitive.Title
+            className={cn(
+              "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+              compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h2",
+            )}
+          >
+            {semViuvasNos(titulo)}
+          </DialogPrimitive.Title>
+          {descricao ? (
+            <Recolhivel compacto={compacto}>
+              <DialogPrimitive.Description className="pt-1 text-label leading-snug text-muted-foreground sm:text-body-sm">
+                {semViuvasNos(descricao)}
+              </DialogPrimitive.Description>
+            </Recolhivel>
+          ) : (
+            <DialogPrimitive.Description className="sr-only">{titulo}</DialogPrimitive.Description>
+          )}
+        </div>
+        {ilustracao && (
+          // Com o estado acima, a ilustração pode avançar até a margem do corpo (o X fica na linha do estado).
+          <div
+            data-slot="sobreposicao-ilustracao"
+            aria-hidden
+            className={cn(
+              "shrink-0 overflow-hidden transition-[max-width,opacity,margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+              estado && !compacto && "-mr-10 sm:-mr-8",
+              compacto ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
+            )}
+          >
+            <Recolhivel compacto={compacto}>{ilustracao}</Recolhivel>
+          </div>
         )}
-      >
-        {semViuvasNos(titulo)}
-      </DialogPrimitive.Title>
-      {descricao ? (
-        <Recolhivel compacto={compacto}>
-          <DialogPrimitive.Description className="pt-1 text-label leading-snug text-muted-foreground sm:text-body-sm">
-            {semViuvasNos(descricao)}
-          </DialogPrimitive.Description>
-        </Recolhivel>
-      ) : (
-        <DialogPrimitive.Description className="sr-only">{titulo}</DialogPrimitive.Description>
-      )}
+      </div>
       {children && (
         <div
           data-slot="sobreposicao-cabecalho-extra"
@@ -469,14 +496,23 @@ const SobreposicaoCorpo = React.forwardRef<HTMLDivElement, React.ComponentProps<
   );
 });
 
+type SobreposicaoAcoesProps = React.ComponentProps<"div"> & {
+  /**
+   * Nota "Ambiente seguro." (com cadeado) embaixo das ações. Desligada por padrão: use só onde a pessoa informa dados
+   * pessoais (nome, e-mail, telefone, documento, endereço) ou de pagamento. `true` mostra o texto padrão; um texto
+   * troca o padrão (por exemplo, a tradução).
+   */
+  ambienteSeguro?: boolean | React.ReactNode;
+};
+
 /**
  * Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a
  * lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras. Uma ação só
  * fica à direita (no celular, na largura toda). O conteúdo rola por baixo do degradê, que só aparece quando ainda há
  * conteúdo abaixo.
  */
-function SobreposicaoAcoes({ className, ...props }: React.ComponentProps<"div">) {
-  return (
+function SobreposicaoAcoes({ className, ambienteSeguro = false, ...props }: SobreposicaoAcoesProps) {
+  const acoes = (
     <div
       data-slot="sobreposicao-acoes"
       className={cn(
@@ -487,9 +523,19 @@ function SobreposicaoAcoes({ className, ...props }: React.ComponentProps<"div">)
       {...props}
     />
   );
+  if (!ambienteSeguro) return acoes;
+  return (
+    <>
+      {acoes}
+      <SobreposicaoRodape data-slot="sobreposicao-ambiente-seguro">
+        <LockIcon aria-hidden />
+        {ambienteSeguro === true ? "Ambiente seguro." : ambienteSeguro}
+      </SobreposicaoRodape>
+    </>
+  );
 }
 
-/** Nota discreta embaixo das ações (cadeado + "Ambiente seguro."), centralizada. */
+/** Nota discreta embaixo das ações, centralizada. Para "Ambiente seguro.", use SobreposicaoAcoes ambienteSeguro. */
 function SobreposicaoRodape({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sobreposicao-rodape" className={cn("ds-painel-lateral__rodape shrink-0 px-4 sm:px-8", className)} {...props} />;
 }
@@ -505,4 +551,4 @@ export {
   SobreposicaoAcoes,
   SobreposicaoRodape,
 };
-export type { SobreposicaoProps, SobreposicaoConteudoProps, SobreposicaoCabecalhoProps, TextosDaConfirmacao };
+export type { SobreposicaoProps, SobreposicaoConteudoProps, SobreposicaoCabecalhoProps, SobreposicaoAcoesProps, TextosDaConfirmacao };

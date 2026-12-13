@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 163,
-    "componentesExportados": 498,
-    "templatesEPadroesSoEmDemonstracao": 116,
+    "arquivosDeComponentes": 165,
+    "componentesExportados": 499,
+    "templatesEPadroesSoEmDemonstracao": 115,
     "secoesComMarcacaoAMao": 48,
     "tokens": 183,
     "paginas": 39,
-    "ancoras": 297,
-    "propostas": 94
+    "ancoras": 298,
+    "propostas": 95
   },
   "componentes": [
     {
@@ -442,7 +442,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -485,8 +485,8 @@
         {
           "nome": "AlertDialogOverlay",
           "tipo": "componente",
-          "linha": 31,
-          "descricao": "",
+          "linha": 32,
+          "descricao": "forwardRef: o Radix passa uma ref para o fundo escurecido (sem ela, o React avisa no console).",
           "props": [
             "className"
           ],
@@ -495,7 +495,7 @@
         {
           "nome": "AlertDialogContent",
           "tipo": "componente",
-          "linha": 47,
+          "linha": 49,
           "descricao": "",
           "props": [
             "className"
@@ -505,7 +505,7 @@
         {
           "nome": "AlertDialogHeader",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 68,
           "descricao": "",
           "props": [
             "className"
@@ -515,7 +515,7 @@
         {
           "nome": "AlertDialogFooter",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 86,
           "descricao": "Rodapé da confirmação: a secundária (AlertDialogCancel) antes, a principal (AlertDialogAction) depois, na ponta direita. Sempre lado a lado, nunca um embaixo do outro; no celular, os dois dividem a largura.",
           "props": [
             "className"
@@ -525,7 +525,7 @@
         {
           "nome": "AlertDialogTitle",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 102,
           "descricao": "",
           "props": [
             "className"
@@ -535,7 +535,7 @@
         {
           "nome": "AlertDialogDescription",
           "tipo": "componente",
-          "linha": 113,
+          "linha": 115,
           "descricao": "",
           "props": [
             "className"
@@ -545,7 +545,7 @@
         {
           "nome": "AlertDialogAction",
           "tipo": "componente",
-          "linha": 126,
+          "linha": 128,
           "descricao": "",
           "props": [
             "className"
@@ -555,7 +555,7 @@
         {
           "nome": "AlertDialogCancel",
           "tipo": "componente",
-          "linha": 138,
+          "linha": 141,
           "descricao": "",
           "props": [
             "className"
@@ -817,7 +817,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 471,
+          "linha": 487,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -1392,7 +1392,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BarraDeNumeros"
@@ -1883,21 +1883,21 @@
     {
       "arquivo": "src/app/components/ui/button.tsx",
       "nome": "button",
-      "quandoUsar": "Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Foco pelo teclado: um contorno só, grafite (--anel-de-foco), encostado no botão, sem halo colorido; o contorno do botão não muda de cor. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).",
+      "quandoUsar": "Contorno de foco só para quem usa o teclado: quem toca ou clica não vê contorno em botão nenhum, nem quando uma janela abre e o foco vai para um botão (ui/ligar-contorno-so-no-teclado.ts e a regra \"Contorno só no teclado\" do theme.css).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "buttonVariants",
           "tipo": "utilitário",
-          "linha": 19,
-          "descricao": "No foco, o contorno cinza some e fica só o contorno grafite de foco (sem linha dupla).",
+          "linha": 25,
+          "descricao": "No foco pelo teclado, o contorno cinza some e fica só o contorno grafite de foco (sem linha dupla). Ao tocar ou clicar, o botão continua com o contorno cinza de sempre, sem contorno de foco.",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 113,
+          "linha": 119,
           "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
@@ -1905,7 +1905,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 131,
+          "linha": 137,
           "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
@@ -2035,7 +2035,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2527,7 +2527,7 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 466,
+          "linha": 464,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3019,7 +3019,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 272,
+          "linha": 271,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3031,7 +3031,7 @@
           "ancora": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303,
+          "linha": 302,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3043,7 +3043,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 330,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3115,7 +3115,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3406,12 +3406,13 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 433,
-          "descricao": "",
+          "linha": 438,
+          "descricao": "LinhaDeDado: um par rótulo e valor dentro de um <dl>: o rótulo pequeno em cinza e o valor embaixo. Com `icone` (um IconeComBase tom=\"informativo\": a linha informa e não se toca), o ícone fica à esquerda, no meio da altura das duas linhas, …",
           "props": [
             "rotulo",
             "valor",
             "vazio",
+            "icone",
             "className"
           ],
           "reexportaDe": null
@@ -3550,7 +3551,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "MolduraDoCadastro",
@@ -4011,7 +4012,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -4126,7 +4127,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 330,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -4169,7 +4170,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -4513,7 +4514,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CampoDeEmail"
@@ -5522,7 +5523,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "Card",
@@ -6491,7 +6492,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -6503,7 +6504,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 413,
+          "linha": 429,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -6845,7 +6846,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "ChipDeEstado"
@@ -6940,7 +6941,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel"
@@ -8797,7 +8798,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EstadoVazio",
@@ -9045,7 +9046,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 416,
+          "linha": 414,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -10010,7 +10011,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 272,
+          "linha": 271,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10094,7 +10095,7 @@
           "ancora": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 426,
+          "linha": 424,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10106,7 +10107,7 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 466,
+          "linha": 464,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10190,7 +10191,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 471,
+          "linha": 487,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11372,7 +11373,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 330,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11384,7 +11385,7 @@
           "ancora": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 333,
+          "linha": 332,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11480,7 +11481,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "GradeDeCards"
@@ -13067,7 +13068,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 416,
+          "linha": 414,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -13228,6 +13229,58 @@
       "tipos": [],
       "variantes": {},
       "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/icone-ilustrado.tsx",
+      "nome": "icone-ilustrado",
+      "quandoUsar": "IconeIlustrado (um ícone em tamanho de ilustração): um ícone da família do DS (o traço da Lucide) grande, na cor de texto da marca, sobre uma mancha suave na cor de destaque clara, com um selo opcional no canto (um check, por exemplo) e três traços de brilho opcionais. Dá rosto a uma janela ou a um bloco de detalhes (um pedido entregue, um cadastro aprovado) sem desenhar uma ilustração à mão.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "IconeIlustrado",
+          "tipo": "componente",
+          "linha": 36,
+          "descricao": "",
+          "props": [
+            "icone",
+            "selo",
+            "brilhos",
+            "tamanho",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "IconeIlustradoProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icone-ilustrado",
+          "titulo": "Ícone ilustrado",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 232,
+          "uso": "direto",
+          "exports": [
+            "IconeIlustrado"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 525,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "IconeIlustrado"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/icones-complementares.tsx",
@@ -13514,6 +13567,18 @@
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
           "linha": 160,
           "uso": "direto",
+          "exports": [
+            "Input"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-focus",
+          "titulo": "Foco",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 464,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Input"
           ]
@@ -13863,6 +13928,41 @@
       "ondeVer": []
     },
     {
+      "arquivo": "src/app/components/ui/ligar-contorno-so-no-teclado.ts",
+      "nome": "ligar-contorno-so-no-teclado",
+      "quandoUsar": "ligarContornoSoNoTeclado (o contorno de foco dos botões só aparece para quem navega pelo teclado)",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ligarContornoSoNoTeclado",
+          "tipo": "utilitário",
+          "linha": 19,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "entradaPorPonteiro",
+          "tipo": "utilitário",
+          "linha": 40,
+          "descricao": "A última interação foi um toque ou clique (e não o teclado).",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "focarSemContornoAoClicar",
+          "tipo": "utilitário",
+          "linha": 45,
+          "descricao": "Põe o foco no elemento; o contorno só aparece se a pessoa estiver usando o teclado.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
+    },
+    {
       "arquivo": "src/app/components/ui/ligar-faixas-da-janela.ts",
       "nome": "ligar-faixas-da-janela",
       "quandoUsar": "ligarFaixasDaJanela (as faixas do cabeçalho e das ações de uma janela só aparecem quando há rolagem)",
@@ -13886,7 +13986,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331,
+          "linha": 330,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ligarFaixasDaJanela"
@@ -14555,7 +14655,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 231,
+          "linha": 271,
           "uso": "direto",
           "exports": [
             "versaoLucide"
@@ -16149,7 +16249,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "IconeComBase"
@@ -16780,7 +16880,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -17037,7 +17137,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "Progress"
@@ -17267,7 +17367,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -17619,7 +17719,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 413,
+          "linha": 429,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -17994,7 +18094,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Select",
@@ -18010,7 +18110,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 413,
+          "linha": 429,
           "uso": "direto",
           "exports": [
             "Select"
@@ -18422,7 +18522,7 @@
         {
           "nome": "SidePanel",
           "tipo": "componente",
-          "linha": 26,
+          "linha": 27,
           "descricao": "Raiz. Aceita também confirmarAoFechar e bloquearFechamento (da Sobreposição).",
           "props": [],
           "reexportaDe": null
@@ -18430,7 +18530,7 @@
         {
           "nome": "SidePanelTrigger",
           "tipo": "componente",
-          "linha": 30,
+          "linha": 31,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -18438,7 +18538,7 @@
         {
           "nome": "SidePanelClose",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 36,
           "descricao": "Fecha o painel (respeita a confirmação e o bloqueio da raiz).",
           "props": [],
           "reexportaDe": null
@@ -18446,7 +18546,7 @@
         {
           "nome": "SidePanelContent",
           "tipo": "componente",
-          "linha": 49,
+          "linha": 50,
           "descricao": "Contêiner do painel: o modelo \"lateral\" da Sobreposição, com as zonas em `children`.",
           "props": [
             "width",
@@ -18458,7 +18558,7 @@
         {
           "nome": "SidePanelHeader",
           "tipo": "componente",
-          "linha": 67,
+          "linha": 68,
           "descricao": "Cabeçalho fixo: título (20 px no celular, 32 px a partir de 640 px), texto de apoio e um conteúdo extra opcional em `children` (por exemplo, o progresso de um cadastro).",
           "props": [
             "title",
@@ -18472,7 +18572,7 @@
         {
           "nome": "SidePanelBody",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 91,
           "descricao": "Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê.",
           "props": [],
           "reexportaDe": null
@@ -18480,7 +18580,7 @@
         {
           "nome": "SidePanelActions",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 101,
           "descricao": "Barra de ação fixa na base, sem linha em cima: a secundária à esquerda e a principal à direita, sempre lado a lado (no celular, dividindo a largura). A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo.",
           "props": [],
           "reexportaDe": null
@@ -18488,8 +18588,8 @@
         {
           "nome": "SidePanelFooter",
           "tipo": "componente",
-          "linha": 107,
-          "descricao": "Nota discreta abaixo da barra de ação: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).",
+          "linha": 110,
+          "descricao": "Nota discreta abaixo da barra de ação, centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).",
           "props": [],
           "reexportaDe": null
         }
@@ -18503,7 +18603,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 272,
+          "linha": 271,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -18512,8 +18612,7 @@
             "SidePanelContent",
             "SidePanelHeader",
             "SidePanelBody",
-            "SidePanelActions",
-            "SidePanelFooter"
+            "SidePanelActions"
           ]
         },
         {
@@ -18522,7 +18621,7 @@
           "ancora": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303,
+          "linha": 302,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -18531,8 +18630,7 @@
             "SidePanelContent",
             "SidePanelHeader",
             "SidePanelBody",
-            "SidePanelActions",
-            "SidePanelFooter"
+            "SidePanelActions"
           ]
         },
         {
@@ -19042,7 +19140,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -19097,7 +19195,7 @@
         {
           "nome": "useSobreposicaoCompacta",
           "tipo": "utilitário",
-          "linha": 78,
+          "linha": 81,
           "descricao": "Diz se o cabeçalho da sobreposição está encolhido (para peças próprias que queiram reagir a isso).",
           "props": [],
           "reexportaDe": null
@@ -19105,7 +19203,7 @@
         {
           "nome": "Sobreposicao",
           "tipo": "componente",
-          "linha": 91,
+          "linha": 94,
           "descricao": "Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).",
           "props": [
             "open",
@@ -19121,7 +19219,7 @@
         {
           "nome": "SobreposicaoGatilho",
           "tipo": "componente",
-          "linha": 149,
+          "linha": 153,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19129,7 +19227,7 @@
         {
           "nome": "SobreposicaoFechar",
           "tipo": "componente",
-          "linha": 154,
+          "linha": 158,
           "descricao": "Botão ou link que fecha (respeita a confirmação e o bloqueio).",
           "props": [
             "onClick",
@@ -19140,7 +19238,7 @@
         {
           "nome": "SobreposicaoConteudo",
           "tipo": "componente",
-          "linha": 228,
+          "linha": 232,
           "descricao": "A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.",
           "props": [
             "modelo",
@@ -19157,12 +19255,13 @@
         {
           "nome": "SobreposicaoCabecalho",
           "tipo": "componente",
-          "linha": 363,
+          "linha": 372,
           "descricao": "Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.",
           "props": [
             "estado",
             "titulo",
             "descricao",
+            "ilustracao",
             "compactarAoRolar",
             "children",
             "className"
@@ -19172,7 +19271,7 @@
         {
           "nome": "SobreposicaoRecolhivel",
           "tipo": "componente",
-          "linha": 425,
+          "linha": 452,
           "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
           "props": [
             "children",
@@ -19183,7 +19282,7 @@
         {
           "nome": "SobreposicaoCorpo",
           "tipo": "componente",
-          "linha": 435,
+          "linha": 462,
           "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.",
           "props": [
             "className",
@@ -19194,18 +19293,19 @@
         {
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
-          "linha": 478,
+          "linha": 514,
           "descricao": "Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras.",
           "props": [
-            "className"
+            "className",
+            "ambienteSeguro"
           ],
           "reexportaDe": null
         },
         {
           "nome": "SobreposicaoRodape",
           "tipo": "componente",
-          "linha": 493,
-          "descricao": "Nota discreta embaixo das ações (cadeado + \"Ambiente seguro.\"), centralizada.",
+          "linha": 539,
+          "descricao": "Nota discreta embaixo das ações, centralizada. Para \"Ambiente seguro.\", use SobreposicaoAcoes ambienteSeguro.",
           "props": [
             "className"
           ],
@@ -19214,6 +19314,7 @@
       ],
       "tipos": [
         "ModeloDeSobreposicao",
+        "SobreposicaoAcoesProps",
         "SobreposicaoCabecalhoProps",
         "SobreposicaoConteudoProps",
         "SobreposicaoProps",
@@ -19227,7 +19328,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, fora das seções",
           "exports": [
             "Sobreposicao",
@@ -19237,8 +19338,7 @@
             "SobreposicaoCabecalho",
             "SobreposicaoRecolhivel",
             "SobreposicaoCorpo",
-            "SobreposicaoAcoes",
-            "SobreposicaoRodape"
+            "SobreposicaoAcoes"
           ]
         }
       ]
@@ -19540,7 +19640,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 413,
+          "linha": 429,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -19552,7 +19652,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 471,
+          "linha": 487,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -19612,7 +19712,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19778,7 +19878,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -20034,7 +20134,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -20482,7 +20582,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 231,
+          "linha": 271,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -20830,7 +20930,7 @@
           "ancora": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 426,
+          "linha": 424,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20842,7 +20942,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 443,
+          "linha": 441,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20854,7 +20954,7 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 466,
+          "linha": 464,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20974,7 +21074,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 517,
+          "linha": 533,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21034,7 +21134,7 @@
           "ancora": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 305,
+          "linha": 345,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21058,7 +21158,7 @@
           "ancora": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 375,
+          "linha": 374,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21617,7 +21717,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-          "linha": 519,
+          "linha": 525,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21904,7 +22004,7 @@
       "nome": "ContrastTable",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 69,
+      "linha": 70,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21915,7 +22015,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 443
+          "linha": 441
         }
       ],
       "usaComponentes": [],
@@ -21925,7 +22025,7 @@
       "nome": "ContrastChecker",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 123,
+      "linha": 124,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21936,7 +22036,7 @@
           "ancora": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 443
+          "linha": 441
         }
       ],
       "usaComponentes": [],
@@ -21946,7 +22046,7 @@
       "nome": "FocusDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 186,
+      "linha": 187,
       "descricao": "Focus",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21957,11 +22057,12 @@
           "ancora": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 466
+          "linha": 464
         }
       ],
       "usaComponentes": [
-        "Button"
+        "Button",
+        "Input"
       ],
       "elementosFeitosAMao": 1
     },
@@ -21969,7 +22070,7 @@
       "nome": "TabsDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 211,
+      "linha": 209,
       "descricao": "Keyboard: roving tablist",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -21990,7 +22091,7 @@
       "nome": "FormDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 267,
+      "linha": 265,
       "descricao": "Forms",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -22011,7 +22112,7 @@
       "nome": "MotionDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 330,
+      "linha": 328,
       "descricao": "Motion",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -22032,7 +22133,7 @@
       "nome": "Checklist",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 381,
+      "linha": 379,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -24745,34 +24846,10 @@
       "elementosFeitosAMao": 3
     },
     {
-      "nome": "DetalhesDoItem",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 225,
-      "descricao": "3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular O estado do pedido fica acima do título.",
-      "pagina": "sobreposicoes",
-      "paginaRotulo": "Janelas e folhas",
-      "onde": [],
-      "usaComponentes": [
-        "Button",
-        "Card",
-        "ChipDeEstado",
-        "LinhaDeDado",
-        "Sobreposicao",
-        "SobreposicaoAcoes",
-        "SobreposicaoCabecalho",
-        "SobreposicaoConteudo",
-        "SobreposicaoCorpo",
-        "SobreposicaoFechar",
-        "SobreposicaoGatilho"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
       "nome": "DemoDeEstados",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 402,
+      "linha": 408,
       "descricao": "",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -24802,7 +24879,7 @@
       "nome": "EsbocoDaAnatomia",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 471,
+      "linha": 477,
       "descricao": "Anatomia: a caixa desenhada com as mesmas classes, parada na página",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -24818,7 +24895,7 @@
       "nome": "Miniatura",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
-      "linha": 499,
+      "linha": 505,
       "descricao": "Miniatura de cada modelo, para o comparativo",
       "pagina": "sobreposicoes",
       "paginaRotulo": "Janelas e folhas",
@@ -24830,7 +24907,7 @@
       "nome": "ContactPanelDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-      "linha": 41,
+      "linha": 42,
       "descricao": "Variante: formulário de contato do site",
       "pagina": "sidepanel",
       "paginaRotulo": "Painel lateral",
@@ -24841,7 +24918,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 272
+          "linha": 271
         },
         {
           "pagina": "sidepanel",
@@ -24849,7 +24926,7 @@
           "ancora": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303
+          "linha": 302
         }
       ],
       "usaComponentes": [
@@ -24859,7 +24936,6 @@
         "SidePanelBody",
         "SidePanelClose",
         "SidePanelContent",
-        "SidePanelFooter",
         "SidePanelHeader",
         "SidePanelTrigger"
       ],
@@ -24869,7 +24945,7 @@
       "nome": "PainelDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx",
-      "linha": 34,
+      "linha": 35,
       "descricao": "Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê.",
       "pagina": "sidepanel",
       "paginaRotulo": "Painel lateral",
@@ -24880,7 +24956,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331
+          "linha": 330
         }
       ],
       "usaComponentes": [
@@ -25412,7 +25488,7 @@
       "ancora": "icon-sizes",
       "titulo": "Tamanhos e cores",
       "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-      "linha": 131,
+      "linha": 132,
       "elementosFeitosAMao": 7,
       "usaComponentes": []
     },
@@ -26733,7 +26809,7 @@
         "nome": "--anel-de-foco",
         "claro": "var(--campo-borda-foco)",
         "escuro": null,
-        "papel": "",
+        "papel": "grafite 300 no escuro",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -26745,8 +26821,8 @@
       },
       {
         "nome": "--ring",
-        "claro": "rgba(212, 77, 77, 0.35)",
-        "escuro": "rgba(212, 77, 77, 0.4)",
+        "claro": "var(--anel-de-foco)",
+        "escuro": null,
         "papel": "",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
@@ -27026,7 +27102,7 @@
         "titulo": "Contraste",
         "resumo": "Contraste mínimo (WCAG 2.2 AA)",
         "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-        "linha": 443
+        "linha": 441
       },
       {
         "ancora": "a11y-motion",
@@ -27138,7 +27214,7 @@
         "ancora": "sidepanel-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-        "linha": 355
+        "linha": 354
       },
       {
         "pagina": "stepper",
@@ -27727,6 +27803,12 @@
       "titulo": "Sobreposição (Janelas e folhas)",
       "status": "em revisão",
       "componente": "Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-13-icone-ilustrado.md",
+      "titulo": "Ícone ilustrado",
+      "status": "proposta",
+      "componente": "IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx"
     }
   ],
   "paginas": [
@@ -28156,19 +28238,19 @@
           "id": "a11y-principles",
           "titulo": "Princípios",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 426
+          "linha": 424
         },
         {
           "id": "a11y-contrast",
           "titulo": "Contraste",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 443
+          "linha": 441
         },
         {
           "id": "a11y-focus",
           "titulo": "Foco",
           "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 466
+          "linha": 464
         },
         {
           "id": "a11y-keyboard",
@@ -28451,25 +28533,25 @@
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 159
+          "linha": 175
         },
         {
           "id": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 413
+          "linha": 429
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 471
+          "linha": 487
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 517
+          "linha": 533
         },
         {
           "id": "botao-quebra",
@@ -28984,19 +29066,25 @@
           "id": "icon-sizes",
           "titulo": "Tamanhos e cores",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 131
+          "linha": 132
+        },
+        {
+          "id": "icone-ilustrado",
+          "titulo": "Ícone ilustrado",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 232
         },
         {
           "id": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 231
+          "linha": 271
         },
         {
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 305
+          "linha": 345
         }
       ]
     },
@@ -29654,49 +29742,49 @@
           "id": "sidepanel-anatomy",
           "titulo": "Anatomia",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 236
+          "linha": 235
         },
         {
           "id": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 272
+          "linha": 271
         },
         {
           "id": "sidepanel-contact",
           "titulo": "Formulário de contato",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 303
+          "linha": 302
         },
         {
           "id": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 331
+          "linha": 330
         },
         {
           "id": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 333
+          "linha": 332
         },
         {
           "id": "sidepanel-a11y",
           "titulo": "Checklist de acessibilidade",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 335
+          "linha": 334
         },
         {
           "id": "sidepanel-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 355
+          "linha": 354
         },
         {
           "id": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 375
+          "linha": 374
         }
       ]
     },

@@ -242,6 +242,7 @@ const ptLabels: Record<string, string> = {
   "Timeline": "Linha do tempo",
   "Icons": "Ícones",
   "Sizes & Colors": "Tamanhos e cores",
+  "Illustrated icon": "Ícone ilustrado",
   "Library": "Biblioteca",
   "Component catalog": "Catálogo de componentes",
   "All components": "Todos os componentes",
@@ -642,6 +643,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "icons", label: "Icons", icon: Shapes,
         items: [
           { id: "icon-sizes",   label: "Sizes & Colors", sectionId: "icons" },
+          { id: "icone-ilustrado", label: "Illustrated icon", sectionId: "icons" },
           { id: "icon-library", label: "Library",       sectionId: "icons" },
           { id: "icons-tokens", label: "Tokens",           sectionId: "icons" },
         ],
