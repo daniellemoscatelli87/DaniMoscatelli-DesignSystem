@@ -1204,7 +1204,9 @@ html[data-ds-entrada="ponteiro"] :is(button, [role="button"], [role="tab"], [rol
     line-height: 1rem;
   }
   /* Celular e card pequeno: a linha da ação ocupa a largura toda do card.
-     - Dois botões dividem sempre a linha, metade cada, com o respiro do gap entre eles; nunca um embaixo do outro.
+     - Dois botões dividem sempre a linha, metade cada, com o respiro do gap entre eles; nunca um embaixo do outro. A
+       base de cada um é metade da linha (menos meio respiro), e não zero: assim o botão link, que tem mais respiro
+       interno, não rouba largura da pílula, e os dois ficam com a mesma largura.
        Rótulo de até duas palavras; se não couber, a secundária vira o botão de ações (três pontinhos) ou um botão ícone.
      - Botão ícone (secundária) e botão de ações ficam do tamanho deles, ao lado da principal, que ocupa o resto.
      - A informação (tempo, data, preço) fica numa linha só dela, em cima.
@@ -1212,7 +1214,7 @@ html[data-ds-entrada="ponteiro"] :is(button, [role="button"], [role="tab"], [rol
   @media (max-width: 639.98px) {
     :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
     :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
-      flex: 1 1 0;
+      flex: 1 1 calc(50% - var(--space-3) / 2);
       min-width: 0;
       max-width: 100%;
       justify-content: center;
@@ -1223,7 +1225,7 @@ html[data-ds-entrada="ponteiro"] :is(button, [role="button"], [role="tab"], [rol
   /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
-    flex: 1 1 0;
+    flex: 1 1 calc(50% - var(--space-3) / 2);
     min-width: 0;
     max-width: 100%;
     justify-content: center;
