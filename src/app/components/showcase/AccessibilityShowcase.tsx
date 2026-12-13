@@ -6,6 +6,8 @@ import { PageHeader, PageSection } from "./GetStartedShowcase";
 import { useI18n } from "../../i18n";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { Campo } from "../ui/campo";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Callout, DataTable, DoDont, Mono, Panel, PrincipleGrid, SubTitle, display } from "./shared/Guidance";
 import { GradeDeCards } from "../ui/grade-de-cards";
 
@@ -277,33 +279,21 @@ function FormDemo() {
         onSubmit={e => { e.preventDefault(); setTouched(true); if (!error) setSent(true); }}
         className="max-w-sm space-y-(--espaco-entre-campos)"
       >
-        <div>
-          <label htmlFor={id} className="block text-body-sm font-medium text-foreground mb-1">
-            {t("Work email", "E-mail corporativo")} <span className="text-muted-foreground font-normal">{t("(required)", "(obrigatório)")}</span>
-          </label>
-          <input
-            id={id}
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={e => { setEmail(e.target.value); setSent(false); }}
-            onBlur={() => setTouched(true)}
-            aria-required="true"
-            aria-invalid={show}
-            aria-describedby={`${id}-hint ${show ? `${id}-err` : ""}`.trim()}
-            className={`h-10 w-full rounded-md border-(length:--input-borda-largura) bg-[var(--input-background)] px-3 text-body-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              show ? "border-[var(--error)]" : "border-input-borda focus-visible:border-primary"
-            }`}
-          />
-          <p id={`${id}-hint`} className="mt-1 text-label text-muted-foreground">{t("We only use it to send the invite.", "Usamos apenas para enviar o convite.")}</p>
-          <p id={`${id}-err`} role={show ? "alert" : undefined} className="mt-1 text-label font-medium text-foreground flex items-center gap-1 min-h-[1rem]">
-            {show && (<><XCircle className="h-3.5 w-3.5 text-[var(--error-text)] shrink-0" aria-hidden />{error}</>)}
-          </p>
-        </div>
-        <button type="submit" className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Send invite", "Enviar convite")}
-        </button>
-        <p role="status" className="text-body-sm text-foreground min-h-[1.25rem]">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</p>
+        <Campo
+          id={id}
+          rotulo={t("Work email", "E-mail corporativo")}
+          type="email"
+          autoComplete="email"
+          obrigatorio
+          value={email}
+          onChange={e => { setEmail(e.target.value); setSent(false); }}
+          onBlur={() => setTouched(true)}
+          ajuda={t("We only use it to send the invite.", "Usamos apenas para enviar o convite.")}
+          erro={show ? error : null}
+        />
+        <AcoesDoCard divisor={false} info={<span role="status" className="text-body-sm font-normal text-foreground">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</span>}>
+          <Button type="submit">{t("Send invite", "Enviar convite")}</Button>
+        </AcoesDoCard>
       </form>
     </Panel>
   );

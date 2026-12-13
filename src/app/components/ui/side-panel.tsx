@@ -93,8 +93,8 @@ const SidePanelBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div
 });
 
 /**
- * Barra de ação fixa na base, sem linha em cima: a secundária à esquerda e a principal à direita, sempre lado a lado
- * (no celular, dividindo a largura). A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo. Só os
+ * Barra de ação fixa na base, sem linha em cima: no computador, as ações juntas à direita (a principal na ponta); no
+ * celular, uma sozinha na largura toda e duas dividindo a largura, lado a lado. A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo. Só os
  * botões recebem o clique; o degradê deixa passar rolagem e toque. É a SobreposicaoAcoes: `ambienteSeguro` (desligado
  * por padrão) põe o cadeado com "Ambiente seguro." embaixo, só em painéis com dados pessoais ou de pagamento.
  */

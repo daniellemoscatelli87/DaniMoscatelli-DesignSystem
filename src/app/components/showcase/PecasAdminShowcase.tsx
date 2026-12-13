@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Briefcase, CalendarPlus, ClipboardCheck, Rocket, ShieldCheck, Sparkles, Target, User } from "lucide-react";
 import { useI18n } from "../../i18n";
-import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
+import { SectionBlock, ShowcaseCard } from "./shared/SectionBlock";
 import { CaixaDeEntrada, type ItemDaCaixa } from "../ui/caixa-de-entrada";
 import { Conversa, BalaoDaConversa, SeparadorDaConversa, IndicadorDeDigitacao } from "../ui/conversa";
 import { AgendaDoMes } from "../ui/agenda-do-mes";
@@ -13,6 +13,7 @@ import { Quadro } from "../ui/quadro";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Textarea } from "../ui/textarea";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "../ui/botao-de-envio";
 import { EstadoFinal } from "../ui/estado-vazio";
@@ -48,7 +49,7 @@ function DemoCaixa() {
             </Conversa>
             <form onSubmit={e => { e.preventDefault(); setEstado("enviando"); window.setTimeout(() => setEstado("feito"), 1200); }} className="grid gap-y-(--espaco-entre-campos)">
               <Campo rotulo={t("Reply", "Responder")}>{p => <Textarea {...p} rows={3} className="bg-card text-body" />}</Campo>
-              <Panel><BotaoDeEnvio type="submit" estado={estado} onVoltar={() => setEstado("parado")}>{t("Send reply", "Enviar resposta")}</BotaoDeEnvio></Panel>
+              <AcoesDoCard divisor={false}><BotaoDeEnvio type="submit" className="ds-acoes-do-card__botao" estado={estado} onVoltar={() => setEstado("parado")}>{t("Send reply", "Enviar resposta")}</BotaoDeEnvio></AcoesDoCard>
             </form>
           </div>
         )}

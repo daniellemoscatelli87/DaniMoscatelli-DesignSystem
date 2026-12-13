@@ -40,7 +40,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
   }
   const idPrefixo = prefixo != null ? `${id}-prefixo` : undefined;
   const idSufixo = sufixo != null ? `${id}-sufixo` : undefined;
-  const afixo = "flex shrink-0 select-none items-center whitespace-nowrap text-body text-muted-foreground";
+  // leading-[normal]: a mesma altura de linha que o navegador usa no texto e no placeholder de dentro do campo, para o
+  // prefixo e o sufixo ficarem na mesma linha de base do que a pessoa digita (vazio, digitando, preenchido ou com erro).
+  const afixo = "flex shrink-0 select-none items-center whitespace-nowrap text-body leading-[normal] text-muted-foreground";
   return (
     <div
       data-slot="input-com-afixo"

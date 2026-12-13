@@ -30,6 +30,7 @@ import { PainelTemplate, PecasDoPainel } from "./PainelTemplates";
 import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
 import { SegmentedControl } from "../ui/segmented-control";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Input } from "../ui/input";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
@@ -701,7 +702,7 @@ function ContactTemplate() {
                 </Label>
               </div>
 
-              <Button type="submit" className="w-full"><Send aria-hidden />{t("Send message", "Enviar mensagem")}</Button>
+              <AcoesDoCard divisor={false}><Button type="submit"><Send aria-hidden />{t("Send message", "Enviar mensagem")}</Button></AcoesDoCard>
             </form>
           )}
         </div>

@@ -8,6 +8,8 @@ import {
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
 import { Button } from "@/app/components/ui/button";
+import { AcoesDoCard } from "@/app/components/ui/acoes-do-card";
+import { MolduraDoExemplo } from "./shared/DocDeComponente";
 import { Campo, GradeDeCampos } from "@/app/components/ui/campo";
 import { CampoDeEmail } from "@/app/components/ui/campo-de-email";
 import { Input } from "@/app/components/ui/input";
@@ -171,6 +173,49 @@ function FormShowcaseBase() {
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Action alignment in forms and windows", "Alinhamento das ações em formulários e janelas")}>
+          <div id="botoes-alinhamento" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "On the computer, the buttons that finish a form, a form card or a window always sit on the right, together, with the main one last. On the phone, one button alone takes the whole width; with a secondary action, the two split the width side by side, with the same width, never one under the other. AcoesDoCard (with divisor={false} inside a form), CardFooter, the window actions (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) and the sign-up bar (BarraDaEtapa) already do this.",
+                "No computador, os botões que encerram um formulário, um card de formulário ou uma janela ficam sempre à direita, juntos, com o principal por último. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois dividem a largura lado a lado, com a mesma largura, nunca um embaixo do outro. AcoesDoCard (com divisor={false} dentro de um formulário), CardFooter, as ações das janelas (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) e a barra do cadastro (BarraDaEtapa) já fazem isso.",
+              )}
+            </p>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+              <MolduraDoExemplo rotulo={t("Computer", "Computador")}>
+                <div className="grid gap-y-(--espaco-entre-campos) bg-card p-6">
+                  <Campo rotulo="E-mail" type="email" defaultValue="ana.lima@exemplo.com.br" />
+                  <AcoesDoCard divisor={false}>
+                    <Button variant="secondary">{t("Cancel", "Cancelar")}</Button>
+                    <Button>{t("Save", "Salvar")}</Button>
+                  </AcoesDoCard>
+                </div>
+              </MolduraDoExemplo>
+              <MolduraDoExemplo rotulo={t("Phone", "Celular")}>
+                <div data-tela="celular" className="grid gap-2 bg-card p-4">
+                  <p className="m-0 text-label text-muted-foreground">{t("One button", "Um botão")}</p>
+                  <AcoesDoCard divisor={false}>
+                    <Button>{t("Continue", "Continuar")}</Button>
+                  </AcoesDoCard>
+                  <p className="m-0 mt-4 text-label text-muted-foreground">{t("Two buttons", "Dois botões")}</p>
+                  <AcoesDoCard divisor={false}>
+                    <Button variant="secondary">{t("Cancel", "Cancelar")}</Button>
+                    <Button>{t("Save", "Salvar")}</Button>
+                  </AcoesDoCard>
+                </div>
+              </MolduraDoExemplo>
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<form>
+  {/* campos */}
+  <AcoesDoCard divisor={false}>
+    <Button variant="secondary">Cancelar</Button>  {/* secundária antes */}
+    <Button type="submit">Salvar</Button>          {/* principal por último, na ponta direita */}
+  </AcoesDoCard>
+</form>`}</code></pre>
+          </ShowcaseCard>
+        </SubSection>
+
         <SubSection title={t("Soft (light pink)", "Suave (rosa clarinho)")}>
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>
@@ -317,7 +362,7 @@ function FormShowcaseBase() {
           <div id="password" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-5 text-body-sm leading-relaxed text-muted-foreground">
-              {t("Password and confirmation fields, each with a show/hide button. Strength in four bars plus a text label, calculated from the requirements met. The hint list gives each requirement a green check as soon as it is met; the icon changes shape and screen readers hear \"met\", so colour is never the only signal. The confirmation shows whether the passwords match after the person types.", "Campos de senha e de confirmação, cada um com botão de exibir/ocultar. Força em quatro barras mais um rótulo em texto, calculada pelos requisitos atendidos. A lista de dicas dá um check verde a cada requisito assim que ele é atendido; o ícone muda de forma e o leitor de tela ouve \"atendido\", então a cor nunca é o único sinal. A confirmação mostra se as senhas coincidem depois que a pessoa digita.")}
+              {t("Password and confirmation fields, each with a show/hide button. Strength in four bars plus a text label, calculated from the requirements met. The hint list gives each requirement a green check as soon as it is met; the icon changes shape and screen readers hear \"met\", so colour is never the only signal. The confirmation shows whether the passwords match after the person types. The hint box uses the very light grey of the window bands (--painel-lateral-faixa) and the empty strength bars use graphite 100 (--graphite-100): light, so the guidance does not weigh on the form.", "Campos de senha e de confirmação, cada um com botão de exibir/ocultar. Força em quatro barras mais um rótulo em texto, calculada pelos requisitos atendidos. A lista de dicas dá um check verde a cada requisito assim que ele é atendido; o ícone muda de forma e o leitor de tela ouve \"atendido\", então a cor nunca é o único sinal. A confirmação mostra se as senhas coincidem depois que a pessoa digita. A caixa de dicas usa o cinza bem claro da faixa das janelas (--painel-lateral-faixa) e as barras vazias da força usam o grafite 100 (--graphite-100): claros, para a orientação não pesar no formulário.")}
             </p>
             <p className="mb-4 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Try it: create and confirm", "Experimente: criar e confirmar")}</p>
             {/* Na grade de campos: Senha com a largura do Nome completo e Confirmar senha ao lado (computador). */}
@@ -354,16 +399,23 @@ const [confirmacao, setConfirmacao] = useState("");
 
         <SubSection title="Textarea">
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-1" className="text-body-sm font-medium text-foreground">{t("Message", "Mensagem")}</label>
-                <Textarea id="textarea-demo-1" placeholder={t("Write your message here...", "Escreva sua mensagem aqui...")} rows={4} />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-2" className="text-body-sm font-medium text-foreground">{t("Notes", "Notas")}</label>
-                <Textarea id="textarea-demo-2" placeholder={t("Add notes...", "Adicione notas...")} rows={4} disabled />
-              </div>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "The text box starts with 2 lines (64 px) and grows one line at a time while the person writes, up to 5 lines (136 px). From there it stops growing and the text scrolls inside. The growth is smooth (--duration-fast); with reduced motion, the height changes without animation. rows only changes the start (rows={3} starts with 3 lines); the 5-line limit always applies. With maxLength, contador shows “120 de 500” below.",
+                "A caixa de texto começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px). Daí em diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com “menos movimento”, a altura muda sem animação. rows muda só o começo (rows={3} começa com 3 linhas); o limite de 5 linhas vale sempre. Com maxLength, contador mostra “120 de 500” embaixo.",
+              )}
+            </p>
+            <div className="grid grid-cols-1 items-start gap-x-6 gap-y-(--espaco-entre-campos) md:grid-cols-2">
+              <Campo id="textarea-demo-1" rotulo={t("Message", "Mensagem")}>
+                {p => <Textarea {...p} maxLength={500} contador placeholder={t("Write your message here", "Escreva sua mensagem aqui")} />}
+              </Campo>
+              <Campo id="textarea-demo-2" rotulo={t("Notes", "Notas")} ajuda={t("Disabled: not available now.", "Desabilitado: indisponível agora.")}>
+                {p => <Textarea {...p} disabled placeholder={t("Add notes", "Adicione notas")} />}
+              </Campo>
             </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<Campo rotulo="Mensagem">
+  {p => <Textarea {...p} maxLength={500} contador />}  {/* 2 linhas, cresce até 5 */}
+</Campo>`}</code></pre>
           </ShowcaseCard>
         </SubSection>
 

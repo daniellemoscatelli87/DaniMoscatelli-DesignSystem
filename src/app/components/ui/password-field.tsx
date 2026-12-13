@@ -18,7 +18,8 @@ import { cn } from "./utils";
  *   GradeDeCampos), Senha e Confirmar senha ficam lado a lado, cada uma com a largura de uma coluna da grade (a mesma de
  *   um campo como Nome completo), com a força e as dicas embaixo da Senha. Sem espaço, uma embaixo da outra. O espaço
  *   entre elas segue os tokens do espaço entre campos. Dentro de uma GradeDeCampos, ocupa a linha inteira.
- * - A caixa "Para criar sua senha, use:" é cinza clara (--muted), sem borda: é uma orientação, não um aviso.
+ * - A caixa "Para criar sua senha, use:" é cinza bem clara, no mesmo tom da faixa das janelas (--painel-lateral-faixa),
+ *   sem borda: é uma orientação, não um aviso. As barras vazias da força ficam no grafite 100, o cinza claro seguinte.
  * - Erros do formulário (opcionais): erroSenha e erroConfirmacao marcam o campo (aria-invalid) e mostram o
  *   texto com ícone logo abaixo dele, ligado por aria-describedby; idSenha e idConfirmacao permitem levar o foco ao campo
  *   (por exemplo, pelo resumo de erros do cadastro). Sem essas props, nada muda.
@@ -169,7 +170,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         {/* Força da senha */}
         <div className="flex gap-1" aria-hidden>
           {[1, 2, 3, 4].map((n) => (
-            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[var(--graphite-200)] dark:bg-[var(--graphite-700)]")} />
+            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[var(--graphite-100)] dark:bg-[var(--graphite-700)]")} />
           ))}
         </div>
         <p id={forcaId} className="text-body-sm text-muted-foreground" aria-live="polite">
@@ -177,7 +178,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         </p>
 
         {/* Dicas de preenchimento */}
-        <div id={dicasId} className="rounded-md bg-muted p-4">
+        <div id={dicasId} className="rounded-md bg-[var(--painel-lateral-faixa)] p-4">
           <p className="mb-2 text-body-sm font-semibold text-foreground">{textos.dicaTitulo}</p>
           <ul className="flex flex-col gap-1">
             {regras.map((r, i) => (

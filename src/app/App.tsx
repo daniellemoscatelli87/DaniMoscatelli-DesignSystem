@@ -175,6 +175,7 @@ const ptLabels: Record<string, string> = {
   "Consent box": "Caixa de consentimento",
   "Field with button": "Campo com botão",
   "Soft button": "Botão suave",
+  "Action alignment": "Alinhamento das ações",
   "Error page (404)": "Página de erro (404)",
   "How to use": "Como usar",
   "Variations": "Variações",
@@ -547,6 +548,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "buttons", label: "Buttons", icon: MousePointer2,
         items: [
           { id: "buttons",        label: "Button Variants", sectionId: "buttons" },
+          { id: "botoes-alinhamento", label: "Action alignment", sectionId: "buttons" },
           { id: "botao-suave",    label: "Soft button",     sectionId: "buttons" },
           { id: "inputs",         label: "Form Controls",   sectionId: "buttons" },
           { id: "password",       label: "Password",        sectionId: "buttons" },

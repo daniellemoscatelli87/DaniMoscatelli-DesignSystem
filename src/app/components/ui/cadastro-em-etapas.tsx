@@ -286,9 +286,8 @@ type BarraDaEtapaProps = {
 };
 
 function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carregando = false, textoCarregando = "Salvando…", desativado = false, descricaoDoContinuar, children, className }: BarraDaEtapaProps) {
-  // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal);
-  // numa janela, Voltar vai para a esquerda e Continuar fica à direita, como nas ações de toda janela. Sempre lado a
-  // lado, nunca um embaixo do outro: em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha, metade
+  // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal),
+  // também numa janela, como nas ações de toda janela e de todo formulário. Sempre lado a lado, nunca um embaixo do outro: em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha, metade
   // cada (rótulos de até duas palavras). Um botão só fica à direita (no celular, na largura toda).
   const botao = "flex-[1_1_0%] min-w-0 @min-[30rem]/etapa:min-w-40 @min-[30rem]/etapa:flex-none";
   // Presa ao pé da tela quando o formulário é mais alto que a tela: a marca logo depois da barra sai da tela e a barra
@@ -321,7 +320,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-nowrap justify-end gap-3 in-data-[janela]:justify-between [&>:only-child]:ml-auto rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-nowrap justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
           className,
         )}
       >

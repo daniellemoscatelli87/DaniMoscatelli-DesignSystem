@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Building2, CircleCheck, Hourglass, Laptop, Send, Store, Trash2, User } from "lucide-react";
 import { useI18n } from "../../i18n";
-import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
+import { SectionBlock, ShowcaseCard } from "./shared/SectionBlock";
 import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
 import { DataTable, Mono, SubTitle } from "./shared/Guidance";
 import { LinhaDeLista } from "../ui/linha-de-lista";
@@ -20,6 +20,7 @@ import { BotaoDeEnvio, type EstadoDoEnvio } from "../ui/botao-de-envio";
 import { TabelaAdaptavel } from "../ui/tabela-adaptavel";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
 import { EstadoVazio } from "../ui/estado-vazio";
@@ -66,12 +67,12 @@ function DemoCampos() {
           <CampoDeEmail id="demo-email" rotulo="E-mail" obrigatorio valor={email} onValorChange={setEmail} erro={erroEmail} ajuda={t("Type “ana@g” to see the suggestions.", "Digite “ana@g” para ver as sugestões.")} />
           <CampoDeTelefone rotulo={t("Phone / WhatsApp", "Telefone / WhatsApp")} valor={tel} onValorChange={setTel} />
           <CampoDeCnpj rotulo="CNPJ" valor={cnpj} onValorChange={setCnpj} erro={erroCnpj} ajuda={t("Only the numbers; the mask is automatic.", "Só os números; a máscara é automática.")} />
-          <Campo rotulo={t("Message", "Mensagem")} inteiro ajuda={t("Up to 500 characters.", "Até 500 caracteres.")}>
-            {p => <Textarea {...p} rows={3} className="bg-card text-body" />}
+          <Campo rotulo={t("Message", "Mensagem")} inteiro>
+            {p => <Textarea {...p} maxLength={500} contador className="bg-card text-body" />}
           </Campo>
         </GradeDeCampos>
         <div id="demo-local" tabIndex={-1} className="outline-none"><CampoEstadoCidade uf={uf} cidade={cidade} onChange={(u, c) => { setUf(u); setCidade(c); }} carregarCidades={carregarCidadesDeExemplo} obrigatorio erro={erroLocal} /></div>
-        <Panel><Button type="submit">{t("Check form", "Conferir formulário")}</Button></Panel>
+        <AcoesDoCard divisor={false}><Button type="submit">{t("Check form", "Conferir formulário")}</Button></AcoesDoCard>
       </form>
     </ShowcaseCard>
   );
@@ -310,7 +311,7 @@ function DemoCep() {
   return (
     <ShowcaseCard>
       <GradeDeCampos className="max-w-2xl">
-        <CampoDeCep inteiro valor={cep} onValorChange={setCep} buscar={buscaDeCepDeExemplo} onEndereco={preencher} ajuda={t("Type any 8 numbers, like 80000-000. 00000-000 shows the not-found state.", "Digite 8 números quaisquer, como 80000-000. 00000-000 mostra o CEP não encontrado.")} />
+        <CampoDeCep inteiro valor={cep} onValorChange={setCep} buscar={buscaDeCepDeExemplo} onEndereco={preencher} textos={{ encontrado: t("Address filled in", "Endereço preenchido"), confira: t("Check number and complement.", "Confira número e complemento.") }} ajuda={t("Type any 8 numbers, like 80000-000. 00000-000 shows the not-found state.", "Digite 8 números quaisquer, como 80000-000. 00000-000 mostra o CEP não encontrado.")} />
         <Campo rotulo={t("Street", "Endereço")} inteiro autoComplete="address-line1" value={rua} onChange={e => setRua(e.target.value)} placeholder={t("Street, avenue…", "Rua, avenida…")} />
         <Campo rotulo={t("Number", "Número")} inputMode="numeric" autoComplete="off" value={numero} onChange={e => setNumero(e.target.value)} />
         <Campo rotulo={t("Complement", "Complemento")} opcional autoComplete="address-line2" value={complemento} onChange={e => setComplemento(e.target.value)} placeholder={t("Apartment, room…", "Apartamento, sala…")} />
@@ -446,8 +447,8 @@ function CamposShowcaseBase() {
         id="campos-cep"
         titulo={t("CEP that fills in the address", "CEP que preenche o endereço")}
         quando={t(
-          "In every form with a CEP (Brazilian postcode): the person types the 8 numbers and the street, neighbourhood, city and state (UF) fill in by themselves; the fields stay editable. Beside the CEP, the link “Não sei meu CEP” opens the Correios postcode search in a new tab. While it searches, the field shows it; if the CEP does not exist or the search fails, the message says what to do (check the numbers or fill in by hand). The product does the search: pass buscar (for example buscaNoViaCep()).",
-          "Em todo formulário com CEP: a pessoa digita os 8 números e o endereço, o bairro, a cidade e a UF se preenchem sozinhos; os campos continuam editáveis. Ao lado do CEP, o link “Não sei meu CEP” abre a busca de CEP dos Correios em nova aba. Enquanto procura, o campo mostra; se o CEP não existir ou a busca falhar, a mensagem diz o que fazer (conferir os números ou preencher à mão). Quem busca é o produto: passe buscar (por exemplo, buscaNoViaCep()).",
+          "In every form with a CEP (Brazilian postcode): the person types the 8 numbers and the street, neighbourhood, city and state (UF) fill in by themselves; the fields stay editable. Beside the CEP, always (phone and computer), centred on the field box, the link “Não sei meu CEP” opens the Correios postcode search in a new tab. While it searches, the field shows it; when the address is filled in, a temporary success notice appears (at the top of the screen on the computer, at the bottom on the phone) and goes away by itself, with nothing left written under the field; if the CEP does not exist or the search fails, the message says what to do (check the numbers or fill in by hand). The product does the search: pass buscar (for example buscaNoViaCep()).",
+          "Em todo formulário com CEP: a pessoa digita os 8 números e o endereço, o bairro, a cidade e a UF se preenchem sozinhos; os campos continuam editáveis. Ao lado do CEP, sempre (celular e computador), centralizado na altura da caixa do campo, o link “Não sei meu CEP” abre a busca de CEP dos Correios em nova aba. Enquanto procura, o campo mostra; quando o endereço é preenchido, aparece um aviso temporário de sucesso (no topo da tela no computador, embaixo no celular), que some sozinho, sem deixar nada escrito embaixo do campo; se o CEP não existir ou a busca falhar, a mensagem diz o que fazer (conferir os números ou preencher à mão). Quem busca é o produto: passe buscar (por exemplo, buscaNoViaCep()).",
         )}
         arquivo="ui/campo-de-cep.tsx · ui/campo-estado-cidade.tsx"
         nomes={["CampoDeCep", "buscaNoViaCep", "mascaraCep", "cepCompleto", "CampoEstadoCidade"]}
@@ -457,6 +458,7 @@ function CamposShowcaseBase() {
         faca={[
           t("Put the CEP first, before the street, so the rest fills in by itself.", "Ponha o CEP primeiro, antes do endereço, para o resto se preencher sozinho."),
           t("Leave the filled fields editable and ask for the number and complement.", "Deixe os campos preenchidos editáveis e peça o número e o complemento."),
+          t("Mount <Toaster /> once at the root of the app: the “address filled in” notice uses it.", "Monte o <Toaster /> uma vez na raiz do app: o aviso de “endereço preenchido” usa ele."),
         ]}
         naoFaca={[
           t("Don't block the form when the CEP is not found: the person fills in by hand.", "Não trave o formulário quando o CEP não for encontrado: a pessoa preenche à mão."),

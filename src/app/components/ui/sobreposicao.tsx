@@ -46,8 +46,9 @@ import {
  *                          SobreposicaoRecolhivel, e o título fica menor; o conteúdo extra continua. Volta ao tamanho
  *                          cheio quando a pessoa volta ao topo.
  *   SobreposicaoCorpo      a única área que rola.
- *   SobreposicaoAcoes      fixa na base: a secundária à esquerda e a principal à direita, sempre lado a lado (no
- *                          celular, dividindo a largura), com rótulos de até duas palavras. `ambienteSeguro` (desligado
+ *   SobreposicaoAcoes      fixa na base: no computador, juntas à direita (a principal na ponta); no celular, uma
+ *                          ação sozinha ocupa a largura toda e duas dividem a largura, lado a lado, com a mesma
+ *                          largura; rótulos de até duas palavras. `ambienteSeguro` (desligado
  *                          por padrão) põe embaixo delas o cadeado com "Ambiente seguro.": só em janelas que pedem
  *                          dados pessoais ou de pagamento.
  *   SobreposicaoRodape     nota discreta embaixo das ações (opcional), para outro aviso curto.
@@ -506,9 +507,9 @@ type SobreposicaoAcoesProps = React.ComponentProps<"div"> & {
 };
 
 /**
- * Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a
- * lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras. Uma ação só
- * fica à direita (no celular, na largura toda). O conteúdo rola por baixo do degradê, que só aparece quando ainda há
+ * Ações fixas na base. No computador (de 640 px em diante), juntas no lado direito, com a principal na ponta (escreva
+ * a secundária antes). No celular, uma ação sozinha ocupa a largura toda; com a secundária, as duas dividem a largura,
+ * lado a lado e com a mesma largura, nunca uma embaixo da outra. Rótulos de até duas palavras. O conteúdo rola por baixo do degradê, que só aparece quando ainda há
  * conteúdo abaixo.
  */
 function SobreposicaoAcoes({ className, ambienteSeguro = false, ...props }: SobreposicaoAcoesProps) {
@@ -516,8 +517,8 @@ function SobreposicaoAcoes({ className, ambienteSeguro = false, ...props }: Sobr
     <div
       data-slot="sobreposicao-acoes"
       className={cn(
-        "ds-painel-lateral__acoes flex shrink-0 flex-nowrap items-center justify-between gap-3 px-4 sm:px-8",
-        "*:min-w-0 max-sm:*:flex-1 [&>:only-child]:ml-auto",
+        "ds-painel-lateral__acoes flex shrink-0 flex-nowrap items-center justify-end gap-3 px-4 sm:px-8",
+        "*:min-w-0 max-sm:*:flex-1",
         className,
       )}
       {...props}
