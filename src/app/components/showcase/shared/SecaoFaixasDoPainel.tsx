@@ -16,7 +16,7 @@ const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" cl
   <div class="ds-painel-lateral__topo px-6 pt-5">…título e texto…</div>
   <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
   <div class="ds-painel-lateral__acoes px-6"><button type="submit">Enviar</button></div>
-  <!-- nota opcional: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
+  <!-- nota opcional, só com dados pessoais ou de pagamento: cadeado + texto, centralizada, na mesma faixa, sem linha -->
   <div class="ds-painel-lateral__rodape px-6"><svg aria-hidden="true">…cadeado…</svg> Ambiente seguro.</div>
 </aside>
 
@@ -27,8 +27,9 @@ const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" cl
 </script>
 
 <!-- Em React, o SidePanel já aplica as três classes e liga as faixas à rolagem: -->
-<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>
-<SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>`;
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>
+<!-- ambienteSeguro (desligado por padrão): só com dados pessoais ou de pagamento -->
+<SidePanelActions ambienteSeguro>…</SidePanelActions>`;
 
 /** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
 function PainelDeExemplo({ rotulo }: { rotulo: string }) {
@@ -78,7 +79,7 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       faca={[
         t("Use the full SidePanel: the bands come ready.", "Use o SidePanel completo: as faixas vêm prontas."),
         t("In plain HTML, apply the three classes together (top on the header, body on the scrolling area and actions on the button bar) and call ligarFaixasDaJanela on the body, so the bands appear only with scroll.", "Em HTML puro, aplique as três classes juntas (topo no cabeçalho, corpo na área que rola e ações na barra do botão) e chame o ligarFaixasDaJanela no corpo, para as faixas só aparecerem com rolagem."),
-        t("In the action bar, the secondary on the left and the main one on the right, side by side, labels of up to two words; the security note (lock + \"Secure environment.\") goes centred below it.", "Na barra de ação, o secundário à esquerda e o principal à direita, lado a lado, com rótulos de até duas palavras; a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
+        t("In the action bar, the secondary on the left and the main one on the right, side by side, labels of up to two words; when the window asks for personal or payment data, the security note (lock + \"Secure environment.\") goes centred below it.", "Na barra de ação, o secundário à esquerda e o principal à direita, lado a lado, com rótulos de até duas palavras; quando a janela pede dados pessoais ou de pagamento, a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
       ]}
       naoFaca={[
         t("Don't add a line (border) between the body and the action bar: the gradient already separates them.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
@@ -95,12 +96,12 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
         rows={[
           [t("When it appears", "Quando aparece"), t("Only with scroll. Top band: when the content has gone up under the header. Bottom band: while there is content below the buttons. It fades in and out in --duration-normal; with “reduce motion”, it changes without transition.", "Só com rolagem. Faixa de cima: quando o conteúdo subiu por baixo do cabeçalho. Faixa de baixo: enquanto há conteúdo abaixo dos botões. Entra e sai em --duration-normal; com “menos movimento”, troca sem transição.")],
           [t("Band colour", "Cor da faixa"), t("--painel-lateral-faixa: --graphite-50 at 50% over the card (#F6F8FA, light grey that fades to white) in light, --graphite-800 in dark. In the action bar and the note, the band is at 85% (--painel-lateral-faixa-vidro), so the blur shows through.", "--painel-lateral-faixa: --graphite-50 a 50% sobre o card (#F6F8FA, cinza claro que vai até o branco) no claro, --graphite-800 no escuro. Na barra de ação e na nota, a faixa fica a 85% (--painel-lateral-faixa-vidro), para o desfoque aparecer.")],
-          [t("Header", "Cabeçalho"), t("Full band from the top edge; the last 32 px (--space-8), below the text, are the gradient to transparent.", "Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.")],
+          [t("Header", "Cabeçalho"), t("Full band from the top edge; the last 32 px (--space-8), below the text, are the gradient to transparent. In windows (Sobreposicao and SidePanel, .ds-painel-lateral__topo--sobre), the gradient and the blur have 48 px (--space-12) and lie over the body, so the text that scrolls up fades well before the title.", "Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente. Nas janelas (Sobreposicao e SidePanel, .ds-painel-lateral__topo--sobre), o degradê e o desfoque têm 48 px (--space-12) e ficam por cima do corpo, para o texto que sobe sumir bem antes do título.")],
           [t("Action bar", "Barra de ação"), t("The mirror: 32 px of gradient from transparent, over the end of the body, then 12 px around the button on the full band.", "O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.")],
-          [t("Blur", "Desfoque"), t("12 px (--painel-lateral-desfoque) behind the action bar: it fades in with the gradient and is full at the height of the button. With “reduce transparency”, the band is solid again and without blur.", "12 px (--painel-lateral-desfoque) atrás da barra de ação: entra junto com o degradê e fica cheio na altura do botão. Com “menos transparência”, a faixa volta a ser cheia e sem desfoque.")],
+          [t("Blur", "Desfoque"), t("12 px (--painel-lateral-desfoque) behind the action bar and the window header: it fades in with the gradient and is full at the height of the button. With “reduce transparency”, the band is solid again and without blur.", "12 px (--painel-lateral-desfoque) atrás da barra de ação e do cabeçalho das janelas: entra junto com o degradê e fica cheio na altura do botão. Com “menos transparência”, a faixa volta a ser cheia e sem desfoque.")],
           [t("Body", "Corpo"), t("Scrolls on its own; 16 px at the bottom, plus 32 px when an action bar follows, so the last field comes out whole from under the gradient.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
           [t("Clicks and scroll", "Clique e rolagem"), t("Only the button takes the click: scrolling and tapping on the gradient reach the content behind it.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
-          [t("Security note (optional)", "Nota de segurança (opcional)"), t("Below the button, on the same band and with no line: lock (12 px) + \"Secure environment.\" in 11 px (--text-caption), --muted-foreground, centred, 12 px from the bottom edge. No brand name next to it.", "Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
+          [t("Security note (optional)", "Nota de segurança (opcional)"), t("Off by default (ambienteSeguro on the actions); only where the person types personal or payment data. Below the button, on the same band and with no line: lock (12 px) + \"Secure environment.\" in 11 px (--text-caption), --muted-foreground, centred, 12 px from the bottom edge. No brand name next to it.", "Desligada por padrão (ambienteSeguro nas ações); só onde a pessoa informa dados pessoais ou de pagamento. Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
         ]}
       />
     </SectionBlock>

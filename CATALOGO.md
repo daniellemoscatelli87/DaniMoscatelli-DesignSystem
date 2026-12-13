@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 162 arquivos de componentes em `src/app/components/ui/` com 495 componentes exportados · 115 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 181 tokens · 39 páginas e 295 âncoras no site (https://designsystem.danimoscatelli.com.br) · 92 propostas de componente.
+**Resumo:** 164 arquivos de componentes em `src/app/components/ui/` com 496 componentes exportados · 114 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 181 tokens · 39 páginas e 296 âncoras no site (https://designsystem.danimoscatelli.com.br) · 93 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -80,7 +80,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `AlertDialog`
   - `AlertDialogTrigger`
   - `AlertDialogPortal`
-  - `AlertDialogOverlay` (props: `className`)
+  - `AlertDialogOverlay` (props: `className`): forwardRef: o Radix passa uma ref para o fundo escurecido (sem ela, o React avisa no console).
   - `AlertDialogContent` (props: `className`)
   - `AlertDialogHeader` (props: `className`)
   - `AlertDialogFooter` (props: `className`): Rodapé da confirmação: a secundária (AlertDialogCancel) antes, a principal (AlertDialogAction) depois, na ponta direita. Sempre lado a lado, nunca um embaixo do outro; no celular, os dois dividem a largura.
@@ -248,7 +248,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### button
 
 - **Arquivo:** [src/app/components/ui/button.tsx](src/app/components/ui/button.tsx)
-- **Quando usar:** Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula. Foco pelo teclado: um contorno só, grafite (--anel-de-foco), encostado no botão, sem halo colorido; o contorno do botão não muda de cor. Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo), todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).
+- **Quando usar:** Contorno de foco só para quem usa o teclado: quem toca ou clica não vê contorno em botão nenhum, nem quando uma janela abre e o foco vai para um botão (ui/ligar-contorno-so-no-teclado.ts e a regra "Contorno só no teclado" do theme.css).
 - **Componentes:**
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
@@ -276,7 +276,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `LateralDaEtapa` (props: `icone`, `titulo`, `paragrafos`, `destaque`, `tom`, `iconeDestaque`, `className`)
   - `ListaDeRevisao` (props: `children`, `valoresAbertos`, `className`): Revisão
   - `BlocoDeRevisao` (props: `valor`, `titulo`, `nomeEtapa`, `resumo`, `onEditar`, `rotuloEditar`, `depois`, `children`)
-  - `LinhaDeDado` (props: `rotulo`, `valor`, `vazio`, `className`)
+  - `LinhaDeDado` (props: `rotulo`, `valor`, `vazio`, `icone`, `className`): LinhaDeDado: um par rótulo e valor dentro de um <dl>: o rótulo pequeno em cinza e o valor embaixo. Com `icone` (um IconeComBase tom="informativo": a linha informa e não se toca), o ícone fica à esquerda, no meio da altura das duas linhas, …
 - **Funções e constantes:** `CampoDoCadastro`
 - **Onde ver:** Feedback › Progresso (`feedback#progress`) · Peças da área administrativa › Etapas e cadastro (`pecas-admin#admin-etapas`) · Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) · e mais 5 seções (ver `catalogo.json`)
 
@@ -917,6 +917,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `HoverCardContent` (props: `className`, `align`, `sideOffset`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
+### icone-ilustrado
+
+- **Arquivo:** [src/app/components/ui/icone-ilustrado.tsx](src/app/components/ui/icone-ilustrado.tsx)
+- **Quando usar:** IconeIlustrado (um ícone em tamanho de ilustração): um ícone da família do DS (o traço da Lucide) grande, na cor de texto da marca, sobre uma mancha suave na cor de destaque clara, com um selo opcional no canto (um check, por exemplo) e três traços de brilho opcionais. Dá rosto a uma janela ou a um bloco de detalhes (um pedido entregue, um cadastro aprovado) sem desenhar uma ilustração à mão.
+- **Componentes:**
+  - `IconeIlustrado` (props: `icone`, `selo`, `brilhos`, `tamanho`, `className`)
+- **Onde ver:** Ícones › Ícone ilustrado (`icons#icone-ilustrado`) · Janelas e folhas (`sobreposicoes`, fora das seções)
+
 ### icones-complementares
 
 - **Arquivo:** [src/app/components/ui/icones-complementares.tsx](src/app/components/ui/icones-complementares.tsx)
@@ -937,7 +945,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Input (campo de digitar). Repassa a ref (forwardRef), como o Button: funciona dentro de um Radix com asChild (PopoverTrigger, FormControl) e com react-hook-form.
 - **Componentes:**
   - `Input` (props: `className`, `type`, `prefixo`, `sufixo`)
-- **Onde ver:** Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) · Templates › Configurações (`templates#template-settings`) · Templates › Equipe (`templates#template-team`) · e mais 3 seções (ver `catalogo.json`)
+- **Onde ver:** Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) · Acessibilidade › Foco (`accessibility#a11y-focus`) · Templates › Configurações (`templates#template-settings`) · e mais 4 seções (ver `catalogo.json`)
 
 ### input-otp
 
@@ -972,6 +980,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/ligar-carrossel-de-depoimentos.ts](src/app/components/ui/ligar-carrossel-de-depoimentos.ts)
 - **Quando usar:** ligarCarrosselDeDepoimentos: liga as setas do carrossel de depoimentos (classes .ds-carrossel-depoimentos do theme.css). Para páginas de HTML puro; o componente CarrosselDeDepoimentos (React) usa a mesma função. Cada seta anda um card (rolagem suave; na hora com "menos movimento") e fica desabilitada no começo ou no fim. Recebe a raiz onde procurar (padrão: o documento) ou o próprio carrossel;
 - **Funções e constantes:** `ligarCarrosselDeDepoimentos`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
+### ligar-contorno-so-no-teclado
+
+- **Arquivo:** [src/app/components/ui/ligar-contorno-so-no-teclado.ts](src/app/components/ui/ligar-contorno-so-no-teclado.ts)
+- **Quando usar:** ligarContornoSoNoTeclado (o contorno de foco dos botões só aparece para quem navega pelo teclado)
+- **Funções e constantes:** `ligarContornoSoNoTeclado`, `entradaPorPonteiro`, `focarSemContornoAoClicar`
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
 ### ligar-faixas-da-janela
@@ -1466,7 +1481,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SidePanelHeader` (props: `title`, `description`, `compactOnScroll`, `children`, `className`): Cabeçalho fixo: título (20 px no celular, 32 px a partir de 640 px), texto de apoio e um conteúdo extra opcional em `children` (por exemplo, o progresso de um cadastro).
   - `SidePanelBody`: Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê.
   - `SidePanelActions`: Barra de ação fixa na base, sem linha em cima: a secundária à esquerda e a principal à direita, sempre lado a lado (no celular, dividindo a largura). A faixa espelha o cabeçalho e só aparece quando ainda há conteúdo abaixo.
-  - `SidePanelFooter`: Nota discreta abaixo da barra de ação: cadeado + "Ambiente seguro.", centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).
+  - `SidePanelFooter`: Nota discreta abaixo da barra de ação, centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).
 - **Onde ver:** Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) · Painel lateral › Formulário de contato (`sidepanel#sidepanel-contact`) · Menu lateral › Barra superior e menu lateral (`menu-lateral#casca-do-painel`) · e mais 5 seções (ver `catalogo.json`)
 
 ### sidebar
@@ -1536,11 +1551,11 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SobreposicaoGatilho`
   - `SobreposicaoFechar` (props: `onClick`, `asChild`): Botão ou link que fecha (respeita a confirmação e o bloqueio).
   - `SobreposicaoConteudo` (props: `modelo`, `modeloNoCelular`, `alturaFixa`, `lado`, `larguraDoLateral`, `rotuloFechar`, `className`, `children`): A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.
-  - `SobreposicaoCabecalho` (props: `estado`, `titulo`, `descricao`, `compactarAoRolar`, `children`, `className`): Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
+  - `SobreposicaoCabecalho` (props: `estado`, `titulo`, `descricao`, `ilustracao`, `compactarAoRolar`, `children`, `className`): Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
   - `SobreposicaoRecolhivel` (props: `children`, `className`): Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, "Etapa 2 de 9" ou um aviso).
   - `SobreposicaoCorpo` (props: `className`, `onScroll`): Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.
-  - `SobreposicaoAcoes` (props: `className`): Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras.
-  - `SobreposicaoRodape` (props: `className`): Nota discreta embaixo das ações (cadeado + "Ambiente seguro."), centralizada.
+  - `SobreposicaoAcoes` (props: `className`, `ambienteSeguro`): Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária antes), sempre lado a lado, nunca uma embaixo da outra; no celular, as duas dividem a largura. Rótulos de até duas palavras.
+  - `SobreposicaoRodape` (props: `className`): Nota discreta embaixo das ações, centralizada. Para "Ambiente seguro.", use SobreposicaoAcoes ambienteSeguro.
 - **Funções e constantes:** `useSobreposicaoCompacta`
 - **Onde ver:** Janelas e folhas (`sobreposicoes`, fora das seções)
 
@@ -1725,7 +1740,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:404](src/app/components/showcase/TemplatesShowcase.tsx#L404) | `CabecalhoDaPagina`, `GradeDeCards`, `Nota`, `Select`, `Switch` | 7 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:578](src/app/components/showcase/TemplatesShowcase.tsx#L578) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (53)
+### 2.2 Padrões nas páginas de componentes (52)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1776,12 +1791,11 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `SecaoBeneficiosDosDoisLados` | Seções do site › Benefícios dos dois lados (`secoes-site#secoes-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
 | `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+5) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:45](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L45) |  | 2 |
 | `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Parallax (`navegacao-landing#nav-parallax`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:97](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L97) |  | 2 |
-| `DetalhesDoItem`<br>3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular O estado do pedido fica acima do título. | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:218](src/app/components/showcase/SobreposicoesShowcase.tsx#L218) | `Button`, `Card`, `ChipDeEstado`, `LinhaDeDado`, `Sobreposicao`, `SobreposicaoAcoes`, `SobreposicaoCabecalho`, `SobreposicaoConteudo` +3 | 1 |
-| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:395](src/app/components/showcase/SobreposicoesShowcase.tsx#L395) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
-| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:464](src/app/components/showcase/SobreposicoesShowcase.tsx#L464) | `Button`, `Progress`, `Skeleton` | 4 |
-| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:492](src/app/components/showcase/SobreposicoesShowcase.tsx#L492) |  | 8 |
-| `ContactPanelDemo`<br>Variante: formulário de contato do site | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:41](src/app/components/showcase/SidePanelShowcase.tsx#L41) | `Button`, `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelClose`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader` +1 | 9 |
-| `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:34](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L34) | `Button`, `Campo`, `GradeDeCampos` | 1 |
+| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:401](src/app/components/showcase/SobreposicoesShowcase.tsx#L401) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
+| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:470](src/app/components/showcase/SobreposicoesShowcase.tsx#L470) | `Button`, `Progress`, `Skeleton` | 4 |
+| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:498](src/app/components/showcase/SobreposicoesShowcase.tsx#L498) |  | 8 |
+| `ContactPanelDemo`<br>Variante: formulário de contato do site | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:42](src/app/components/showcase/SidePanelShowcase.tsx#L42) | `Button`, `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelClose`, `SidePanelContent`, `SidePanelHeader`, `SidePanelTrigger` | 9 |
+| `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:35](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L35) | `Button`, `Campo`, `GradeDeCampos` | 1 |
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:178](src/app/components/showcase/StepperShowcase.tsx#L178) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal` +7 | 1 |
 | `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:315](src/app/components/showcase/StepperShowcase.tsx#L315) |  | 1 |
 
@@ -1803,13 +1817,13 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `HierarchyDemo`<br>Button hierarchy | Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) | [src/app/components/showcase/UsabilityShowcase.tsx:220](src/app/components/showcase/UsabilityShowcase.tsx#L220) | `Button` | 1 |
 | `Descoberta` | Tom de voz e UX writing | [src/app/components/showcase/EscritaDeInteligencia.tsx:32](src/app/components/showcase/EscritaDeInteligencia.tsx#L32) |  | 4 |
 | `EscritaDeInteligencia` | Tom de voz e UX writing | [src/app/components/showcase/EscritaDeInteligencia.tsx:75](src/app/components/showcase/EscritaDeInteligencia.tsx#L75) | `Dica`, `GradeDeCards` | 8 |
-| `ContrastTable` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:69](src/app/components/showcase/AccessibilityShowcase.tsx#L69) |  | 3 |
-| `ContrastChecker` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:123](src/app/components/showcase/AccessibilityShowcase.tsx#L123) |  | 1 |
-| `FocusDemo`<br>Focus | Acessibilidade › Foco (`accessibility#a11y-focus`) | [src/app/components/showcase/AccessibilityShowcase.tsx:186](src/app/components/showcase/AccessibilityShowcase.tsx#L186) | `Button` | 1 |
-| `TabsDemo`<br>Keyboard: roving tablist | Acessibilidade › Teclado (`accessibility#a11y-keyboard`) | [src/app/components/showcase/AccessibilityShowcase.tsx:211](src/app/components/showcase/AccessibilityShowcase.tsx#L211) |  | 2 |
-| `FormDemo`<br>Forms | Acessibilidade › Formulários e rótulos (`accessibility#a11y-forms`) | [src/app/components/showcase/AccessibilityShowcase.tsx:267](src/app/components/showcase/AccessibilityShowcase.tsx#L267) |  | 1 |
-| `MotionDemo`<br>Motion | Acessibilidade › Motion (`accessibility#a11y-motion`) | [src/app/components/showcase/AccessibilityShowcase.tsx:330](src/app/components/showcase/AccessibilityShowcase.tsx#L330) |  | 2 |
-| `Checklist` | Acessibilidade › Checklist (`accessibility#a11y-checklist`) | [src/app/components/showcase/AccessibilityShowcase.tsx:381](src/app/components/showcase/AccessibilityShowcase.tsx#L381) |  | 2 |
+| `ContrastTable` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:70](src/app/components/showcase/AccessibilityShowcase.tsx#L70) |  | 3 |
+| `ContrastChecker` | Acessibilidade › Contraste (`accessibility#a11y-contrast`) | [src/app/components/showcase/AccessibilityShowcase.tsx:124](src/app/components/showcase/AccessibilityShowcase.tsx#L124) |  | 1 |
+| `FocusDemo`<br>Focus | Acessibilidade › Foco (`accessibility#a11y-focus`) | [src/app/components/showcase/AccessibilityShowcase.tsx:187](src/app/components/showcase/AccessibilityShowcase.tsx#L187) | `Button`, `Input` | 1 |
+| `TabsDemo`<br>Keyboard: roving tablist | Acessibilidade › Teclado (`accessibility#a11y-keyboard`) | [src/app/components/showcase/AccessibilityShowcase.tsx:209](src/app/components/showcase/AccessibilityShowcase.tsx#L209) |  | 2 |
+| `FormDemo`<br>Forms | Acessibilidade › Formulários e rótulos (`accessibility#a11y-forms`) | [src/app/components/showcase/AccessibilityShowcase.tsx:265](src/app/components/showcase/AccessibilityShowcase.tsx#L265) |  | 1 |
+| `MotionDemo`<br>Motion | Acessibilidade › Motion (`accessibility#a11y-motion`) | [src/app/components/showcase/AccessibilityShowcase.tsx:328](src/app/components/showcase/AccessibilityShowcase.tsx#L328) |  | 2 |
+| `Checklist` | Acessibilidade › Checklist (`accessibility#a11y-checklist`) | [src/app/components/showcase/AccessibilityShowcase.tsx:379](src/app/components/showcase/AccessibilityShowcase.tsx#L379) |  | 2 |
 | `GradientControls`<br>Inline control panel — lives inside the card, outside the preview | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:158](src/app/components/showcase/BackgroundsShowcase.tsx#L158) | `Dica` | 1 |
 | `GradientAnimCard`<br>Dedicated card for Gradient Animation — combines preview + controls + docs | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:208](src/app/components/showcase/BackgroundsShowcase.tsx#L208) | `Button`, `Dica`, `SegmentedControl` | 3 |
 | `BigBangCard`<br>BIG BANG CARD — previews with controls | Fundos › Vórtice (`backgrounds#vortex-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1112](src/app/components/showcase/BackgroundsShowcase.tsx#L1112) | `SegmentedControl` | 3 |
@@ -1887,7 +1901,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:737](src/app/components/showcase/FeedbackShowcase.tsx#L737) | `Skeleton` | 7 |
 | Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:814](src/app/components/showcase/FeedbackShowcase.tsx#L814) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
-| Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:131](src/app/components/showcase/IconsShowcase.tsx#L131) |  | 7 |
+| Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:132](src/app/components/showcase/IconsShowcase.tsx#L132) |  | 7 |
 | Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:217](src/app/components/showcase/OverlaysShowcase.tsx#L217) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
 | Overlays › Accordion (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:345](src/app/components/showcase/OverlaysShowcase.tsx#L345) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:200](src/app/components/showcase/SitePatternsShowcase.tsx#L200) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
@@ -1911,7 +1925,7 @@ Todos em [src/styles/theme.css](src/styles/theme.css). No código, use sempre o 
 - `--primary-text`: `--crimson-500 (#B82828)` → `--crimson-300 (#E88080)`
 - `--primary-muted`: `#FAE4E4` → `rgba(212, 77, 77, 0.15)`
 - `--primary-muted-foreground`: `--crimson-400 (#D44D4D)` → `--crimson-300 (#E88080)`
-- `--ring`: `rgba(212, 77, 77, 0.35)` → `rgba(212, 77, 77, 0.4)`
+- `--ring`: `--anel-de-foco (#495669)`
 
 ### 3.1 Escalas de cor (primitivas)
 
@@ -1983,9 +1997,9 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--input-borda-largura` | `2px` | igual |  |
 | `--campo-borda-foco` | `--graphite-500 (#495669)` | `--graphite-300 (#8898B0)` | foco no escuro: 5,6:1 no card escuro |
 | `--campo-fundo-foco` | `color-mix(in srgb, var(--graphite-50) 60%, var(--card))` | `color-mix(in srgb, var(--graphite-700) 55%, transparent)` |  |
-| `--anel-de-foco` | `--campo-borda-foco (#495669)` | igual |  |
+| `--anel-de-foco` | `--campo-borda-foco (#495669)` | igual | grafite 300 no escuro |
 | `--switch-background` | `--graphite-400 (#627288)` | igual | interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho |
-| `--ring` | `rgba(212, 77, 77, 0.35)` | `rgba(212, 77, 77, 0.4)` |  |
+| `--ring` | `--anel-de-foco (#495669)` | igual |  |
 | `--destructive` | `--crimson-400 (#D44D4D)` | igual |  |
 | `--destructive-foreground` | `#FFFFFF` | igual |  |
 | `--sobreposicao` | `color-mix(in srgb, var(--graphite-950) 50%, transparent)` | igual |  |
@@ -2133,7 +2147,7 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:143](src/app/components/showcase/GridShowcase.tsx#L143)
 - **Grid e espaçamento: como usar** — Grid e espaçamento › Como usar (`grid#grid-uso`) · [src/app/components/showcase/GridShowcase.tsx:244](src/app/components/showcase/GridShowcase.tsx#L244)
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:287](src/app/components/showcase/GridShowcase.tsx#L287)
-- **Contraste mínimo (WCAG 2.2 AA)** — Acessibilidade › Contraste (`accessibility#a11y-contrast`) · [src/app/components/showcase/AccessibilityShowcase.tsx:443](src/app/components/showcase/AccessibilityShowcase.tsx#L443)
+- **Contraste mínimo (WCAG 2.2 AA)** — Acessibilidade › Contraste (`accessibility#a11y-contrast`) · [src/app/components/showcase/AccessibilityShowcase.tsx:441](src/app/components/showcase/AccessibilityShowcase.tsx#L441)
 - **Respeitar a preferência por menos movimento** — Acessibilidade › Motion (`accessibility#a11y-motion`) · [src/app/components/showcase/AccessibilityShowcase.tsx:545](src/app/components/showcase/AccessibilityShowcase.tsx#L545)
 - **Durações e curvas oficiais de movimento** — Motion Design › Tokens de movimento (`motion#motion-tokens`) · [src/app/components/showcase/MotionShowcase.tsx:1034](src/app/components/showcase/MotionShowcase.tsx#L1034)
 - **Ações destrutivas: confirmação e desfazer** — Usabilidade › Ações destrutivas (`usability#ux-destructive`) · [src/app/components/showcase/UsabilityShowcase.tsx:378](src/app/components/showcase/UsabilityShowcase.tsx#L378)
@@ -2253,6 +2267,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Nota](propostas/2026-12-11-nota.md) | `Nota em src/app/components/ui/nota.tsx` | proposta |
 | [Sem viúvas (12/12/2026)](propostas/2026-12-12-sem-viuvas.md) | — | sem status |
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
+| [Ícone ilustrado](propostas/2026-12-13-icone-ilustrado.md) | `IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx` | proposta |
 
 ## 6. Páginas e âncoras do site
 
@@ -2278,7 +2293,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `charts` Gráficos · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `data-tokens` Tokens · `grade-de-miniaturas` Grade de miniaturas
 - **Feedback** (`feedback`): `alerts` Alertas · `titulo-e-descricao` Mensagem do alerta · `alerta-com-acao` Alerta com ação · `nota` Nota · `toasts` Avisos temporários · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
-- **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens
+- **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icone-ilustrado` Ícone ilustrado · `icon-library` Biblioteca · `icons-tokens` Tokens
 - **Overlays** (`overlays`): `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `janelas-e-cabecalho` Janela e busca de comandos · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `tooltip-menu-da-conta` 6. Tooltip do menu da conta · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha (breadcrumb)
 - **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo

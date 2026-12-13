@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import {
-  AppWindow, BarChart3, Bell, ClipboardList, Eye, FileText, Inbox, Lock, Maximize2, PanelBottom, PanelRight, PencilLine,
-  RefreshCw, Settings2, SlidersHorizontal, Smartphone, X,
+  AppWindow, BarChart3, Bell, Check, ChevronRight, CircleCheck, ClipboardList, Coins, CreditCard, Eye, FileText, Inbox, Lock, MapPin, Maximize2,
+  MessageSquare, Package, PanelBottom, PanelRight, PencilLine, RefreshCw, Settings2, SlidersHorizontal, Smartphone, User, X,
 } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -12,7 +12,7 @@ import {
 } from "./shared/DocDeComponente";
 import {
   Sobreposicao, SobreposicaoGatilho, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCabecalho, SobreposicaoRecolhivel,
-  SobreposicaoCorpo, SobreposicaoAcoes, SobreposicaoRodape, type ModeloDeSobreposicao,
+  SobreposicaoCorpo, SobreposicaoAcoes, type ModeloDeSobreposicao,
 } from "../ui/sobreposicao";
 import { Button } from "../ui/button";
 import { Campo, GradeDeCampos } from "../ui/campo";
@@ -27,6 +27,7 @@ import { BarraDeNumeros } from "../ui/barra-de-numeros";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Card, CardContent } from "../ui/card";
 import { IconeComBase } from "../ui/painel-dados";
+import { IconeIlustrado } from "../ui/icone-ilustrado";
 import {
   MolduraDoCadastro, ProgressoDoCadastro, AvisoDeObrigatorios, EtapaDoCadastro, BarraDaEtapa, LinhaDeDado,
 } from "../ui/cadastro-em-etapas";
@@ -213,40 +214,46 @@ function CadastroEmJanela() {
 }
 
 /* ── 3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular ──
-   O estado do pedido fica acima do título. "Comprovante" é um botão link com ícone, em duas variações: no cabeçalho,
-   como barra de ferramentas, ou no fim do conteúdo do pedido. */
-function DetalhesDoItem({ comprovante = "cabecalho" }: { comprovante?: "cabecalho" | "conteudo" }) {
+   O estado do pedido fica acima do título e a ilustração (IconeIlustrado) à direita dele. "Comprovante" é uma faixa
+   clicável na cor de destaque clara (Button suave, largura toda), logo abaixo do cabeçalho; os dados vêm numa lista
+   com ícone em base cinza (LinhaDeDado com IconeComBase informativo) e divisórias. */
+function DetalhesDoItem() {
   const { t } = useI18n();
-  /* No toque, o botão link mantém a área de 44 px, mas as margens negativas fazem ela não ocupar lugar: no cabeçalho, o
-     Comprovante fica colado à descrição e o conteúdo começa no ritmo normal, sem vão. */
-  const botaoComprovante = (
-    <Button variant="link" className="h-auto px-0 has-[>svg]:px-0 max-sm:-my-3 pointer-coarse:-my-3"><FileText aria-hidden />{t("Receipt", "Comprovante")}</Button>
-  );
+  const dados: { icone: React.ReactNode; rotulo: string; valor?: string; vazio?: string }[] = [
+    { icone: <User aria-hidden />, rotulo: t("Customer", "Cliente"), valor: "Ana Lima" },
+    { icone: <CreditCard aria-hidden />, rotulo: t("Payment", "Pagamento"), valor: t("Card, 2 instalments", "Cartão, 2 parcelas") },
+    { icone: <Coins aria-hidden />, rotulo: t("Total", "Total"), valor: "R$ 389,90" },
+    { icone: <MapPin aria-hidden />, rotulo: t("Delivery", "Entrega"), valor: "Rua das Flores, 120" },
+    { icone: <MessageSquare aria-hidden />, rotulo: t("Notes", "Observações"), vazio: t("None", "Nenhuma") },
+  ];
   return (
     <Sobreposicao>
-      <Abrir icone={<Eye aria-hidden />}>{comprovante === "cabecalho" ? t("Receipt in the header", "Comprovante no cabeçalho") : t("Receipt in the content", "Comprovante no conteúdo")}</Abrir>
+      <Abrir icone={<Eye aria-hidden />}>{t("See the order", "Ver o pedido")}</Abrir>
       <SobreposicaoConteudo modelo="grande" modeloNoCelular="inferior" rotuloFechar={t("Close details", "Fechar detalhes")}>
         <SobreposicaoCabecalho
-          estado={<ChipDeEstado tom="sucesso">{t("Delivered", "Entregue")}</ChipDeEstado>}
+          estado={<ChipDeEstado tom="sucesso" icone={<CircleCheck />}>{t("Delivered", "Entregue")}</ChipDeEstado>}
           titulo={t("Order 1042", "Pedido 1042")}
           descricao={t("Placed on 3 March at 14:20.", "Feito em 3 de março, às 14h20.")}
-        >
-          {comprovante === "cabecalho" && (
-            <div role="toolbar" aria-label={t("Order actions", "Ações do pedido")} className="-mt-1 flex flex-wrap items-center gap-4">
-              {botaoComprovante}
-            </div>
-          )}
-        </SobreposicaoCabecalho>
+          ilustracao={<IconeIlustrado icone={<Package />} selo={<Check />} />}
+        />
         <SobreposicaoCorpo>
-          <div className="flex flex-col gap-6 pb-4">
-            <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <LinhaDeDado rotulo={t("Customer", "Cliente")} valor="Ana Lima" />
-              <LinhaDeDado rotulo={t("Payment", "Pagamento")} valor={t("Card, 2 instalments", "Cartão, 2 parcelas")} />
-              <LinhaDeDado rotulo={t("Total", "Total")} valor="R$ 389,90" />
-              <LinhaDeDado rotulo={t("Delivery", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
-              <LinhaDeDado rotulo={t("Notes", "Observações")} vazio={t("None", "Nenhuma")} />
+          <div className="flex flex-col gap-6 pb-2">
+            <Button variant="suave" forma="quadrado" size="lg" className="group w-full justify-start">
+              <FileText aria-hidden className="size-5" />
+              {t("Receipt", "Comprovante")}
+              <ChevronRight aria-hidden className="ml-auto transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] group-hover:translate-x-1 motion-reduce:transition-none" />
+            </Button>
+            <dl className="m-0 divide-y divide-border [&>*]:py-3 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+              {dados.map((d) => (
+                <LinhaDeDado
+                  key={d.rotulo}
+                  icone={<IconeComBase tom="informativo">{d.icone}</IconeComBase>}
+                  rotulo={d.rotulo}
+                  valor={d.valor}
+                  vazio={d.vazio}
+                />
+              ))}
             </dl>
-            {comprovante === "conteudo" && <div className="flex border-t border-border pt-4 max-sm:pt-7 pointer-coarse:pt-7">{botaoComprovante}</div>}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
@@ -343,7 +350,6 @@ function EdicaoNoPainel() {
           <SobreposicaoFechar asChild><Button variant="secondary" disabled={salvando}>{t("Cancel", "Cancelar")}</Button></SobreposicaoFechar>
           <Button onClick={salvar} carregando={salvando} textoCarregando={t("Saving…", "Salvando…")} disabled={!alterado}>{t("Save", "Salvar")}</Button>
         </SobreposicaoAcoes>
-        <SobreposicaoRodape><Lock aria-hidden />{t("Secure environment.", "Ambiente seguro.")}</SobreposicaoRodape>
       </SobreposicaoConteudo>
     </Sobreposicao>
   );
@@ -590,7 +596,7 @@ export function SobreposicoesShowcase() {
                 { nome: t("Close button", "Botão fechar"), descricao: t("Always present, top right, 36 px (44 px of touch area).", "Sempre presente, no canto superior direito, com 36 px (44 px de área de toque)."), seletor: '[data-parte="fechar"]' },
                 { nome: t("Body", "Corpo"), descricao: t("The only area that scrolls.", "A única área que rola."), seletor: '[data-parte="corpo"]' },
                 { nome: t("Actions", "Ações"), descricao: t("Fixed at the bottom: the secondary action on the left and the main one on the right, always side by side (on the phone they split the width); labels of up to two words; only one filled button.", "Fixas na base: a ação secundária à esquerda e a principal à direita, sempre lado a lado (no celular, dividem a largura); rótulos de até duas palavras; só um botão cheio."), seletor: '[data-parte="acoes"]' },
-                { nome: t("Footer note", "Nota do rodapé"), descricao: t("Optional. A discreet note under the actions, such as \"Secure environment.\".", "Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\"."), seletor: '[data-parte="rodape"]' },
+                { nome: t("Secure environment", "Ambiente seguro"), descricao: t("Optional and off by default (ambienteSeguro on the actions). The lock with \"Secure environment.\" under the actions, only in windows that ask for personal or payment data.", "Opcional e desligada por padrão (ambienteSeguro nas ações). O cadeado com \"Ambiente seguro.\" embaixo das ações, só em janelas que pedem dados pessoais ou de pagamento."), seletor: '[data-parte="rodape"]' },
               ]}
             />
           ),
@@ -620,10 +626,18 @@ export function SobreposicoesShowcase() {
                 legenda={t("SobreposicaoCabecalho (the header)", "SobreposicaoCabecalho (o cabeçalho)")}
                 atributos={[
                   { prop: "titulo", nome: t("Title", "Título"), uso: "obrigatorio", descricao: t("Short; says what the window is.", "Curto; diz o que é a janela.") },
+                  { prop: "ilustracao", nome: t("Illustration", "Ilustração"), uso: "opcional", descricao: t("Decorative, to the right of the title and the description (an IconeIlustrado). Use with estado; it disappears when the header shrinks.", "Decorativa, à direita do título e da descrição (um IconeIlustrado). Use junto com estado; some quando o cabeçalho encolhe.") },
                   { prop: "estado", nome: t("State", "Estado"), uso: "opcional", descricao: t("Only in the details of an item: its state (ChipDeEstado) above the title. Windows have no tag (pre-title).", "Só nos detalhes de um item: o estado dele (ChipDeEstado) acima do título. Janelas não têm etiqueta (pré-título).") },
                   { prop: "descricao", nome: t("Description", "Descrição"), uso: "opcional", descricao: t("One sentence of support.", "Uma frase de apoio.") },
                   { prop: "children", nome: t("Extra content", "Conteúdo extra"), uso: "opcional", descricao: t("Under the title: progress, tabs of the window. Parts in SobreposicaoRecolhivel disappear when the header shrinks.", "Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.") },
                   { prop: "compactarAoRolar", nome: t("Shrink on scroll", "Encolher ao rolar"), uso: "opcional", descricao: t("When the body scrolls, the description and the state disappear and the title gets smaller; the extra content stays (for example, the step name and the bar). false keeps the header whole.", "Quando o corpo rola, somem a descrição e o estado e o título fica menor; o conteúdo extra continua (por exemplo, o nome da etapa e a barra). false mantém o cabeçalho inteiro."), padrao: "true" },
+                ]}
+              />
+              <TabelaDeAtributos
+                legenda={t("SobreposicaoAcoes (the actions)", "SobreposicaoAcoes (as ações)")}
+                atributos={[
+                  { prop: "children", nome: t("Buttons", "Botões"), uso: "obrigatorio", descricao: t("The secondary first and the main one after it; side by side, splitting the width on the phone.", "A secundária primeiro e a principal depois; lado a lado, dividindo a largura no celular.") },
+                  { prop: "ambienteSeguro", nome: t("Secure environment", "Ambiente seguro"), uso: "condicional", descricao: t("The lock with \"Secure environment.\" under the actions. Only where the person types personal or payment data. true shows the default text; a text replaces it (for example, the translation).", "O cadeado com \"Ambiente seguro.\" embaixo das ações. Só onde a pessoa informa dados pessoais ou de pagamento. true mostra o texto padrão; um texto troca o padrão (por exemplo, a tradução)."), padrao: "false" },
                 ]}
               />
             </div>
@@ -652,7 +666,7 @@ export function SobreposicoesShowcase() {
             <TabelaDeCombinacoes
               combinacoes={[
                 { nome: t("Sign-up in steps", "Cadastro em etapas"), atributos: ['modelo="grande"', "alturaFixa", 'modeloNoCelular="lateral"', "confirmarAoFechar"], quando: t("Long forms: fixed height, so the window does not change size between steps; progress in the header, which shrinks on scroll; asks before closing when something was filled in.", "Formulários longos: altura fixa, para a janela não mudar de tamanho entre as etapas; progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido."), exemplo: <div className="p-4"><CadastroEmJanela /></div> },
-                { nome: t("Details of an item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "estado"], quando: t("Reading information with Close and one main action. The state of the item above the title. On the phone it rises from the bottom, within thumb reach. A secondary action that is not about closing (Receipt) is a link button: in the header, as a toolbar, or at the end of the content; the two variations are here to compare.", "Leitura de informações com Fechar e uma ação principal. O estado do item acima do título. No celular sobe da parte de baixo, ao alcance do polegar. Uma ação de apoio que não fecha a janela (Comprovante) é um botão link: no cabeçalho, como barra de ferramentas, ou no fim do conteúdo; as duas variações estão aqui para comparar."), exemplo: <div className="flex flex-wrap gap-3 p-4"><DetalhesDoItem comprovante="cabecalho" /><DetalhesDoItem comprovante="conteudo" /></div> },
+                { nome: t("Details of an item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "estado"], quando: t("Reading information with Close and one main action. The state of the item above the title. On the phone it rises from the bottom, within thumb reach. An illustration (IconeIlustrado) can sit to the right of the title. A support action that does not close the window (Receipt) is a wide clickable band in the light brand colour, right below the header; the data come in a list with an icon on a grey base and dividers.", "Leitura de informações com Fechar e uma ação principal. O estado do item acima do título. No celular sobe da parte de baixo, ao alcance do polegar. Uma ilustração (IconeIlustrado) pode ficar à direita do título. Uma ação de apoio que não fecha a janela (Comprovante) é uma faixa clicável larga na cor de destaque clara, logo abaixo do cabeçalho; os dados vêm numa lista com ícone em base cinza e divisórias."), exemplo: <div className="p-4"><DetalhesDoItem /></div> },
                 { nome: t("Analysis", "Análise"), atributos: ['modelo="extra-grande"', 'modeloNoCelular="tela-cheia"'], quando: t("Numbers, charts and wide tables, without leaving the list that originated them.", "Números, gráficos e tabelas largas, sem sair da lista que os originou."), exemplo: <div className="p-4"><AnaliseEmJanela /></div> },
                 { nome: t("Editing a record", "Edição de um registro"), atributos: ['modelo="lateral"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Changing a row of a list while still seeing the list. Asks before discarding changes; does not close while saving.", "Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva."), exemplo: <div className="p-4"><EdicaoNoPainel /></div> },
                 { nome: t("Settings", "Configurações"), atributos: ['modelo="inferior"'], quando: t("A few switches or choices. Closes by dragging the handle down, by the X or by Esc.", "Poucos interruptores ou escolhas. Fecha ao arrastar a alça para baixo, no X ou no Esc."), exemplo: <div className="p-4"><ConfiguracoesNaFolha /></div> },
@@ -706,6 +720,7 @@ export function SobreposicoesShowcase() {
                 t("A dialog with aria-modal, named by the title and described by the description (built in).", "Diálogo com aria-modal, com o nome do título e a descrição ligados (já vem pronto)."),
                 t("Focus trapped inside while open and returned to the trigger on close (built in).", "Foco preso dentro enquanto aberta e devolvido ao gatilho ao fechar (já vem pronto)."),
                 t("Esc closes; Tab and Shift+Tab cycle inside (built in).", "Esc fecha; Tab e Shift+Tab circulam por dentro (já vem pronto)."),
+                t("Whoever opens the window with a tap or click sees no outline on any button, not even on the one that receives the focus; whoever uses the keyboard sees the graphite outline (built in).", "Quem abre a janela com toque ou clique não vê contorno em nenhum botão, nem no que recebe o foco; quem usa o teclado vê o contorno grafite (já vem pronto)."),
                 t("The X has a name that says what closes (rotuloFechar): the page chooses the text.", "O X tem um nome que diz o que fecha (rotuloFechar): a página escolhe o texto."),
                 t("Dragging the bottom sheet is never the only way: the X and Esc also close it.", "Arrastar a folha inferior nunca é o único jeito: o X e o Esc também fecham."),
                 t("When the header shrinks, the title stays available to screen readers; hidden parts leave the reading order.", "Quando o cabeçalho encolhe, o título continua disponível para os leitores de tela; as partes escondidas saem da ordem de leitura."),
@@ -721,6 +736,7 @@ export function SobreposicoesShowcase() {
                 t("Keep one filled button per window, on the right of the actions, with the secondary action on the left; labels of up to two words.", "Mantenha um só botão cheio por janela, à direita das ações, com a secundária à esquerda; rótulos de até duas palavras."),
                 t("Header with title and description only; in the details of an item, its state can go above the title.", "Cabeçalho só com título e descrição; nos detalhes de um item, o estado dele pode ficar acima do título."),
                 t("Ask before closing whenever something filled in would be lost.", "Pergunte antes de fechar sempre que algo preenchido for se perder."),
+                t("Turn on the \"Secure environment.\" note (ambienteSeguro) only where the person types personal data (name, e-mail, phone, document, address) or payment data.", "Ligue a nota \"Ambiente seguro.\" (ambienteSeguro) só onde a pessoa informa dados pessoais (nome, e-mail, telefone, documento, endereço) ou de pagamento."),
                 t("Use a dedicated page when the content needs its own address, is very long or is the main task of the area.", "Use uma página própria quando o conteúdo precisa de endereço, é muito longo ou é a tarefa principal da área."),
               ]}
               naoFaca={[
@@ -730,6 +746,7 @@ export function SobreposicoesShowcase() {
                 t("Use full screen for a short task: it hides the context for nothing.", "Usar tela cheia para uma tarefa curta: esconde o contexto à toa."),
                 t("Put a tag (pre-title) above the title: it adds weight and height to the header.", "Pôr etiqueta (pré-título) acima do título: pesa e aumenta a altura do cabeçalho."),
                 t("Stack the two actions one below the other, also on the phone.", "Empilhar as duas ações uma embaixo da outra, também no celular."),
+                t("Show \"Secure environment.\" in every window: where there is no personal or payment data, it promises something that does not apply.", "Mostrar \"Ambiente seguro.\" em toda janela: onde não há dados pessoais nem de pagamento, promete algo que não se aplica."),
               ]}
             />
           ),
@@ -739,7 +756,7 @@ export function SobreposicoesShowcase() {
               <GradeDeCards colunas={{ base: 1, md: 2 }}>
                 {[
                   { icone: <ClipboardList aria-hidden />, titulo: t("Sign-up in 9 steps", "Cadastro em 9 etapas"), texto: t("Large dialog on the computer, side panel on the phone; progress in the header, which shrinks on scroll.", "Janela grande no computador, painel lateral no celular; progresso no cabeçalho, que encolhe ao rolar."), demo: <CadastroEmJanela /> },
-                  { icone: <Eye aria-hidden />, titulo: t("Details of an order", "Detalhes de um pedido"), texto: t("Large dialog sized by the content; bottom sheet on the phone. Two variations for the receipt: in the header, as a toolbar, or at the end of the content.", "Janela grande do tamanho do conteúdo; folha inferior no celular. Duas variações para o comprovante: no cabeçalho, como barra de ferramentas, ou no fim do conteúdo."), demo: <div className="flex flex-wrap justify-end gap-3"><DetalhesDoItem comprovante="cabecalho" /><DetalhesDoItem comprovante="conteudo" /></div> },
+                  { icone: <Eye aria-hidden />, titulo: t("Details of an order", "Detalhes de um pedido"), texto: t("Large dialog sized by the content; bottom sheet on the phone. State above the title, illustration beside it, the receipt as a clickable band and the data with icons.", "Janela grande do tamanho do conteúdo; folha inferior no celular. Estado acima do título, ilustração ao lado, o comprovante como faixa clicável e os dados com ícones."), demo: <DetalhesDoItem /> },
                   { icone: <BarChart3 aria-hidden />, titulo: t("Analysis of numbers", "Análise de números"), texto: t("Extra large dialog; full screen on the phone.", "Janela extra grande; tela cheia no celular."), demo: <AnaliseEmJanela /> },
                   { icone: <PencilLine aria-hidden />, titulo: t("Editing a contact", "Edição de um contato"), texto: t("Side panel that asks before discarding changes.", "Painel lateral que pergunta antes de descartar alterações."), demo: <EdicaoNoPainel /> },
                   { icone: <SlidersHorizontal aria-hidden />, titulo: t("Notification settings", "Configuração de avisos"), texto: t("Bottom sheet with switches; drag the handle to close.", "Folha inferior com interruptores; arraste a alça para fechar."), demo: <ConfiguracoesNaFolha /> },
@@ -766,7 +783,8 @@ export function SobreposicoesShowcase() {
               rows={[
                 [t("Header side spacing", "Respiro lateral do cabeçalho, corpo e ações"), t("16 px on the phone, 32 px from 640 px", "16 px no celular, 32 px a partir de 640 px")],
                 [t("Header top spacing", "Respiro de cima do cabeçalho"), t("16 px on the phone, 20 px from 640 px", "16 px no celular, 20 px a partir de 640 px")],
-                [t("Header gradient", "Degradê do cabeçalho"), t("24 px, over the body; only when the content passes under it", "24 px, por cima do corpo; só quando o conteúdo passa por baixo")],
+                [t("Header gradient and blur", "Degradê e desfoque do cabeçalho"), t("48 px, over the body, so the text fades well before the title; only when the content passes under it. At rest, the content starts 32 px below the header text", "48 px, por cima do corpo, para o texto sumir bem antes do título; só quando o conteúdo passa por baixo. Em repouso, o conteúdo começa 32 px abaixo do texto do cabeçalho")],
+                [t("Actions blur", "Desfoque das ações"), t("12 px (--painel-lateral-desfoque), also in the header", "12 px (--painel-lateral-desfoque), também no cabeçalho")],
                 [t("Actions gradient", "Degradê das ações"), t("32 px, over the body; only while there is content below", "32 px, por cima do corpo; só enquanto há conteúdo abaixo")],
                 [t("Last content → buttons", "Último conteúdo → botões"), "32 px"],
                 [t("State → title", "Estado → título"), "12 px"],
