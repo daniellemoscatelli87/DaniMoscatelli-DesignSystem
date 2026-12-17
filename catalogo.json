@@ -913,7 +913,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 539,
+          "linha": 540,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -10349,7 +10349,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 539,
+          "linha": 540,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -17830,7 +17830,7 @@
         {
           "nome": "useEscolhaSegmentada",
           "tipo": "utilitário",
-          "linha": 50,
+          "linha": 53,
           "descricao": "Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto: valor controlado ou não, sempre uma opção selecionada, e as setas selecionando a próxima opção habilitada (como em um grupo de rádio), com volta ao início e o foco …",
           "props": [],
           "reexportaDe": null
@@ -17838,7 +17838,7 @@
         {
           "nome": "SegmentedControl",
           "tipo": "componente",
-          "linha": 85,
+          "linha": 88,
           "descricao": "",
           "props": [
             "options",
@@ -19810,7 +19810,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 539,
+          "linha": 540,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -21232,7 +21232,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 585,
+          "linha": 586,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -28688,13 +28688,13 @@
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 539
+          "linha": 540
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 585
+          "linha": 586
         },
         {
           "id": "botao-quebra",
