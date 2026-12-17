@@ -3416,7 +3416,7 @@
         {
           "nome": "ProgressoDoCadastro",
           "tipo": "componente",
-          "linha": 149,
+          "linha": 150,
           "descricao": "Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, \"Etapa X de N\" (embaixo do nome no celular e à direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser …",
           "props": [
             "etapas",
@@ -3432,7 +3432,7 @@
         {
           "nome": "AvisoDeObrigatorios",
           "tipo": "componente",
-          "linha": 231,
+          "linha": 232,
           "descricao": "O aviso de campos obrigatórios sozinho, para usar fora da etapa (por exemplo, no cabeçalho de uma janela, dentro de SobreposicaoRecolhivel). Sem texto, mostra o padrão.",
           "props": [
             "children",
@@ -3443,7 +3443,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 235,
+          "linha": 236,
           "descricao": "",
           "props": [
             "titulo",
@@ -3463,7 +3463,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 289,
+          "linha": 290,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3481,7 +3481,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 366,
+          "linha": 367,
           "descricao": "",
           "props": [
             "icone",
@@ -3497,7 +3497,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 386,
+          "linha": 387,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3509,7 +3509,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 409,
+          "linha": 410,
           "descricao": "",
           "props": [
             "valor",
@@ -3526,7 +3526,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 438,
+          "linha": 439,
           "descricao": "LinhaDeDado: um par rótulo e valor dentro de um <dl>: o rótulo pequeno em cinza e o valor embaixo. Com `icone` (um IconeComBase tom=\"informativo\": a linha informa e não se toca), o ícone fica à esquerda, no meio da altura das duas linhas, …",
           "props": [
             "rotulo",
@@ -5862,13 +5862,13 @@
     {
       "arquivo": "src/app/components/ui/card-de-navegacao.tsx",
       "nome": "card-de-navegacao",
-      "quandoUsar": "CardDeNavegacao (card que leva a outra página): Um card inteiro clicável que leva a outra página ou seção: ícone na base, título, uma frase e a seta. Era o NavCard da página Começar do DS (só demonstração) e serve às grades \"Explore\" e aos atalhos de uma área administrativa. Para um item de ação dentro de uma lista, use a LinhaDeLista.",
+      "quandoUsar": "O contorno de foco só aparece para quem usa o teclado (regra \"Contorno só no teclado\" do theme.css).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CardDeNavegacao",
           "tipo": "componente",
-          "linha": 29,
+          "linha": 33,
           "descricao": "",
           "props": [
             "titulo",
@@ -14088,13 +14088,13 @@
     {
       "arquivo": "src/app/components/ui/ligar-contorno-so-no-teclado.ts",
       "nome": "ligar-contorno-so-no-teclado",
-      "quandoUsar": "ligarContornoSoNoTeclado (o contorno de foco dos botões só aparece para quem navega pelo teclado)",
+      "quandoUsar": "ligarContornoSoNoTeclado (o contorno de foco só aparece para quem navega pelo teclado)",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "ligarContornoSoNoTeclado",
           "tipo": "utilitário",
-          "linha": 19,
+          "linha": 21,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14102,7 +14102,7 @@
         {
           "nome": "entradaPorPonteiro",
           "tipo": "utilitário",
-          "linha": 40,
+          "linha": 42,
           "descricao": "A última interação foi um toque ou clique (e não o teclado).",
           "props": [],
           "reexportaDe": null
@@ -14110,7 +14110,7 @@
         {
           "nome": "focarSemContornoAoClicar",
           "tipo": "utilitário",
-          "linha": 45,
+          "linha": 47,
           "descricao": "Põe o foco no elemento; o contorno só aparece se a pessoa estiver usando o teclado.",
           "props": [],
           "reexportaDe": null
@@ -14198,13 +14198,13 @@
     {
       "arquivo": "src/app/components/ui/linha-de-lista.tsx",
       "nome": "linha-de-lista",
-      "quandoUsar": "Linha de lista: início (caixa de seleção, avatar, ícone), conteúdo (título e descrição) e fim (tags, status, ações).",
+      "quandoUsar": "O contorno de foco só aparece para quem usa o teclado (regra \"Contorno só no teclado\" do theme.css).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "LinhaDeLista",
           "tipo": "componente",
-          "linha": 78,
+          "linha": 82,
           "descricao": "",
           "props": [
             "as",
@@ -14522,13 +14522,13 @@
     {
       "arquivo": "src/app/components/ui/links.tsx",
       "nome": "links",
-      "quandoUsar": "Links de texto do site e do painel (um sinal = um sentido: o mesmo desenho para o mesmo tipo de link). - LinkDeTexto: link dentro de uma frase ou numa linha de dados (site, e-mail, Instagram). --primary-text, sublinhado, seminegrito. `externo` abre em outra aba, mostra o ícone de saída e avisa os leitores de tela.",
+      "quandoUsar": "O contorno de foco só aparece para quem usa o teclado (regra \"Contorno só no teclado\" do theme.css).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "LinkDeTexto",
           "tipo": "componente",
-          "linha": 26,
+          "linha": 30,
           "descricao": "",
           "props": [
             "href",
@@ -14543,7 +14543,7 @@
         {
           "nome": "LinkDeVoltar",
           "tipo": "componente",
-          "linha": 52,
+          "linha": 56,
           "descricao": "",
           "props": [
             "href",
@@ -14556,7 +14556,7 @@
         {
           "nome": "LinkPularConteudo",
           "tipo": "componente",
-          "linha": 71,
+          "linha": 75,
           "descricao": "",
           "props": [
             "href",
@@ -19353,7 +19353,7 @@
         {
           "nome": "useSobreposicaoCompacta",
           "tipo": "utilitário",
-          "linha": 82,
+          "linha": 87,
           "descricao": "Diz se o cabeçalho da sobreposição está encolhido (para peças próprias que queiram reagir a isso).",
           "props": [],
           "reexportaDe": null
@@ -19361,7 +19361,7 @@
         {
           "nome": "Sobreposicao",
           "tipo": "componente",
-          "linha": 95,
+          "linha": 100,
           "descricao": "Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).",
           "props": [
             "open",
@@ -19377,7 +19377,7 @@
         {
           "nome": "SobreposicaoGatilho",
           "tipo": "componente",
-          "linha": 154,
+          "linha": 159,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19385,7 +19385,7 @@
         {
           "nome": "SobreposicaoFechar",
           "tipo": "componente",
-          "linha": 159,
+          "linha": 164,
           "descricao": "Botão ou link que fecha (respeita a confirmação e o bloqueio).",
           "props": [
             "onClick",
@@ -19396,7 +19396,7 @@
         {
           "nome": "SobreposicaoConteudo",
           "tipo": "componente",
-          "linha": 233,
+          "linha": 238,
           "descricao": "A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.",
           "props": [
             "modelo",
@@ -19406,21 +19406,23 @@
             "larguraDoLateral",
             "rotuloFechar",
             "className",
-            "children"
+            "children",
+            "onOpenAutoFocus"
           ],
           "reexportaDe": null
         },
         {
           "nome": "SobreposicaoCabecalho",
           "tipo": "componente",
-          "linha": 373,
-          "descricao": "Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.",
+          "linha": 419,
+          "descricao": "Cabeçalho fixo: título 20 px no celular e 24 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.",
           "props": [
             "estado",
             "titulo",
             "descricao",
             "ilustracao",
             "compactarAoRolar",
+            "esconderTituloAoRolar",
             "children",
             "className"
           ],
@@ -19429,7 +19431,7 @@
         {
           "nome": "SobreposicaoRecolhivel",
           "tipo": "componente",
-          "linha": 453,
+          "linha": 513,
           "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
           "props": [
             "children",
@@ -19440,7 +19442,7 @@
         {
           "nome": "SobreposicaoCorpo",
           "tipo": "componente",
-          "linha": 463,
+          "linha": 523,
           "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.",
           "props": [
             "className",
@@ -19451,7 +19453,7 @@
         {
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
-          "linha": 515,
+          "linha": 574,
           "descricao": "Ações fixas na base. No computador (de 640 px em diante), juntas no lado direito, com a principal na ponta (escreva a secundária antes). No celular, uma ação sozinha ocupa a largura toda;",
           "props": [
             "className",
@@ -19462,7 +19464,7 @@
         {
           "nome": "SobreposicaoRodape",
           "tipo": "componente",
-          "linha": 540,
+          "linha": 599,
           "descricao": "Nota discreta embaixo das ações, centralizada. Para \"Ambiente seguro.\", use SobreposicaoAcoes ambienteSeguro.",
           "props": [
             "className"

@@ -442,7 +442,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-de-navegacao
 
 - **Arquivo:** [src/app/components/ui/card-de-navegacao.tsx](src/app/components/ui/card-de-navegacao.tsx)
-- **Quando usar:** CardDeNavegacao (card que leva a outra página): Um card inteiro clicável que leva a outra página ou seção: ícone na base, título, uma frase e a seta. Era o NavCard da página Começar do DS (só demonstração) e serve às grades "Explore" e aos atalhos de uma área administrativa. Para um item de ação dentro de uma lista, use a LinhaDeLista.
+- **Quando usar:** O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
 - **Componentes:**
   - `CardDeNavegacao` (props: `titulo`, `descricao`, `icone`, `href`, `onClick`, `selo`, `className`)
 - **Onde ver:** Seções do site › Números e cards de navegação (`secoes-site#secoes-numeros`) · Início › Tudo no sistema (`overview#home-explore`) · Primeiros passos › O que é o Design System Dani Moscatelli? (`get-started#gs-overview`) · e mais 3 seções (ver `catalogo.json`)
@@ -996,7 +996,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### ligar-contorno-so-no-teclado
 
 - **Arquivo:** [src/app/components/ui/ligar-contorno-so-no-teclado.ts](src/app/components/ui/ligar-contorno-so-no-teclado.ts)
-- **Quando usar:** ligarContornoSoNoTeclado (o contorno de foco dos botões só aparece para quem navega pelo teclado)
+- **Quando usar:** ligarContornoSoNoTeclado (o contorno de foco só aparece para quem navega pelo teclado)
 - **Funções e constantes:** `ligarContornoSoNoTeclado`, `entradaPorPonteiro`, `focarSemContornoAoClicar`
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
@@ -1017,7 +1017,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### linha-de-lista
 
 - **Arquivo:** [src/app/components/ui/linha-de-lista.tsx](src/app/components/ui/linha-de-lista.tsx)
-- **Quando usar:** Linha de lista: início (caixa de seleção, avatar, ícone), conteúdo (título e descrição) e fim (tags, status, ações).
+- **Quando usar:** O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
 - **Componentes:**
   - `LinhaDeLista` (props: `as`, `inicio`, `titulo`, `descricao`, `linhasDaDescricao`, `fim`, `quebraAcoes`, `alinharAcoesAbaixo`, `alinhar`, `interativa`, `selecionada`, `className`, `children`)
 - **Onde ver:** Exibição de dados › Tabela (`data#table`) · Templates › Painel (`templates#template-painel`) · Templates › Dashboard (`templates#template-dashboard`) · e mais 8 seções (ver `catalogo.json`)
@@ -1044,7 +1044,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### links
 
 - **Arquivo:** [src/app/components/ui/links.tsx](src/app/components/ui/links.tsx)
-- **Quando usar:** Links de texto do site e do painel (um sinal = um sentido: o mesmo desenho para o mesmo tipo de link). - LinkDeTexto: link dentro de uma frase ou numa linha de dados (site, e-mail, Instagram). --primary-text, sublinhado, seminegrito. `externo` abre em outra aba, mostra o ícone de saída e avisa os leitores de tela.
+- **Quando usar:** O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
 - **Componentes:**
   - `LinkDeTexto` (props: `href`, `comoLink`, `externo`, `forte`, `className`, `children`)
   - `LinkDeVoltar` (props: `href`, `comoLink`, `className`, `children`)
@@ -1561,8 +1561,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Sobreposicao` (props: `open`, `defaultOpen`, `onOpenChange`, `confirmarAoFechar`, `textosDaConfirmacao`, `bloquearFechamento`, `children`): Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).
   - `SobreposicaoGatilho`
   - `SobreposicaoFechar` (props: `onClick`, `asChild`): Botão ou link que fecha (respeita a confirmação e o bloqueio).
-  - `SobreposicaoConteudo` (props: `modelo`, `modeloNoCelular`, `alturaFixa`, `lado`, `larguraDoLateral`, `rotuloFechar`, `className`, `children`): A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.
-  - `SobreposicaoCabecalho` (props: `estado`, `titulo`, `descricao`, `ilustracao`, `compactarAoRolar`, `children`, `className`): Cabeçalho fixo: título 20 px no celular e 32 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
+  - `SobreposicaoConteudo` (props: `modelo`, `modeloNoCelular`, `alturaFixa`, `lado`, `larguraDoLateral`, `rotuloFechar`, `className`, `children`, `onOpenAutoFocus`): A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.
+  - `SobreposicaoCabecalho` (props: `estado`, `titulo`, `descricao`, `ilustracao`, `compactarAoRolar`, `esconderTituloAoRolar`, `children`, `className`): Cabeçalho fixo: título 20 px no celular e 24 px a partir de 640 px (18 px e 20 px quando encolhe), descrição e conteúdo extra. A faixa clara com degradê sobre o corpo só aparece quando há conteúdo rolando por baixo dela.
   - `SobreposicaoRecolhivel` (props: `children`, `className`): Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, "Etapa 2 de 9" ou um aviso).
   - `SobreposicaoCorpo` (props: `className`, `onScroll`): Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.
   - `SobreposicaoAcoes` (props: `className`, `ambienteSeguro`): Ações fixas na base. No computador (de 640 px em diante), juntas no lado direito, com a principal na ponta (escreva a secundária antes). No celular, uma ação sozinha ocupa a largura toda;

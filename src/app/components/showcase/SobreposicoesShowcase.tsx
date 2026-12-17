@@ -143,7 +143,7 @@ function CadastroEmJanela() {
     >
       <Abrir icone={<ClipboardList aria-hidden />}>{t("Open the sign-up", "Abrir o cadastro")}</Abrir>
       <SobreposicaoConteudo modelo="grande" alturaFixa modeloNoCelular="lateral" rotuloFechar={t("Close sign-up", "Fechar cadastro")}>
-        <SobreposicaoCabecalho titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={!enviado}>
+        <SobreposicaoCabecalho titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={enviado ? false : "celular"} esconderTituloAoRolar>
           {!enviado && (
             <>
               <ProgressoDoCadastro etapas={etapas} atual={atual} rotulo={t("Sign-up steps", "Etapas do cadastro")} />
@@ -637,7 +637,8 @@ export function SobreposicoesShowcase() {
                   { prop: "estado", nome: t("State", "Estado"), uso: "opcional", descricao: t("Only in the details of an item: its state (ChipDeEstado) above the title. Windows have no tag (pre-title).", "Só nos detalhes de um item: o estado dele (ChipDeEstado) acima do título. Janelas não têm etiqueta (pré-título).") },
                   { prop: "descricao", nome: t("Description", "Descrição"), uso: "opcional", descricao: t("One sentence of support.", "Uma frase de apoio.") },
                   { prop: "children", nome: t("Extra content", "Conteúdo extra"), uso: "opcional", descricao: t("Under the title: progress, tabs of the window. Parts in SobreposicaoRecolhivel disappear when the header shrinks.", "Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.") },
-                  { prop: "compactarAoRolar", nome: t("Shrink on scroll", "Encolher ao rolar"), uso: "opcional", descricao: t("When the body scrolls, the description and the state disappear and the title gets smaller; the extra content stays (for example, the step name and the bar). false keeps the header whole.", "Quando o corpo rola, somem a descrição e o estado e o título fica menor; o conteúdo extra continua (por exemplo, o nome da etapa e a barra). false mantém o cabeçalho inteiro."), padrao: "true" },
+                  { prop: "compactarAoRolar", nome: t("Shrink on scroll", "Encolher ao rolar"), uso: "opcional", descricao: t("When the body scrolls, the description and the state disappear and the title gets smaller; the extra content stays (for example, the step name and the bar). false keeps the header whole. \"celular\" shrinks only below 1024 px (phone and tablet); on the computer the header stays whole: use it in sign-ups in steps.", "Quando o corpo rola, somem a descrição e o estado e o título fica menor; o conteúdo extra continua (por exemplo, o nome da etapa e a barra). false mantém o cabeçalho inteiro. \"celular\" encolhe só abaixo de 1024 px (celular e tablet); no computador o cabeçalho fica inteiro: use no cadastro em etapas."), padrao: "true" },
+                  { prop: "esconderTituloAoRolar", nome: t("Hide the title on scroll", "Esconder o título ao rolar"), uso: "condicional", descricao: t("When the header shrinks, the title disappears instead of getting smaller. Only when the extra content already says where the person is: in a sign-up in steps, the step name and the bar stay.", "Quando o cabeçalho encolhe, o título some em vez de ficar menor. Só quando o conteúdo extra já diz onde a pessoa está: no cadastro em etapas, ficam o nome da etapa e a barra."), padrao: "false" },
                 ]}
               />
               <TabelaDeAtributos
@@ -727,7 +728,8 @@ export function SobreposicoesShowcase() {
                 t("A dialog with aria-modal, named by the title and described by the description (built in).", "Diálogo com aria-modal, com o nome do título e a descrição ligados (já vem pronto)."),
                 t("Focus trapped inside while open and returned to the trigger on close (built in).", "Foco preso dentro enquanto aberta e devolvido ao gatilho ao fechar (já vem pronto)."),
                 t("Esc closes; Tab and Shift+Tab cycle inside (built in).", "Esc fecha; Tab e Shift+Tab circulam por dentro (já vem pronto)."),
-                t("Whoever opens the window with a tap or click sees no outline on any button, not even on the one that receives the focus; whoever uses the keyboard sees the graphite outline (built in).", "Quem abre a janela com toque ou clique não vê contorno em nenhum botão, nem no que recebe o foco; quem usa o teclado vê o contorno grafite (já vem pronto)."),
+                t("Whoever opens the window with a tap or click sees no outline on any element, not even on the one that receives the focus; whoever uses the keyboard sees the graphite outline (built in).", "Quem abre a janela com toque ou clique não vê contorno em nenhum elemento, nem no que recebe o foco; quem usa o teclado vê o contorno grafite (já vem pronto)."),
+                t("Opened with a tap or click, a field never starts selected: the focus stays on the window and the field is selected when the person taps it. With the keyboard, the focus goes to the first element (built in).", "Aberta com toque ou clique, nenhum campo começa selecionado: o foco fica na janela e o campo fica selecionado quando a pessoa toca nele. Pelo teclado, o foco vai para o primeiro elemento (já vem pronto)."),
                 t("The X has a name that says what closes (rotuloFechar): the page chooses the text.", "O X tem um nome que diz o que fecha (rotuloFechar): a página escolhe o texto."),
                 t("Dragging the bottom sheet is never the only way: the X and Esc also close it.", "Arrastar a folha inferior nunca é o único jeito: o X e o Esc também fecham."),
                 t("When the header shrinks, the title stays available to screen readers; hidden parts leave the reading order.", "Quando o cabeçalho encolhe, o título continua disponível para os leitores de tela; as partes escondidas saem da ordem de leitura."),
@@ -796,7 +798,7 @@ export function SobreposicoesShowcase() {
                 [t("Last content → buttons", "Último conteúdo → botões"), "32 px"],
                 [t("State → title", "Estado → título"), "12 px"],
                 [t("Title → extra content", "Título → conteúdo extra"), t("16 px (12 px when shrunk)", "16 px (12 px quando encolhido)")],
-                [t("Title", "Título"), t("20 px (text-h4) on the phone, 32 px (text-h2) from 640 px; shrunk: 18 px (text-subtitle) and 20 px (text-h4)", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px; encolhido: 18 px (text-subtitle) e 20 px (text-h4)")],
+                [t("Title", "Título"), t("20 px (text-h4) on the phone, 24 px (text-h3) from 640 px; shrunk: 18 px (text-subtitle) and 20 px (text-h4)", "20 px (text-h4) no celular, 24 px (text-h3) a partir de 640 px; encolhido: 18 px (text-subtitle) e 20 px (text-h4)")],
                 [t("Height", "Altura"), t("follows the content up to 90% of the screen; fixed (alturaFixa) only in sign-ups in steps", "acompanha o conteúdo até 90% da tela; fixa (alturaFixa) só em cadastro em etapas")],
                 [t("Step name (extra content)", "Nome da etapa (conteúdo extra)"), t("16 px (text-body) on the phone, 18 px (text-subtitle) from 640 px: always smaller than the title", "16 px (text-body) no celular, 18 px (text-subtitle) a partir de 640 px: sempre menor que o título")],
                 [t("\"Step X of N\"", "\"Etapa X de N\""), t("12 px (text-label), uppercase", "12 px (text-label), em maiúsculas")],
@@ -808,6 +810,7 @@ export function SobreposicoesShowcase() {
                 [t("Header band", "Faixa do cabeçalho e das ações"), t("--painel-lateral-faixa (half of graphite 50 with white), fading to white", "--painel-lateral-faixa (metade do grafite 50 com o branco), até o branco no degradê")],
                 [t("Motion", "Movimento"), "--duration-normal, --duration-slow, --ease-out"],
                 [t("Shrink on scroll", "Encolher ao rolar"), t("after 24 px; back below 4 px", "depois de 24 px; volta abaixo de 4 px")],
+                [t("Sign-up in steps on scroll", "Cadastro em etapas ao rolar"), t("phone and tablet: the window title and \"Step X of N\" disappear, the step name and the bar stay; computer: nothing disappears", "celular e tablet: somem o título da janela e \"Etapa X de N\", ficam o nome da etapa e a barra; computador: nada some")],
                 [t("Change of model", "Troca de modelo"), t("below 1024 px", "abaixo de 1024 px")],
               ]}
             />

@@ -455,7 +455,7 @@ export function AccessibilityShowcase() {
         id="a11y-focus"
         label={t("Keyboard", "Teclado")}
         title={t("Focus", "Foco")}
-        intro={<p>{t("Every interactive element shows a 2px graphite outline using", "Todo elemento interativo mostra um contorno grafite de 2px usando")} <Mono>--ring</Mono> {t("(the same graphite as", "(o mesmo grafite do")} <Mono>--anel-de-foco</Mono>{t(", never pink) on", ", nunca rosa) em")} <Mono>:focus-visible</Mono>{t(". The outline is only for keyboard users: whoever taps or clicks sees no outline on any button, not even when a window opens and the focus goes to one of its buttons.", ". O contorno é só para quem usa o teclado: quem toca ou clica não vê contorno em botão nenhum, nem quando uma janela abre e o foco vai para um dos botões dela.")}</p>}
+        intro={<p>{t("Every interactive element shows a 2px graphite outline using", "Todo elemento interativo mostra um contorno grafite de 2px usando")} <Mono>--ring</Mono> {t("(the same graphite as", "(o mesmo grafite do")} <Mono>--anel-de-foco</Mono>{t(", never pink) on", ", nunca rosa) em")} <Mono>:focus-visible</Mono>{t(". The outline is only for keyboard users: whoever taps or clicks sees no outline on any element (buttons, links, cards, list rows, tabs, switches, checkboxes), not even when a window opens and the focus goes to one of them. Fields keep their selected border.", ". O contorno é só para quem usa o teclado: quem toca ou clica não vê contorno em nenhum elemento (botões, links, cards, linhas de lista, abas, interruptores, caixas de marcar), nem quando uma janela abre e o foco vai para um deles. Os campos continuam com a borda de selecionado.")}</p>}
       >
         <div className="space-y-5">
           <FocusDemo />
@@ -463,7 +463,7 @@ export function AccessibilityShowcase() {
             head={[t("Rule", "Regra"), t("Class", "Classe")]}
             rows={[
               [t("Ring", "Anel"), <Mono>focus-visible:ring-2 focus-visible:ring-ring</Mono>],
-              [t("Only with the keyboard (buttons)", "Só com o teclado (botões)"), <Mono>html[data-ds-entrada=&quot;ponteiro&quot;] · ui/ligar-contorno-so-no-teclado.ts</Mono>],
+              [t("Only with the keyboard (every element except fields)", "Só com o teclado (todos os elementos, menos os campos)"), <Mono>html[data-ds-entrada=&quot;ponteiro&quot;] · ui/ligar-contorno-so-no-teclado.ts</Mono>],
               [t("Moving the focus by code (opening a window)", "Mover o foco pelo código (ao abrir uma janela)"), <Mono>focarSemContornoAoClicar(el)</Mono>],
               [t("Offset on filled controls", "Offset em controles preenchidos"), <Mono>focus-visible:ring-offset-2 focus-visible:ring-offset-background</Mono>],
               [t("Remove native outline only when a ring replaces it", "Remova o outline nativo apenas quando um anel o substituir"), <Mono>focus-visible:outline-none</Mono>],

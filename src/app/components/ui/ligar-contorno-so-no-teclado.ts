@@ -1,16 +1,18 @@
 /**
- * ligarContornoSoNoTeclado (o contorno de foco dos botões só aparece para quem navega pelo teclado)
+ * ligarContornoSoNoTeclado (o contorno de foco só aparece para quem navega pelo teclado)
  *
- * Quem toca ou clica num botão não vê contorno nenhum, nem no botão que recebe o foco quando uma janela abre. O
+ * Quem toca ou clica num elemento (botão, link, card, linha de lista, aba, interruptor, caixa de marcar) não vê contorno
+ * nenhum, nem no elemento que recebe o foco quando uma janela abre. O
  * contorno grafite (--anel-de-foco) aparece só para quem anda pela página com o teclado (Tab, setas, Enter).
  *
  * Como funciona: o navegador nem sempre sabe se um foco movido pela página (ao abrir uma janela, por exemplo) veio de
  * um toque ou do teclado; alguns mostram o contorno mesmo depois de um toque. Por isso a página guarda o último jeito
  * de usar: este arquivo põe data-ds-entrada="ponteiro" no <html> a cada toque ou clique e data-ds-entrada="teclado" a
- * cada tecla. O desenho fica no CSS (theme.css, regra "Contorno só no teclado"): com "ponteiro", nenhum botão mostra
- * contorno de foco. Os campos de texto não mudam: a borda grafite do campo selecionado continua em qualquer caso.
+ * cada tecla. O desenho fica no CSS (theme.css, regra "Contorno só no teclado"): com "ponteiro", nenhum elemento mostra
+ * contorno de foco. Os campos de digitar e de escolher não mudam: a borda grafite do campo selecionado continua.
  *
- * O Button do DS liga isto sozinho ao ser importado; páginas sem React chamam ligarContornoSoNoTeclado() uma vez.
+ * O Button, os links, o CardDeNavegacao e a LinhaDeLista do DS ligam isto sozinhos ao serem importados; páginas sem
+ * React chamam ligarContornoSoNoTeclado() uma vez.
  * focarSemContornoAoClicar(el) é para quem move o foco pelo código (ao abrir uma janela): o contorno só aparece se a
  * pessoa estiver usando o teclado.
  */
