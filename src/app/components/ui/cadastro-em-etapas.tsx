@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArrowLeft, ArrowRight, XCircle } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn, semViuvas } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
@@ -143,44 +144,52 @@ type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" 
  * Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, "Etapa X de N" (embaixo do nome no celular e à
  * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
  * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
- * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com compactarAoRolar="celular" e
- * esconderTituloAoRolar): no celular e no tablet, quando a pessoa rola, somem o título da janela e "Etapa X de N" e
- * ficam o nome da etapa e a barra; no computador, nada some.
+ * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com esconderTituloAoRolar): quando
+ * a pessoa rola, somem o título da janela e "Etapa X de N", e o nome da etapa, a barra e o X ficam numa linha só.
  */
 function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro", className }: ProgressoDoCadastroProps) {
   const compacto = useSobreposicaoCompacta();
+  const reduzir = useReducedMotion();
   const total = etapas.length;
   const feitas = concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual);
   const preenchidas = new Set([...feitas, ...(comAtencao ?? []), ...(aguardando ?? [])]).size;
   const valor = Math.round((Math.min(preenchidas, total) / total) * 100);
   const corrente = etapas[atual];
+  // Ao passar de duas linhas para uma (e voltar), o nome e a barra deslizam até o novo lugar.
+  const movimento = { duration: reduzir ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] as const };
   return (
-    <div data-slot="progresso-do-cadastro" data-compacto={compacto ? "" : undefined} className={cn("@container/progresso min-w-0", className)}>
+    <div
+      data-slot="progresso-do-cadastro"
+      data-compacto={compacto ? "" : undefined}
+      className={cn("@container/progresso min-w-0", compacto && "flex items-center gap-4 pr-10 sm:pr-8", className)}
+    >
       {corrente && (
-        <div className="flex flex-col transition-[padding] duration-[var(--duration-normal)] motion-reduce:transition-none group-data-[titulo-oculto]/sobreposicao:pr-10 sm:group-data-[titulo-oculto]/sobreposicao:pr-8 @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
-          <p key={atual} className="min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
-            {semViuvas(corrente.titulo)}
-          </p>
-          <div
-            aria-hidden={compacto || undefined}
-            data-recolhivel=""
-            className={cn(
-              "grid shrink-0 transition-[grid-template-rows,opacity] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-              compacto ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
-            )}
-          >
-            <p className="min-h-0 overflow-hidden pt-1 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground @min-[40rem]/progresso:pt-0">
+        // Marcada como recolhível: a janela soma a altura dela ao espaço que ganha ao encolher (a barra sobe para a linha do nome).
+        <div
+          data-recolhivel={compacto ? undefined : ""}
+          className={cn(
+            "flex min-w-0 flex-col",
+            compacto ? "max-w-[60%] shrink-0" : "@min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4",
+          )}
+        >
+          <motion.p layout="position" transition={movimento} key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "truncate")}>
+            {compacto ? corrente.titulo : semViuvas(corrente.titulo)}
+          </motion.p>
+          {!compacto && (
+            <p className="shrink-0 pt-1 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground animate-in fade-in duration-[var(--duration-normal)] motion-reduce:animate-none @min-[40rem]/progresso:pt-0">
               Etapa {atual + 1} de {total}
             </p>
-          </div>
+          )}
         </div>
       )}
-      <Progress
-        value={valor}
-        aria-label={rotulo}
-        getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)}
-        className={cn("bg-disabled transition-[margin] duration-[var(--duration-normal)] motion-reduce:transition-none", compacto ? "mt-3" : "mt-4")}
-      />
+      <motion.div layout transition={movimento} className={cn("min-w-0", compacto ? "flex-1" : "mt-4")}>
+        <Progress
+          value={valor}
+          aria-label={rotulo}
+          getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)}
+          className="bg-disabled"
+        />
+      </motion.div>
     </div>
   );
 }

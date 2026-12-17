@@ -482,7 +482,7 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
           data-slot="sobreposicao-cabecalho-extra"
           className={cn(
             "-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8",
-            semTitulo ? "mt-2" : compacto ? "mt-3" : "mt-4",
+            semTitulo ? "mt-2 sm:mt-0.5" : compacto ? "mt-3" : "mt-4",
           )}
         >
           {children}

@@ -143,7 +143,7 @@ function CadastroEmJanela() {
     >
       <Abrir icone={<ClipboardList aria-hidden />}>{t("Open the sign-up", "Abrir o cadastro")}</Abrir>
       <SobreposicaoConteudo modelo="grande" alturaFixa modeloNoCelular="lateral" rotuloFechar={t("Close sign-up", "Fechar cadastro")}>
-        <SobreposicaoCabecalho titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={enviado ? false : "celular"} esconderTituloAoRolar>
+        <SobreposicaoCabecalho titulo={t("Become a partner", "Quero ser parceiro")} compactarAoRolar={!enviado} esconderTituloAoRolar>
           {!enviado && (
             <>
               <ProgressoDoCadastro etapas={etapas} atual={atual} rotulo={t("Sign-up steps", "Etapas do cadastro")} />
