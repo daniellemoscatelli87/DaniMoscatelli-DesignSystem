@@ -424,7 +424,7 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
   // Com esconderTituloAoRolar, ao encolher, tudo fica numa linha só: o título, o conteúdo extra e o X.
   const semTitulo = false;
   const linhaCompleta = compacto && esconderTituloAoRolar;
-  // No celular e no tablet, o título vira um rótulo pequeno em cima do nome da etapa, para caber tudo na mesma faixa.
+  // No celular e no tablet, o nome da etapa vira um rótulo pequeno embaixo do título, para caber tudo na mesma faixa.
   const empilhada = linhaCompleta && !computador;
   // Ao passar para o computador com o cabeçalho encolhido (girar o tablet, por exemplo), ele volta inteiro.
   React.useEffect(() => {
@@ -436,7 +436,7 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
         <DialogPrimitive.Title
           className={cn(
             "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-            empilhada ? "truncate text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground" : linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
+            empilhada ? "truncate text-body sm:text-body" : linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
           )}
         >
           {semViuvasNos(titulo)}
