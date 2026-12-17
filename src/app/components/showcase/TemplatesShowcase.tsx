@@ -508,9 +508,12 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 
                 <div className="mb-4 border-t border-border" />
 
-                {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita; empilha quando o card é estreito */}
-                <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:items-center @[19rem]:justify-between">
-                  <div className="flex items-baseline gap-1 whitespace-nowrap">
+                {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita. Card estreito (menos de
+                    19 rem): a ação fica sempre embaixo do preço, na largura do card. Card mais largo: lado a lado quando
+                    cabem; quando não cabem, a ação desce e ocupa a largura do card (nunca passa da borda). O preço
+                    cresce muito mais que a ação (grow-[999] x grow): lado a lado, a ação fica do tamanho do texto. */}
+                <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:flex-wrap @[19rem]:items-center">
+                  <div className="flex items-baseline gap-1 whitespace-nowrap @[19rem]:grow-[999]">
                     <span className="text-h3 font-black leading-none tracking-[-0.03em] text-foreground">R$ {valor}</span>
                     <span className="text-label text-muted-foreground">{t("/ month", "/ mês")}</span>
                   </div>
@@ -521,7 +524,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
                       ? `${t("Plan selected", "Plano selecionado")}: ${bi(plan.name)}`
                       : `${t("Select Plan", "Selecionar Plano")} ${bi(plan.name)}`}
                     onClick={() => setSelecionado(plan.id)}
-                    className={`h-10 w-full @[19rem]:w-auto px-4 rounded-md border border-primary text-body-sm font-semibold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                    className={`h-10 w-full @[19rem]:w-auto @[19rem]:grow px-4 rounded-md border border-primary text-body-sm font-semibold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                       ${ativo
                         ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]"
                         : "bg-card text-[var(--primary-text,var(--primary))] hover:bg-accent"}`}
