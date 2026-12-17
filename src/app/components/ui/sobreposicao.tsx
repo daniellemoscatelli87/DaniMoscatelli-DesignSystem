@@ -421,7 +421,10 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
   const computador = useComputador();
   const compactavel = compactarAoRolar === true || (compactarAoRolar === "celular" && !computador);
   const compacto = compactavel && !!ctx?.rolado;
-  const semTitulo = compacto && esconderTituloAoRolar;
+  // Com esconderTituloAoRolar, ao encolher: no celular e no tablet o título some; no computador tudo cabe numa linha só
+  // (título, conteúdo extra e X).
+  const semTitulo = compacto && esconderTituloAoRolar && !computador;
+  const linhaCompleta = compacto && esconderTituloAoRolar && computador;
   // Ao passar para o computador com o cabeçalho encolhido (girar o tablet, por exemplo), ele volta inteiro.
   React.useEffect(() => {
     if (!compactavel && ctx?.rolado) ctx.setRolado(false);
@@ -432,7 +435,7 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
         <DialogPrimitive.Title
           className={cn(
             "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-            compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
+            linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
           )}
         >
           {semViuvasNos(titulo)}
@@ -469,20 +472,21 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
       data-compacto={compacto ? "" : undefined}
       data-compactavel={compactavel ? "" : undefined}
       data-titulo-oculto={semTitulo ? "" : undefined}
-      className={cn("ds-painel-lateral__topo ds-painel-lateral__topo--sobre group/sobreposicao relative z-10 shrink-0 px-4 pt-4 pr-14 sm:px-8 sm:pt-5 sm:pr-16", className)}
+      data-linha-completa={linhaCompleta ? "" : undefined}
+      className={cn("ds-painel-lateral__topo ds-painel-lateral__topo--sobre group/sobreposicao relative z-10 shrink-0 px-4 pt-4 pr-14 sm:px-8 sm:pt-5 sm:pr-16", linhaCompleta && "flex items-center gap-4 sm:pt-6", className)}
     >
       {estado && (
         <Recolhivel compacto={compacto}>
           <div data-slot="sobreposicao-estado" className="flex pb-3">{estado}</div>
         </Recolhivel>
       )}
-      {esconderTituloAoRolar ? <Recolhivel compacto={compacto}>{tituloEIlustracao}</Recolhivel> : tituloEIlustracao}
+      {esconderTituloAoRolar ? <Recolhivel compacto={semTitulo} className={cn(linhaCompleta && "shrink-0")}>{tituloEIlustracao}</Recolhivel> : tituloEIlustracao}
       {children && (
         <div
           data-slot="sobreposicao-cabecalho-extra"
           className={cn(
             "-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8",
-            semTitulo ? "mt-2 sm:mt-0.5" : compacto ? "mt-3" : "mt-4",
+            linhaCompleta ? "mt-0 min-w-0 flex-1 border-l border-border pl-4" : semTitulo ? "mt-2 sm:mt-0.5" : compacto ? "mt-3" : "mt-4",
           )}
         >
           {children}

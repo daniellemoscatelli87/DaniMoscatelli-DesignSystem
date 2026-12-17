@@ -145,7 +145,8 @@ type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" 
  * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
  * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
  * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com esconderTituloAoRolar): quando
- * a pessoa rola, somem o título da janela e "Etapa X de N", e o nome da etapa, a barra e o X ficam numa linha só.
+ * a pessoa rola, tudo fica numa linha só. No celular e no tablet, a linha tem o nome da etapa, a barra e o X (somem o
+ * título da janela e "Etapa X de N"); no computador, tem tudo: o título, o nome da etapa, a barra, "Etapa X de N" e o X.
  */
 function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro", className }: ProgressoDoCadastroProps) {
   const compacto = useSobreposicaoCompacta();
@@ -169,20 +170,24 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
           data-recolhivel={compacto ? undefined : ""}
           className={cn(
             "flex min-w-0 flex-col",
-            compacto ? "max-w-[60%] shrink-0" : "@min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4",
+            compacto ? "contents" : "@min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4",
           )}
         >
-          <motion.p layout="position" transition={movimento} key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "truncate")}>
+          <motion.p layout="position" transition={movimento} key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "max-w-[60%] shrink-0 truncate group-data-[linha-completa]/sobreposicao:max-w-[40%] group-data-[linha-completa]/sobreposicao:text-body")}>
             {compacto ? corrente.titulo : semViuvas(corrente.titulo)}
           </motion.p>
-          {!compacto && (
-            <p className="shrink-0 pt-1 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground animate-in fade-in duration-[var(--duration-normal)] motion-reduce:animate-none @min-[40rem]/progresso:pt-0">
-              Etapa {atual + 1} de {total}
-            </p>
-          )}
+          {/* Encolhido, "Etapa X de N" some no celular e vai para depois da barra no computador (linha completa). */}
+          <p
+            className={cn(
+              "shrink-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground animate-in fade-in duration-[var(--duration-normal)] motion-reduce:animate-none",
+              compacto ? "order-3 hidden group-data-[linha-completa]/sobreposicao:block" : "pt-1 @min-[40rem]/progresso:pt-0",
+            )}
+          >
+            Etapa {atual + 1} de {total}
+          </p>
         </div>
       )}
-      <motion.div layout transition={movimento} className={cn("min-w-0", compacto ? "flex-1" : "mt-4")}>
+      <motion.div layout transition={movimento} className={cn("min-w-0", compacto ? "order-2 flex-1" : "mt-4")}>
         <Progress
           value={valor}
           aria-label={rotulo}
