@@ -57,7 +57,7 @@ const semanticColors = [
 
 /** Tamanho em px de cada token de texto (classes text-*, definidas em theme.css). */
 const PX_DO_TOKEN: Record<string, string> = {
-  "text-caption": "11px", "text-label": "12px", "text-body-sm": "14px", "text-body": "16px", "text-body-lg": "18px",
+  "text-caption-sm": "10px", "text-caption": "11px", "text-label": "12px", "text-body-sm": "14px", "text-body": "16px", "text-body-lg": "18px",
   "text-h4": "20px", "text-h3": "24px", "text-h2": "32px", "text-h1": "40px",
   "text-display-md": "36px", "text-display-lg": "48px", "text-display-xl": "64px",
 };
@@ -76,6 +76,7 @@ const typeScaleItems = [
   { label: "Body Small",  size: "text-body-sm", weight: "font-normal",   tracking: "",                    sample: "Small body — secondary info, cards and component copy.", ptLabel: "Corpo pequeno", ptSample: "Corpo pequeno — informações secundárias, cards e textos de componentes." },
   { label: "Label",       size: "text-label",  weight: "font-semibold", tracking: "tracking-[0.08em]",   sample: "DISCOVERY · STRATEGY · EXPERIENCE", ptLabel: "Rótulo", ptSample: "DESCOBERTA · ESTRATÉGIA · EXPERIÊNCIA" },
   { label: "Caption",     size: "text-caption",weight: "font-medium",   tracking: "tracking-[0.10em]",   sample: "CATEGORIES · DATES · METADATA · OVERLINE", ptLabel: "Legenda", ptSample: "CATEGORIAS · DATAS · METADADOS · OVERLINE" },
+  { label: "Caption S",   size: "text-caption-sm", weight: "font-semibold", tracking: "tracking-[0.08em]", sample: "STEP NAME · STATUS", ptLabel: "Legenda pequena", ptSample: "NOME DA ETAPA · SITUAÇÃO" },
   { label: "Button",      size: "text-body-sm", weight: "font-semibold", tracking: "tracking-[-0.01em]",  sample: "Button Label", ptLabel: "Botão", ptSample: "Rótulo do Botão" },
 ];
 
@@ -338,8 +339,8 @@ export function FoundationShowcase() {
           </div>
           <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "Each size of the scale is a token: text-caption (11 px), text-label (12), text-body-sm and text-button (14), text-body (16), text-body-lg and text-subtitle (18), text-h4 and text-subtitle-lg (20), text-h3 (24), text-h2 (32), text-h1 (40) and text-display-md, -lg and -xl (36, 48 and 64). Use only these classes, never a size typed by hand. A size outside the scale goes to the nearest step: 13 px becomes 14, 15 becomes 16, 10 becomes 11, 28 becomes 32. The names are the same in the FindLook Design System. All text (headings, labels and paragraphs) fills each line to the end before breaking, with the normal line break; sometimes a single word ends up on the last line, and that is expected.",
-              "Cada tamanho da escala é um token: text-caption (11 px), text-label (12), text-body-sm e text-button (14), text-body (16), text-body-lg e text-subtitle (18), text-h4 e text-subtitle-lg (20), text-h3 (24), text-h2 (32), text-h1 (40) e text-display-md, -lg e -xl (36, 48 e 64). Use só essas classes, nunca um tamanho digitado à mão. Um tamanho fora da escala vai para o passo mais perto: 13 px vira 14, 15 vira 16, 10 vira 11, 28 vira 32. Os nomes são os mesmos no FindLook Design System. Todo texto (títulos, rótulos e parágrafos) preenche cada linha até o fim antes de quebrar, com a quebra normal; às vezes uma palavra fica sozinha na última linha, e tudo bem.",
+              "Each size of the scale is a token: text-caption-sm (10 px), text-caption (11 px), text-label (12), text-body-sm and text-button (14), text-body (16), text-body-lg and text-subtitle (18), text-h4 and text-subtitle-lg (20), text-h3 (24), text-h2 (32), text-h1 (40) and text-display-md, -lg and -xl (36, 48 and 64). Use only these classes, never a size typed by hand. A size outside the scale goes to the nearest step: 13 px becomes 14, 15 becomes 16, 9 becomes 10, 28 becomes 32. The 10 px size is used only in short labels in capital letters with wider letter spacing (for example, a step name in a compact strip); never in lowercase text or in sentences. The names are the same in the FindLook Design System. All text (headings, labels and paragraphs) fills each line to the end before breaking, with the normal line break; sometimes a single word ends up on the last line, and that is expected.",
+              "Cada tamanho da escala é um token: text-caption-sm (10 px), text-caption (11 px), text-label (12), text-body-sm e text-button (14), text-body (16), text-body-lg e text-subtitle (18), text-h4 e text-subtitle-lg (20), text-h3 (24), text-h2 (32), text-h1 (40) e text-display-md, -lg e -xl (36, 48 e 64). Use só essas classes, nunca um tamanho digitado à mão. Um tamanho fora da escala vai para o passo mais perto: 13 px vira 14, 15 vira 16, 9 vira 10, 28 vira 32. O tamanho de 10 px só é usado em rótulos curtos em letras maiúsculas, com espaçamento maior entre as letras (por exemplo, o nome da etapa numa faixa compacta); nunca em texto com letras minúsculas nem em frases. Os nomes são os mesmos no FindLook Design System. Todo texto (títulos, rótulos e parágrafos) preenche cada linha até o fim antes de quebrar, com a quebra normal; às vezes uma palavra fica sozinha na última linha, e tudo bem.",
             )}
           </p>
           <div className="bg-card rounded-lg border border-border overflow-hidden" style={{ boxShadow: "var(--shadow-xs)" }}>

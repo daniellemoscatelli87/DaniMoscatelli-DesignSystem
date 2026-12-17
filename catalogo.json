@@ -2599,7 +2599,7 @@
           "ancora": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 549,
+          "linha": 550,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -13142,7 +13142,7 @@
           "ancora": "typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 205,
+          "linha": 206,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -20946,7 +20946,7 @@
           "ancora": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 593,
+          "linha": 594,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -25219,7 +25219,7 @@
       "ancora": "colors",
       "titulo": "Paleta de cores",
       "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-      "linha": 126,
+      "linha": 127,
       "elementosFeitosAMao": 5,
       "usaComponentes": []
     },
@@ -25229,7 +25229,7 @@
       "ancora": "typography",
       "titulo": "Tipografia",
       "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-      "linha": 205,
+      "linha": 206,
       "elementosFeitosAMao": 38,
       "usaComponentes": [
         "Heading"
@@ -28150,37 +28150,37 @@
           "id": "colors",
           "titulo": "Paleta de cores",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 126
+          "linha": 127
         },
         {
           "id": "typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 205
+          "linha": 206
         },
         {
           "id": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 549
+          "linha": 550
         },
         {
           "id": "radius",
           "titulo": "Raio",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 554
+          "linha": 555
         },
         {
           "id": "shadows",
           "titulo": "Sombras",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 573
+          "linha": 574
         },
         {
           "id": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 593
+          "linha": 594
         }
       ]
     },
