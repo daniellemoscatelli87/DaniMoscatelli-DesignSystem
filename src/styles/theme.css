@@ -14,7 +14,7 @@
 /* ── Escala tipográfica (tokens de tamanho de texto) ──
    A mesma escala da página Fundamentos › Tipografia. Viram as classes text-display-xl, text-h1, text-body-sm,
    text-caption etc. Só o tamanho: a altura de linha continua vindo do elemento (leading-*). Valores fora desta lista
-   não são usados: vão para o passo mais perto (13 px vira 14, 15 vira 16, 10 vira 11, 28 vira 32). Os nomes são os
+   não são usados: vão para o passo mais perto (13 px vira 14, 15 vira 16, 9 vira 10, 28 vira 32). Os nomes são os
    mesmos no FindLook Design System. */
 @theme {
   --text-display-xl: 4rem;     /* 64 px — Display XL */
@@ -32,6 +32,7 @@
   --text-button: 0.875rem;     /* 14 px — Botão */
   --text-label: 0.75rem;       /* 12 px — Rótulo */
   --text-caption: 0.6875rem;   /* 11 px — Legenda */
+  --text-caption-sm: 0.625rem; /* 10 px — Legenda pequena: só rótulos curtos em faixas compactas */
 }
 
 /* =========================================================
