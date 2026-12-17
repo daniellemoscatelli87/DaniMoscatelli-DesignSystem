@@ -3432,7 +3432,7 @@
         {
           "nome": "AvisoDeObrigatorios",
           "tipo": "componente",
-          "linha": 246,
+          "linha": 253,
           "descricao": "O aviso de campos obrigatórios sozinho, para usar fora da etapa (por exemplo, no cabeçalho de uma janela, dentro de SobreposicaoRecolhivel). Sem texto, mostra o padrão.",
           "props": [
             "children",
@@ -3443,7 +3443,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 250,
+          "linha": 257,
           "descricao": "",
           "props": [
             "titulo",
@@ -3463,7 +3463,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 304,
+          "linha": 311,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3481,7 +3481,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 381,
+          "linha": 388,
           "descricao": "",
           "props": [
             "icone",
@@ -3497,7 +3497,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 401,
+          "linha": 408,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3509,7 +3509,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 424,
+          "linha": 431,
           "descricao": "",
           "props": [
             "valor",
@@ -3526,7 +3526,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 453,
+          "linha": 460,
           "descricao": "LinhaDeDado: um par rótulo e valor dentro de um <dl>: o rótulo pequeno em cinza e o valor embaixo. Com `icone` (um IconeComBase tom=\"informativo\": a linha informa e não se toca), o ícone fica à esquerda, no meio da altura das duas linhas, …",
           "props": [
             "rotulo",
@@ -19431,7 +19431,7 @@
         {
           "nome": "SobreposicaoRecolhivel",
           "tipo": "componente",
-          "linha": 517,
+          "linha": 519,
           "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
           "props": [
             "children",
@@ -19442,7 +19442,7 @@
         {
           "nome": "SobreposicaoCorpo",
           "tipo": "componente",
-          "linha": 527,
+          "linha": 529,
           "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.",
           "props": [
             "className",
@@ -19453,7 +19453,7 @@
         {
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
-          "linha": 578,
+          "linha": 580,
           "descricao": "Ações fixas na base. No computador (de 640 px em diante), juntas no lado direito, com a principal na ponta (escreva a secundária antes). No celular, uma ação sozinha ocupa a largura toda;",
           "props": [
             "className",
@@ -19464,7 +19464,7 @@
         {
           "nome": "SobreposicaoRodape",
           "tipo": "componente",
-          "linha": 603,
+          "linha": 605,
           "descricao": "Nota discreta embaixo das ações, centralizada. Para \"Ambiente seguro.\", use SobreposicaoAcoes ambienteSeguro.",
           "props": [
             "className"

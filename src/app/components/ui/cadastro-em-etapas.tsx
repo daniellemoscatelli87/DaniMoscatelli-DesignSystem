@@ -162,7 +162,7 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
     <div
       data-slot="progresso-do-cadastro"
       data-compacto={compacto ? "" : undefined}
-      className={cn("@container/progresso min-w-0", compacto && "flex items-center gap-4 pr-10 sm:pr-8", className)}
+      className={cn("@container/progresso min-w-0", compacto && "flex items-center gap-4 pr-8 group-data-[linha-empilhada]/sobreposicao:contents", className)}
     >
       {corrente && (
         // Marcada como recolhível: a janela soma a altura dela ao espaço que ganha ao encolher (a barra sobe para a linha do nome).
@@ -173,21 +173,28 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
             compacto ? "contents" : "@min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4",
           )}
         >
-          <motion.p layout="position" transition={movimento} key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "max-w-[60%] shrink-0 truncate group-data-[linha-completa]/sobreposicao:max-w-[40%] group-data-[linha-completa]/sobreposicao:text-body")}>
+          <motion.p layout="position" transition={movimento} key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "max-w-[60%] truncate text-body group-data-[linha-empilhada]/sobreposicao:col-start-1 group-data-[linha-empilhada]/sobreposicao:row-start-2 group-data-[linha-empilhada]/sobreposicao:max-w-none")}>
             {compacto ? corrente.titulo : semViuvas(corrente.titulo)}
           </motion.p>
           {/* Encolhido, "Etapa X de N" some no celular e vai para depois da barra no computador (linha completa). */}
           <p
             className={cn(
               "shrink-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground animate-in fade-in duration-[var(--duration-normal)] motion-reduce:animate-none",
-              compacto ? "order-3 hidden group-data-[linha-completa]/sobreposicao:block" : "pt-1 @min-[40rem]/progresso:pt-0",
+              compacto ? "order-3 hidden group-data-[linha-completa]/sobreposicao:block group-data-[linha-empilhada]/sobreposicao:col-start-3 group-data-[linha-empilhada]/sobreposicao:row-span-2 group-data-[linha-empilhada]/sobreposicao:row-start-1" : "pt-1 @min-[40rem]/progresso:pt-0",
             )}
           >
-            Etapa {atual + 1} de {total}
+            {compacto ? (
+              <>
+                <span aria-hidden className="sm:hidden">{atual + 1}/{total}</span>
+                <span className="sr-only sm:not-sr-only">Etapa {atual + 1} de {total}</span>
+              </>
+            ) : (
+              <>Etapa {atual + 1} de {total}</>
+            )}
           </p>
         </div>
       )}
-      <motion.div layout transition={movimento} className={cn("min-w-0", compacto ? "order-2 flex-1" : "mt-4")}>
+      <motion.div layout transition={movimento} className={cn("min-w-0", compacto ? "order-2 min-w-12 flex-1 group-data-[linha-empilhada]/sobreposicao:col-start-2 group-data-[linha-empilhada]/sobreposicao:row-span-2 group-data-[linha-empilhada]/sobreposicao:row-start-1" : "mt-4")}>
         <Progress
           value={valor}
           aria-label={rotulo}
