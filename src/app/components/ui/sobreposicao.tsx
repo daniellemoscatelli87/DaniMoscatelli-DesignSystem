@@ -436,7 +436,7 @@ function SobreposicaoCabecalho({ estado, titulo, descricao, ilustracao, compacta
         <DialogPrimitive.Title
           className={cn(
             "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-            empilhada ? "truncate text-body sm:text-body" : linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
+            empilhada ? "truncate text-body-sm sm:text-body-sm" : linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
           )}
         >
           {semViuvasNos(titulo)}
