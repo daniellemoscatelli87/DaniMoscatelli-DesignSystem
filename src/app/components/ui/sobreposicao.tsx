@@ -44,9 +44,10 @@ import {
  *                          dele (ChipDeEstado) pode ficar acima do título (`estado`).
  *                          Encolhe quando a pessoa rola o corpo: somem a descrição, o estado e o que estiver em
  *                          SobreposicaoRecolhivel, e o título fica menor; o conteúdo extra continua. Volta ao tamanho
- *                          cheio quando a pessoa volta ao topo. Cadastro em etapas: encolhe só no celular e no tablet
- *                          (`compactarAoRolar="celular"`) e lá o título também some (`esconderTituloAoRolar`), ficando
- *                          o nome da etapa e a barra; no computador, o cabeçalho fica inteiro.
+ *                          cheio quando a pessoa volta ao topo. Cadastro em etapas (`esconderTituloAoRolar`): ao
+ *                          rolar, tudo fica numa linha só. No computador: o título, o nome da etapa, a barra,
+ *                          "Etapa X de N" e o X. No celular e no tablet: o título (14 px) com o nome da etapa embaixo,
+ *                          em letras maiúsculas (10 px), a barra, "X/N" e o X.
  *   SobreposicaoCorpo      a única área que rola.
  *   SobreposicaoAcoes      fixa na base: no computador, juntas à direita (a principal na ponta); no celular, uma
  *                          ação sozinha ocupa a largura toda e duas dividem a largura, lado a lado, com a mesma
@@ -399,8 +400,9 @@ type SobreposicaoCabecalhoProps = {
    */
   compactarAoRolar?: boolean | "celular";
   /**
-   * Quando o cabeçalho encolhe, o título some em vez de ficar menor. Para quando o conteúdo extra já diz onde a pessoa
-   * está (no cadastro em etapas, o nome da etapa e a barra).
+   * Quando o cabeçalho encolhe, tudo fica numa linha só, ao lado do X: no computador, o título e o conteúdo extra
+   * (no cadastro em etapas, o nome da etapa, a barra e "Etapa X de N"); no celular e no tablet, o título (14 px) com o
+   * nome da etapa embaixo, em letras maiúsculas (10 px), a barra e "X/N". Para o cadastro em etapas.
    */
   esconderTituloAoRolar?: boolean;
   /**

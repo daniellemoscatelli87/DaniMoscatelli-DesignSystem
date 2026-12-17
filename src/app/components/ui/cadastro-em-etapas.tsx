@@ -145,8 +145,9 @@ type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" 
  * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
  * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
  * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com esconderTituloAoRolar): quando
- * a pessoa rola, tudo fica numa linha só. No celular e no tablet, a linha tem o nome da etapa, a barra e o X (somem o
- * título da janela e "Etapa X de N"); no computador, tem tudo: o título, o nome da etapa, a barra, "Etapa X de N" e o X.
+ * a pessoa rola, tudo fica numa linha só. No computador, a linha tem o título, o nome da etapa, a barra, "Etapa X de N"
+ * e o X. No celular e no tablet, tem o título da janela (14 px) com o nome da etapa embaixo, em letras maiúsculas
+ * (Legenda pequena, 10 px), a barra, "X/N" e o X.
  */
 function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro", className }: ProgressoDoCadastroProps) {
   const compacto = useSobreposicaoCompacta();
