@@ -17,6 +17,7 @@ import {
 import { Button } from "../ui/button";
 import { Campo, CampoDeTelefone, GradeDeCampos } from "../ui/campo";
 import { CampoDeEmail } from "../ui/campo-de-email";
+import { CampoEstadoCidade } from "../ui/campo-estado-cidade";
 import { Switch } from "../ui/switch";
 import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -93,7 +94,7 @@ const ETAPAS_DO_CADASTRO: { titulo: [string, string]; campos: CampoDaEtapa[] }[]
     { id: "telefone", rotulo: ["What is your phone or WhatsApp number?", "Qual é o seu telefone ou WhatsApp para contato?"], obrigatorio: true, tipo: "tel" },
   ] },
   { titulo: ["Where you work", "Onde você atua"], campos: [
-    { id: "cidade", rotulo: ["Which city and state do you live in?", "Em qual cidade e estado você mora?"], obrigatorio: true },
+    { id: "cidade", rotulo: ["Which city and state do you live in?", "Em qual cidade e estado você mora?"], obrigatorio: true, tipo: "uf-cidade" },
     { id: "empresa", rotulo: ["What is your company called?", "Qual é o nome da sua empresa?"] },
   ] },
   { titulo: ["Experience", "Experiência"], campos: [{ id: "anos", rotulo: ["How many years of experience do you have?", "Quantos anos de experiência você tem?"], obrigatorio: true }] },
@@ -104,6 +105,9 @@ const ETAPAS_DO_CADASTRO: { titulo: [string, string]; campos: CampoDaEtapa[] }[]
   { titulo: ["References", "Referências"], campos: [{ id: "referencia", rotulo: ["Who can give a reference about your work?", "Quem pode dar uma referência do seu trabalho?"] }] },
   { titulo: ["Review", "Revisão"], campos: [] },
 ];
+
+/** Cidades de exemplo de cada UF (a demonstração não consulta nenhum serviço). */
+const cidadesDeExemplo = (uf: string) => new Promise<string[]>((ok) => setTimeout(() => ok(["Cidade Exemplo", "Vila Exemplo", `Outra Cidade (${uf})`]), 400));
 
 function CadastroEmJanela() {
   const { t } = useI18n();
@@ -123,7 +127,12 @@ function CadastroEmJanela() {
   const continuar = (e: React.FormEvent) => {
     e.preventDefault();
     const novos: Record<string, string> = {};
-    etapa.campos.forEach((c) => { if (c.obrigatorio && !valores[c.id]?.trim()) novos[c.id] = t("Fill in this field to continue.", "Preencha este campo para continuar."); });
+    etapa.campos.forEach((c) => {
+      if (!c.obrigatorio) return;
+      if (c.tipo === "uf-cidade") {
+        if (!valores.uf || !valores.cidade?.trim()) novos[c.id] = !valores.uf ? t("Choose the state.", "Escolha a UF.") : t("Choose the city.", "Escolha a cidade.");
+      } else if (!valores[c.id]?.trim()) novos[c.id] = t("Fill in this field to continue.", "Preencha este campo para continuar.");
+    });
     setErros(novos);
     if (Object.keys(novos).length) {
       document.getElementById(`cad-${Object.keys(novos)[0]}`)?.focus();
@@ -188,6 +197,26 @@ function CadastroEmJanela() {
                       const definir = (valor: string) => setValores((v) => ({ ...v, [c.id]: valor }));
                       if (c.tipo === "tel") return <CampoDeTelefone key={c.id} {...base} valor={valores[c.id] ?? ""} onValorChange={definir} />;
                       if (c.tipo === "email") return <CampoDeEmail key={c.id} {...base} valor={valores[c.id] ?? ""} onValorChange={definir} />;
+                      // Estado e cidade: o campo do DS em par (UF primeiro; a lista de cidades aparece depois de escolher a UF).
+                      if (c.tipo === "uf-cidade")
+                        return (
+                          <div key={c.id} id={`cad-${c.id}`} tabIndex={-1} className="col-span-full outline-none">
+                            <CampoEstadoCidade
+                              uf={valores.uf ?? ""}
+                              cidade={valores.cidade ?? ""}
+                              onChange={(uf, cidade) => { setValores((v) => ({ ...v, uf, cidade })); setErros(({ [c.id]: _, ...resto }) => resto); }}
+                              carregarCidades={cidadesDeExemplo}
+                              obrigatorio={c.obrigatorio}
+                              erro={erros[c.id]}
+                              textos={{
+                                estado: t("State", "UF"), cidade: t("City", "Cidade"), escolhaEstado: t("Choose the state", "Escolha a UF"),
+                                selecione: t("Select", "Selecione"), selecioneUf: t("Select", "Selecione"), carregando: t("Loading cities…", "Carregando cidades…"),
+                                falha: t("Could not load the cities. Choose the state again.", "Não foi possível carregar as cidades. Escolha a UF de novo."),
+                                selecioneCidade: t("Select the city", "Selecione a cidade"),
+                              }}
+                            />
+                          </div>
+                        );
                       return (
                       <Campo
                         key={c.id}
@@ -207,7 +236,7 @@ function CadastroEmJanela() {
                 ) : (
                   <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {ETAPAS_DO_CADASTRO.flatMap((e) => e.campos).map((c) => (
-                      <LinhaDeDado key={c.id} rotulo={t(...c.rotulo)} valor={valores[c.id]?.trim() || undefined} vazio={t("Not informed", "Não informado")} />
+                      <LinhaDeDado key={c.id} rotulo={t(...c.rotulo)} valor={(c.tipo === "uf-cidade" ? [valores.cidade, valores.uf].filter(Boolean).join(" · ") : valores[c.id]?.trim()) || undefined} vazio={t("Not informed", "Não informado")} />
                     ))}
                   </dl>
                 )}
