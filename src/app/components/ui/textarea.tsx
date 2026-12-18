@@ -5,10 +5,10 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * Textarea. Começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px);
+ * Textarea. Começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px);
  * daí em diante para de crescer e o texto rola por dentro. O crescimento é suave (token --duration-fast); com "menos
  * movimento", muda de altura sem animação. `rows` muda só o começo (por exemplo, rows={3} começa com 3 linhas); o
- * limite de 5 linhas vale sempre. Linhas de 24 px e 6 px de respiro em cima e embaixo.
+ * limite de 5 linhas vale sempre. Linhas de 24 px e 8 px de respiro em cima e embaixo.
  *
  * `contador` (com maxLength) mostra "120 de 500" embaixo, alinhado à borda esquerda do campo: cinza enquanto há folga,
  * no tom de aviso quando faltam 10% ou menos e no tom de erro no limite. Para leitores de tela, o aviso só fala quando
@@ -83,7 +83,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function T
       onChange={(e) => { setQuantos(e.target.value.length); ajustarAltura(e.currentTarget, true); onChange?.(e); }}
       aria-describedby={contador && maxLength ? [descritos, idContador].filter(Boolean).join(" ") : descritos}
       className={cn(
-        "resize-none border-input-borda placeholder:text-muted-foreground focus-visible:border-[var(--campo-borda-foco)] focus-visible:bg-[var(--campo-fundo-foco)] dark:focus-visible:bg-[var(--campo-fundo-foco)] aria-invalid:border-error aria-invalid:focus-visible:border-error dark:bg-input-fundo/30 flex min-h-16 max-h-34 w-full overflow-y-hidden rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-1.5 text-body leading-6 transition-[color,background-color,border-color,height] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
+        "resize-none border-input-borda placeholder:text-muted-foreground focus-visible:border-[var(--campo-borda-foco)] focus-visible:bg-[var(--campo-fundo-foco)] dark:focus-visible:bg-[var(--campo-fundo-foco)] aria-invalid:border-error aria-invalid:focus-visible:border-error dark:bg-input-fundo/30 flex min-h-17 max-h-35 w-full overflow-y-hidden rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-2 text-body leading-6 transition-[color,background-color,border-color,height] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
         className,
         // Depois do className: um text-* de fora não pode trocar a altura da linha (as 2 e as 5 linhas contam com 24 px).
         "leading-6",

@@ -144,23 +144,27 @@ function AuthTemplate() {
           <form className="space-y-(--espaco-entre-campos)" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
             {!entrar && <Campo id={`${pre}-nome`} rotulo={t("Full name", "Nome completo")} icone={<User />} required autoComplete="name" placeholder="Dani Moscatelli" />}
             <Campo id={`${pre}-email`} rotulo={t("E-mail", "E-mail")} type="email" icone={<Mail />} required autoComplete="email" placeholder="nome@exemplo.com" />
-            <Campo
-              id={`${pre}-senha`}
-              rotulo={t("Password", "Senha")}
-              type="password"
-              icone={<Lock />}
-              required
-              minLength={entrar ? undefined : 8}
-              autoComplete={entrar ? "current-password" : "new-password"}
-              textosDaSenha={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }}
-              ajuda={entrar ? undefined : t("Use at least 8 characters.", "Use pelo menos 8 caracteres.")}
-            />
-            {entrar && (
-              <Button variant="link" type="button" size="sm" className="!mt-1 gap-2 px-0 has-[>svg]:px-0">
-                <LockKeyhole aria-hidden />
-                {t("I forgot my password", "Esqueci minha senha")}
-              </Button>
-            )}
+            {/* "Esqueci minha senha" fica junto da Senha (4 px), não à distância de um campo novo. */}
+            <div className="grid justify-items-start gap-1">
+              <Campo
+                id={`${pre}-senha`}
+                rotulo={t("Password", "Senha")}
+                type="password"
+                icone={<Lock />}
+                required
+                minLength={entrar ? undefined : 8}
+                autoComplete={entrar ? "current-password" : "new-password"}
+                textosDaSenha={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }}
+                ajuda={entrar ? undefined : t("Use at least 8 characters.", "Use pelo menos 8 caracteres.")}
+                classeDoBloco="w-full"
+              />
+              {entrar && (
+                <Button variant="link" type="button" size="sm" className="gap-2 px-0 has-[>svg]:px-0">
+                  <LockKeyhole aria-hidden />
+                  {t("I forgot my password", "Esqueci minha senha")}
+                </Button>
+              )}
+            </div>
             <Button type="submit" className="w-full">
               <LogIn aria-hidden />
               {entrar ? t("Sign in", "Entrar") : t("Create account", "Criar conta")}
