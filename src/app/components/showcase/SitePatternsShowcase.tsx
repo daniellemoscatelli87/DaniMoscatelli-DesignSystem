@@ -245,8 +245,8 @@ function SecaoFlutuantes() {
         <Rotulo
           titulo={t("Action pill", "Pílula de ação")}
           desc={t(
-            "The page's main action, beside the WhatsApp button. Phone: it takes the width to the left of the button, with a light, blurred band behind; it stays visible and leaves only when the invitation button at the end of the page is on screen. Computer: it appears when the hero button leaves the screen. Scroll inside the boxes.",
-            "A ação principal da página, ao lado do botão do WhatsApp. Celular: ocupa a largura à esquerda do botão, com uma faixa clara e desfocada por trás; fica sempre visível e só sai quando o botão do convite, no fim da página, está na tela. Computador: aparece quando o botão do hero sai da tela. Role dentro das caixas.",
+            "The page's main action, beside the WhatsApp button. Phone: it takes the width to the left of the button, with a white, blurred band behind; it stays visible and leaves only when the invitation button at the end of the page is on screen. Computer: it appears when the hero button leaves the screen. Scroll inside the boxes.",
+            "A ação principal da página, ao lado do botão do WhatsApp. Celular: ocupa a largura à esquerda do botão, com uma faixa branca e desfocada por trás; fica sempre visível e só sai quando o botão do convite, no fim da página, está na tela. Computador: aparece quando o botão do hero sai da tela. Role dentro das caixas.",
           )}
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

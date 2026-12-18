@@ -14,9 +14,9 @@ import { cn } from "./utils";
  *    alinhada pelo centro com o botão do WhatsApp;
  *  - a partir de 640 px: largura do texto, 96 px da direita (16 px antes do WhatsApp), 28 px da base.
  *  - "celular" e "computador" fixam um dos dois, para demonstrações.
- * Faixa: até 767 px, uma faixa clara com desfoque sobe do pé da tela por trás dos flutuantes enquanto a pílula
- *  aparece, para ela ler bem sobre qualquer conteúdo (prop faixa). É o mesmo vidro da barra de ações do painel
- *  lateral: --painel-lateral-faixa-vidro e o desfoque --painel-lateral-desfoque, sumindo em degradê no alto.
+ * Faixa: até 767 px, uma faixa branca com desfoque sobe do pé da tela por trás dos flutuantes enquanto a pílula
+ *  aparece, para ela ler bem sobre qualquer conteúdo (prop faixa): --card a 92% e desfoque de 24 px, totais até 6rem
+ *  acima da borda da tela (acima da pílula e do WhatsApp), de modo que o texto de trás não se lê, sumindo nos 3rem seguintes.
  *
  * Quando aparece (sem `visivel`):
  *  - mostrarApos: aparece quando esse elemento sai da tela (o botão do hero da página), para não repetir a ação;
@@ -130,17 +130,17 @@ function PilulaDeAcao({
           data-slot="pilula-de-acao-faixa"
           className={cn(
             fixo ? "fixed" : "absolute",
-            "pointer-events-none inset-x-0 -bottom-24 z-[43] h-[13.5rem] transition-opacity duration-300 motion-reduce:transition-none",
+            "pointer-events-none inset-x-0 -bottom-24 z-[43] h-[15rem] transition-opacity duration-300 motion-reduce:transition-none",
             l.faixa,
             visivel ? "opacity-100" : "opacity-0",
           )}
           style={{
             background:
-              "linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) 9rem, transparent 13.5rem)",
-            backdropFilter: "blur(var(--painel-lateral-desfoque))",
-            WebkitBackdropFilter: "blur(var(--painel-lateral-desfoque))",
-            maskImage: "linear-gradient(to top, #000 9rem, transparent 13.5rem)",
-            WebkitMaskImage: "linear-gradient(to top, #000 9rem, transparent 13.5rem)",
+              "linear-gradient(to top, color-mix(in srgb, var(--card) 92%, transparent) 0, color-mix(in srgb, var(--card) 92%, transparent) 12rem, transparent 15rem)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            maskImage: "linear-gradient(to top, #000 12rem, transparent 15rem)",
+            WebkitMaskImage: "linear-gradient(to top, #000 12rem, transparent 15rem)",
           }}
         />
       )}
