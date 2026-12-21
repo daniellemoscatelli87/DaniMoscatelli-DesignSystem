@@ -15,7 +15,8 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * esquerda, na largura toda do card. O rodapé fica embaixo do formulário, separado por um divisor, centralizado.
  * Dentro do formulário: "Esqueci minha senha" logo abaixo do campo de senha (Button variant="link" com ícone), e o
  * botão principal no fim, na largura toda, com ícone; o alerta de erro vem abaixo do botão.
- * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); `comoLink`: o
+ * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); com ela, o logo
+ * sai do topo e vai para dentro da coluna, no alto, alinhado à esquerda com o texto (no celular continua no topo); `comoLink`: o
  * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook.
  * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Ir para a página inicial"); mensagens de
  * erro e sucesso vão num Alert dentro do formulário (aria-live no produto).
@@ -65,7 +66,7 @@ function MolduraDeConta({
       <Link
         href={inicioHref}
         aria-label={rotuloInicio}
-        className="mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className={cn("mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", lateral && "md:hidden")}
       >
         {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
       </Link>
@@ -73,7 +74,14 @@ function MolduraDeConta({
         "w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
         lateral ? "max-w-4xl md:grid md:grid-cols-[0.9fr_1.1fr]" : "max-w-md",
       )}>
-        {lateral && <div className="hidden border-r border-border bg-primary-muted p-8 md:flex md:flex-col md:justify-center">{lateral}</div>}
+        {lateral && (
+          <div data-slot="moldura-de-conta-lateral" className="hidden border-r border-border bg-primary-muted p-8 md:flex md:flex-col">
+            <Link href={inicioHref} aria-label={rotuloInicio} className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 self-start">
+              {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
+            </Link>
+            <div className="flex flex-1 flex-col justify-center py-8">{lateral}</div>
+          </div>
+        )}
         <div className="p-6 sm:p-8">
           <div data-slot="moldura-de-conta-topo" className="text-center">
             {selo && (

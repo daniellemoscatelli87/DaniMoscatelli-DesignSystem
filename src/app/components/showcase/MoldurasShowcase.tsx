@@ -148,8 +148,8 @@ export function MoldurasShowcase() {
         id="molduras-conta"
         titulo={t("Account frame", "Moldura de conta")}
         quando={t(
-          "Sign in, set or reset password, expired link, no access: the official logo centred at the top, and below it one narrow card with an optional tag, the title and a supporting sentence (all centred), then the form and the links below.",
-          "Entrar, criar ou redefinir senha, link expirado, sem acesso: o logo oficial centralizado no topo e, embaixo, um card estreito com a etiqueta opcional, o título e uma frase de apoio (tudo centralizado), depois o formulário e os links.",
+          "Sign in, set or reset password, expired link, no access: the official logo centred at the top, and below it one narrow card with an optional tag, the title and a supporting sentence (all centred), then the form and the links below. With the brand column (lateral), from 768 px the logo moves into it: at the top, aligned to the left with the column text. On the phone, where the brand column is hidden, the logo stays centred at the top.",
+          "Entrar, criar ou redefinir senha, link expirado, sem acesso: o logo oficial centralizado no topo e, embaixo, um card estreito com a etiqueta opcional, o título e uma frase de apoio (tudo centralizado), depois o formulário e os links. Com a coluna da marca (lateral), do 768 px em diante o logo vai para dentro dela: no alto, alinhado à esquerda com o texto da coluna. No celular, onde a coluna da marca não aparece, o logo continua centralizado no topo.",
         )}
         arquivo="ui/moldura-de-conta.tsx"
         nomes={["MolduraDeConta"]}
@@ -170,7 +170,7 @@ export function MoldurasShowcase() {
         ]}
         naoFaca={[
           t("Don't centre the fields or the field labels.", "Não centralize os campos nem os rótulos dos campos."),
-          t("Don't put the logo inside the card or add menus and the site footer around it.", "Não ponha o logo dentro do card nem menu e rodapé do site em volta."),
+          t("Don't put the logo in the form column or add menus and the site footer around it.", "Não ponha o logo na coluna do formulário nem menu e rodapé do site em volta."),
         ]}
       >
         <DemoConta />

@@ -15428,7 +15428,7 @@
         {
           "nome": "MolduraDeConta",
           "tipo": "componente",
-          "linha": 43,
+          "linha": 44,
           "descricao": "",
           "props": [
             "titulo",
