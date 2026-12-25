@@ -15,7 +15,7 @@ import { MenuDaContaDocs } from "./shared/MenuDaContaDocs";
 import { TooltipsDocs } from "./shared/TooltipsDocs";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
-import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "../ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogFooter } from "../ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
@@ -122,8 +122,8 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
           </div>
         </div>
         <div className="ds-painel-lateral__acoes px-6">
-          <SheetFooter className="mt-0 p-0">
-            <Button className="w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
+          <SheetFooter className="mt-0 p-0 sm:flex-row sm:justify-end">
+            <Button className="max-sm:w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
           </SheetFooter>
         </div>
       </SheetContent>
@@ -172,10 +172,10 @@ function DataNaJanela() {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex justify-end gap-2">
+          <DialogFooter>
             <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
             <Button onClick={() => setAberta(false)} disabled={!data}>{t("Schedule", "Agendar")}</Button>
-          </div>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
@@ -314,10 +314,10 @@ function OverlaysShowcaseBase() {
                 <Textarea rows={3} placeholder={t("Describe your project...", "Descreva seu projeto...")} />
               </div>
             </div>
-            <div className="flex justify-end gap-2 mt-6">
+            <DialogFooter className="mt-6">
               <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
               <Button>{t("Create Project", "Criar projeto")}</Button>
-            </div>
+            </DialogFooter>
           </DialogContent>
       </Dialog>
 

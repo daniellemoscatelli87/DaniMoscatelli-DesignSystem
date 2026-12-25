@@ -1,7 +1,11 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "./utils";
+import { ligarContornoSoNoTeclado } from "./ligar-contorno-so-no-teclado";
 import { IconeComBase } from "./painel-dados";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
+ligarContornoSoNoTeclado();
 
 /**
  * CardDeNavegacao (card que leva a outra página)

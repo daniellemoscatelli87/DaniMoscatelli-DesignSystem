@@ -4,6 +4,10 @@ import {
 } from "lucide-react";
 import { PageHeader, PageSection } from "./GetStartedShowcase";
 import { useI18n } from "../../i18n";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Campo } from "../ui/campo";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Callout, DataTable, DoDont, Mono, Panel, PrincipleGrid, SubTitle, display } from "./shared/Guidance";
 import { GradeDeCards } from "../ui/grade-de-cards";
 
@@ -187,23 +191,17 @@ function FocusDemo() {
   return (
     <Panel className="p-5">
       <p className="text-body-sm text-muted-foreground mb-4">
-        {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the ring.", "para percorrer estes controles e observar o anel de foco.")}
+        {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the outline. Click a button: no outline appears.", "para percorrer estes controles e observar o contorno. Clique num botão: nenhum contorno aparece.")}
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <button className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Primary", "Primário")}
-        </button>
-        <button className="h-10 px-4 rounded-full border border-border bg-card text-foreground text-body-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Secondary", "Secundário")}
-        </button>
+        {/* Os botões do DS: um contorno só, grafite, encostado no botão (--anel-de-foco). */}
+        <Button>{t("Primary", "Primário")}</Button>
+        <Button variant="secondary">{t("Secondary", "Secundário")}</Button>
         <a href="#a11y-focus" onClick={e => e.preventDefault()} className="text-body-sm font-medium text-primary-text underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {t("Text link", "Link de texto")}
         </a>
-        <input
-          aria-label={t("Sample input", "Campo de exemplo")}
-          placeholder={t("Input", "Campo")}
-          className="h-10 w-36 rounded-md border-(length:--input-borda-largura) border-input-borda bg-[var(--input-background)] px-3 text-body-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary"
-        />
+{/* Campo do DS: no foco, a própria borda fica grafite (sem anel por fora). */}
+        <Input aria-label={t("Sample input", "Campo de exemplo")} placeholder={t("Input", "Campo")} className="w-36" />
       </div>
     </Panel>
   );
@@ -279,35 +277,23 @@ function FormDemo() {
       <form
         noValidate
         onSubmit={e => { e.preventDefault(); setTouched(true); if (!error) setSent(true); }}
-        className="max-w-sm space-y-3"
+        className="max-w-sm space-y-(--espaco-entre-campos)"
       >
-        <div>
-          <label htmlFor={id} className="block text-body-sm font-medium text-foreground mb-1">
-            {t("Work email", "E-mail corporativo")} <span className="text-muted-foreground font-normal">{t("(required)", "(obrigatório)")}</span>
-          </label>
-          <input
-            id={id}
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={e => { setEmail(e.target.value); setSent(false); }}
-            onBlur={() => setTouched(true)}
-            aria-required="true"
-            aria-invalid={show}
-            aria-describedby={`${id}-hint ${show ? `${id}-err` : ""}`.trim()}
-            className={`h-10 w-full rounded-md border-(length:--input-borda-largura) bg-[var(--input-background)] px-3 text-body-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              show ? "border-[var(--error)]" : "border-input-borda focus-visible:border-primary"
-            }`}
-          />
-          <p id={`${id}-hint`} className="mt-1 text-label text-muted-foreground">{t("We only use it to send the invite.", "Usamos apenas para enviar o convite.")}</p>
-          <p id={`${id}-err`} role={show ? "alert" : undefined} className="mt-1 text-label font-medium text-foreground flex items-center gap-1 min-h-[1rem]">
-            {show && (<><XCircle className="h-3.5 w-3.5 text-[var(--error-text)] shrink-0" aria-hidden />{error}</>)}
-          </p>
-        </div>
-        <button type="submit" className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          {t("Send invite", "Enviar convite")}
-        </button>
-        <p role="status" className="text-body-sm text-foreground min-h-[1.25rem]">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</p>
+        <Campo
+          id={id}
+          rotulo={t("Work email", "E-mail corporativo")}
+          type="email"
+          autoComplete="email"
+          obrigatorio
+          value={email}
+          onChange={e => { setEmail(e.target.value); setSent(false); }}
+          onBlur={() => setTouched(true)}
+          ajuda={t("We only use it to send the invite.", "Usamos apenas para enviar o convite.")}
+          erro={show ? error : null}
+        />
+        <AcoesDoCard divisor={false} info={<span role="status" className="text-body-sm font-normal text-foreground">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</span>}>
+          <Button type="submit">{t("Send invite", "Enviar convite")}</Button>
+        </AcoesDoCard>
       </form>
     </Panel>
   );
@@ -469,7 +455,7 @@ export function AccessibilityShowcase() {
         id="a11y-focus"
         label={t("Keyboard", "Teclado")}
         title={t("Focus", "Foco")}
-        intro={<p>{t("Every interactive element shows a 2px ring using", "Todo elemento interativo mostra um anel de 2px usando")} <Mono>--ring</Mono> {t("on", "em")} <Mono>:focus-visible</Mono>{t(", so mouse users are not distracted while keyboard users never lose their place.", ", assim usuários de mouse não se distraem e usuários de teclado nunca perdem a posição.")}</p>}
+        intro={<p>{t("Every interactive element shows a 2px graphite outline using", "Todo elemento interativo mostra um contorno grafite de 2px usando")} <Mono>--ring</Mono> {t("(the same graphite as", "(o mesmo grafite do")} <Mono>--anel-de-foco</Mono>{t(", never pink) on", ", nunca rosa) em")} <Mono>:focus-visible</Mono>{t(". The outline is only for keyboard users: whoever taps or clicks sees no outline on any element (buttons, links, cards, list rows, tabs, switches, checkboxes), not even when a window opens and the focus goes to one of them. Fields keep their selected border.", ". O contorno é só para quem usa o teclado: quem toca ou clica não vê contorno em nenhum elemento (botões, links, cards, linhas de lista, abas, interruptores, caixas de marcar), nem quando uma janela abre e o foco vai para um deles. Os campos continuam com a borda de selecionado.")}</p>}
       >
         <div className="space-y-5">
           <FocusDemo />
@@ -477,13 +463,15 @@ export function AccessibilityShowcase() {
             head={[t("Rule", "Regra"), t("Class", "Classe")]}
             rows={[
               [t("Ring", "Anel"), <Mono>focus-visible:ring-2 focus-visible:ring-ring</Mono>],
+              [t("Only with the keyboard (every element except fields)", "Só com o teclado (todos os elementos, menos os campos)"), <Mono>html[data-ds-entrada=&quot;ponteiro&quot;] · ui/ligar-contorno-so-no-teclado.ts</Mono>],
+              [t("Moving the focus by code (opening a window)", "Mover o foco pelo código (ao abrir uma janela)"), <Mono>focarSemContornoAoClicar(el)</Mono>],
               [t("Offset on filled controls", "Offset em controles preenchidos"), <Mono>focus-visible:ring-offset-2 focus-visible:ring-offset-background</Mono>],
               [t("Remove native outline only when a ring replaces it", "Remova o outline nativo apenas quando um anel o substituir"), <Mono>focus-visible:outline-none</Mono>],
               [t("Anchor targets clear the sticky header", "Alvos de âncora ficam livres do cabeçalho fixo"), <Mono>scroll-mt-32</Mono>],
             ]}
           />
           <DoDont
-            dos={[t("Keep the ring on every control, including custom ones", "Mantenha o anel em todos os controles, inclusive nos customizados"), t("Make sure the ring has 3:1 against its neighbors", "Garanta que o anel tenha 3:1 de contraste com o entorno"), t("Move focus into dialogs and back to the trigger on close", "Mova o foco para dentro dos diálogos e de volta ao gatilho ao fechar")]}
+            dos={[t("Keep the ring on every control, including custom ones", "Mantenha o anel em todos os controles, inclusive nos customizados"), t("Test twice: open a window with a click (no outline on any button) and with the keyboard (Tab shows the graphite outline)", "Teste duas vezes: abra uma janela com clique (nenhum botão com contorno) e com o teclado (o Tab mostra o contorno grafite)"), t("Make sure the ring has 3:1 against its neighbors", "Garanta que o anel tenha 3:1 de contraste com o entorno"), t("Move focus into dialogs and back to the trigger on close", "Mova o foco para dentro dos diálogos e de volta ao gatilho ao fechar")]}
             donts={[t("Never use outline: none without a replacement", "Nunca use outline: none sem um substituto"), t("Don't use :focus for rings, it fires on mouse clicks", "Não use :focus para anéis, ele dispara em cliques do mouse"), t("Don't build div buttons, use button or a Radix primitive", "Não crie botões com div, use button ou um primitivo do Radix")]}
           />
         </div>

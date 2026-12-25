@@ -61,10 +61,10 @@ const Card = React.forwardRef<HTMLDivElement, React.ComponentProps<"div"> & { or
  * Vertical: no topo. Horizontal: à esquerda, na altura inteira.
  */
 const TOM_DA_MIDIA = {
-  auto: "[&>svg]:bg-muted [:is(a,button,[data-clicavel])_&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
-  informativo: "[&>svg]:bg-muted [&>svg]:text-[var(--primary-text,var(--primary))]",
+  auto: "[&>svg]:bg-base-do-icone [:is(a,button,[data-clicavel])_&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
+  informativo: "[&>svg]:bg-base-do-icone [&>svg]:text-[var(--primary-text,var(--primary))]",
   clicavel: "[&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
-  desabilitado: "[&>svg]:bg-disabled [&>svg]:text-disabled-foreground",
+  desabilitado: "[&>svg]:bg-base-do-icone-desabilitado [&>svg]:text-disabled-foreground",
 } as const;
 function CardMidia({ className, tipo = "imagem", tom, ...props }: React.ComponentProps<"div"> & { tipo?: "imagem" | "icone"; tom?: "informativo" | "clicavel" | "desabilitado" }) {
   return (
@@ -142,8 +142,9 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular
- * (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária
- * antes da principal). Do tablet em diante, lado a lado, à direita. As mesmas regras do AcoesDoCard (theme.css, bloco
+ * (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem sempre a mesma linha,
+ * nunca um embaixo do outro (rótulos de até duas palavras; se não couberem, a secundária vai para o BotaoDeAcoes ou
+ * vira botão ícone). Escreva a secundária antes da principal. Do tablet em diante, lado a lado, à direita. As mesmas regras do AcoesDoCard (theme.css, bloco
  * "@ds-css-puro:cards-acao"). No Card horizontal, ganha o divisor do card em cima.
  */
 function CardFooter({ className, children, ...props }: React.ComponentProps<"div">) {

@@ -36,7 +36,7 @@ function RadioGroupItem({
       <span
         aria-hidden
         data-slot="radio-group-circulo"
-        className="relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full border-(length:--input-borda-largura) border-input-borda group-disabled:group-data-[state=unchecked]:border-[var(--border-strong)] shadow-xs transition-[color,box-shadow] dark:bg-input-fundo/30 group-data-[state=checked]:border-primary group-focus-visible:border-ring group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-aria-invalid:border-error"
+        className="relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full border-(length:--input-borda-largura) border-input-borda group-disabled:group-data-[state=unchecked]:border-[var(--border-strong)] shadow-xs transition-[color,background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none dark:bg-input-fundo/30 group-data-[state=checked]:border-primary group-focus-visible:border-[var(--campo-borda-foco)] group-focus-visible:group-data-[state=checked]:border-[var(--campo-borda-foco)] group-focus-visible:bg-[var(--campo-fundo-foco)] dark:group-focus-visible:bg-[var(--campo-fundo-foco)] group-aria-invalid:border-error group-aria-invalid:group-focus-visible:border-error"
       >
         <RadioGroupPrimitive.Indicator
           data-slot="radio-group-indicator"

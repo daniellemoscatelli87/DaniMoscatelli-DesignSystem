@@ -3,6 +3,7 @@ import { Bell, CircleCheck, HelpCircle, LogOut, Send, Settings, Store, ChevronRi
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "../../../i18n";
 import { Button } from "../../ui/button";
+import { AcoesDoCard } from "../../ui/acoes-do-card";
 import { Switch } from "../../ui/switch";
 import { Label } from "../../ui/label";
 import { Campo, AnuncioDeErros, irAoPrimeiroErro } from "../../ui/campo";
@@ -279,7 +280,7 @@ function DemoValidacao() {
         ref={form}
         noValidate
         data-demo="validacao"
-        className="grid max-w-md gap-6"
+        className="grid max-w-md gap-y-(--espaco-entre-campos)"
         onSubmit={e => {
           e.preventDefault();
           setTentou(true);
@@ -288,17 +289,18 @@ function DemoValidacao() {
           setEnviado(true);
         }}
       >
-        <p className="m-0 text-body-sm text-muted-foreground">{t("* Required fields", "* Campos obrigatórios")}</p>
+        <p className="m-0 text-body-sm text-muted-foreground">{t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).").split("*").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} className="text-primary-text">*</span>, parte]))}</p>
         <Campo id="demo-val-nome" rotulo={t("Your name", "Seu nome")} obrigatorio autoComplete="name" placeholder={t("What should we call you?", "Como podemos chamar você?")} value={nome} onChange={e => { setNome(e.target.value); setEnviado(false); }} erro={erroNome} />
         <Campo id="demo-val-email" rotulo="E-mail" type="email" obrigatorio autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); setEnviado(false); }} erro={erroEmail} />
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-          <Button type="submit"><Send aria-hidden /> {t("Send", "Enviar")}</Button>
-          {enviado && (
+        <AcoesDoCard
+          info={enviado && (
             <span role="status" className="inline-flex items-center gap-1 text-body-sm font-medium text-foreground motion-safe:animate-in motion-safe:fade-in">
               <CircleCheck aria-hidden className="size-4 text-success-text" /> {t("Sent (example)", "Enviado (exemplo)")}
             </span>
           )}
-        </div>
+        >
+          <Button type="submit"><Send aria-hidden /> {t("Send", "Enviar")}</Button>
+        </AcoesDoCard>
         <AnuncioDeErros quantidade={quantos} vez={vez} textos={{ um: t("Check the field marked in red.", "Confira o campo marcado em vermelho."), varios: n => t(`Check ${n} fields marked in red.`, `Confira ${n} campos marcados em vermelho.`) }} />
       </form>
     </ShowcaseCard>
@@ -594,7 +596,7 @@ useEffect(() => { if (vez) irAoPrimeiroErro(form.current); }, [vez]);
 
 <form ref={form} noValidate onSubmit={e => { e.preventDefault(); setTentou(true); if (!valido) setVez(v => v + 1); }}>
   <Campo rotulo="Seu nome" obrigatorio erro={erro} value={nome} onChange={…} />
-  <Button type="submit">Enviar</Button>      {/* sempre ativo */}
+  <AcoesDoCard><Button type="submit">Enviar</Button></AcoesDoCard>  {/* sempre ativo, à direita */}
   <AnuncioDeErros quantidade={quantosErros} vez={vez} />
 </form>`}
           faca={[
@@ -610,7 +612,7 @@ useEffect(() => { if (vez) irAoPrimeiroErro(form.current); }, [vez]);
           <Ficha itens={[
             [t("When not to use", "Quando não usar"), t("For a blocked action with a reason outside the form (BotaoComMotivo) and for a failure of the whole submission (Alert above the button).", "Para uma ação bloqueada por motivo fora do formulário (BotaoComMotivo) e para uma falha do envio inteiro (Alerta acima do botão).")],
             [t("Variations", "Variações"), t("Any field of the DS (Input, Textarea, Select, choice groups) gets the same message and the same field state; with 2 or more errors, the ResumoDeErros can go at the top.", "Qualquer campo do DS (Input, Textarea, Select, grupos de escolha) ganha a mesma mensagem e o mesmo estado do campo; com 2 erros ou mais, o ResumoDeErros pode ir no topo.")],
-            [t("States", "Estados"), t("Before the tap: no message. After the tap with a problem: label in --error-text, field with a 2 px error border, tinted background and halo, and the message below (light error box, 14 px semibold, filled “!” circle). Fixed: the message disappears.", "Antes do toque: sem mensagem. Depois do toque com problema: rótulo em --error-text, campo com borda de erro de 2 px, fundo tingido e halo, e a mensagem embaixo (caixa clara de erro, 14 px seminegrito, círculo cheio com “!”). Corrigido: a mensagem some.")],
+            [t("States", "Estados"), t("Before the tap: no message. After the tap with a problem: label in --error-text, field with only its border in the error colour (2 px, no ring and no tinted background), and the message below (light error box, 14 px semibold, filled “!” circle). Fixed: the message disappears.", "Antes do toque: sem mensagem. Depois do toque com problema: rótulo em --error-text, campo só com a própria borda na cor do erro (2 px, sem anel e sem fundo tingido), e a mensagem embaixo (caixa clara de erro, 14 px seminegrito, círculo cheio com “!”). Corrigido: a mensagem some.")],
             [t("Accessibility", "Acessibilidade"), t("aria-invalid and aria-describedby on the field; focus and scroll to the first error (no smooth scroll with reduced motion); an aria-live notice with how many fields to check; the error is never colour alone (icon + text).", "aria-invalid e aria-describedby no campo; foco e rolagem até o primeiro erro (sem rolagem suave com menos movimento); aviso aria-live com quantos campos conferir; o erro nunca é só cor (ícone + texto).")],
           ]} />
         </SectionBlock>

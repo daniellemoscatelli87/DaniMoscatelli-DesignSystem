@@ -37,7 +37,7 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
       tom: "desabilitado",
       titulo: t("1. Disabled", "1. Desabilitado"),
       texto: t("Grey icon on a grey base. A card or item that is disabled or unavailable.", "Ícone cinza na base cinza. Card ou item desabilitado ou indisponível."),
-      tokens: "--disabled + --disabled-foreground",
+      tokens: "--base-do-icone-desabilitado + --disabled-foreground",
       exemplos: t("An unavailable option in a choice card, a feature outside the plan.", "Opção indisponível no cartão de escolha, recurso fora do plano."),
       desabilitado: true,
     },
@@ -45,7 +45,7 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
       tom: "informativo",
       titulo: t("2. Informative", "2. Informativo"),
       texto: t("Coloured icon on a light grey base. A component that only informs and cannot be clicked.", "Ícone colorido na base cinza clara. Componente que só informa e não é clicável."),
-      tokens: "--muted + --primary-text",
+      tokens: "--base-do-icone + --primary-text",
       exemplos: t("Benefits block, indicator card without a link, header of a card that is not clickable, empty state.", "Bloco de benefícios, card de indicador sem link, cabeçalho de card que não se toca, estado vazio."),
     },
     {
