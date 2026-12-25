@@ -3,7 +3,7 @@ import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { useI18n } from "../../i18n";
 import {
   Search, Eye, EyeOff, ChevronDown, Plus, Send, Upload, Trash2, Edit3, Copy, Share, MoreHorizontal,
-  ArrowRight, Check, X, Zap, Star, XCircle, Bell,
+  ArrowRight, Check, X, Zap, Star, XCircle, Bell, CircleCheck,
 } from "lucide-react";
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
@@ -178,8 +178,8 @@ function FormShowcaseBase() {
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "On the computer, the buttons that finish a form, a form card or a window always sit on the right, together, with the main one last. On the phone, one button alone takes the whole width; with a secondary action, the two split the width side by side, with the same width, never one under the other. AcoesDoCard (with divisor={false} inside a form), CardFooter, the window actions (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) and the sign-up bar (BarraDaEtapa) already do this. Exception, the account screens (sign in, create account, recover password): the form has a single column and one action, so the button takes the whole width, on the computer and on the phone. A lone button on the right is for wider forms, for example with two columns or more and only one action.",
-                "No computador, os botões que encerram um formulário, um card de formulário ou uma janela ficam sempre à direita, juntos, com o principal por último. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois dividem a largura lado a lado, com a mesma largura, nunca um embaixo do outro. AcoesDoCard (com divisor={false} dentro de um formulário), CardFooter, as ações das janelas (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) e a barra do cadastro (BarraDaEtapa) já fazem isso. Exceção, as telas de conta (entrar, criar conta, recuperar senha): o formulário tem uma coluna só e uma ação, então o botão ocupa a largura toda, no computador e no celular. Um botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais e uma ação só.",
+                "On the computer, the buttons that finish a form, a form card or a window always sit on the right, together, with the main one last. On the phone, one button alone takes the whole width; with a secondary action, the two split the width side by side, with the same width, never one under the other. AcoesDoCard (with divisor={false} inside a form), CardFooter, the window actions (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) and the sign-up bar (BarraDaEtapa) already do this. Exception, the account screens (sign in, create account, recover password): the form has a single column and one action, so the button takes the whole width, on the computer and on the phone. A lone button on the right is for wider forms, for example with two columns or more and only one action. A single field with one action (e-mail and Send): the button sits beside the field, on the same line, and the field is shorter; on the phone, the button goes under the field and takes the whole width (Campo with acao).",
+                "No computador, os botões que encerram um formulário, um card de formulário ou uma janela ficam sempre à direita, juntos, com o principal por último. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois dividem a largura lado a lado, com a mesma largura, nunca um embaixo do outro. AcoesDoCard (com divisor={false} dentro de um formulário), CardFooter, as ações das janelas (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) e a barra do cadastro (BarraDaEtapa) já fazem isso. Exceção, as telas de conta (entrar, criar conta, recuperar senha): o formulário tem uma coluna só e uma ação, então o botão ocupa a largura toda, no computador e no celular. Um botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais e uma ação só. Um campo só com uma ação (e-mail e Enviar): o botão fica ao lado do campo, na mesma linha, e o campo fica mais curto; no celular, o botão desce para baixo do campo e ocupa a largura toda (Campo com acao).",
               )}
             </p>
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
@@ -213,6 +213,19 @@ function FormShowcaseBase() {
     <Button type="submit">Salvar</Button>          {/* principal por último, na ponta direita */}
   </AcoesDoCard>
 </form>`}</code></pre>
+          </ShowcaseCard>
+          <ShowcaseCard>
+            <p className="mb-4 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("One field with one action", "Um campo com uma ação")}</p>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+              <MolduraDoExemplo rotulo={t("Computer", "Computador")}>
+                <CampoComUmaAcao id="botoes-alinhamento-envio-computador" />
+              </MolduraDoExemplo>
+              <MolduraDoExemplo rotulo={t("Phone", "Celular")}>
+                <CampoComUmaAcao id="botoes-alinhamento-envio-celular" />
+              </MolduraDoExemplo>
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<Campo rotulo="E-mail" type="email" acao={<Button type="submit">Enviar</Button>} />
+{/* o botão ao lado do campo; onde não cabe (celular, card estreito), embaixo, na largura toda */}`}</code></pre>
           </ShowcaseCard>
         </SubSection>
 
@@ -647,6 +660,26 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 }
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Um campo só com uma ação: o Campo com `acao` (o botão ao lado; no celular, embaixo, na largura toda). */
+function CampoComUmaAcao({ id }: { id: string }) {
+  const { t } = useI18n();
+  const [enviado, setEnviado] = React.useState(false);
+  return (
+    <form noValidate onSubmit={(e) => { e.preventDefault(); setEnviado(true); }} className="bg-card p-6">
+      <Campo
+        id={id}
+        rotulo="E-mail"
+        type="email"
+        autoComplete="off"
+        defaultValue="ana.lima@exemplo.com.br"
+        onChange={() => setEnviado(false)}
+        acao={<Button type="submit">{enviado ? <><CircleCheck aria-hidden /> {t("Sent", "Enviado")}</> : t("Send", "Enviar")}</Button>}
+      />
+      <span role="status" className="sr-only">{enviado ? t("E-mail sent.", "E-mail enviado.") : ""}</span>
+    </form>
+  );
+}
+
 export function FormShowcase() {
   return (
     <>

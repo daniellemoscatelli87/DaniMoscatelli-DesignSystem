@@ -7,11 +7,11 @@
   "resumo": {
     "arquivosDeComponentes": 165,
     "componentesExportados": 499,
-    "templatesEPadroesSoEmDemonstracao": 113,
+    "templatesEPadroesSoEmDemonstracao": 114,
     "secoesComMarcacaoAMao": 48,
     "tokens": 185,
     "paginas": 39,
-    "ancoras": 299,
+    "ancoras": 301,
     "propostas": 95
   },
   "componentes": [
@@ -913,7 +913,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 540,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -2143,7 +2143,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2840,6 +2840,30 @@
           "titulo": "Landing page",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 814,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-celular",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 224,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3857,7 +3881,7 @@
         {
           "nome": "Campo",
           "tipo": "componente",
-          "linha": 63,
+          "linha": 69,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3876,14 +3900,15 @@
             "acaoDoRotulo",
             "textosDaSenha",
             "manterAjudaNoErro",
-            "type"
+            "type",
+            "acao"
           ],
           "reexportaDe": null
         },
         {
           "nome": "MensagemDeErro",
           "tipo": "componente",
-          "linha": 125,
+          "linha": 147,
           "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …",
           "props": [
             "id",
@@ -3895,7 +3920,7 @@
         {
           "nome": "irAoPrimeiroErro",
           "tipo": "utilitário",
-          "linha": 138,
+          "linha": 160,
           "descricao": "Depois do toque no botão: leva a tela e o foco ao primeiro campo com erro (aria-invalid) dentro de `raiz` (o formulário). Sem rolagem suave com \"menos movimento\". Devolve o campo encontrado.",
           "props": [],
           "reexportaDe": null
@@ -3903,7 +3928,7 @@
         {
           "nome": "AnuncioDeErros",
           "tipo": "componente",
-          "linha": 156,
+          "linha": 178,
           "descricao": "Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir (\"Confira 2 campos marcados em vermelho.\"). Invisível na tela (as mensagens já estão embaixo de cada campo).",
           "props": [
             "quantidade",
@@ -3915,7 +3940,7 @@
         {
           "nome": "GradeDeCampos",
           "tipo": "componente",
-          "linha": 174,
+          "linha": 196,
           "descricao": "Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px em todas as telas;",
           "props": [
             "children",
@@ -3926,7 +3951,7 @@
         {
           "nome": "ResumoDeErros",
           "tipo": "componente",
-          "linha": 185,
+          "linha": 207,
           "descricao": "Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.",
           "props": [
             "erros",
@@ -3939,7 +3964,7 @@
         {
           "nome": "mascaraTelefone",
           "tipo": "utilitário",
-          "linha": 218,
+          "linha": 240,
           "descricao": "(41) 99999-9999 ou (41) 3333-3333, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3947,7 +3972,7 @@
         {
           "nome": "mascaraCnpj",
           "tipo": "utilitário",
-          "linha": 227,
+          "linha": 249,
           "descricao": "12.345.678/0001-90, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3955,7 +3980,7 @@
         {
           "nome": "cnpjValido",
           "tipo": "utilitário",
-          "linha": 237,
+          "linha": 259,
           "descricao": "Confere os dígitos verificadores do CNPJ (só o formato; não consulta a Receita).",
           "props": [],
           "reexportaDe": null
@@ -3963,7 +3988,7 @@
         {
           "nome": "CampoDeTelefone",
           "tipo": "componente",
-          "linha": 257,
+          "linha": 279,
           "descricao": "Telefone: o país fica fixo dentro do campo, antes do número (\"+55\", que não entra no valor), e o DDD e o número ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo.",
           "props": [
             "valor",
@@ -3976,7 +4001,7 @@
         {
           "nome": "normalizarLinkedin",
           "tipo": "utilitário",
-          "linha": 265,
+          "linha": 287,
           "descricao": "O endereço do perfil do LinkedIn sem a parte fixa: aceita o que a pessoa colar (\"https://www.linkedin.com/in/ana-lima/\", \"linkedin.com/in/ana-lima\" ou só \"ana-lima\") e devolve só \"ana-lima\". Sem espaços e sem barra no fim.",
           "props": [],
           "reexportaDe": null
@@ -3984,7 +4009,7 @@
         {
           "nome": "CampoDeLinkedin",
           "tipo": "componente",
-          "linha": 279,
+          "linha": 301,
           "descricao": "LinkedIn: a parte fixa \"linkedin.com/in/\" fica dentro do campo, antes do que a pessoa digita, e não entra no valor; a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).",
           "props": [
             "valor",
@@ -3996,7 +4021,7 @@
         {
           "nome": "normalizarSite",
           "tipo": "utilitário",
-          "linha": 284,
+          "linha": 306,
           "descricao": "O endereço do site sem o \"http://\" ou \"https://\" do começo e sem espaços.",
           "props": [],
           "reexportaDe": null
@@ -4004,7 +4029,7 @@
         {
           "nome": "CampoDeSite",
           "tipo": "componente",
-          "linha": 293,
+          "linha": 315,
           "descricao": "Site (URL): o \"https://\" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço com \"http://\" ou \"https://\" também funciona. O valor é o endereço sem o começo; o endereço completo é `https://${valor}`.",
           "props": [
             "valor",
@@ -4016,7 +4041,7 @@
         {
           "nome": "CampoDeCnpj",
           "tipo": "componente",
-          "linha": 298,
+          "linha": 320,
           "descricao": "CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.",
           "props": [
             "valor",
@@ -4144,7 +4169,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -4235,6 +4260,30 @@
           "titulo": "Autenticação",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 784,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-celular",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 224,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -6661,7 +6710,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -6673,7 +6722,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 481,
+          "linha": 494,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -10361,7 +10410,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 540,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -17050,7 +17099,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -17537,7 +17586,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -17889,7 +17938,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 481,
+          "linha": 494,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -18264,7 +18313,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Select",
@@ -18280,7 +18329,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 481,
+          "linha": 494,
           "uso": "direto",
           "exports": [
             "Select"
@@ -19812,7 +19861,7 @@
           "ancora": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 481,
+          "linha": 494,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -19824,7 +19873,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 540,
+          "linha": 553,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -20306,7 +20355,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -21246,7 +21295,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 586,
+          "linha": 599,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21722,6 +21771,18 @@
           "titulo": "Alinhamento das ações",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
           "linha": 177,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -23043,6 +23104,38 @@
       "elementosFeitosAMao": 1
     },
     {
+      "nome": "CampoComUmaAcao",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+      "linha": 664,
+      "descricao": "Um campo só com uma ação: o Campo com `acao` (o botão ao lado; no celular, embaixo, na largura toda).",
+      "pagina": "buttons",
+      "paginaRotulo": "Botões",
+      "onde": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-celular",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 224
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Campo"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "MolduraDoExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/DocDeComponente.tsx",
@@ -23058,6 +23151,14 @@
           "titulo": "Alinhamento das ações",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
           "linha": 177
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221
         },
         {
           "pagina": "feedback",
@@ -28701,28 +28802,40 @@
           "linha": 177
         },
         {
+          "id": "botoes-alinhamento-envio-computador",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 221
+        },
+        {
+          "id": "botoes-alinhamento-envio-celular",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 224
+        },
+        {
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 220
+          "linha": 233
         },
         {
           "id": "segmented",
           "titulo": "Controle segmentado",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 481
+          "linha": 494
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 540
+          "linha": 553
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 586
+          "linha": 599
         },
         {
           "id": "botao-quebra",
