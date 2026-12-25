@@ -30,6 +30,7 @@ const P = {
   linha: { secao: "timeline", rotulo: ["Timeline", "Linha do tempo"] as [string, string] },
   etapas: { secao: "stepper", rotulo: ["Stepper", "Etapas"] as [string, string] },
   upload: { secao: "upload", rotulo: ["Upload", "Upload"] as [string, string] },
+  janelas: { secao: "sobreposicoes", rotulo: ["Dialogs and sheets", "Janelas e folhas"] as [string, string] },
   painel: { secao: "sidepanel", rotulo: ["Side Panel", "Painel lateral"] as [string, string] },
   site: { secao: "site", rotulo: ["Site patterns", "Padrões do site"] as [string, string] },
   secoes: { secao: "secoes-site", rotulo: ["Site sections", "Seções do site"] as [string, string] },
@@ -38,7 +39,7 @@ const P = {
 const itens: Item[] = [
   { nome: "accordion", en: "Expandable sections with a title; one or several open at a time.", pt: "Seções que abrem e fecham pelo título; uma ou várias abertas ao mesmo tempo.", pagina: P.overlays },
   { nome: "alert-dialog", en: "Confirmation dialog for important or destructive actions; requires an answer.", pt: "Diálogo de confirmação para ações importantes ou destrutivas; exige uma resposta.", pagina: P.overlays },
-  { nome: "alert", en: "Inline message with icon, title and description, in neutral, info, success, warning and error tones; optional close and a collapsible description on phones.", pt: "Mensagem no meio da página com ícone, título e descrição, nos tons neutro, informação, sucesso, aviso e erro; “x” opcional e descrição que recolhe no celular.", pagina: { ...P.feedback, ancora: "alerts" } },
+  { nome: "alert", en: "Inline message with icon, title and description, in neutral, info, success, warning and error tones; optional close; an accordion with “Learn more” only for long errors; links in the colour of the alert.", pt: "Mensagem no meio da página com ícone, título e descrição, nos tons neutro, informação, sucesso, aviso e erro; “x” opcional; acordeão com “Saiba mais” só para erros longos; links na cor do alerta.", pagina: { ...P.feedback, ancora: "alerts" } },
   { nome: "aspect-ratio", en: "Keeps an image or video in a fixed proportion (for example 4:5).", pt: "Mantém imagem ou vídeo numa proporção fixa (por exemplo 4:5)." },
   { nome: "avatar-circles", en: "Row of overlapping avatars with a counter.", pt: "Fileira de avatares sobrepostos com contador.", pagina: P.rotulos },
   { nome: "avatar", en: "Photo or initials of a person or store.", pt: "Foto ou iniciais de uma pessoa ou loja.", pagina: P.rotulos },
@@ -81,7 +82,7 @@ const itens: Item[] = [
   { nome: "icones-complementares", en: "Simple signs drawn in the DS in the Lucide stroke, such as the exclamation mark alone (ExclamationMark).", pt: "Sinais simples desenhados no DS no traço da Lucide, como o ponto de exclamação sozinho (ExclamationMark).", pagina: P.icones },
   { nome: "icones-preservados", en: "Brand icons kept as files (for example social networks).", pt: "Ícones de marcas guardados como arquivo (por exemplo redes sociais).", pagina: P.icones },
   { nome: "input-otp", en: "Field for verification codes, one box per digit.", pt: "Campo de código de verificação, uma caixa por dígito." },
-  { nome: "input", en: "Text field: 40 px, visible border and focus ring.", pt: "Campo de texto: 40 px, borda visível e anel de foco.", pagina: P.form },
+  { nome: "input", en: "Text field: 40 px, soft border; selected, dark grey border and light grey background; error, red border.", pt: "Campo de texto: 40 px, borda suave; selecionado, borda cinza escura e fundo cinza claro; erro, borda vermelha.", pagina: P.form },
   { nome: "label", en: "Field label linked to the field.", pt: "Rótulo de campo, ligado ao campo." },
   { nome: "link-de-rede-social", en: "White pill link to a social network: brand icon in its official colour, text and soft shadow; group centred.", pt: "Link em pílula branca para uma rede social: ícone da marca na cor oficial, texto e sombra suave; grupo centralizado.", pagina: { ...P.secoes, ancora: "secoes-redes-sociais" } },
   { nome: "lucide-catalogo", en: "Searchable list of Lucide icons.", pt: "Lista pesquisável dos ícones Lucide.", pagina: P.icones },
@@ -113,6 +114,7 @@ const itens: Item[] = [
   { nome: "separator", en: "Horizontal or vertical divider line.", pt: "Linha divisória horizontal ou vertical." },
   { nome: "sheet", en: "Side panel over the content; traps focus and closes with Esc.", pt: "Painel lateral sobre o conteúdo; prende o foco e fecha com Esc.", pagina: P.overlays },
   { nome: "shine-border", en: "Light that travels around the border of a highlighted card.", pt: "Luz que dá a volta na borda de um card em destaque.", pagina: P.cards },
+  { nome: "sobreposicao", en: "Four models of window over the page: large dialog, full screen, side panel and bottom sheet.", pt: "Quatro modelos de janela sobre a página: janela grande, tela cheia, painel lateral e folha inferior.", pagina: P.janelas },
   { nome: "side-panel", en: "Side form panel (contact, registration).", pt: "Painel lateral de formulário (contato, cadastro).", pagina: P.painel },
   { nome: "sidebar", en: "Collapsible side navigation for apps.", pt: "Navegação lateral recolhível para aplicativos." },
   { nome: "skeleton", en: "Loading placeholder in the shape of the content.", pt: "Espaço de carregamento no formato do conteúdo.", pagina: P.feedback },
@@ -142,7 +144,7 @@ export function CatalogoShowcase() {
     const termo = busca.trim().toLowerCase();
     return itens
       .filter(i => arquivos.includes(i.nome))
-      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).toLowerCase().includes(termo));
+      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).replace(/\u00A0/g, " ").toLowerCase().includes(termo));
   }, [busca, t]);
   const semPagina = itens.filter(i => arquivos.includes(i.nome) && !i.pagina).length;
   const total = itens.filter(i => arquivos.includes(i.nome)).length;

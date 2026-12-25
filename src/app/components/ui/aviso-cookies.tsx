@@ -107,12 +107,12 @@ function AvisoCookies({
           </a>
         )}
       </p>
-      {/* Ações (regra da ação nos cards): à direita; no celular, as duas na largura toda, uma embaixo da outra, Aceitar em cima. */}
-      <div className="ml-auto flex flex-none gap-2 max-sm:w-full max-sm:flex-col-reverse">
-        <Button type="button" variant="outline" size="lg" onClick={() => escolher("recusado")} className="h-11 rounded-full bg-card px-5 text-sm max-sm:w-full">
+      {/* Ações (regra da ação nos cards): à direita; no celular, as duas lado a lado, dividindo a largura toda. */}
+      <div className="ml-auto flex flex-none gap-2 max-sm:w-full">
+        <Button type="button" variant="outline" size="lg" onClick={() => escolher("recusado")} className="h-11 rounded-full bg-card px-5 text-sm max-sm:min-w-0 max-sm:flex-1">
           {rotuloRecusar}
         </Button>
-        <Button type="button" size="lg" onClick={() => escolher("aceito")} className="h-11 rounded-full px-5 text-sm max-sm:w-full">
+        <Button type="button" size="lg" onClick={() => escolher("aceito")} className="h-11 rounded-full px-5 text-sm max-sm:min-w-0 max-sm:flex-1">
           {rotuloAceitar}
         </Button>
       </div>

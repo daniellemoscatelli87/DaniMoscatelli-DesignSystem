@@ -234,7 +234,7 @@ function HierarchyDemo() {
             <p className="text-body-sm font-medium text-foreground mb-3">{t("Discard unsaved draft?", "Descartar rascunho não salvo?")}</p>
             {/* Empilhados na largura toda quando os três não cabem numa linha (menos de 28rem de largura); senão, lado a lado. */}
             <div className="@container">
-            <div className="flex flex-col gap-2 @md:flex-row @md:items-center">
+            <div className="flex flex-col gap-2 @md:flex-row @md:items-center @md:justify-end">
               {c.good ? (
                 <>
                   <Button>{t("Save draft", "Salvar rascunho")}</Button>

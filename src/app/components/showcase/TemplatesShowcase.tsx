@@ -13,8 +13,9 @@ import {
   Moon, Sun, ChevronDown, Package,
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
-  ShieldCheck, Rocket, BarChart, Layout, Minus, Star, ArrowRight, PanelsTopLeft,
+  ShieldCheck, Rocket, BarChart, Layout, Minus, PanelsTopLeft,
   CircleCheck, CircleMinus, Hourglass,
+  LockKeyhole,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar,
@@ -29,6 +30,7 @@ import { PainelTemplate, PecasDoPainel } from "./PainelTemplates";
 import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
 import { SegmentedControl } from "../ui/segmented-control";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Input } from "../ui/input";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
@@ -139,21 +141,30 @@ function AuthTemplate() {
             acoes={<Button variant="outline" onClick={() => setEnviado(false)}>{t("Back", "Voltar")}</Button>}
           />
         ) : (
-          <form className="space-y-5" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
+          <form className="space-y-(--espaco-entre-campos)" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
             {!entrar && <Campo id={`${pre}-nome`} rotulo={t("Full name", "Nome completo")} icone={<User />} required autoComplete="name" placeholder="Dani Moscatelli" />}
             <Campo id={`${pre}-email`} rotulo={t("E-mail", "E-mail")} type="email" icone={<Mail />} required autoComplete="email" placeholder="nome@exemplo.com" />
-            <Campo
-              id={`${pre}-senha`}
-              rotulo={t("Password", "Senha")}
-              type="password"
-              icone={<Lock />}
-              required
-              minLength={entrar ? undefined : 8}
-              autoComplete={entrar ? "current-password" : "new-password"}
-              textosDaSenha={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }}
-              acaoDoRotulo={entrar ? <Button variant="link" type="button" className="h-auto p-0 text-body-sm">{t("Forgot it?", "Esqueceu?")}</Button> : undefined}
-              ajuda={entrar ? undefined : t("Use at least 8 characters.", "Use pelo menos 8 caracteres.")}
-            />
+            {/* "Esqueci minha senha" fica junto da Senha (4 px), não à distância de um campo novo. */}
+            <div className="grid justify-items-start gap-1">
+              <Campo
+                id={`${pre}-senha`}
+                rotulo={t("Password", "Senha")}
+                type="password"
+                icone={<Lock />}
+                required
+                minLength={entrar ? undefined : 8}
+                autoComplete={entrar ? "current-password" : "new-password"}
+                textosDaSenha={{ mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha") }}
+                ajuda={entrar ? undefined : t("Use at least 8 characters.", "Use pelo menos 8 caracteres.")}
+                classeDoBloco="w-full"
+              />
+              {entrar && (
+                <Button variant="link" type="button" size="sm" className="gap-2 px-0 has-[>svg]:px-0">
+                  <LockKeyhole aria-hidden />
+                  {t("I forgot my password", "Esqueci minha senha")}
+                </Button>
+              )}
+            </div>
             <Button type="submit" className="w-full">
               <LogIn aria-hidden />
               {entrar ? t("Sign in", "Entrar") : t("Create account", "Criar conta")}
@@ -501,9 +512,12 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 
                 <div className="mb-4 border-t border-border" />
 
-                {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita; empilha quando o card é estreito */}
-                <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:items-center @[19rem]:justify-between">
-                  <div className="flex items-baseline gap-1 whitespace-nowrap">
+                {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita. Card estreito (menos de
+                    19 rem): a ação fica sempre embaixo do preço, na largura do card. Card mais largo: lado a lado quando
+                    cabem; quando não cabem, a ação desce e ocupa a largura do card (nunca passa da borda). O preço
+                    cresce muito mais que a ação (grow-[999] x grow): lado a lado, a ação fica do tamanho do texto. */}
+                <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:flex-wrap @[19rem]:items-center">
+                  <div className="flex items-baseline gap-1 whitespace-nowrap @[19rem]:grow-[999]">
                     <span className="text-h3 font-black leading-none tracking-[-0.03em] text-foreground">R$ {valor}</span>
                     <span className="text-label text-muted-foreground">{t("/ month", "/ mês")}</span>
                   </div>
@@ -514,7 +528,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
                       ? `${t("Plan selected", "Plano selecionado")}: ${bi(plan.name)}`
                       : `${t("Select Plan", "Selecionar Plano")} ${bi(plan.name)}`}
                     onClick={() => setSelecionado(plan.id)}
-                    className={`h-10 w-full @[19rem]:w-auto px-4 rounded-md border border-primary text-body-sm font-semibold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                    className={`h-10 w-full @[19rem]:w-auto @[19rem]:grow px-4 rounded-md border border-primary text-body-sm font-semibold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                       ${ativo
                         ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]"
                         : "bg-card text-[var(--primary-text,var(--primary))] hover:bg-accent"}`}
@@ -641,14 +655,14 @@ function ContactTemplate() {
               <Button variant="outline" onClick={() => setSent(false)}>{t("Send another message", "Enviar outra mensagem")}</Button>
             </div>
           ) : (
-            <form onSubmit={handleSend} className="space-y-4 max-w-md">
+            <form onSubmit={handleSend} className="space-y-(--espaco-entre-campos) max-w-md">
               <div>
                 <h3 className="text-body font-bold text-foreground mb-1">{t("New message", "Nova mensagem")}</h3>
                 <p className="text-label text-muted-foreground">{t("Fill out the form below and we will get back to you shortly.", "Preencha o formulário abaixo e retornaremos em breve.")}</p>
               </div>
 
               {/* Nome e e-mail: um por linha no celular, lado a lado a partir de 28rem */}
-              <div className="grid gap-4 @md/contato:grid-cols-2">
+              <div className="grid gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @md/contato:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="ct-nome">{t("Name", "Nome")}</Label>
                   <div className="relative">
@@ -695,7 +709,7 @@ function ContactTemplate() {
                 </Label>
               </div>
 
-              <Button type="submit" className="w-full"><Send aria-hidden />{t("Send message", "Enviar mensagem")}</Button>
+              <AcoesDoCard divisor={false}><Button type="submit"><Send aria-hidden />{t("Send message", "Enviar mensagem")}</Button></AcoesDoCard>
             </form>
           )}
         </div>

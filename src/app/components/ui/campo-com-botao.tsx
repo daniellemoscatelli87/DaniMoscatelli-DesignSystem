@@ -171,9 +171,10 @@ function CampoComBotao({
           className={cn(
             // Celular: o campo do DS, com borda, 44 px.
             "h-11 bg-input-background",
-            // Do tablet em diante: sem borda nem fundo, dentro da pílula; o anel de foco passa para a cápsula inteira.
+            // Do tablet em diante: sem borda, dentro da pílula; a borda de foco e a de erro passam para a cápsula inteira,
+            // e o fundo cinza claro do campo selecionado fica dentro dela.
             "sm:h-10 sm:flex-1 sm:rounded-full sm:border-0 sm:bg-transparent sm:pl-4 sm:shadow-none sm:dark:bg-transparent",
-            "sm:focus-visible:ring-0 sm:focus-visible:ring-offset-0 sm:pointer-coarse:h-11",
+            "sm:pointer-coarse:h-11",
           )}
         />
         <BotaoDeEnvio

@@ -3,12 +3,15 @@ import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { useI18n } from "../../i18n";
 import {
   Search, Eye, EyeOff, ChevronDown, Plus, Send, Upload, Trash2, Edit3, Copy, Share, MoreHorizontal,
-  ArrowRight, Check, X, Zap, Star, XCircle, Bell,
+  ArrowRight, Check, X, Zap, Star, XCircle, Bell, CircleCheck,
 } from "lucide-react";
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
 import { Button } from "@/app/components/ui/button";
-import { Campo } from "@/app/components/ui/campo";
+import { AcoesDoCard } from "@/app/components/ui/acoes-do-card";
+import { MolduraDoExemplo } from "./shared/DocDeComponente";
+import { Campo, GradeDeCampos } from "@/app/components/ui/campo";
+import { CampoDeEmail } from "@/app/components/ui/campo-de-email";
 import { Input } from "@/app/components/ui/input";
 import { Checkbox } from "@/app/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/app/components/ui/radio-group";
@@ -76,6 +79,8 @@ function FormShowcaseBase() {
   const [senha, setSenha] = useState("");
   const [confirmacao, setConfirmacao] = useState("");
   const [senhaUnica, setSenhaUnica] = useState("Sucesso@20234");
+  const [nomeDaConta, setNomeDaConta] = useState("");
+  const [emailDaConta, setEmailDaConta] = useState("");
   const [checkA, setCheckA] = useState<boolean | "indeterminate">(true);
   const [checkB, setCheckB] = useState<boolean | "indeterminate">(false);
   const [checkC, setCheckC] = useState<boolean | "indeterminate">("indeterminate");
@@ -152,6 +157,78 @@ function FormShowcaseBase() {
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Focus: outline only with the keyboard", "Foco: contorno só pelo teclado")}>
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Whoever taps or clicks a button sees no border or outline on it, in any variant (filled, outline, soft, link, icon), not even when a window opens and the focus goes to one of its buttons. The single graphite outline (--anel-de-foco), touching the button, appears only for whoever moves through the page with the keyboard (Tab). It comes ready in the Button and in the windows; whoever moves the focus by code uses focarSemContornoAoClicar.",
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (cheio, contorno, suave, link, ícone), nem quando uma janela abre e o foco vai para um dos botões dela. O contorno grafite único (--anel-de-foco), encostado no botão, aparece só para quem anda pela página com o teclado (Tab). Já vem pronto no Button e nas janelas; quem move o foco pelo código usa focarSemContornoAoClicar.",
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button>{t("Click me", "Clique aqui")}</Button>
+              <Button variant="secondary">{t("Then press Tab", "Depois aperte Tab")}</Button>
+              <Button variant="suave">{t("Soft", "Suave")}</Button>
+            </div>
+          </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Action alignment in forms and windows", "Alinhamento das ações em formulários e janelas")}>
+          <div id="botoes-alinhamento" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "On the computer, the buttons that finish a form, a form card or a window always sit on the right, together, with the main one last. On the phone, one button alone takes the whole width; with a secondary action, the two split the width side by side, with the same width, never one under the other. AcoesDoCard (with divisor={false} inside a form), CardFooter, the window actions (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) and the sign-up bar (BarraDaEtapa) already do this. Exception, the account screens (sign in, create account, recover password): the form has a single column and one action, so the button takes the whole width, on the computer and on the phone. A lone button on the right is for wider forms, for example with two columns or more and only one action. A single field with one action (e-mail and Send): the button sits beside the field, on the same line, and the field is shorter; on the phone, the button goes under the field and takes the whole width (Campo with acao).",
+                "No computador, os botões que encerram um formulário, um card de formulário ou uma janela ficam sempre à direita, juntos, com o principal por último. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois dividem a largura lado a lado, com a mesma largura, nunca um embaixo do outro. AcoesDoCard (com divisor={false} dentro de um formulário), CardFooter, as ações das janelas (SobreposicaoAcoes, SidePanelActions, DialogFooter, AlertDialogFooter) e a barra do cadastro (BarraDaEtapa) já fazem isso. Exceção, as telas de conta (entrar, criar conta, recuperar senha): o formulário tem uma coluna só e uma ação, então o botão ocupa a largura toda, no computador e no celular. Um botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais e uma ação só. Um campo só com uma ação (e-mail e Enviar): o botão fica ao lado do campo, na mesma linha, e o campo fica mais curto; no celular, o botão desce para baixo do campo e ocupa a largura toda (Campo com acao).",
+              )}
+            </p>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+              <MolduraDoExemplo rotulo={t("Computer", "Computador")}>
+                <div className="grid gap-y-(--espaco-entre-campos) bg-card p-6">
+                  <Campo rotulo="E-mail" type="email" defaultValue="ana.lima@exemplo.com.br" />
+                  <AcoesDoCard divisor={false}>
+                    <Button variant="secondary">{t("Cancel", "Cancelar")}</Button>
+                    <Button>{t("Save", "Salvar")}</Button>
+                  </AcoesDoCard>
+                </div>
+              </MolduraDoExemplo>
+              <MolduraDoExemplo rotulo={t("Phone", "Celular")}>
+                <div data-tela="celular" className="grid gap-2 bg-card p-4">
+                  <p className="m-0 text-label text-muted-foreground">{t("One button", "Um botão")}</p>
+                  <AcoesDoCard divisor={false}>
+                    <Button>{t("Continue", "Continuar")}</Button>
+                  </AcoesDoCard>
+                  <p className="m-0 mt-4 text-label text-muted-foreground">{t("Two buttons", "Dois botões")}</p>
+                  <AcoesDoCard divisor={false}>
+                    <Button variant="secondary">{t("Cancel", "Cancelar")}</Button>
+                    <Button>{t("Save", "Salvar")}</Button>
+                  </AcoesDoCard>
+                </div>
+              </MolduraDoExemplo>
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<form>
+  {/* campos */}
+  <AcoesDoCard divisor={false}>
+    <Button variant="secondary">Cancelar</Button>  {/* secundária antes */}
+    <Button type="submit">Salvar</Button>          {/* principal por último, na ponta direita */}
+  </AcoesDoCard>
+</form>`}</code></pre>
+          </ShowcaseCard>
+          <ShowcaseCard>
+            <p className="mb-4 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("One field with one action", "Um campo com uma ação")}</p>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+              <MolduraDoExemplo rotulo={t("Computer", "Computador")}>
+                <CampoComUmaAcao id="botoes-alinhamento-envio-computador" />
+              </MolduraDoExemplo>
+              <MolduraDoExemplo rotulo={t("Phone", "Celular")}>
+                <CampoComUmaAcao id="botoes-alinhamento-envio-celular" />
+              </MolduraDoExemplo>
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<Campo rotulo="E-mail" type="email" acao={<Button type="submit">Enviar</Button>} />
+{/* o botão ao lado do campo; onde não cabe (celular, card estreito), embaixo, na largura toda */}`}</code></pre>
+          </ShowcaseCard>
+        </SubSection>
+
         <SubSection title={t("Soft (light pink)", "Suave (rosa clarinho)")}>
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>
@@ -210,7 +287,7 @@ function FormShowcaseBase() {
             <ShowcaseCard>
               <p className="text-body-sm font-semibold text-foreground mb-1">{t("Link button", "Botão link")}</p>
               <p className="text-body-sm leading-relaxed text-muted-foreground mb-5">
-                {t("Use for low-emphasis navigation. Keep mutation, submission and destructive actions in standard button variants.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão.")}
+                {t("Use for low-emphasis navigation. Keep mutation, submission and destructive actions in standard button variants. The icon is optional: use it when it helps recognise the action (like the lock in \"I forgot my password\"); otherwise, the text alone.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão. O ícone é opcional: use quando ele ajuda a reconhecer a ação (como o cadeado em \"Esqueci minha senha\"); nos outros casos, só o texto.")}
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <Btn variant="link">{t("View documentation", "Ver documentação")}</Btn>
@@ -298,17 +375,18 @@ function FormShowcaseBase() {
           <div id="password" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-5 text-body-sm leading-relaxed text-muted-foreground">
-              {t("Password and confirmation fields, each with a show/hide button. Strength in four bars plus a text label, calculated from the requirements met. The hint list gives each requirement a green check as soon as it is met; the icon changes shape and screen readers hear \"met\", so colour is never the only signal. The confirmation shows whether the passwords match after the person types.", "Campos de senha e de confirmação, cada um com botão de exibir/ocultar. Força em quatro barras mais um rótulo em texto, calculada pelos requisitos atendidos. A lista de dicas dá um check verde a cada requisito assim que ele é atendido; o ícone muda de forma e o leitor de tela ouve \"atendido\", então a cor nunca é o único sinal. A confirmação mostra se as senhas coincidem depois que a pessoa digita.")}
+              {t("Password and confirmation fields, each with a show/hide button. Strength in four bars plus a text label, calculated from the requirements met. The hint list gives each requirement a green check as soon as it is met; the icon changes shape and screen readers hear \"met\", so colour is never the only signal. The confirmation shows whether the passwords match after the person types. The hint box uses the very light grey of the window bands (--painel-lateral-faixa) and the empty strength bars use graphite 100 (--graphite-100): light, so the guidance does not weigh on the form.", "Campos de senha e de confirmação, cada um com botão de exibir/ocultar. Força em quatro barras mais um rótulo em texto, calculada pelos requisitos atendidos. A lista de dicas dá um check verde a cada requisito assim que ele é atendido; o ícone muda de forma e o leitor de tela ouve \"atendido\", então a cor nunca é o único sinal. A confirmação mostra se as senhas coincidem depois que a pessoa digita. A caixa de dicas usa o cinza bem claro da faixa das janelas (--painel-lateral-faixa) e as barras vazias da força usam o grafite 100 (--graphite-100): claros, para a orientação não pesar no formulário.")}
             </p>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <div>
-                <p className="mb-3 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Try it: create and confirm", "Experimente: criar e confirmar")}</p>
-                <PasswordConfirm senha={senha} confirmacao={confirmacao} onSenhaChange={setSenha} onConfirmacaoChange={setConfirmacao} regras={regrasPadrao.map((r) => ({ ...r, label: ({ tamanho: t("8 characters or more", "8 caracteres ou mais"), caixa: t("Upper and lower case", "Maiúsculas e minúsculas"), numero: t("At least one number", "Pelo menos um número"), simbolo: t("A special symbol", "Um símbolo especial") } as Record<string, string>)[r.id] }))} textos={{ senha: t("Password", "Senha"), confirmar: t("Confirm password", "Confirmar senha"), mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha"), forca: t("Password strength", "Força da senha"), niveis: ["—", t("Weak", "Fraca"), t("Fair", "Razoável"), t("Good", "Boa"), t("Strong", "Forte")], dicaTitulo: t("To create your password, use:", "Para criar sua senha, use:"), atendido: t("met", "atendido"), naoAtendido: t("not met", "não atendido"), naoCoincidem: t("Passwords do not match", "As senhas não coincidem"), coincidem: t("Passwords match", "As senhas coincidem") }} />
-              </div>
-              <div>
-                <p className="mb-3 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("All requirements met (single field)", "Todos os requisitos atendidos (campo único)")}</p>
-                <PasswordConfirm semConfirmacao senha={senhaUnica} confirmacao="" onSenhaChange={setSenhaUnica} onConfirmacaoChange={() => {}} regras={regrasPadrao.map((r) => ({ ...r, label: ({ tamanho: t("8 characters or more", "8 caracteres ou mais"), caixa: t("Upper and lower case", "Maiúsculas e minúsculas"), numero: t("At least one number", "Pelo menos um número"), simbolo: t("A special symbol", "Um símbolo especial") } as Record<string, string>)[r.id] }))} textos={{ senha: t("Password", "Senha"), confirmar: t("Confirm password", "Confirmar senha"), mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha"), forca: t("Password strength", "Força da senha"), niveis: ["—", t("Weak", "Fraca"), t("Fair", "Razoável"), t("Good", "Boa"), t("Strong", "Forte")], dicaTitulo: t("To create your password, use:", "Para criar sua senha, use:"), atendido: t("met", "atendido"), naoAtendido: t("not met", "não atendido"), naoCoincidem: t("Passwords do not match", "As senhas não coincidem"), coincidem: t("Passwords match", "As senhas coincidem") }} />
-              </div>
+            <p className="mb-4 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Try it: create and confirm", "Experimente: criar e confirmar")}</p>
+            {/* Na grade de campos: Senha com a largura do Nome completo e Confirmar senha ao lado (computador). */}
+            <GradeDeCampos>
+              <Campo rotulo={t("Full name", "Nome completo")} autoComplete="name" value={nomeDaConta} onChange={(e) => setNomeDaConta(e.target.value)} />
+              <CampoDeEmail rotulo="E-mail" valor={emailDaConta} onValorChange={setEmailDaConta} />
+              <PasswordConfirm senha={senha} confirmacao={confirmacao} onSenhaChange={setSenha} onConfirmacaoChange={setConfirmacao} regras={regrasPadrao.map((r) => ({ ...r, label: ({ tamanho: t("8 characters or more", "8 caracteres ou mais"), caixa: t("Upper and lower case", "Maiúsculas e minúsculas"), numero: t("At least one number", "Pelo menos um número"), simbolo: t("A special symbol", "Um símbolo especial") } as Record<string, string>)[r.id] }))} textos={{ senha: t("Password", "Senha"), confirmar: t("Confirm password", "Confirmar senha"), mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha"), forca: t("Password strength", "Força da senha"), niveis: ["—", t("Weak", "Fraca"), t("Fair", "Razoável"), t("Good", "Boa"), t("Strong", "Forte")], dicaTitulo: t("To create your password, use:", "Para criar sua senha, use:"), atendido: t("met", "atendido"), naoAtendido: t("not met", "não atendido"), naoCoincidem: t("Passwords do not match", "As senhas não coincidem"), coincidem: t("Passwords match", "As senhas coincidem") }} />
+            </GradeDeCampos>
+            <div className="mt-10 max-w-md">
+              <p className="mb-4 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("All requirements met (single field)", "Todos os requisitos atendidos (campo único)")}</p>
+              <PasswordConfirm semConfirmacao senha={senhaUnica} confirmacao="" onSenhaChange={setSenhaUnica} onConfirmacaoChange={() => {}} regras={regrasPadrao.map((r) => ({ ...r, label: ({ tamanho: t("8 characters or more", "8 caracteres ou mais"), caixa: t("Upper and lower case", "Maiúsculas e minúsculas"), numero: t("At least one number", "Pelo menos um número"), simbolo: t("A special symbol", "Um símbolo especial") } as Record<string, string>)[r.id] }))} textos={{ senha: t("Password", "Senha"), confirmar: t("Confirm password", "Confirmar senha"), mostrar: t("Show password", "Mostrar senha"), ocultar: t("Hide password", "Ocultar senha"), forca: t("Password strength", "Força da senha"), niveis: ["—", t("Weak", "Fraca"), t("Fair", "Razoável"), t("Good", "Boa"), t("Strong", "Forte")], dicaTitulo: t("To create your password, use:", "Para criar sua senha, use:"), atendido: t("met", "atendido"), naoAtendido: t("not met", "não atendido"), naoCoincidem: t("Passwords do not match", "As senhas não coincidem"), coincidem: t("Passwords match", "As senhas coincidem") }} />
             </div>
             <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { PasswordConfirm } from "@/app/components/ui/password-field";
 
@@ -326,6 +404,7 @@ const [confirmacao, setConfirmacao] = useState("");
               <li>• {t("Requirements: 8+ characters, upper and lower case, a number, a special symbol. Override with the regras prop (id, label, test).", "Requisitos: 8 ou mais caracteres, maiúsculas e minúsculas, um número, um símbolo especial. Troque com a prop regras (id, label, test).")}</li>
               <li>• {t("Strength = requirements met (0–4): Weak, Fair, Good, Strong. Bars in the primary colour, label in text.", "Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras na cor primária, rótulo em texto.")}</li>
               <li>• {t("Show/hide: 36 px button inside the field, aria-pressed and \"Show/Hide password\" label; each field toggles on its own.", "Exibir/ocultar: botão de 36 px dentro do campo, aria-pressed e rótulo \"Mostrar/Ocultar senha\"; cada campo alterna sozinho.")}</li>
+              <li>• {t("Place: with room (31rem or more), Password has the width of one grid column, like Full name, and Confirm password sits beside it; on phones, one under the other. The hint box is light grey: guidance, not a warning.", "Lugar: com espaço (31rem ou mais), a Senha tem a largura de uma coluna da grade, como o Nome completo, e Confirmar senha fica ao lado; no celular, uma embaixo da outra. A caixa de dicas é cinza clara: orientação, não aviso.")}</li>
               <li>• {t("Accessibility: the field points to the strength and hints (aria-describedby); strength and match messages are announced (aria-live); autocomplete=\"new-password\".", "Acessibilidade: o campo aponta para a força e as dicas (aria-describedby); força e coincidência são anunciadas (aria-live); autocomplete=\"new-password\".")}</li>
             </ul>
           </ShowcaseCard>
@@ -333,16 +412,23 @@ const [confirmacao, setConfirmacao] = useState("");
 
         <SubSection title="Textarea">
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-1" className="text-body-sm font-medium text-foreground">{t("Message", "Mensagem")}</label>
-                <Textarea id="textarea-demo-1" placeholder={t("Write your message here...", "Escreva sua mensagem aqui...")} rows={4} />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-2" className="text-body-sm font-medium text-foreground">{t("Notes", "Notas")}</label>
-                <Textarea id="textarea-demo-2" placeholder={t("Add notes...", "Adicione notas...")} rows={4} disabled />
-              </div>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "The text box starts with 2 lines (68 px) and grows one line at a time while the person writes, up to 5 lines (140 px). From there it stops growing and the text scrolls inside. The growth is smooth (--duration-fast); with reduced motion, the height changes without animation. rows only changes the start (rows={3} starts with 3 lines); the 5-line limit always applies. With maxLength, contador shows “120 de 500” below.",
+                "A caixa de texto começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px). Daí em diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com “menos movimento”, a altura muda sem animação. rows muda só o começo (rows={3} começa com 3 linhas); o limite de 5 linhas vale sempre. Com maxLength, contador mostra “120 de 500” embaixo.",
+              )}
+            </p>
+            <div className="grid grid-cols-1 items-start gap-x-6 gap-y-(--espaco-entre-campos) md:grid-cols-2">
+              <Campo id="textarea-demo-1" rotulo={t("Message", "Mensagem")}>
+                {p => <Textarea {...p} maxLength={500} contador placeholder={t("Write your message here", "Escreva sua mensagem aqui")} />}
+              </Campo>
+              <Campo id="textarea-demo-2" rotulo={t("Notes", "Notas")} ajuda={t("Disabled: not available now.", "Desabilitado: indisponível agora.")}>
+                {p => <Textarea {...p} disabled placeholder={t("Add notes", "Adicione notas")} />}
+              </Campo>
             </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<Campo rotulo="Mensagem">
+  {p => <Textarea {...p} maxLength={500} contador />}  {/* 2 linhas, cresce até 5 */}
+</Campo>`}</code></pre>
           </ShowcaseCard>
         </SubSection>
 
@@ -412,8 +498,8 @@ const [confirmacao, setConfirmacao] = useState("");
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-body-sm font-medium text-foreground">{t("Item condition", "Condição do item")}</label>
-                <SegmentedControl aria-label={t("Item condition", "Condição do item")} value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: t("New", "Nova") }, { value: "usada", label: t("Used", "Usada") }, { value: "tanto-faz", label: t("Either", "Tanto faz") }]} />
+                <label className="text-body-sm font-medium text-foreground">{t("Item condition", "Condição do item")} <span className="text-muted-foreground font-normal">· fullWidth="celular"</span></label>
+                <SegmentedControl aria-label={t("Item condition", "Condição do item")} fullWidth="celular" value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: t("New", "Nova") }, { value: "usada", label: t("Used", "Usada") }, { value: "tanto-faz", label: t("Either", "Tanto faz") }]} />
                 <p className="text-label text-muted-foreground">{t("Selected: ", "Opção escolhida: ")}<span className="font-medium text-foreground">{condicao}</span></p>
               </div>
               <div className="flex flex-col gap-2">
@@ -454,10 +540,11 @@ const [confirmacao, setConfirmacao] = useState("");
   ]}
 />`}</code></pre>
             <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
-              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.")}</li>
+              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.")}</li>
               <li>• {t("Keyboard: arrows move the selection, Tab enters and leaves the group. Minimum height 32 px (sm), 40 px (md) and 44 px (lg).", "Teclado: setas movem a seleção, Tab entra e sai do grupo. Altura mínima de 32 px (sm), 40 px (md) e 44 px (lg).")}</li>
               <li>• {t("The selection is never removed by tapping again: there is always one active option.", "A seleção nunca é removida ao tocar de novo: sempre há uma opção ativa.")}</li>
               <li>• {t("Always give the group a visible label or an aria-label.", "Dê sempre ao grupo um rótulo visível ou um aria-label.")}</li>
+              <li>• {t("As a form field (with a label, inside a form), it always takes the width of the area on phones, with the options splitting it equally: fullWidth=\"celular\". From 640 px on, it is as wide as its options.", "Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área, com as opções dividindo o espaço por igual: fullWidth=\"celular\". Do 640 px em diante, fica do tamanho das opções.")}</li>
             </ul>
           </ShowcaseCard>
         </SubSection>
@@ -545,7 +632,8 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
       { name: "--input-borda-largura", description: t("Width of the field border", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(19,26,39,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(19,26,39,0.60)", isColor: true },
-      { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(212,77,77,0.35)",dark: "rgba(212,77,77,0.40)", isColor: true },
+      { name: "--anel-de-foco",     description: t("Keyboard focus outline of buttons: one graphite outline touching the button, no coloured halo (7.5:1 on white). Only for keyboard users: tapping or clicking shows no outline", "Contorno de foco dos botões pelo teclado: um contorno só, grafite, encostado no botão, sem halo colorido (7,5:1 no branco). Só para quem usa o teclado: ao tocar ou clicar, nenhum contorno"), light: "#495669", dark: "#8898B0", isColor: true },
+      { name: "--ring",             description: t("Focus ring of links, rows and other controls: the same graphite as --anel-de-foco, never pink", "Anel de foco de links, linhas e outros controles: o mesmo grafite do --anel-de-foco, nunca rosa"), light: "#495669", dark: "#8898B0", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(19,26,39,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(19,26,39,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
       { name: "--foreground",       description: t("Input text", "Texto do input"),                  light: "#131A27",             dark: "#E4E9F0", isColor: true },
@@ -572,6 +660,26 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 }
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Um campo só com uma ação: o Campo com `acao` (o botão ao lado; no celular, embaixo, na largura toda). */
+function CampoComUmaAcao({ id }: { id: string }) {
+  const { t } = useI18n();
+  const [enviado, setEnviado] = React.useState(false);
+  return (
+    <form noValidate onSubmit={(e) => { e.preventDefault(); setEnviado(true); }} className="bg-card p-6">
+      <Campo
+        id={id}
+        rotulo="E-mail"
+        type="email"
+        autoComplete="off"
+        defaultValue="ana.lima@exemplo.com.br"
+        onChange={() => setEnviado(false)}
+        acao={<Button type="submit">{enviado ? <><CircleCheck aria-hidden /> {t("Sent", "Enviado")}</> : t("Send", "Enviar")}</Button>}
+      />
+      <span role="status" className="sr-only">{enviado ? t("E-mail sent.", "E-mail enviado.") : ""}</span>
+    </form>
+  );
+}
+
 export function FormShowcase() {
   return (
     <>

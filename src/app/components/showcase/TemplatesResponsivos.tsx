@@ -822,8 +822,8 @@ export function LandingTemplate() {
                 </CardContent>
               ) : (
                 <form onSubmit={e => { e.preventDefault(); setEnviado(true); }} className="flex h-full flex-col">
-                  <CardContent className="space-y-4 pb-6 pt-6">
-                    <div className="grid gap-4 @lg/landing:grid-cols-2">
+                  <CardContent className="space-y-(--espaco-entre-campos) pb-6 pt-6">
+                    <div className="grid gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @lg/landing:grid-cols-2">
                       <div className="space-y-2"><Label htmlFor="tpl-ct-nome">{t("Name", "Nome")} *</Label><Input id="tpl-ct-nome" required placeholder={t("Your name", "Seu nome")} /></div>
                       <div className="space-y-2"><Label htmlFor="tpl-ct-email">E-mail *</Label><Input id="tpl-ct-email" type="email" required placeholder={t("you@email.com", "voce@email.com")} /></div>
                     </div>

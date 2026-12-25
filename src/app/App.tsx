@@ -8,7 +8,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home,
-  PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, ListOrdered, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
+  PanelRight, AppWindow, PanelTop, LayoutPanelTop, UploadCloud, Milestone, ListOrdered, MessageCircle, LibraryBig, Globe, ChartNoAxesCombined, Frame, TextCursorInput, Inbox, Newspaper,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -35,6 +35,7 @@ import { VoiceShowcase } from "./components/showcase/VoiceShowcase";
 import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowcase";
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
+import { SobreposicoesShowcase } from "./components/showcase/SobreposicoesShowcase";
 import { HeaderGlobalShowcase } from "./components/showcase/HeaderGlobalShowcase";
 import { MenuLateralShowcase } from "./components/showcase/MenuLateralShowcase";
 import { CabecalhoInternoShowcase } from "./components/showcase/CabecalhoInternoShowcase";
@@ -174,6 +175,7 @@ const ptLabels: Record<string, string> = {
   "Consent box": "Caixa de consentimento",
   "Field with button": "Campo com botão",
   "Soft button": "Botão suave",
+  "Action alignment": "Alinhamento das ações",
   "Error page (404)": "Página de erro (404)",
   "How to use": "Como usar",
   "Variations": "Variações",
@@ -241,6 +243,7 @@ const ptLabels: Record<string, string> = {
   "Timeline": "Linha do tempo",
   "Icons": "Ícones",
   "Sizes & Colors": "Tamanhos e cores",
+  "Illustrated icon": "Ícone ilustrado",
   "Library": "Biblioteca",
   "Component catalog": "Catálogo de componentes",
   "All components": "Todos os componentes",
@@ -254,6 +257,8 @@ const ptLabels: Record<string, string> = {
   "Logo component": "Componente do logo",
   "Fields": "Campos",
   "Field and masks": "Campo e máscaras",
+  "Phone, LinkedIn and website": "Telefone, LinkedIn e site",
+  "CEP and address": "CEP e endereço",
   "Search and copy": "Busca e copiar",
   "Several e-mails": "Vários e-mails",
   "Time field": "Campo de horário",
@@ -318,6 +323,7 @@ const ptLabels: Record<string, string> = {
   "Dialogs": "Diálogos",
   "Accordion": "Accordion",
   "Labels & Patterns": "Rótulos e padrões",
+  "Dialogs and sheets": "Janelas e folhas",
   "Side Panel": "Painel lateral",
   "Timeline": "Linha do tempo",
   "Demo": "Demonstração",
@@ -542,12 +548,13 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "buttons", label: "Buttons", icon: MousePointer2,
         items: [
           { id: "buttons",        label: "Button Variants", sectionId: "buttons" },
+          { id: "botoes-alinhamento", label: "Action alignment", sectionId: "buttons" },
           { id: "botao-suave",    label: "Soft button",     sectionId: "buttons" },
           { id: "inputs",         label: "Form Controls",   sectionId: "buttons" },
           { id: "password",       label: "Password",        sectionId: "buttons" },
           { id: "segmented",      label: "Segmented Control", sectionId: "buttons" },
           { id: "alternador-compacto", label: "Compact switch", sectionId: "buttons" },
-          { id: "botao-quebra", label: "Texto do botão: uma linha", sectionId: "buttons" },
+          { id: "botao-quebra", label: "Texto do botão: duas palavras", sectionId: "buttons" },
           { id: "mais-acoes",   label: "More actions",              sectionId: "buttons" },
           { id: "buttons-tokens", label: "Tokens",          sectionId: "buttons" },
         ],
@@ -638,6 +645,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "icons", label: "Icons", icon: Shapes,
         items: [
           { id: "icon-sizes",   label: "Sizes & Colors", sectionId: "icons" },
+          { id: "icone-ilustrado", label: "Illustrated icon", sectionId: "icons" },
           { id: "icon-library", label: "Library",       sectionId: "icons" },
           { id: "icons-tokens", label: "Tokens",           sectionId: "icons" },
         ],
@@ -679,6 +687,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "campos", label: "Fields", icon: TextCursorInput,
         items: [
           { id: "campos-campo",   label: "Field and masks",     sectionId: "campos" },
+          { id: "campos-formatos", label: "Phone, LinkedIn and website", sectionId: "campos" },
+          { id: "campos-cep",     label: "CEP and address",     sectionId: "campos" },
           { id: "campos-busca",   label: "Search and copy",     sectionId: "campos" },
           { id: "campos-horario", label: "Time field",          sectionId: "campos" },
           { id: "campos-emails",  label: "Several e-mails",     sectionId: "campos" },
@@ -749,6 +759,11 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "cabecalho-interno", label: "Page header", sectionId: "cabecalho-interno" },
           { id: "hero",              label: "Hero",        sectionId: "hero" },
+        ],
+      },
+      { id: "sobreposicoes", label: "Dialogs and sheets", icon: AppWindow,
+        items: [
+          { id: "sobreposicoes", label: "Dialogs and sheets", sectionId: "sobreposicoes" },
         ],
       },
       { id: "sidepanel", label: "Side Panel", icon: PanelRight,
@@ -842,6 +857,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   "cabecalho-interno": <CabecalhoInternoShowcase />,
   hero: <HeroShowcase />,
   grid:      <GridShowcase />,
+  sobreposicoes: <SobreposicoesShowcase />,
   sidepanel: <SidePanelShowcase />,
   stepper:   <StepperShowcase />,
   timeline:  <TimelineShowcase />,
@@ -883,6 +899,7 @@ const sectionLabels: Record<string, string> = {
   "secoes-site": "Site sections",
   "navegacao-landing": "Landing page navigation",
   grid:      "Grid & Spacing",
+  sobreposicoes: "Dialogs and sheets",
   sidepanel: "Side Panel",
   stepper:   "Steps (Stepper)",
   timeline:  "Timeline",
@@ -936,6 +953,7 @@ function AppShell() {
     "pecas-admin": false,
     "secoes-site": false,
     grid:      false,
+    sobreposicoes: false,
     sidepanel: false,
     stepper:   false,
     upload:    false,
