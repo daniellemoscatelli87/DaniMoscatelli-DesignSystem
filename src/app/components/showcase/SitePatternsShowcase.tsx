@@ -533,7 +533,7 @@ function SecaoArtigos() {
             href="#site-entrada"
             imagem={`${import.meta.env.BASE_URL}fotos/projeto-piloto-hero.webp`}
             categoria={t("Service design", "Design de serviços")}
-            data="01/09/2026"
+            data="01/09/26"
             tempoDeLeitura={t("8 min read", "8 min de leitura")}
             resumo={t("Short example summary.", "Resumo curto de exemplo.")}
           />

@@ -125,15 +125,15 @@ export function SecoesDoSiteShowcase() {
         id="secoes-artigos"
         titulo={t("Article card", "Card de artigo")}
         quando={t(
-          "Articles and insights: photo, category and date, title, summary, reading time and “Read article” at the bottom right. One highlight per section, horizontal or vertical for the rest.",
-          "Artigos e insights: foto, categoria e data, título, resumo, tempo de leitura e “Ler artigo” no canto inferior direito. Um destaque por seção; horizontal ou vertical para os outros.",
+          "Articles and insights: photo, category with the date on the same line, title, summary, reading time and “View” at the bottom right. One highlight per section, horizontal or vertical for the rest.",
+          "Artigos e insights: foto, categoria com a data na mesma linha, título, resumo, tempo de leitura e “Visualizar” no canto inferior direito. Um destaque por seção; horizontal ou vertical para os outros.",
         )}
         arquivo="ui/card-de-artigo.tsx"
         nomes={["CardDeArtigo"]}
-        api={`<CardDeArtigo formato="destaque" titulo="…" href="…" resumo="…" imagem="…" alt="…" categoria="Business design" data="01/09/2026" tempoDeLeitura="10 min de leitura" selo="Mais recente" novaAba />`}
+        api={`<CardDeArtigo formato="destaque" titulo="…" href="…" resumo="…" imagem="…" alt="…" categoria="Business design" data="01/09/26" tempoDeLeitura="10 min de leitura" selo="Mais recente" novaAba />`}
       >
         <div className="grid gap-6">
-          <CardDeArtigo formato="destaque" selo={t("Most recent", "Mais recente")} titulo={t("Example title of a highlighted article", "Título de exemplo de um artigo em destaque")} href="#secoes-artigos" imagem={FOTO} categoria="Business design" data="01/09/2026" tempoDeLeitura={t("10 min read", "10 min de leitura")} resumo={t("Example summary: one or two sentences that make people want to read the article.", "Resumo de exemplo: uma ou duas frases que dão vontade de ler o artigo.")} />
+          <CardDeArtigo formato="destaque" selo={t("Most recent", "Mais recente")} titulo={t("Example title of a highlighted article", "Título de exemplo de um artigo em destaque")} href="#secoes-artigos" imagem={FOTO} categoria="Business design" data="01/09/26" tempoDeLeitura={t("10 min read", "10 min de leitura")} resumo={t("Example summary: one or two sentences that make people want to read the article.", "Resumo de exemplo: uma ou duas frases que dão vontade de ler o artigo.")} />
           <GradeDeCards className="md:grid-cols-2 gap-6">
             {[1, 2].map(i => (
               <ItemDaGrade key={i}>
