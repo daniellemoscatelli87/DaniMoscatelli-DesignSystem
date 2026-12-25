@@ -372,7 +372,8 @@ const iconsTokenGroups: TokenGroup[] = [
   {
     group: "Icon Containers",
     tokens: [
-      { name: "--muted",            description: "Icon container background",  light: "#E8EDF3",              dark: "rgba(40,48,67,0.60)", isColor: true },
+      { name: "--base-do-icone",    description: "Informative icon base",      light: "#EBEFF4",              dark: "rgba(40,48,67,0.60)", isColor: true },
+      { name: "--base-do-icone-desabilitado", description: "Disabled icon base", light: "#EAEEF3",         dark: "#232B3D", isColor: true },
       { name: "--primary-muted",    description: "Primary icon container bg",  light: "#FAE4E4", dark: "rgba(212,77,77,0.15)", isColor: true },
       { name: "--success-muted",    description: "Success icon container bg",  light: "rgba(79,181,123,0.10)",dark: "rgba(34,197,94,0.12)", isColor: true },
       { name: "--warning-muted",    description: "Warning icon container bg",  light: "rgba(240,160,32,0.14)",dark: "rgba(245,176,64,0.14)", isColor: true },
@@ -409,7 +410,8 @@ const descPt: Record<string, string> = {
   "--info": "Ícone informativo",
   "--violet": "Ícone de destaque roxo",
   "--orange": "Ícone de destaque laranja",
-  "--muted": "Fundo do container de ícone",
+  "--base-do-icone": "Base do ícone que só informa (metade do --muted e metade do grafite-50)",
+  "--base-do-icone-desabilitado": "Base do ícone desabilitado",
   "--primary-muted": "Fundo do container de ícone primário",
   "--success-muted": "Fundo do container de ícone de sucesso",
   "--warning-muted": "Fundo do container de ícone de alerta",

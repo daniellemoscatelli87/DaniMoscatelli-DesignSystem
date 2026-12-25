@@ -9,7 +9,7 @@
     "componentesExportados": 499,
     "templatesEPadroesSoEmDemonstracao": 113,
     "secoesComMarcacaoAMao": 48,
-    "tokens": 183,
+    "tokens": 185,
     "paginas": 39,
     "ancoras": 299,
     "propostas": 95
@@ -3916,7 +3916,7 @@
           "nome": "GradeDeCampos",
           "tipo": "componente",
           "linha": 174,
-          "descricao": "Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px, e 32 px do desktop em diante;",
+          "descricao": "Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px em todas as telas;",
           "props": [
             "children",
             "className"
@@ -26680,6 +26680,20 @@
         "nome": "--row-hover",
         "claro": "color-mix(in srgb, var(--graphite-50) 50%, var(--card))",
         "escuro": "rgba(255, 255, 255, 0.04)",
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--base-do-icone",
+        "claro": "color-mix(in srgb, var(--muted) 50%, var(--graphite-50))",
+        "escuro": "var(--muted)",
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--base-do-icone-desabilitado",
+        "claro": "color-mix(in srgb, var(--disabled) 50%, color-mix(in srgb, var(--graphite-50) 70%, var(--card)))",
+        "escuro": "var(--disabled)",
         "papel": "",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },

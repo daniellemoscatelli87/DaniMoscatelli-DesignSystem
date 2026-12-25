@@ -330,14 +330,14 @@ function EspacoEntreCampos() {
       <SubTitle>{t("Space between fields", "Espaço entre campos")}</SubTitle>
       <p className="text-body-sm text-muted-foreground">
         {t(
-          "Every form uses the same space between fields, from two tokens: one between a field and the next (one under the other) and one between two fields side by side. They grow on the computer, where the screen has more room, and are always multiples of 8. GradeDeCampos already uses them; in a form without the grid, use gap-y-(--espaco-entre-campos) or space-y-(--espaco-entre-campos).",
-          "Todo formulário usa o mesmo espaço entre campos, por dois tokens: um entre um campo e o próximo (um embaixo do outro) e outro entre dois campos lado a lado. Eles crescem no computador, onde a tela tem mais espaço, e são sempre múltiplos de 8. A GradeDeCampos já usa os dois; num formulário sem a grade, use gap-y-(--espaco-entre-campos) ou space-y-(--espaco-entre-campos).",
+          "Every form uses the same space between fields, from two tokens: one between a field and the next (one under the other) and one between two fields side by side. Between one field and the next it is 24 px on every screen; side by side, the space grows on the computer, where the screen has more room. Both are multiples of 8. GradeDeCampos already uses them; in a form without the grid, use gap-y-(--espaco-entre-campos) or space-y-(--espaco-entre-campos).",
+          "Todo formulário usa o mesmo espaço entre campos, por dois tokens: um entre um campo e o próximo (um embaixo do outro) e outro entre dois campos lado a lado. Entre um campo e o próximo são 24 px em todas as telas; lado a lado, o espaço cresce no computador, onde a tela tem mais espaço. Os dois são múltiplos de 8. A GradeDeCampos já usa os dois; num formulário sem a grade, use gap-y-(--espaco-entre-campos) ou space-y-(--espaco-entre-campos).",
         )}
       </p>
       <DataTable
         head={[t("Token", "Token"), t("Phone and tablet", "Celular e tablet"), t("Computer (1024 px or more)", "Computador (1024 px ou mais)"), t("Where", "Onde")]}
         rows={[
-          [<Mono>--espaco-entre-campos</Mono>, "24 px", "32 px", t("Between a field and the next, one under the other (label, field, help and error count as one field).", "Entre um campo e o próximo, um embaixo do outro (rótulo, campo, ajuda e erro contam como um campo só).")],
+          [<Mono>--espaco-entre-campos</Mono>, "24 px", "24 px", t("Between a field and the next, one under the other (label, field, help and error count as one field).", "Entre um campo e o próximo, um embaixo do outro (rótulo, campo, ajuda e erro contam como um campo só).")],
           [<Mono>--espaco-entre-colunas-de-campos</Mono>, "16 px", "24 px", t("Between two fields side by side (for example, number and complement, or UF and city).", "Entre dois campos lado a lado (por exemplo, número e complemento, ou UF e cidade).")],
         ]}
       />

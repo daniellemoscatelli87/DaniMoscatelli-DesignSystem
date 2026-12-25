@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 165 arquivos de componentes em `src/app/components/ui/` com 499 componentes exportados · 113 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 183 tokens · 39 páginas e 299 âncoras no site (https://designsystem.danimoscatelli.com.br) · 95 propostas de componente.
+**Resumo:** 165 arquivos de componentes em `src/app/components/ui/` com 499 componentes exportados · 113 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 185 tokens · 39 páginas e 299 âncoras no site (https://designsystem.danimoscatelli.com.br) · 95 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -312,7 +312,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Campo` (props: `rotulo`, `ajuda`, `erro`, `icone`, `obrigatorio`, `inteiro`, `depois`, `classeDoBloco`, `className`, `id`, `children`, `required`, `opcional`, `acaoDoRotulo`, `textosDaSenha`, `manterAjudaNoErro`, `type`)
   - `MensagemDeErro` (props: `id`, `children`, `className`): Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …
   - `AnuncioDeErros` (props: `quantidade`, `vez`, `textos`): Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir ("Confira 2 campos marcados em vermelho."). Invisível na tela (as mensagens já estão embaixo de cada campo).
-  - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px, e 32 px do desktop em diante;
+  - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre campos é o padrão de todo formulário (--espaco-entre-campos: 24 px em todas as telas;
   - `ResumoDeErros` (props: `erros`, `titulo`, `onIrPara`, `className`): Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.
   - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`, `pais`): Telefone: o país fica fixo dentro do campo, antes do número ("+55", que não entra no valor), e o DDD e o número ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo.
   - `CampoDeLinkedin` (props: `valor`, `onValorChange`, `placeholder`): LinkedIn: a parte fixa "linkedin.com/in/" fica dentro do campo, antes do que a pessoa digita, e não entra no valor; a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).
@@ -1968,6 +1968,8 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--disabled` | `color-mix(in srgb, var(--graphite-100) 50%, var(--graphite-50))` | `color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800))` |  |
 | `--disabled-foreground` | `--graphite-400 (#627288)` | `color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400))` |  |
 | `--row-hover` | `color-mix(in srgb, var(--graphite-50) 50%, var(--card))` | `rgba(255, 255, 255, 0.04)` |  |
+| `--base-do-icone` | `color-mix(in srgb, var(--muted) 50%, var(--graphite-50))` | `--muted (rgba(40, 48, 67, 0.6))` |  |
+| `--base-do-icone-desabilitado` | `color-mix(in srgb, var(--disabled) 50%, color-mix(in srgb, var(--graphite-50) 70%, var(--card)))` | `--disabled (color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800)))` |  |
 | `--muted` | `#E8EDF3` | `rgba(40, 48, 67, 0.6)` |  |
 | `--muted-foreground` | `#5A6A80` | `--graphite-300 (#8898B0)` | 5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco |
 | `--accent` | `#E8EDF3` | `rgba(40, 48, 67, 0.6)` |  |

@@ -140,7 +140,9 @@ function CampoDeCep({
   return (
     <Campo rotulo={rotulo} erro={erro || erroDoCep} ajuda={ajudaDoCep} {...props}>
       {p => (
-        <div data-slot="campo-de-cep" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div data-slot="campo-de-cep" className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+          {/* Quando não cabe ao lado, o link desce e fica colado ao campo (2 px), para ler como parte dele. A altura do
+              link acompanha o texto; a área de toque continua para baixo, sem cobrir o campo. */}
           <Input
             {...p}
             type="text"
@@ -153,7 +155,7 @@ function CampoDeCep({
             sufixo={sufixo}
             className={cn("h-10 w-38 shrink-0 bg-card toque:h-11", className)}
           />
-          <Button variant="link" asChild className="px-0 has-[>svg]:px-0">
+          <Button variant="link" asChild className="relative h-auto px-0 toque:h-auto max-sm:h-auto pointer-coarse:h-auto has-[>svg]:px-0 after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:content-['']">
             <a href={linkDaBusca} target="_blank" rel="noopener noreferrer">
               {tx.naoSei}
               <ExternalLink aria-hidden />

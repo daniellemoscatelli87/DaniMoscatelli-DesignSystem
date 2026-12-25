@@ -168,7 +168,7 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
 
 /**
  * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
- * campos é o padrão de todo formulário (--espaco-entre-campos: 24 px, e 32 px do desktop em diante; lado a lado,
+ * campos é o padrão de todo formulário (--espaco-entre-campos: 24 px em todas as telas; lado a lado,
  * --espaco-entre-colunas-de-campos: 16 px, e 24 px do desktop em diante).
  */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
