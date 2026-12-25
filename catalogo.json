@@ -17128,7 +17128,7 @@
         {
           "nome": "PilulaDeAcao",
           "tipo": "componente",
-          "linha": 89,
+          "linha": 91,
           "descricao": "",
           "props": [
             "rotulo",
