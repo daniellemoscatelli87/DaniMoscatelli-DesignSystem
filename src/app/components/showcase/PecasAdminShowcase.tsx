@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
-import { CalendarPlus, Rocket, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { Briefcase, CalendarPlus, ClipboardCheck, Rocket, ShieldCheck, Sparkles, Target, User } from "lucide-react";
 import { useI18n } from "../../i18n";
-import { SectionBlock, ShowcaseCard, Panel } from "./shared/SectionBlock";
+import { SectionBlock, ShowcaseCard } from "./shared/SectionBlock";
 import { CaixaDeEntrada, type ItemDaCaixa } from "../ui/caixa-de-entrada";
 import { Conversa, BalaoDaConversa, SeparadorDaConversa, IndicadorDeDigitacao } from "../ui/conversa";
 import { AgendaDoMes } from "../ui/agenda-do-mes";
@@ -13,6 +13,7 @@ import { Quadro } from "../ui/quadro";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Textarea } from "../ui/textarea";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "../ui/botao-de-envio";
 import { EstadoFinal } from "../ui/estado-vazio";
@@ -46,9 +47,9 @@ function DemoCaixa() {
               <BalaoDaConversa autor="outro" nome={item.titulo} quando={item.quando} naoLida={item.lida === false}>{item.resumo} {t("Could you tell me how it works?", "Pode me contar como funciona?")}</BalaoDaConversa>
               <BalaoDaConversa autor="eu" nome="Dani" quando="10:05" estado="aberto">{t("Of course! I'll send the details by e-mail.", "Claro! Envio os detalhes por e-mail.")}</BalaoDaConversa>
             </Conversa>
-            <form onSubmit={e => { e.preventDefault(); setEstado("enviando"); window.setTimeout(() => setEstado("feito"), 1200); }} className="grid gap-3">
+            <form onSubmit={e => { e.preventDefault(); setEstado("enviando"); window.setTimeout(() => setEstado("feito"), 1200); }} className="grid gap-y-(--espaco-entre-campos)">
               <Campo rotulo={t("Reply", "Responder")}>{p => <Textarea {...p} rows={3} className="bg-card text-body" />}</Campo>
-              <Panel><BotaoDeEnvio type="submit" estado={estado} onVoltar={() => setEstado("parado")}>{t("Send reply", "Enviar resposta")}</BotaoDeEnvio></Panel>
+              <AcoesDoCard divisor={false}><BotaoDeEnvio type="submit" className="ds-acoes-do-card__botao" estado={estado} onVoltar={() => setEstado("parado")}>{t("Send reply", "Enviar resposta")}</BotaoDeEnvio></AcoesDoCard>
             </form>
           </div>
         )}
@@ -96,7 +97,7 @@ function DemoAgenda() {
 
 function DemoCadastro() {
   const { t } = useI18n();
-  const etapas = [{ titulo: t("You", "Você") }, { titulo: t("Expertise", "Atuação") }, { titulo: t("Review", "Revisão") }];
+  const etapas = [{ titulo: t("You", "Você"), icone: <User /> }, { titulo: t("Expertise", "Atuação"), icone: <Briefcase /> }, { titulo: t("Review", "Revisão"), icone: <ClipboardCheck /> }];
   const [atual, setAtual] = useState(0);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -112,12 +113,12 @@ function DemoCadastro() {
     );
   }
   return (
-    <MolduraDoCadastro etapas={etapas} atual={atual} onIrPara={ir} rotulo={t("Partner sign-up steps", "Etapas do cadastro de parceiro")}>
+    <MolduraDoCadastro variante="icones" etapas={etapas} atual={atual} onIrPara={ir} rotulo={t("Partner sign-up steps", "Etapas do cadastro de parceiro")}>
       {atual === 0 && (
         <EtapaDoCadastro
           titulo={t("Tell us about you", "Conte quem é você")}
           tituloRef={titulo}
-          obrigatorios={t("* Required fields", "* Campos obrigatórios")}
+          obrigatorios={t("Field(s) marked with (*) are required.", "Campo(s) marcado(s) com (*) são obrigatório(s).")}
           onSubmit={e => { e.preventDefault(); ir(1); }}
           lateral={<LateralDaEtapa icone={<ShieldCheck />} titulo={t("Your data is safe", "Seus dados estão seguros")} paragrafos={[t("We only use these details to contact you about projects.", "Usamos esses dados só para falar com você sobre projetos.")]} />}
           barra={<BarraDaEtapa className="static" />}
@@ -236,11 +237,11 @@ function PecasAdminShowcaseBase() {
         naoFaca={[t("Don't let people open future steps before finishing the current one.", "Não deixe abrir etapas futuras antes de terminar a atual.")]}
       >
         <ShowcaseCard rotulo="Stepper">
-          <Stepper etapas={[{ titulo: t("Contact", "Contato") }, { titulo: t("Business", "Negócio") }, { titulo: t("Challenge", "Desafio") }, { titulo: t("Review", "Revisão") }]} atual={1} />
+          <Stepper etapas={[{ titulo: t("Contact", "Contato") }, { titulo: t("Business", "Negócio") }, { titulo: t("Challenge", "Desafio") }, { titulo: t("Review", "Revisão") }]} atual={1} rotulo={t("Steps of the example", "Etapas do exemplo")} />
         </ShowcaseCard>
         <ShowcaseCard rotulo={t("Stepper with a date under the name (detalhe)", "Stepper com a data embaixo do nome (detalhe)")}>
           <div data-testid="stepper-com-data">
-            <Stepper etapas={[{ titulo: t("Contact", "Contato"), detalhe: "12/11" }, { titulo: t("Meeting", "Reunião"), detalhe: "19/11, 14:00" }, { titulo: t("Proposal", "Proposta"), detalhe: "26/11" }, { titulo: t("Review", "Revisão") }]} atual={1} />
+            <Stepper etapas={[{ titulo: t("Contact", "Contato"), detalhe: "12/11" }, { titulo: t("Meeting", "Reunião"), detalhe: "19/11, 14:00" }, { titulo: t("Proposal", "Proposta"), detalhe: "26/11" }, { titulo: t("Review", "Revisão") }]} atual={1} rotulo={t("Steps with dates", "Etapas com datas")} />
           </div>
         </ShowcaseCard>
         <DemoCadastro />

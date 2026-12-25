@@ -7,17 +7,20 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { MensagemDeErro } from "./campo";
 
 /**
- * CampoEstadoCidade (estado e cidade, em par)
+ * CampoEstadoCidade (UF e cidade, em par)
  *
- * Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Use no lugar de dois
- * <select> nativos.
+ * Dois Selects do DS sempre lado a lado: primeiro a UF (as 27 siglas, de AC a TO), depois a cidade daquela UF. Use no
+ * lugar de dois <select> nativos.
  *
- * - A cidade só abre depois do estado; enquanto carrega, mostra "Carregando cidades…"; se falhar, diz o que fazer.
+ * - A UF aparece pela sigla ("PR"), numa coluna estreita; a cidade fica com o resto da largura. Leitores de tela
+ *   ouvem a sigla e o nome ("PR, Paraná"). Digitar a sigla com a lista aberta leva até ela.
+ * - A cidade fica bloqueada até a UF ser escolhida, e o próprio campo diz isso ("Escolha a UF"); não há dica
+ *   embaixo. Enquanto carrega, mostra "Carregando cidades…"; se falhar, diz o que fazer.
  * - As cidades vêm de `carregarCidades(uf)` (padrão: o arquivo /data/municipios/<UF>.json do site, uma lista de nomes
  *   do IBGE). O DS não guarda a lista de municípios.
- * - Trocar o estado limpa a cidade. Um erro só (embaixo do par) com ícone e texto.
- * - Lado a lado a partir de 28rem de largura do próprio campo (estado mais estreito); abaixo disso, um embaixo do outro,
- *   na mesma borda esquerda.
+ * - Trocar a UF limpa a cidade. Um erro só (embaixo do par) com ícone e texto; o campo que falta fica com a borda e o
+ *   rótulo na cor de erro.
+ * - Com `uf` e `cidade` vindos de fora (por exemplo, preenchidos pelo CEP), os dois já aparecem escolhidos.
  */
 
 export const ESTADOS_DO_BRASIL: [string, string][] = [
@@ -43,14 +46,14 @@ export type CampoEstadoCidadeProps = {
   erro?: React.ReactNode;
   obrigatorio?: boolean;
   desabilitado?: boolean;
-  textos?: { estado?: string; cidade?: string; escolhaEstado?: string; selecione?: string; carregando?: string; falha?: string; selecioneCidade?: string };
+  textos?: { estado?: string; cidade?: string; escolhaEstado?: string; selecione?: string; selecioneUf?: string; carregando?: string; falha?: string; selecioneCidade?: string };
   className?: string;
 };
 
 function CampoEstadoCidade({ uf, cidade, onChange, carregarCidades = carregarPadrao, erro, obrigatorio, desabilitado, textos, className }: CampoEstadoCidadeProps) {
   const tx = {
-    estado: "Estado", cidade: "Cidade", escolhaEstado: "Escolha o estado primeiro", selecione: "Selecione",
-    carregando: "Carregando cidades…", falha: "Não foi possível carregar as cidades. Escolha o estado de novo.", selecioneCidade: "Selecione a cidade",
+    estado: "UF", cidade: "Cidade", escolhaEstado: "Escolha a UF", selecione: "Selecione", selecioneUf: "Selecione",
+    carregando: "Carregando cidades…", falha: "Não foi possível carregar as cidades. Escolha a UF de novo.", selecioneCidade: "Selecione a cidade",
     ...textos,
   };
   const id = React.useId();
@@ -70,21 +73,21 @@ function CampoEstadoCidade({ uf, cidade, onChange, carregarCidades = carregarPad
 
   return (
     <div data-slot="campo-estado-cidade" className={cn("@container/uf min-w-0 space-y-2", className)}>
-      <div className="grid gap-4 @min-[28rem]/uf:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+      <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-(--espaco-entre-colunas-de-campos)">
         <div className="min-w-0 space-y-2">
-          <Label htmlFor={`${id}-uf`} className="text-body-sm font-semibold">{tx.estado}{asterisco}</Label>
+          <Label htmlFor={`${id}-uf`} className={cn("text-body-sm font-semibold", erro && !uf && "text-error-text")}>{tx.estado}{asterisco}</Label>
           <Select value={uf} onValueChange={v => onChange(v, "")} disabled={desabilitado}>
             <SelectTrigger id={`${id}-uf`} aria-invalid={erro && !uf ? true : undefined} aria-describedby={descritor} aria-required={obrigatorio || undefined} className="w-full bg-card">
-              <SelectValue placeholder={tx.selecione} />
+              <SelectValue placeholder={tx.selecioneUf} />
             </SelectTrigger>
             <SelectContent>
-              {ESTADOS_DO_BRASIL.map(([sigla, nome]) => <SelectItem key={sigla} value={sigla}>{nome}</SelectItem>)}
+              {ESTADOS_DO_BRASIL.map(([sigla, nome]) => <SelectItem key={sigla} value={sigla} textValue={sigla}>{sigla}<span className="sr-only">, {nome}</span></SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="min-w-0 space-y-2">
-          <Label htmlFor={`${id}-cidade`} className="text-body-sm font-semibold">{tx.cidade}{asterisco}</Label>
-          <Select value={cidade} onValueChange={v => onChange(uf, v)} disabled={desabilitado || estado !== "ok"}>
+          <Label htmlFor={`${id}-cidade`} className={cn("text-body-sm font-semibold", erro && !cidade && "text-error-text")}>{tx.cidade}{asterisco}</Label>
+          <Select value={cidade} onValueChange={v => onChange(uf, v)} disabled={desabilitado || !uf || estado !== "ok"}>
             <SelectTrigger id={`${id}-cidade`} aria-invalid={erro && !cidade ? true : undefined} aria-describedby={descritor} aria-required={obrigatorio || undefined} aria-busy={estado === "carregando" || undefined} className="w-full bg-card">
               <SelectValue placeholder={vazioDaCidade} />
             </SelectTrigger>

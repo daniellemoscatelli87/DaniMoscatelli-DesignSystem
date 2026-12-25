@@ -1,6 +1,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { ligarContornoSoNoTeclado } from "./ligar-contorno-so-no-teclado";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
+ligarContornoSoNoTeclado();
 
 /*
  * Linha de lista: início (caixa de seleção, avatar, ícone), conteúdo (título e descrição) e fim (tags, status, ações).

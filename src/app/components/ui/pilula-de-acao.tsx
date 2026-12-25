@@ -14,8 +14,10 @@ import { cn } from "./utils";
  *    alinhada pelo centro com o botão do WhatsApp;
  *  - a partir de 640 px: largura do texto, 96 px da direita (16 px antes do WhatsApp), 28 px da base.
  *  - "celular" e "computador" fixam um dos dois, para demonstrações.
- * Faixa: até 767 px, uma faixa grafite com desfoque sobe do pé da tela por trás dos flutuantes enquanto a pílula
- *  aparece, para ela ler bem sobre qualquer conteúdo (prop faixa).
+ * Faixa: até 767 px, uma faixa branca com desfoque sobe do pé da tela por trás dos flutuantes enquanto a pílula
+ *  aparece, para ela ler bem sobre qualquer conteúdo (prop faixa): na base, --card a 100% e desfoque cheio de 24 px
+ *  (o texto de trás não se lê); daí para cima, o branco e o desfoque somem aos poucos, em degradê longo e suave, até a
+ *  transparência no alto.
  *
  * Quando aparece (sem `visivel`):
  *  - mostrarApos: aparece quando esse elemento sai da tela (o botão do hero da página), para não repetir a ação;
@@ -129,15 +131,17 @@ function PilulaDeAcao({
           data-slot="pilula-de-acao-faixa"
           className={cn(
             fixo ? "fixed" : "absolute",
-            "pointer-events-none inset-x-0 -bottom-24 z-[43] h-[13.5rem] backdrop-blur-[8px] transition-opacity duration-300 motion-reduce:transition-none",
+            "pointer-events-none inset-x-0 -bottom-24 z-[43] h-[17rem] transition-opacity duration-300 motion-reduce:transition-none",
             l.faixa,
             visivel ? "opacity-100" : "opacity-0",
           )}
           style={{
             background:
-              "linear-gradient(to top, color-mix(in srgb, var(--graphite-950) 60%, transparent) 0, color-mix(in srgb, var(--graphite-950) 60%, transparent) 6rem, color-mix(in srgb, var(--graphite-950) 35%, transparent) 9.375rem, transparent 13.5rem)",
-            maskImage: "linear-gradient(to top, #000 9rem, transparent 13.5rem)",
-            WebkitMaskImage: "linear-gradient(to top, #000 9rem, transparent 13.5rem)",
+              "linear-gradient(to top, var(--card) 0, var(--card) 8.5rem, color-mix(in srgb, var(--card) 92%, transparent) 9.5rem, color-mix(in srgb, var(--card) 78%, transparent) 10.5rem, color-mix(in srgb, var(--card) 60%, transparent) 11.5rem, color-mix(in srgb, var(--card) 42%, transparent) 12.5rem, color-mix(in srgb, var(--card) 26%, transparent) 13.5rem, color-mix(in srgb, var(--card) 13%, transparent) 14.5rem, color-mix(in srgb, var(--card) 5%, transparent) 15.5rem, transparent 17rem)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            maskImage: "linear-gradient(to top, #000 0, #000 10rem, rgba(0,0,0,.8) 11.5rem, rgba(0,0,0,.5) 13rem, rgba(0,0,0,.2) 14.5rem, rgba(0,0,0,.05) 15.75rem, transparent 17rem)",
+            WebkitMaskImage: "linear-gradient(to top, #000 0, #000 10rem, rgba(0,0,0,.8) 11.5rem, rgba(0,0,0,.5) 13rem, rgba(0,0,0,.2) 14.5rem, rgba(0,0,0,.05) 15.75rem, transparent 17rem)",
           }}
         />
       )}

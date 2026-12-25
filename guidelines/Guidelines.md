@@ -23,7 +23,7 @@ Regras aplicadas em todo o DS, nos componentes, nas demonstrações e nos templa
 - **Tamanho de texto só por token.** Classes `text-caption`, `text-label`, `text-body-sm`, `text-button`, `text-body`, `text-body-lg`, `text-subtitle`, `text-subtitle-lg`, `text-h4`, `text-h3`, `text-h2`, `text-h1`, `text-display-md`, `text-display-lg`, `text-display-xl` (mesmos nomes no FindLook). Nada de `text-[…]`. Fora da escala vai para o passo mais perto (13 → 14, 15 → 16, 10 → 11, 28 → 32). O `cn()` conhece esses nomes (não os confunde com cor).
 - **Raios só por token:** `rounded-sm` (8), `rounded-md` (12), `rounded-lg` (16), `rounded-xl` (24) e `rounded-full`. Os cards de vidro passaram de 20 para 16 px.
 - **Espaçamento no ritmo de 4/8 px:** nada de `*-0.5`, `*-1.5`, `*-2.5`, `*-3.5` nem `[Npx]` em padding, margem e espaço entre itens (2 → 4, 6 → 4, 10 → 8, 14 → 12). Margens negativas que compensam uma área de toque ficam.
-- **Títulos** quebram as linhas com `text-wrap: pretty`: nenhuma palavra sozinha na última linha e nenhuma primeira linha curta demais.
+- **Quebra de linha:** todo texto (títulos, rótulos e parágrafos) preenche cada linha até o fim antes de quebrar, com a quebra normal. Nada de `text-wrap: pretty` nem `balance`: às vezes uma palavra fica sozinha na última linha, e tudo bem.
 - **Abas** nunca rolam para o lado: quebram de linha; no celular viram uma grade de colunas iguais. Exceção: as abas sublinhadas do cabeçalho da página (AbasDaPagina) rolam para o lado quando não cabem, com a aba ativa sempre à vista e o canto esmaecido mostrando que há mais.
 - **Paginação** fica numa linha só; no celular, "4 de 12" entre as setas.
 - **Tabelas dentro de card** nunca rolam para o lado: mostram as colunas que cabem, com aviso, ou viram lista abaixo de 768 px (`DataTable` da documentação faz isso sozinha). Blocos de código quebram a linha.
@@ -33,3 +33,9 @@ Regras aplicadas em todo o DS, nos componentes, nas demonstrações e nos templa
 - **Hover é cinza:** borda `--border-strong` e fundo `--accent`; rosa só para selecionado (`--primary-suave`).
 - **Templates antigos** (Dashboard, Configurações, Caixa de entrada) usam a casca do painel: menu lateral que vira gaveta abaixo de 56rem. A Landing se adapta pela própria largura: menu em folha inferior, números 2 × 2, um card por linha, um card por plano e formulário embaixo da lista de confiança.
 - **Textos de acessibilidade em português** nos componentes (Fechar, Anterior, Próxima, Mais páginas, Paginação, Trilha de navegação).
+
+## Sem viúvas (regra da dona do produto, 12/12/2026)
+
+- Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção ("e", "a", "o", "ou", "de", "no", "para", "com"…). Vale para tudo no DS: componentes, documentação, exemplos e templates.
+- Como: a palavra curta fica presa à seguinte por um espaço que não quebra. `semViuvas` / `semViuvasNos` (`ui/utils.ts`; `ui/sem-viuvas.ts` só reexporta). Os componentes de texto (Alert, AlertaComAcao, MolduraDeConta, CabecalhoDaPagina, EstadoVazio, Campo, EtapaDoCadastro e o título do CardDePublicacao) já aplicam; o `t()` e todo texto visível da documentação também (`src/app/semViuvasNaDocumentacao.ts`). Texto escrito à mão fora deles usa `semViuvas`.
+- Continua valendo a quebra normal (sem `text-wrap: pretty` nem `balance`).

@@ -1,7 +1,11 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "./utils";
+import { ligarContornoSoNoTeclado } from "./ligar-contorno-so-no-teclado";
 import { IconeComBase } from "./painel-dados";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Contorno só no teclado" do theme.css).
+ligarContornoSoNoTeclado();
 
 /**
  * CardDeNavegacao (card que leva a outra página)
@@ -41,7 +45,7 @@ function CardDeNavegacao({ titulo, descricao, icone, href, onClick, selo, classN
           <span className="text-body font-semibold text-foreground">{titulo}</span>
           {selo}
         </span>
-        {descricao && <span className="mt-1 block text-body-sm text-pretty text-muted-foreground">{descricao}</span>}
+        {descricao && <span className="mt-1 block text-body-sm text-muted-foreground">{descricao}</span>}
       </span>
       <ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-fast)] group-hover/nav:translate-x-1 group-hover/nav:text-foreground motion-reduce:transition-none" />
     </>

@@ -24,23 +24,27 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
  * O tom diz o que o componente faz, nunca a importância do ícone:
  * clicavel: ícone colorido (--primary-text) na base colorida clara (--primary-muted). Para o que se pode tocar: card
  *           clicável, linha de lista clicável, link.
- * informativo: ícone colorido (--primary-text) na base cinza clara (--muted). Para o que só informa e não se toca:
+ * informativo: ícone colorido (--primary-text) na base cinza clara (--base-do-icone). Para o que só informa e não se toca:
  *           bloco de benefícios, card parado, cabeçalho de card que não é clicável.
- * desabilitado: ícone cinza na base cinza (--disabled e --disabled-foreground). Para card ou item desabilitado ou
+ * desabilitado: ícone cinza na base cinza (--base-do-icone-desabilitado e --disabled-foreground). Para card ou item desabilitado ou
  *           indisponível.
+ * vidro: o informativo dentro de um card de vidro (GlassCard), sobre o fundo escuro com luzes: ícone colorido
+ *           (--primary-text) numa base de vidro (branco translúcido com desfoque e borda clara), no lugar do cinza,
+ *           que apagaria o vidro. No tema claro, vidro branco; no escuro, vidro claro sobre o grafite.
  * Nomes antigos, que continuam valendo: marca = clicavel; neutro = informativo.
  * Tons de estado (sucesso, aviso, erro, info): o ícone de um estado (pagamento confirmado, cadastro pendente, falha
  * na importação, novidade), na tinta clara do tom com o ícone na cor de texto do tom (3:1 ou mais). Use só quando o
  * ícone diz o estado.
  * Ícone sem base (inline, ao lado do texto) não usa este componente.
  */
-type TomDoIcone = "clicavel" | "informativo" | "desabilitado" | "marca" | "neutro";
+type TomDoIcone = "clicavel" | "informativo" | "vidro" | "desabilitado" | "marca" | "neutro";
 type TomDaBase = TomDoIcone | "sucesso" | "aviso" | "erro" | "info";
 type TomResolvido = Exclude<TomDaBase, "marca" | "neutro">;
 const CORES_DA_BASE: Record<TomResolvido, string> = {
   clicavel: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]",
-  informativo: "bg-muted text-[var(--primary-text,var(--primary))]",
-  desabilitado: "bg-disabled text-disabled-foreground",
+  informativo: "bg-base-do-icone text-[var(--primary-text,var(--primary))]",
+  vidro: "border border-white/70 bg-white/50 text-[var(--primary-text,var(--primary))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
+  desabilitado: "bg-base-do-icone-desabilitado text-disabled-foreground",
   sucesso: "bg-success-muted text-success-text",
   aviso: "bg-warning-muted text-warning-text",
   erro: "bg-error-muted text-error-text",
@@ -195,7 +199,7 @@ function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato 
       className={cn(
         "relative min-w-0 gap-0",
         compacto ? "p-4" : "p-5",
-        href && "cursor-pointer transition-[background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:bg-row-hover active:border-[var(--border-strong)] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background motion-reduce:transition-none",
+        href && "cursor-pointer transition-[background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:bg-row-hover active:border-[var(--border-strong)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -240,14 +244,21 @@ function tomDoIndicador(tom: TomDaBase, clicavel: boolean): TomDaBase {
 /* ── Divisor suave ───────────────────────────────────────────── */
 /**
  * Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos
- * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
+ * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa. `orientacao="vertical"`: a mesma linha
+ * de cima para baixo, que some no alto e embaixo (ocupa a altura de quem a contém).
  */
-function DivisorSuave({ className }: { className?: string }) {
+function DivisorSuave({ className, orientacao = "horizontal" }: { className?: string; orientacao?: "horizontal" | "vertical" }) {
   return (
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]", className)}
+      data-orientacao={orientacao}
+      className={cn(
+        orientacao === "vertical"
+          ? "h-full w-px shrink-0 bg-[linear-gradient(to_bottom,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]"
+          : "h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]",
+        className,
+      )}
     />
   );
 }
@@ -300,8 +311,8 @@ function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo",
           <IconeComBase tom={tomSemClique(tom)} tamanho={iconeGrande || destaque ? "lg" : "md"} className="self-start">{icone}</IconeComBase>
           {destaque && <span aria-hidden className="w-0.5 self-stretch rounded-full bg-primary" />}
           <div className="min-w-0 self-center">
-            <Titulo id={tid} className={cn("font-bold leading-snug tracking-[-0.01em] text-foreground [text-wrap:pretty]", destaque ? "text-h4" : "text-body-lg")}>{titulo}</Titulo>
-            {descricao && <p className="mt-1 text-body-sm leading-snug text-muted-foreground [text-wrap:pretty]">{descricao}</p>}
+            <Titulo id={tid} className={cn("font-bold leading-snug tracking-[-0.01em] text-foreground", destaque ? "text-h4" : "text-body-lg")}>{titulo}</Titulo>
+            {descricao && <p className="mt-1 text-body-sm leading-snug text-muted-foreground">{descricao}</p>}
           </div>
           {acao && <div data-slot="acao-do-cabecalho" className={cn("flex min-w-0 flex-wrap items-center gap-2 justify-self-start @xs:row-start-1 @xs:justify-self-end", destaque ? "col-start-3 @xs:col-start-4" : "col-start-2 @xs:col-start-3")}>{acao}</div>}
         </div>

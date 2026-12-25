@@ -1,6 +1,7 @@
 import React from "react";
 import { Check, Laptop, Search, Store } from "lucide-react";
 import { Button } from "../../ui/button";
+import { AcoesDoCard } from "../../ui/acoes-do-card";
 import { MensagemDeErro } from "../../ui/campo";
 import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "../../ui/cartao-de-escolha";
 
@@ -18,7 +19,7 @@ export function EscolhaObrigatoriaDemo({ pergunta, opcoes }: { pergunta: string;
       noValidate
       data-demo="escolha-obrigatoria"
       onSubmit={e => { e.preventDefault(); if (!valor) { setErro(true); return; } setEnviado(true); }}
-      className="flex max-w-xl flex-col gap-6"
+      className="flex max-w-xl flex-col gap-y-(--espaco-entre-campos)"
     >
       {erro && <MensagemDeErro>Confira o que falta antes de continuar.</MensagemDeErro>}
       <fieldset className="min-w-0">
@@ -36,10 +37,9 @@ export function EscolhaObrigatoriaDemo({ pergunta, opcoes }: { pergunta: string;
         </GrupoDeCartoesDeEscolha>
         {erro && <MensagemDeErro id={`${id}-erro`} className="mt-3">Escolha uma das opções para continuar.</MensagemDeErro>}
       </fieldset>
-      <div className="flex flex-wrap items-center gap-3">
+      <AcoesDoCard divisor={false} info={enviado && <span role="status" className="inline-flex items-center gap-1 text-body-sm font-medium text-foreground"><Check aria-hidden className="size-4 text-primary-text" /> Escolha enviada</span>}>
         <Button type="submit">Continuar</Button>
-        {enviado && <span role="status" className="inline-flex items-center gap-1 text-body-sm font-medium text-foreground"><Check aria-hidden className="size-4 text-primary-text" /> Escolha enviada</span>}
-      </div>
+      </AcoesDoCard>
     </form>
   );
 }

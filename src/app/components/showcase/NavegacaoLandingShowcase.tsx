@@ -67,7 +67,7 @@ function Bloco({ id, titulo, quando, arquivo, nomes, children, api, props, html,
       {variacoes && (
         <div className="space-y-2">
           <Subtitulo>{t("Variations", "Variações")}</Subtitulo>
-          <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{variacoes}</p>
+          <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{variacoes}</p>
         </div>
       )}
       {estados && (
@@ -109,7 +109,7 @@ function ConteudoDoHero({ titulo, celular = false }: { titulo: string; celular?:
     <div className={celular ? "grid gap-8" : "grid items-center gap-8 lg:grid-cols-2"}>
       <div className="flex flex-col items-start gap-4">
         <SeloSecao size="sm">{t("Example page", "Página de exemplo")}</SeloSecao>
-        <h3 className="text-h3 font-bold tracking-[-0.02em] text-foreground [text-wrap:pretty] sm:text-h2">{titulo}</h3>
+        <h3 className="text-h3 font-bold tracking-[-0.02em] text-foreground sm:text-h2">{titulo}</h3>
         <p className="max-w-xl text-body leading-relaxed text-graphite-500 dark:text-muted-foreground">
           {t("Example text: on the site, a sentence that explains the page in plain words.", "Texto de exemplo: no site, uma frase que explica a página em palavras simples.")}
         </p>
@@ -201,7 +201,7 @@ export function useSecoesDoHeroComAba() {
   const demoCelular = (
           <div className="space-y-2">
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Phone and tablet", "Celular e tablet")}</p>
-            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("At the fold, only the tab and the edge of the card. Tap Learn more (or swipe up on the hero): the card rises by itself and sticks 8 px below the header; scroll the content inside the frame. Tap Learn more again, or go back to the start of the content and pull down, to return.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
+            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t("At the fold, only the tab and the edge of the card. Tap Learn more (or swipe up on the hero): the card rises by itself and sticks 8 px below the header; scroll the content inside the frame. Tap Learn more again, or go back to the start of the content and pull down, to return.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
             <div className="mx-auto w-full max-w-[24.375rem]">
               <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero on the phone", "Hero no celular")} altura="h-140">
                 <CabecalhoDoSite

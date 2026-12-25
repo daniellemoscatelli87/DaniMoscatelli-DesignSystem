@@ -73,10 +73,10 @@ function ExemploDeHero({ comCabecalho = false, comCartoes = false, imagemSempre 
           <div className={larga ? "grid items-center gap-8 @3xl:grid-cols-2" : "grid gap-6"}>
             <div className="flex flex-col items-start gap-4">
               <span data-parte="selo"><SeloSecao size="sm">{t("Example studio", "Estúdio de exemplo")}</SeloSecao></span>
-              <Heading level={3} size="hero" data-parte="titulo" className="[text-wrap:balance]">
+              <Heading level={3} size="hero" data-parte="titulo">
                 {t("Ideas that become **results**", "Ideias que viram **resultados**")}
               </Heading>
-              <p data-parte="texto" className="m-0 max-w-xl text-body leading-relaxed text-muted-foreground [text-wrap:pretty]">
+              <p data-parte="texto" className="m-0 max-w-xl text-body leading-relaxed text-muted-foreground">
                 {t("Example text: one sentence that says what the page offers, in plain words.", "Texto de exemplo: uma frase que diz o que a página oferece, em palavras simples.")}
               </p>
               <span data-parte="acao"><Button>{t("Book a conversation", "Agendar conversa")}</Button></span>

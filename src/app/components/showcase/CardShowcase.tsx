@@ -517,7 +517,7 @@ export function CardShowcase() {
     eyebrow: t("Partnerships", "Parcerias"),
     title: t("Join **our network**", "Faça parte da **nossa rede**"),
     description: t("We are expanding and building a multidisciplinary ecosystem of independent professionals to collaborate on Design, Experience, Business, Technology and Innovation projects.", "Estamos ampliando nossa atuação e construindo um ecossistema multidisciplinar de profissionais independentes para colaborar em projetos de Design, Experiência, Negócios, Tecnologia e Inovação."),
-    cta: { label: t("I want to be a partner", "Quero ser parceiro"), href: "#" },
+    cta: { label: t("Join us", "Ser parceiro"), href: "#" },
     secondary: { label: t("How it works", "Como funciona"), href: "#" },
     visual: <Handshake />,
   };
@@ -785,7 +785,7 @@ export function CardShowcase() {
               { raio: "rounded-lg", valor: "16 px", uso: t("Media, highlight and partner cards.", "Cards com mídia, de destaque e de convite.") },
               { raio: "rounded-lg", valor: "16 px", uso: t("Glass cards.", "Cards de vidro.") },
             ].map(x => (
-              <div key={x.valor} className={cn("border border-border bg-card p-5", x.raio)}>
+              <div key={x.uso} className={cn("border border-border bg-card p-5", x.raio)}>
                 <p className="font-mono text-body-sm text-foreground">{x.valor}</p>
                 <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{x.uso}</p>
               </div>

@@ -6,6 +6,7 @@ import { RadioGroup, OpcaoDeRadio } from "../../ui/radio-group";
 import { Label } from "../../ui/label";
 import { MensagemDeErro } from "../../ui/campo";
 import { Button } from "../../ui/button";
+import { AcoesDoCard } from "../../ui/acoes-do-card";
 
 /*
  * Documentação da lista de opções simples (OpcaoDeRadio dentro do RadioGroup): rádio à esquerda, título e descrição,
@@ -37,7 +38,7 @@ function ListaDeOpcoesDemo() {
   return (
     <form
       noValidate
-      className="max-w-md space-y-4"
+      className="max-w-md space-y-(--espaco-entre-campos)"
       onSubmit={(e) => { e.preventDefault(); setErro(valor ? "" : t("Choose how you prefer to be contacted.", "Escolha como prefere receber o retorno.")); }}
     >
       <div className="space-y-2">
@@ -54,7 +55,7 @@ function ListaDeOpcoesDemo() {
         </RadioGroup>
         {erro && <MensagemDeErro id="demo-lista-erro">{erro}</MensagemDeErro>}
       </div>
-      <Button type="submit">{t("Continue", "Continuar")}</Button>
+      <AcoesDoCard divisor={false}><Button type="submit">{t("Continue", "Continuar")}</Button></AcoesDoCard>
     </form>
   );
 }

@@ -4,29 +4,38 @@ import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 import { Callout, DataTable } from "./Guidance";
 import { Button } from "../../ui/button";
 import { Campo, GradeDeCampos } from "../../ui/campo";
-import { EtiquetaComMarcador } from "../../ui/etiqueta";
+import { ligarFaixasDaJanela } from "../../ui/ligar-faixas-da-janela";
 import { ArrowRight, Lock } from "lucide-react";
 
 /*
  * Documentação das faixas do painel lateral (cabeçalho e barra de ação em degradê, classes .ds-painel-lateral__… do
- * theme.css) e da escolha entre SidePanel, Sheet e Drawer. Padrão de documentação de componente do DS (SectionBlock).
+ * theme.css, que só aparecem quando há conteúdo passando por baixo: ligarFaixasDaJanela) e da escolha entre SidePanel, Sheet e Drawer. Padrão de documentação de componente do DS (SectionBlock).
  */
 
 const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" class="… flex flex-col overflow-hidden">
-  <div class="ds-painel-lateral__topo px-6 pt-5">…etiqueta, título e texto…</div>
+  <div class="ds-painel-lateral__topo px-6 pt-5">…título e texto…</div>
   <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
   <div class="ds-painel-lateral__acoes px-6"><button type="submit">Enviar</button></div>
-  <!-- nota opcional: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
+  <!-- nota opcional, só com dados pessoais ou de pagamento: cadeado + texto, centralizada, na mesma faixa, sem linha -->
   <div class="ds-painel-lateral__rodape px-6"><svg aria-hidden="true">…cadeado…</svg> Ambiente seguro.</div>
 </aside>
 
-<!-- Em React, o SidePanel já aplica as três classes: -->
-<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>
-<SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>`;
+<script type="module">
+  // As faixas só aparecem quando há conteúdo passando por baixo do cabeçalho ou das ações.
+  import { ligarFaixasDaJanela } from ".../ui/ligar-faixas-da-janela";
+  const desligar = ligarFaixasDaJanela(document.querySelector(".ds-painel-lateral__corpo"));
+</script>
+
+<!-- Em React, o SidePanel já aplica as três classes e liga as faixas à rolagem: -->
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>
+<!-- ambienteSeguro (desligado por padrão): só com dados pessoais ou de pagamento -->
+<SidePanelActions ambienteSeguro>…</SidePanelActions>`;
 
 /** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
 function PainelDeExemplo({ rotulo }: { rotulo: string }) {
   const { t } = useI18n();
+  const corpo = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => ligarFaixasDaJanela(corpo.current), []);
   return (
     <div
       role="group"
@@ -34,11 +43,10 @@ function PainelDeExemplo({ rotulo }: { rotulo: string }) {
       className="mx-auto flex h-[440px] w-full max-w-[400px] flex-col overflow-hidden rounded-xl border border-border bg-card"
     >
       <div className="ds-painel-lateral__topo px-6 pt-5">
-        <EtiquetaComMarcador tamanho="pequena">{t("Contact", "Contato")}</EtiquetaComMarcador>
-        <p className="mt-2 text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Start a conversation", "Inicie uma conversa")}</p>
-        <p className="mt-1 text-label leading-snug text-muted-foreground">{t("Scroll the fields: they fade out before the button.", "Role os campos: eles somem aos poucos antes do botão.")}</p>
+        <p className="text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Start a conversation", "Inicie uma conversa")}</p>
+        <p className="mt-1 text-label leading-snug text-muted-foreground">{t("Scroll the fields: the bands appear and the fields fade out before the button.", "Role os campos: as faixas aparecem e os campos somem aos poucos antes do botão.")}</p>
       </div>
-      <div className="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4" tabIndex={0} aria-label={t("Example fields", "Campos de exemplo")}>
+      <div ref={corpo} className="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4" tabIndex={0} aria-label={t("Example fields", "Campos de exemplo")}>
         <GradeDeCampos>
           <Campo rotulo={t("Full name", "Nome completo")} obrigatorio autoComplete="off" />
           <Campo rotulo={t("Corporate e-mail", "E-mail corporativo")} obrigatorio type="email" autoComplete="off" />
@@ -62,16 +70,16 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       id={id}
       titulo={t("Header and action bands", "Faixas do cabeçalho e da ação")}
       quando={t(
-        "The header and the action bar of the side panel sit on a light band that dissolves into the content in a gradient, with no divider line. The bottom band mirrors the top one: it starts transparent and reaches the full colour at the base of the panel. The content scrolls under this gradient and fades out gradually before the button, with no hard cut. It comes ready in the SidePanel; in plain HTML and in the Sheet, use the classes.",
-        "O cabeçalho e a barra de ação do painel lateral ficam numa faixa clara que se dissolve no conteúdo em degradê, sem linha divisória. A faixa de baixo espelha a de cima: começa transparente e chega à cor cheia na base do painel. O conteúdo rola por baixo desse degradê e some aos poucos antes do botão, sem corte seco. Vem pronto no SidePanel; em HTML puro e no Sheet, use as classes.",
+        "The header and the action bar of a window sit on a very light band (light grey to white) that dissolves into the content in a gradient, with no divider line. The bands appear only when there is content passing underneath: with nothing to scroll, the header and the actions stay clean. The top band appears as soon as the content goes up under the header; the bottom one, while there is still content below the buttons. The content fades out gradually before the button, with no hard cut; behind the button, what scrolls underneath is blurred, like frosted glass. It comes ready in the SidePanel and the Sobreposicao; in plain HTML and in the Sheet, use the classes and ligarFaixasDaJanela.",
+        "O cabeçalho e a barra de ação de uma janela ficam numa faixa bem clara (cinza claro até o branco) que se dissolve no conteúdo em degradê, sem linha divisória. As faixas só aparecem quando há conteúdo passando por baixo: sem nada para rolar, o cabeçalho e as ações ficam limpos. A faixa de cima aparece assim que o conteúdo sobe por baixo do cabeçalho; a de baixo, enquanto ainda há conteúdo abaixo dos botões. O conteúdo some aos poucos antes do botão, sem corte seco; atrás do botão, o que rola por baixo fica desfocado, como um vidro fosco. Vem pronto no SidePanel e na Sobreposicao; em HTML puro e no Sheet, use as classes e o ligarFaixasDaJanela.",
       )}
-      arquivo="ui/side-panel.tsx · styles/theme.css (.ds-painel-lateral__topo, __corpo, __acoes)"
-      nomes={["SidePanelHeader", "SidePanelBody", "SidePanelActions"]}
+      arquivo="ui/side-panel.tsx · ui/ligar-faixas-da-janela.ts · styles/theme.css (.ds-painel-lateral__topo, __corpo, __acoes)"
+      nomes={["SidePanelHeader", "SidePanelBody", "SidePanelActions", "ligarFaixasDaJanela"]}
       api={HTML}
       faca={[
         t("Use the full SidePanel: the bands come ready.", "Use o SidePanel completo: as faixas vêm prontas."),
-        t("In plain HTML, apply the three classes together: top on the header, body on the scrolling area and actions on the button bar.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
-        t("Keep only the main button in the action bar; the security note (lock + \"Secure environment.\") goes centred below it.", "Deixe só o botão principal na barra de ação; a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
+        t("In plain HTML, apply the three classes together (top on the header, body on the scrolling area and actions on the button bar) and call ligarFaixasDaJanela on the body, so the bands appear only with scroll.", "Em HTML puro, aplique as três classes juntas (topo no cabeçalho, corpo na área que rola e ações na barra do botão) e chame o ligarFaixasDaJanela no corpo, para as faixas só aparecerem com rolagem."),
+        t("In the action bar, the buttons together on the right on the computer (the main one last); on the phone, one alone takes the whole width and two split it, side by side; labels of up to two words; when the window asks for personal or payment data, the security note (lock + \"Secure environment.\") goes centred below it.", "Na barra de ação, no computador, os botões juntos à direita (o principal por último); no celular, um sozinho ocupa a largura toda e dois dividem a largura, lado a lado; rótulos de até duas palavras; quando a janela pede dados pessoais ou de pagamento, a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
       ]}
       naoFaca={[
         t("Don't add a line (border) between the body and the action bar: the gradient already separates them.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
@@ -86,12 +94,14 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       <DataTable
         head={[t("Part", "Parte"), t("How it is", "Como é")]}
         rows={[
-          [t("Band colour", "Cor da faixa"), t("--painel-lateral-faixa: --graphite-50 in light, --graphite-800 in dark.", "--painel-lateral-faixa: --graphite-50 no claro, --graphite-800 no escuro.")],
-          [t("Header", "Cabeçalho"), t("Full band from the top edge; the last 32 px (--space-8), below the text, are the gradient to transparent.", "Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.")],
+          [t("When it appears", "Quando aparece"), t("Only with scroll. Top band: when the content has gone up under the header. Bottom band: while there is content below the buttons. It fades in and out in --duration-normal; with “reduce motion”, it changes without transition.", "Só com rolagem. Faixa de cima: quando o conteúdo subiu por baixo do cabeçalho. Faixa de baixo: enquanto há conteúdo abaixo dos botões. Entra e sai em --duration-normal; com “menos movimento”, troca sem transição.")],
+          [t("Band colour", "Cor da faixa"), t("--painel-lateral-faixa: --graphite-50 at 50% over the card (#F6F8FA, light grey that fades to white) in light, --graphite-800 in dark. In the action bar and the note, the band is at 85% (--painel-lateral-faixa-vidro), so the blur shows through.", "--painel-lateral-faixa: --graphite-50 a 50% sobre o card (#F6F8FA, cinza claro que vai até o branco) no claro, --graphite-800 no escuro. Na barra de ação e na nota, a faixa fica a 85% (--painel-lateral-faixa-vidro), para o desfoque aparecer.")],
+          [t("Header", "Cabeçalho"), t("Full band from the top edge; the last 32 px (--space-8), below the text, are the gradient to transparent. In windows (Sobreposicao and SidePanel, .ds-painel-lateral__topo--sobre), the gradient and the blur have 48 px (--space-12) and lie over the body, so the text that scrolls up fades well before the title.", "Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente. Nas janelas (Sobreposicao e SidePanel, .ds-painel-lateral__topo--sobre), o degradê e o desfoque têm 48 px (--space-12) e ficam por cima do corpo, para o texto que sobe sumir bem antes do título.")],
           [t("Action bar", "Barra de ação"), t("The mirror: 32 px of gradient from transparent, over the end of the body, then 12 px around the button on the full band.", "O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.")],
+          [t("Blur", "Desfoque"), t("12 px (--painel-lateral-desfoque) behind the action bar and the window header: it fades in with the gradient and is full at the height of the button. With “reduce transparency”, the band is solid again and without blur.", "12 px (--painel-lateral-desfoque) atrás da barra de ação e do cabeçalho das janelas: entra junto com o degradê e fica cheio na altura do botão. Com “menos transparência”, a faixa volta a ser cheia e sem desfoque.")],
           [t("Body", "Corpo"), t("Scrolls on its own; 16 px at the bottom, plus 32 px when an action bar follows, so the last field comes out whole from under the gradient.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
           [t("Clicks and scroll", "Clique e rolagem"), t("Only the button takes the click: scrolling and tapping on the gradient reach the content behind it.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
-          [t("Security note (optional)", "Nota de segurança (opcional)"), t("Below the button, on the same band and with no line: lock (12 px) + \"Secure environment.\" in 11 px (--text-caption), --muted-foreground, centred, 12 px from the bottom edge. No brand name next to it.", "Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
+          [t("Security note (optional)", "Nota de segurança (opcional)"), t("Off by default (ambienteSeguro on the actions); only where the person types personal or payment data. Below the button, on the same band and with no line: lock (12 px) + \"Secure environment.\" in 11 px (--text-caption), --muted-foreground, centred, 12 px from the bottom edge. No brand name next to it.", "Desligada por padrão (ambienteSeguro nas ações); só onde a pessoa informa dados pessoais ou de pagamento. Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
         ]}
       />
     </SectionBlock>
@@ -117,7 +127,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
           [
             t("Side panel (SidePanel)", "Painel lateral (SidePanel)"),
             t("A longer task that should not take the person off the page: a form with several fields, the details of an item, notifications, the menu of an admin area on the phone.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações, o menu de uma área administrativa no celular."),
-            t("From the right (or left); full screen on the phone, 540 px on the computer (640 px in the large size); rounded corners; header with label, title and text; scrolling body; action bar and an optional centred security note; header and action bands in a gradient.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê."),
+            t("From the right (or left); full screen on the phone, 540 px on the computer (640 px in the large size); rounded corners; header with title and text (and the item's state above the title, when there is one); scrolling body; action bar and an optional centred security note; header and action bands in a gradient, only when there is scroll.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com título e texto (e o estado do item acima do título, quando houver); corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê, só quando há rolagem."),
           ],
           [
             t("Sheet", "Sheet"),

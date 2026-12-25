@@ -15,7 +15,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 }
 
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 const FOTO = `${import.meta.env.BASE_URL}avatares/avatar-1.svg`;
@@ -73,7 +73,7 @@ export function SecaoCardDeConvite({ id }: { id: string }) {
       titulo={t("Shall we build it together?", "Vamos construir juntos?")}
       texto={<>{t("More than 15 years in research and customer experience, bringing together strategy, data and technology. Now I want to bring together", "São mais de 15 anos em pesquisa e experiência do cliente, unindo estratégia, dados e tecnologia. Agora, quero reunir")} <strong>{t("people with complementary skills", "pessoas com competências complementares")}</strong> {t("to collaborate on projects, from diagnosis to delivery.", "para colaborar em projetos, do diagnóstico à entrega.")}</>}
       assinatura={assinatura}
-      acao={{ rotulo: t("I want to be a partner", "Quero ser parceiro"), href: "#secoes-convite" }}
+      acao={{ rotulo: t("Join us", "Ser parceiro"), href: "#secoes-convite" }}
     />
   );
   const piloto = (

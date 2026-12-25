@@ -164,7 +164,7 @@ function EnterPresets() {
               </motion.div>
             </div>
             <div className="text-center w-full">
-              <div className="text-label font-bold text-foreground [text-wrap:pretty]">{t(preset.label, (preset as any).labelPt)}</div>
+              <div className="text-label font-bold text-foreground">{t(preset.label, (preset as any).labelPt)}</div>
               <div className="text-caption text-muted-foreground font-mono mt-1">{(preset as any).descPt ? t(preset.desc, (preset as any).descPt) : preset.desc}</div>
             </div>
             <ReplayBtn onClick={() => replay(i)} />

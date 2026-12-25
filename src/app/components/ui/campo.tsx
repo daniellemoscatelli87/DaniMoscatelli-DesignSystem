@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Eye, EyeOff, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
@@ -15,7 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * - Sem children: desenha um Input do DS com o resto das props (type, value, onChange, placeholder…).
  * - Com children em função: entrega { id, "aria-invalid", "aria-describedby", required } para outro controle do DS
  *   (Select, Textarea, PasswordInput…):  <Campo rotulo="Mensagem" erro={erro}>{p => <Textarea {...p} />}</Campo>
- * - obrigatorio: acrescenta " *" ao rótulo (o aviso "* Campos obrigatórios" fica no topo do formulário) e required.
+ * - obrigatorio: acrescenta " *" ao rótulo (o aviso "Campo(s) marcado(s) com (*) são obrigatório(s)." fica no topo do formulário) e required.
  * - Ajuda embaixo; com erro, o erro ocupa o lugar da ajuda (ícone + texto na cor de erro, nunca só a cor). Com
  *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (o erro primeiro, colado ao campo,
  *   porque é o que a pessoa precisa resolver; a ajuda depois, porque continua valendo).
@@ -23,11 +23,16 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  *   para ligar o conteúdo de `depois` (por exemplo, os requisitos da senha) ao campo.
  * - `opcional` ("(opcional)" depois do rótulo), `acaoDoRotulo` (link curto à direita do rótulo) e, com
  *   type="password", o botão Mostrar senha / Ocultar senha (`textosDaSenha`), com 44 px no toque.
+ * - `acao`: um campo só com uma ação (por exemplo, e-mail + Enviar). O botão fica ao lado do campo, na mesma linha,
+ *   e o campo fica mais curto (até 384 px), os dois alinhados à esquerda. Onde não cabem lado a lado (celular, card
+ *   estreito: menos de 448 px de largura), o botão desce para baixo do campo e ocupa a largura toda. Vale para o
+ *   campo padrão (sem children). Formulários com mais campos usam a linha de ações (AcoesDoCard) no fim.
  * Altura do campo: 44 px no toque (variante toque) e 40 px no computador.
  *
  * Também aqui: MensagemDeErro, GradeDeCampos (um campo por linha; dois só quando cada um fica com 240 px ou mais),
- * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj e
- * cnpjValido (os mesmos do DS Dani Moscatelli).
+ * ResumoDeErros (com 2 erros ou mais) e os campos com formato próprio: CampoDeTelefone (país + DDD), CampoDeCnpj,
+ * CampoDeLinkedin (linkedin.com/in/), CampoDeSite (https://), com mascaraTelefone, mascaraCnpj, cnpjValido,
+ * normalizarLinkedin e normalizarSite.
  */
 
 type PropsDoControle = { id: string; "aria-invalid"?: true; "aria-describedby"?: string; required?: boolean };
@@ -57,11 +62,13 @@ export type CampoProps = Omit<React.ComponentProps<typeof Input>, "children"> & 
    * ainda serve para corrigir ("Use pelo menos 8 caracteres", o formato do CNPJ).
    */
   manterAjudaNoErro?: boolean;
+  /** Um campo só com uma ação: o botão (Button do DS) ao lado do campo; onde não cabe, embaixo, na largura toda. */
+  acao?: React.ReactNode;
 };
 
 function Campo({
   rotulo, ajuda, erro, icone, obrigatorio, inteiro, depois, classeDoBloco, className, id: idProp, children, required,
-  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type,
+  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type, acao,
   "aria-describedby": descritosDeFora, ...props
 }: CampoProps) {
   const autoId = React.useId();
@@ -78,7 +85,7 @@ function Campo({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Label htmlFor={id} className={cn("inline text-body-sm font-semibold leading-snug", erro && "text-error-text")}>
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
           {opcional && <span className="font-normal text-muted-foreground"> (opcional)</span>}
         </Label>
         {acaoDoRotulo && <span className="text-body-sm">{acaoDoRotulo}</span>}
@@ -86,6 +93,7 @@ function Campo({
       {children ? (
         children(controle)
       ) : (
+        <ComAcao acao={acao}>
         <div className="relative">
           {icone && <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-muted-foreground [&>svg]:size-4">{icone}</span>}
           <Input
@@ -107,10 +115,25 @@ function Campo({
             </button>
           )}
         </div>
+        </ComAcao>
       )}
       {depois}
-      {erro && <MensagemDeErro id={`${id}-erro`}>{erro}</MensagemDeErro>}
-      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{ajuda}</p>}
+      {erro && <MensagemDeErro id={`${id}-erro`}>{semViuvasNos(erro)}</MensagemDeErro>}
+      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{semViuvasNos(ajuda)}</p>}
+    </div>
+  );
+}
+
+/* O campo e o botão do `acao`: lado a lado quando a área tem 448 px ou mais (o campo até 384 px); abaixo disso, o
+   botão embaixo do campo, na largura toda. A largura que conta é a da área do campo, não a da tela. */
+function ComAcao({ acao, children }: { acao?: React.ReactNode; children: React.ReactNode }) {
+  if (!acao) return <>{children}</>;
+  return (
+    <div data-slot="campo-com-acao" className="@container/acao">
+      <div className="flex flex-col gap-2 @min-[28rem]/acao:flex-row @min-[28rem]/acao:items-start">
+        <div className="min-w-0 @min-[28rem]/acao:max-w-sm @min-[28rem]/acao:flex-1">{children}</div>
+        <div className="flex shrink-0 [&>[data-slot=button]]:w-full @min-[28rem]/acao:[&>[data-slot=button]]:w-auto">{acao}</div>
+      </div>
     </div>
   );
 }
@@ -165,11 +188,15 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
   return <p data-slot="anuncio-de-erros" role="status" aria-live="assertive" className="sr-only">{texto}</p>;
 }
 
-/** Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). */
+/**
+ * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
+ * campos é o padrão de todo formulário (--espaco-entre-campos: 24 px em todas as telas; lado a lado,
+ * --espaco-entre-colunas-de-campos: 16 px, e 24 px do desktop em diante).
+ */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div data-slot="grade-de-campos" className={cn("@container/campos min-w-0", className)}>
-      <div className="grid gap-x-4 gap-y-6 @min-[31rem]/campos:grid-cols-2">{children}</div>
+      <div className="grid gap-x-(--espaco-entre-colunas-de-campos) gap-y-(--espaco-entre-campos) @min-[31rem]/campos:grid-cols-2">{children}</div>
     </div>
   );
 }
@@ -191,8 +218,10 @@ function ResumoDeErros({ erros, titulo, onIrPara, className }: { erros: ErroDoRe
       <AlertDescription>
         <ul className="grid gap-1">
           {erros.map((e) => (
-            <li key={e.id}>
-              <button type="button" onClick={() => ir(e.id)} className="rounded-sm text-left font-semibold text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <li key={e.id} className="leading-5">
+              {/* Link dentro da linha de texto: sem a altura mínima de 44 px dos botões (data-alvo-compacto) e com a
+                  altura de linha do texto, para a quebra não abrir um vão entre as linhas do mesmo item. */}
+              <button type="button" data-alvo-compacto onClick={() => ir(e.id)} className="inline rounded-sm p-0 text-left align-baseline font-semibold leading-[inherit] text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {e.rotulo}
               </button>
               <span>: {e.mensagem}</span>
@@ -241,9 +270,50 @@ function cnpjValido(valor: string) {
 
 type CampoComMascaraProps = Omit<CampoProps, "value" | "onChange" | "children"> & { valor: string; onValorChange: (valor: string) => void };
 
-/** Telefone com DDD; teclado numérico no celular. */
-function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", ...props }: CampoComMascaraProps) {
-  return <Campo type="tel" inputMode="tel" autoComplete="tel" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+/**
+ * Telefone: o país fica fixo dentro do campo, antes do número ("+55", que não entra no valor), e o DDD e o número
+ * ganham a máscara enquanto a pessoa digita: (41) 99999-9999 para celular, (41) 3333-3333 para fixo. O exemplo fica
+ * dentro do campo, então não precisa de ajuda embaixo dizendo para informar o DDD. Teclado de telefone no celular.
+ * O valor é o número com a máscara, sem o país; o país vai em `pais` (padrão "+55").
+ */
+function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", pais = "+55", ...props }: CampoComMascaraProps & { pais?: string }) {
+  return <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+}
+
+/**
+ * O endereço do perfil do LinkedIn sem a parte fixa: aceita o que a pessoa colar ("https://www.linkedin.com/in/ana-lima/",
+ * "linkedin.com/in/ana-lima" ou só "ana-lima") e devolve só "ana-lima". Sem espaços e sem barra no fim.
+ */
+function normalizarLinkedin(valor: string) {
+  return valor
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.|br\.)?linkedin\.com\/(in\/)?/i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\s+/g, "")
+    .replace(/\/+$/, "");
+}
+
+/**
+ * LinkedIn: a parte fixa "linkedin.com/in/" fica dentro do campo, antes do que a pessoa digita, e não entra no valor;
+ * a pessoa digita só o nome do perfil. Colar o endereço inteiro também funciona (normalizarLinkedin tira a parte fixa).
+ * O valor é só o nome do perfil; o endereço completo é `https://www.linkedin.com/in/${valor}`.
+ */
+function CampoDeLinkedin({ valor, onValorChange, placeholder = "seu-perfil", ...props }: CampoComMascaraProps) {
+  return <Campo type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} prefixo="linkedin.com/in/" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(normalizarLinkedin(e.target.value))} {...props} />;
+}
+
+/** O endereço do site sem o "http://" ou "https://" do começo e sem espaços. */
+function normalizarSite(valor: string) {
+  return valor.trim().replace(/^https?:\/\//i, "").replace(/\s+/g, "");
+}
+
+/**
+ * Site (URL): o "https://" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço
+ * com "http://" ou "https://" também funciona. O valor é o endereço sem o começo; o endereço completo é
+ * `https://${valor}`.
+ */
+function CampoDeSite({ valor, onValorChange, placeholder = "www.suaempresa.com.br", ...props }: CampoComMascaraProps) {
+  return <Campo type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} prefixo="https://" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(normalizarSite(e.target.value))} {...props} />;
 }
 
 /** CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário. */
@@ -251,5 +321,5 @@ function CampoDeCnpj({ valor, onValorChange, placeholder = "00.000.000/0000-00",
   return <Campo inputMode="numeric" autoComplete="off" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraCnpj(e.target.value))} {...props} />;
 }
 
-export { Campo, MensagemDeErro, irAoPrimeiroErro, AnuncioDeErros, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj, cnpjValido };
+export { Campo, MensagemDeErro, irAoPrimeiroErro, AnuncioDeErros, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, CampoDeLinkedin, CampoDeSite, mascaraTelefone, mascaraCnpj, cnpjValido, normalizarLinkedin, normalizarSite };
 export type { ErroDoResumo, PropsDoControle as PropsDoControleDoCampo };
