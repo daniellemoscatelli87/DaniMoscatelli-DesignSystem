@@ -10,6 +10,9 @@ import { Button } from "../ui/button";
 import { Dica } from "../ui/tooltip";
 import { DataTable } from "./shared/Guidance";
 import { useI18n } from "../../i18n";
+import { MolduraDeConta } from "../ui/moldura-de-conta";
+import { Campo } from "../ui/campo";
+import { LogIn, X } from "lucide-react";
 import { VejaEm } from "./shared/VejaEm";
 import {
   Zap, Shield, BarChart2, TrendingUp, Package,
@@ -1640,6 +1643,11 @@ export function BackgroundsShowcase() {
         </div>
       </div>
 
+      {/* Degradê animado — componente (ui/degrade-animado.tsx) */}
+      <section id="degrade-animado" className="scroll-mt-32">
+        <SecaoDegradeAnimado />
+      </section>
+
       {/* Gradient Animation — dedicated card with controls */}
       <section id="gradient-anim-bg">
         <GradientAnimCard />
@@ -1796,6 +1804,81 @@ export function BackgroundsShowcase() {
         <TokenTable groups={bgTokenGroups} />
       </section>
 
+    </div>
+  );
+}
+
+/* Degradê animado: o componente DegradeAnimado (ui/degrade-animado.tsx) e o uso nas telas de conta. */
+function SecaoDegradeAnimado() {
+  const { t } = useI18n();
+  const regras = [
+    t("Two pairs of soft colour spots: in each pair, one pink and one pastel yellow, side by side, close and never on top of each other.", "Duas duplas de focos difusos: em cada dupla, um rosa e um amarelo pastel, lado a lado, próximos e sem um ficar por cima do outro."),
+    t("Balance: the second pair is always the mirror of the first around the centre. When one is at the top left, the other is at the bottom right, so the colours never pile up on one side.", "Equilíbrio: a segunda dupla é sempre o espelho da primeira em relação ao centro. Quando uma está em cima à esquerda, a outra está embaixo à direita, e as cores nunca se acumulam de um lado só."),
+    t("The pairs cross the area and meet in the middle; a full loop takes 20 seconds. With reduced motion, the spots stay still.", "As duplas atravessam a área e se cruzam no meio; uma volta completa leva 20 segundos. Com “menos movimento”, os focos ficam parados."),
+    t("Always behind a card (for example, the account screens or a short hero). On the gradient, the card has no border.", "Sempre atrás de um card (por exemplo, as telas de conta ou um hero curto). Sobre o degradê, o card fica sem borda."),
+  ];
+  const evitar = [
+    t("Behind running text without a card: the colours compete with reading.", "Atrás de texto corrido sem card: as cores competem com a leitura."),
+    t("On several sections of the same page, or on dark backgrounds (use the diffuse lights).", "Em várias seções da mesma página, ou em fundo escuro (use as luzes difusas)."),
+    t("Using the pastel yellow for anything else: it is decorative and never means a warning.", "Usar o amarelo pastel em outra coisa: ele é decorativo e nunca significa aviso."),
+  ];
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Animated gradient", "Degradê animado")}</h2>
+        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("A very light grey background with pastel colour spots that move slowly behind a card. It is a ready component: put it inside an area with relative isolate overflow-hidden, or use fundo=\"degrade\" in the account frame.", "Um fundo cinza bem claro com focos de cor em tons pastel que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.")}</p>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-border">
+        <MolduraDeConta
+          telaCheia={false}
+          fundo="degrade"
+          inicioHref="#degrade-animado"
+          titulo={t("Good to have you here!", "Que bom ter você aqui!")}
+          descricao={t("Example screen with fictitious data.", "Tela de exemplo, com dados fictícios.")}
+          className="py-16"
+        >
+          <form className="grid gap-y-6" onSubmit={(e) => e.preventDefault()}>
+            <Campo rotulo={t("E-mail", "E-mail")} type="email" autoComplete="off" placeholder="nome@exemplo.com" />
+            <Button type="submit" size="lg" className="w-full"><LogIn aria-hidden />{t("Sign in", "Entrar")}</Button>
+          </form>
+        </MolduraDeConta>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-foreground">{t("How it works", "Como funciona")}</p>
+          <ul className="mt-2 space-y-2">
+            {regras.map((r) => (
+              <li key={r} className="flex items-start gap-2 text-body-sm leading-relaxed text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0" style={{ color: "var(--success)" }} aria-hidden />{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-foreground">{t("Avoid", "Evite")}</p>
+          <ul className="mt-2 space-y-2">
+            {evitar.map((r) => (
+              <li key={r} className="flex items-start gap-2 text-body-sm leading-relaxed text-muted-foreground"><X className="mt-1 h-4 w-4 shrink-0 text-destructive" aria-hidden />{r}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { DegradeAnimado } from "@/app/components/ui/degrade-animado";
+
+<section className="relative isolate overflow-hidden">
+  <DegradeAnimado />
+  <div className="rounded-xl bg-card">…</div>   {/* card sem borda */}
+</section>
+
+{/* Nas telas de conta */}
+<MolduraDeConta fundo="degrade" titulo="Entrar">…</MolduraDeConta>`}</code></pre>
+      <TokenTable groups={[{
+        group: t("Animated gradient", "Degradê animado"),
+        tokens: [
+          { name: "--degrade-rosa", description: t("Pink spot of the first pair", "Foco rosa da primeira dupla"), light: "crimson-200 · 80%" },
+          { name: "--degrade-rosa-claro", description: t("Pink spot of the second pair", "Foco rosa da segunda dupla"), light: "crimson-100 · 100%" },
+          { name: "--degrade-amarelo", description: t("Pastel yellow spot of both pairs (decorative only)", "Foco amarelo pastel das duas duplas (só decorativo)"), light: "#FCE6C6 · 90%" },
+          { name: "--degrade-base", description: t("Page background behind the spots", "Fundo da página atrás dos focos"), light: "background (#F6F7F9)" },
+        ],
+      }]} />
     </div>
   );
 }
