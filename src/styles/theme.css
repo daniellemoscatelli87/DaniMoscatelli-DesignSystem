@@ -78,6 +78,11 @@
   --crimson-900: #3A0909;
   --crimson-950: #220505;
 
+  /* ── Degradê animado (só decorativo, componente DegradeAnimado) ── */
+  --degrade-rosa:        var(--crimson-300);
+  --degrade-rosa-claro:  var(--crimson-200);
+  --degrade-amarelo:     #F8D49B; /* amarelo pastel: o laranja amarelado de aviso (#F0A020) com 55% de branco; nunca para aviso */
+
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive
      match (pure white, rgba alphas, fine-tuned grays) keep their raw value. */

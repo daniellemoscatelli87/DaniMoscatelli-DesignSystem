@@ -2,21 +2,23 @@ import * as React from "react";
 import { cn, semViuvasNos } from "./utils";
 import { Logo } from "./logo";
 import { EtiquetaComMarcador } from "./etiqueta";
+import { DegradeAnimado } from "./degrade-animado";
 
 /**
  * MolduraDeConta (telas de acesso)
  *
  * A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página
- * inteira no fundo da página: o logo oficial centralizado no topo, fora do card (link para o início), e embaixo um
+ * inteira no fundo da página: o logo oficial (link para o início): no celular, dentro do card, centralizado no alto; do 768 px em diante, centralizado no topo, fora do card; e um
  * card estreito com a etiqueta opcional ("Área restrita"), o título, uma frase de apoio, o formulário (children) e
  * um rodapé opcional (links como "Ainda não tem conta? Criar conta").
  *
+ * fundo="degrade": o DegradeAnimado atrás do card, e o card fica sem borda.
  * Alinhamento: logo, etiqueta, título e frase centralizados; campos, botões e alertas do formulário alinhados à
  * esquerda, na largura toda do card. O rodapé fica embaixo do formulário, separado por um divisor, centralizado.
  * Dentro do formulário: "Esqueci minha senha" logo abaixo do campo de senha (Button variant="link" com ícone), e o
  * botão principal no fim, na largura toda, com ícone; o alerta de erro vem abaixo do botão.
  * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); com ela, o logo
- * sai do topo e vai para dentro da coluna, no alto, alinhado à esquerda com o texto (no celular continua no topo); `comoLink`: o
+ * sai do topo e vai para dentro da coluna, no alto, alinhado à esquerda com o texto (no celular fica dentro do card, no alto); `comoLink`: o
  * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook.
  * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Ir para a página inicial"); mensagens de
  * erro e sucesso vão num Alert dentro do formulário (aria-live no produto).
@@ -39,6 +41,8 @@ export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & 
   lateral?: React.ReactNode;
   /** O link do produto no logo, no lugar do <a> (por exemplo, o Link do Next.js). */
   comoLink?: React.ElementType;
+  /** Fundo da página: "liso" (padrão) ou "degrade" (o DegradeAnimado atrás do card; o card fica sem borda). */
+  fundo?: "liso" | "degrade";
 };
 
 function MolduraDeConta({
@@ -52,6 +56,7 @@ function MolduraDeConta({
   telaCheia = true,
   lateral,
   comoLink,
+  fundo = "liso",
   children,
   className,
   ...props
@@ -60,22 +65,22 @@ function MolduraDeConta({
   return (
     <main
       data-slot="moldura-de-conta"
-      className={cn("flex w-full flex-col items-center justify-center bg-background px-4 py-12", telaCheia && "min-h-svh", className)}
+      className={cn("flex w-full flex-col items-center justify-center px-4 py-12", fundo === "degrade" ? "relative isolate overflow-hidden" : "bg-background", telaCheia && "min-h-svh", className)}
       {...props}
     >
-      <Link
-        href={inicioHref}
-        aria-label={rotuloInicio}
-        className={cn("mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", lateral && "md:hidden")}
-      >
-        {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
-      </Link>
+      {fundo === "degrade" && <DegradeAnimado />}
+      {!lateral && (
+        <Link href={inicioHref} aria-label={rotuloInicio} className="mb-8 hidden min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:inline-flex">
+          {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
+        </Link>
+      )}
       <div className={cn(
-        "w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
+        "w-full overflow-hidden rounded-xl bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
+        fundo === "degrade" ? "border-0" : "border border-border",
         lateral ? "max-w-4xl md:grid md:grid-cols-[0.9fr_1.1fr]" : "max-w-md",
       )}>
         {lateral && (
-          <div data-slot="moldura-de-conta-lateral" className="hidden border-r border-border bg-primary-muted p-8 md:flex md:flex-col">
+          <div data-slot="moldura-de-conta-lateral" className={cn("hidden bg-primary-muted p-8 md:flex md:flex-col", fundo !== "degrade" && "border-r border-border")}>
             <Link href={inicioHref} aria-label={rotuloInicio} className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 self-start">
               {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
             </Link>
@@ -84,6 +89,9 @@ function MolduraDeConta({
         )}
         <div className="p-6 sm:p-8">
           <div data-slot="moldura-de-conta-topo" className="text-center">
+            <Link href={inicioHref} aria-label={rotuloInicio} className="mb-6 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden">
+              {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
+            </Link>
             {selo && (
               <div className="mb-6 flex justify-center">
                 {typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}

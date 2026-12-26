@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 168 arquivos de componentes em `src/app/components/ui/` com 502 componentes exportados · 114 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 185 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 99 propostas de componente.
+**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 188 tokens · 39 páginas e 312 âncoras no site (https://designsystem.danimoscatelli.com.br) · 100 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -253,7 +253,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `exclusao-contorno` · `contorno-marca` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 103 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 104 seções (ver `catalogo.json`)
 
 ### cabecalho-do-site
 
@@ -319,7 +319,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeSite` (props: `valor`, `onValorChange`, `placeholder`): Site (URL): o "https://" fica dentro do campo, antes do que a pessoa digita, e não entra no valor. Colar o endereço com "http://" ou "https://" também funciona. O valor é o endereço sem o começo; o endereço completo é `https://${valor}`.
   - `CampoDeCnpj` (props: `valor`, `onValorChange`, `placeholder`): CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.
 - **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`, `normalizarLinkedin`, `normalizarSite`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Telefone, LinkedIn e site (`campos#campos-formatos`) · e mais 22 seções (ver `catalogo.json`)
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Telefone, LinkedIn e site (`campos#campos-formatos`) · e mais 23 seções (ver `catalogo.json`)
 
 ### campo-com-botao
 
@@ -656,6 +656,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `CurvaSecao` (props: `posicao`, `cor`, `className`)
 - **Onde ver:** Padrões do site › Divisores curvos (`site#site-curvas`) · Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) · Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) · e mais 2 seções (ver `catalogo.json`)
+
+### degrade-animado
+
+- **Arquivo:** [src/app/components/ui/degrade-animado.tsx](src/app/components/ui/degrade-animado.tsx)
+- **Quando usar:** Degradê animado (tema claro): Fundo da página (cinza bem claro) com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.
+- **Componentes:**
+  - `DegradeAnimado` (props: `className`)
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
 ### diagrama-de-ecossistema
 
@@ -1179,10 +1187,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### moldura-de-conta
 
 - **Arquivo:** [src/app/components/ui/moldura-de-conta.tsx](src/app/components/ui/moldura-de-conta.tsx)
-- **Quando usar:** MolduraDeConta (telas de acesso): A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página inteira no fundo da página: o logo oficial centralizado no topo, fora do card (link para o início), e embaixo um card estreito com a etiqueta opcional ("Área restrita"), o título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como "Ainda não tem …
+- **Quando usar:** MolduraDeConta (telas de acesso): A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página inteira no fundo da página: o logo oficial (link para o início): no celular, dentro do card, centralizado no alto; do 768 px em diante, centralizado no topo, fora do card;
 - **Componentes:**
-  - `MolduraDeConta` (props: `titulo`, `descricao`, `selo`, `logo`, `inicioHref`, `rotuloInicio`, `rodape`, `telaCheia`, `lateral`, `comoLink`, `children`, `className`)
-- **Onde ver:** Molduras e estados › Moldura de conta (`molduras#molduras-conta`) · Templates › Autenticação (`templates#template-auth`)
+  - `MolduraDeConta` (props: `titulo`, `descricao`, `selo`, `logo`, `inicioHref`, `rotuloInicio`, `rodape`, `telaCheia`, `lateral`, `comoLink`, `fundo`, `children`, `className`)
+- **Onde ver:** Molduras e estados › Moldura de conta (`molduras#molduras-conta`) · Fundos › Degradê animado (`backgrounds#degrade-animado`) · Templates › Autenticação (`templates#template-auth`)
 
 ### navigation-menu
 
@@ -1714,7 +1722,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `DicaDeAvatar` (props: `nome`, `papel`, `foto`, `children`, `lado`, `abrirNoToque`, `onAbertoChange`, `acompanhar`): Tipo 5, tooltip do avatar: ao passar o mouse, focar ou tocar no avatar, a foto, o nome e o papel da pessoa.
   - `BotaoComMotivo` (props: `motivo`, `ladoDoMotivo`, `varianteDoMotivo`, `onClick`, `className`): Motivo do botão desabilitado: no botão cinza (desabilitado), a mensagem aparece num tooltip padrão ao passar o mouse. Um botão desabilitado de verdade (disabled) não recebe o mouse nem o foco;
 - **Funções e constantes:** `classeDoBalao`
-- **Onde ver:** Overlays › Tooltips (`overlays#tooltips`) · Overlays › 1. Dica curta (`overlays#tooltip-curta`) · Overlays › 2. Dica longa (`overlays#tooltip-longa`) · e mais 52 seções (ver `catalogo.json`)
+- **Onde ver:** Overlays › Tooltips (`overlays#tooltips`) · Overlays › 1. Dica curta (`overlays#tooltip-curta`) · Overlays › 2. Dica longa (`overlays#tooltip-longa`) · e mais 53 seções (ver `catalogo.json`)
 
 ### tooltip-informacional
 
@@ -1833,7 +1841,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:178](src/app/components/showcase/StepperShowcase.tsx#L178) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal` +7 | 1 |
 | `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:315](src/app/components/showcase/StepperShowcase.tsx#L315) |  | 1 |
 
-### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (53)
+### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (54)
 
 Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, tokens). Normalmente não vão para o produto como estão; servem de referência de comportamento.
 
@@ -1857,13 +1865,14 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `TabsDemo`<br>Keyboard: roving tablist | Acessibilidade › Teclado (`accessibility#a11y-keyboard`) | [src/app/components/showcase/AccessibilityShowcase.tsx:211](src/app/components/showcase/AccessibilityShowcase.tsx#L211) |  | 2 |
 | `MotionDemo`<br>Motion | Acessibilidade › Motion (`accessibility#a11y-motion`) | [src/app/components/showcase/AccessibilityShowcase.tsx:318](src/app/components/showcase/AccessibilityShowcase.tsx#L318) |  | 2 |
 | `Checklist` | Acessibilidade › Checklist (`accessibility#a11y-checklist`) | [src/app/components/showcase/AccessibilityShowcase.tsx:369](src/app/components/showcase/AccessibilityShowcase.tsx#L369) |  | 2 |
-| `GradientControls`<br>Inline control panel — lives inside the card, outside the preview | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:158](src/app/components/showcase/BackgroundsShowcase.tsx#L158) | `Dica` | 1 |
-| `GradientAnimCard`<br>Dedicated card for Gradient Animation — combines preview + controls + docs | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:208](src/app/components/showcase/BackgroundsShowcase.tsx#L208) | `Button`, `Dica`, `SegmentedControl` | 3 |
-| `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Fundos | [src/app/components/showcase/BackgroundsShowcase.tsx:502](src/app/components/showcase/BackgroundsShowcase.tsx#L502) | `SegmentedControl` | 4 |
-| `BigBangCard`<br>BIG BANG CARD — previews with controls | Fundos › Vórtice (`backgrounds#vortex-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1112](src/app/components/showcase/BackgroundsShowcase.tsx#L1112) | `SegmentedControl` | 3 |
-| `BgLinesCard`<br>BG LINES CARD — previews with controls | Fundos › Linhas de fundo (`backgrounds#bg-lines-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1179](src/app/components/showcase/BackgroundsShowcase.tsx#L1179) | `SegmentedControl` | 3 |
-| `EffectCard` | Fundos | [src/app/components/showcase/BackgroundsShowcase.tsx:1392](src/app/components/showcase/BackgroundsShowcase.tsx#L1392) | `SegmentedControl` | 3 |
-| `DoodleTextureCard`<br>DOODLE TEXTURE — textura de ícones de traço | Fundos › Textura doodle (`backgrounds#doodle-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1535](src/app/components/showcase/BackgroundsShowcase.tsx#L1535) | `Button`, `DoodleTexture`, `SegmentedControl` | 6 |
+| `GradientControls`<br>Inline control panel — lives inside the card, outside the preview | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:161](src/app/components/showcase/BackgroundsShowcase.tsx#L161) | `Dica` | 1 |
+| `GradientAnimCard`<br>Dedicated card for Gradient Animation — combines preview + controls + docs | Fundos › Gradiente animado (`backgrounds#gradient-anim-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:211](src/app/components/showcase/BackgroundsShowcase.tsx#L211) | `Button`, `Dica`, `SegmentedControl` | 3 |
+| `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Fundos | [src/app/components/showcase/BackgroundsShowcase.tsx:505](src/app/components/showcase/BackgroundsShowcase.tsx#L505) | `SegmentedControl` | 4 |
+| `BigBangCard`<br>BIG BANG CARD — previews with controls | Fundos › Vórtice (`backgrounds#vortex-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1115](src/app/components/showcase/BackgroundsShowcase.tsx#L1115) | `SegmentedControl` | 3 |
+| `BgLinesCard`<br>BG LINES CARD — previews with controls | Fundos › Linhas de fundo (`backgrounds#bg-lines-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1182](src/app/components/showcase/BackgroundsShowcase.tsx#L1182) | `SegmentedControl` | 3 |
+| `EffectCard` | Fundos | [src/app/components/showcase/BackgroundsShowcase.tsx:1395](src/app/components/showcase/BackgroundsShowcase.tsx#L1395) | `SegmentedControl` | 3 |
+| `DoodleTextureCard`<br>DOODLE TEXTURE — textura de ícones de traço | Fundos › Textura doodle (`backgrounds#doodle-bg`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1538](src/app/components/showcase/BackgroundsShowcase.tsx#L1538) | `Button`, `DoodleTexture`, `SegmentedControl` | 6 |
+| `SecaoDegradeAnimado`<br>Degradê animado: o componente DegradeAnimado (ui/degrade-animado.tsx) e o uso nas telas de conta. | Fundos › Degradê animado (`backgrounds#degrade-animado`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1812](src/app/components/showcase/BackgroundsShowcase.tsx#L1812) | `Button`, `Campo`, `Dica`, `MolduraDeConta` | 1 |
 | `SpringPlayground` | Motion Design › Física de mola (`motion#spring`) | [src/app/components/showcase/MotionShowcase.tsx:309](src/app/components/showcase/MotionShowcase.tsx#L309) |  | 3 |
 | `MagneticButton` | Motion Design › Interações de hover (`motion#hover`) | [src/app/components/showcase/MotionShowcase.tsx:609](src/app/components/showcase/MotionShowcase.tsx#L609) |  | 1 |
 | `DurationBars` | Motion Design › Tokens de movimento (`motion#motion-tokens`) | [src/app/components/showcase/MotionShowcase.tsx:1063](src/app/components/showcase/MotionShowcase.tsx#L1063) |  | 1 |
@@ -1913,7 +1922,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Design Tokens › IA e tokens (`tokens#tokens-ia`) | [src/app/components/showcase/TokensShowcase.tsx:415](src/app/components/showcase/TokensShowcase.tsx#L415) |  | 8 |
 | Design Tokens › Implementação em código (`tokens#tokens-definition`) | [src/app/components/showcase/TokensShowcase.tsx:633](src/app/components/showcase/TokensShowcase.tsx#L633) |  | 12 |
 | Tom de voz e UX writing › Tipos de informação (`voice#escrita-tipos`) | [src/app/components/showcase/VoiceShowcase.tsx:125](src/app/components/showcase/VoiceShowcase.tsx#L125) |  | 3 |
-| Fundos › Guia de composição (`backgrounds#section-backgrounds`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1680](src/app/components/showcase/BackgroundsShowcase.tsx#L1680) |  | 8 |
+| Fundos › Guia de composição (`backgrounds#section-backgrounds`) | [src/app/components/showcase/BackgroundsShowcase.tsx:1688](src/app/components/showcase/BackgroundsShowcase.tsx#L1688) |  | 8 |
 | Motion Design › Física de mola (`motion#spring`) | [src/app/components/showcase/MotionShowcase.tsx:270](src/app/components/showcase/MotionShowcase.tsx#L270) | `Button` | 3 |
 | Motion Design › Stagger e sequências (`motion#stagger`) | [src/app/components/showcase/MotionShowcase.tsx:407](src/app/components/showcase/MotionShowcase.tsx#L407) |  | 3 |
 | Motion Design › Interações de hover (`motion#hover`) | [src/app/components/showcase/MotionShowcase.tsx:467](src/app/components/showcase/MotionShowcase.tsx#L467) |  | 8 |
@@ -1976,6 +1985,9 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 
 | Token | Claro | Escuro | Papel |
 |---|---|---|---|
+| `--degrade-rosa` | `--crimson-300 (#E88080)` | igual |  |
+| `--degrade-rosa-claro` | `--crimson-200 (#F3B3B3)` | igual |  |
+| `--degrade-amarelo` | `#F8D49B` | igual | amarelo pastel: o laranja amarelado de aviso (#F0A020) com 55% de branco; nunca para aviso |
 | `--background` | `#F6F7F9` | `--graphite-950 (#0D1119)` | cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda |
 | `--foreground` | `--graphite-900 (#131A27)` | `#E4E9F0` |  |
 | `--foreground-muted` | `--graphite-400 (#627288)` | `--graphite-300 (#8898B0)` |  |
@@ -2316,6 +2328,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Sem viúvas (12/12/2026)](propostas/2026-12-12-sem-viuvas.md) | — | sem status |
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 | [Ícone ilustrado](propostas/2026-12-13-icone-ilustrado.md) | `IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx` | proposta |
+| [Degradê animado (26/12/2026)](propostas/2026-12-26-degrade-animado.md) | — | sem status |
 
 ## 6. Páginas e âncoras do site
 
@@ -2331,7 +2344,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Usabilidade** (`usability`): `ux-principles` Princípios · `ux-hierarchy` Hierarquia de ações · `ux-targets` Tamanho de alvo · `ux-feedback` Status do sistema · `ux-states` Estados de conteúdo · `ux-errors` Erros e microcopy · `ux-destructive` Ações destrutivas · `ux-checklist` Revisão rápida
 - **Tom de voz e UX writing** (`voice`): `escrita-principios` Princípios · `escrita-tipos` Tipos de informação
 - **Acessibilidade** (`accessibility`): `a11y-principles` Princípios · `a11y-contrast` Contraste · `a11y-focus` Foco · `a11y-keyboard` Teclado · `a11y-forms` Formulários e rótulos · `a11y-structure` Estrutura e ARIA · `a11y-motion` Motion · `a11y-checklist` Checklist
-- **Fundos** (`backgrounds`): `gradient-anim-bg` Gradiente animado · `canvas-reveal-bg` · `vortex-bg` Vórtice · `bg-lines-bg` Linhas de fundo · `doodle-bg` Textura doodle · `section-backgrounds` Guia de composição · `backgrounds-tokens` Tokens
+- **Fundos** (`backgrounds`): `degrade-animado` Degradê animado · `gradient-anim-bg` Gradiente animado · `canvas-reveal-bg` · `vortex-bg` Vórtice · `bg-lines-bg` Linhas de fundo · `doodle-bg` Textura doodle · `section-backgrounds` Guia de composição · `backgrounds-tokens` Tokens
 - **Motion Design** (`motion`): `enter-presets` Presets de entrada e saída · `easing` Referência de easing · `spring` Física de mola · `stagger` Stagger e sequências · `hover` Interações de hover · `micro` Microinterações · `loaders` Loaders e progresso · `layout` Transições de layout · `motion-tokens` Tokens de movimento · `marquee` Marquee · `animated-list` Lista animada · `orbiting-circles` Círculos orbitais · `wobble-card` Card com wobble · `shine-border` Shine Border
 - **Templates** (`templates`): `template-painel` Painel · `template-painel-pecas` Peças do painel · `template-icone-com-base` Ícone com base · `template-dashboard` Dashboard · `template-settings` Configurações · `template-auth` Autenticação · `template-team` Equipe · `template-inbox` Caixa de entrada · `template-pricing` Preços · `template-contact` Contato · `template-landing` Landing page · `templates-tokens` Tokens
 - **Catálogo de componentes** (`catalogo`): `catalogo-lista` Todos os componentes

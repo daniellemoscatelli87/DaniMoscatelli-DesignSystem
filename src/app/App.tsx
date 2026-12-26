@@ -126,6 +126,7 @@ const ptLabels: Record<string, string> = {
   "Forms & labels": "Formulários e rótulos",
   "Structure & ARIA": "Estrutura e ARIA",
   "Checklist": "Checklist",
+  "Animated gradient": "Degradê animado",
   "Gradient Animation": "Gradiente animado",
   "Canvas Reveal": "Canvas Reveal",
   "Vortex": "Vórtice",
@@ -493,6 +494,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
     items: [
       { id: "backgrounds", label: "Backgrounds", icon: Image,
         items: [
+          { id: "degrade-animado",   label: "Animated gradient",  sectionId: "backgrounds" },
           { id: "gradient-anim-bg",  label: "Gradient Animation", sectionId: "backgrounds" },
           { id: "vortex-bg",         label: "Vortex",             sectionId: "backgrounds" },
           { id: "bg-lines-bg",       label: "Background Lines",   sectionId: "backgrounds" },
