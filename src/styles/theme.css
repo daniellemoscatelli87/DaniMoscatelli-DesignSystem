@@ -79,7 +79,7 @@
   --crimson-950: #220505;
 
   /* ── Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel ── */
-  --degrade-base:        var(--crimson-50);
+  --degrade-base:        var(--background);
   --degrade-rosa:        var(--crimson-200);
   --degrade-rosa-claro:  var(--crimson-100);
   --degrade-amarelo:     #FCE6C6; /* amarelo pastel (creme): só decorativo; nunca para aviso */

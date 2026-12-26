@@ -660,7 +660,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### degrade-animado
 
 - **Arquivo:** [src/app/components/ui/degrade-animado.tsx](src/app/components/ui/degrade-animado.tsx)
-- **Quando usar:** Degradê animado (tema claro): Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.
+- **Quando usar:** Degradê animado (tema claro): Fundo cinza bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.
 - **Componentes:**
   - `DegradeAnimado` (props: `className`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
@@ -1985,7 +1985,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 
 | Token | Claro | Escuro | Papel |
 |---|---|---|---|
-| `--degrade-base` | `--crimson-50 (#FDF2F2)` | igual |  |
+| `--degrade-base` | `--background (#F6F7F9)` | igual |  |
 | `--degrade-rosa` | `--crimson-200 (#F3B3B3)` | igual |  |
 | `--degrade-rosa-claro` | `--crimson-100 (#F9DADA)` | igual |  |
 | `--degrade-amarelo` | `#FCE6C6` | igual | amarelo pastel (creme): só decorativo; nunca para aviso |
