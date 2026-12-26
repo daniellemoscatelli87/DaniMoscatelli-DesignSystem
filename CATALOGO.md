@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 188 tokens · 39 páginas e 312 âncoras no site (https://designsystem.danimoscatelli.com.br) · 100 propostas de componente.
+**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 189 tokens · 39 páginas e 312 âncoras no site (https://designsystem.danimoscatelli.com.br) · 100 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -660,7 +660,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### degrade-animado
 
 - **Arquivo:** [src/app/components/ui/degrade-animado.tsx](src/app/components/ui/degrade-animado.tsx)
-- **Quando usar:** Degradê animado (tema claro): Fundo da página (cinza bem claro) com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.
+- **Quando usar:** Degradê animado (tema claro): Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.
 - **Componentes:**
   - `DegradeAnimado` (props: `className`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
@@ -1985,9 +1985,10 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 
 | Token | Claro | Escuro | Papel |
 |---|---|---|---|
-| `--degrade-rosa` | `--crimson-300 (#E88080)` | igual |  |
-| `--degrade-rosa-claro` | `--crimson-200 (#F3B3B3)` | igual |  |
-| `--degrade-amarelo` | `#F8D49B` | igual | amarelo pastel: o laranja amarelado de aviso (#F0A020) com 55% de branco; nunca para aviso |
+| `--degrade-base` | `--crimson-50 (#FDF2F2)` | igual |  |
+| `--degrade-rosa` | `--crimson-200 (#F3B3B3)` | igual |  |
+| `--degrade-rosa-claro` | `--crimson-100 (#F9DADA)` | igual |  |
+| `--degrade-amarelo` | `#FCE6C6` | igual | amarelo pastel (creme): só decorativo; nunca para aviso |
 | `--background` | `#F6F7F9` | `--graphite-950 (#0D1119)` | cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda |
 | `--foreground` | `--graphite-900 (#131A27)` | `#E4E9F0` |  |
 | `--foreground-muted` | `--graphite-400 (#627288)` | `--graphite-300 (#8898B0)` |  |

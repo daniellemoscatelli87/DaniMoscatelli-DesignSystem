@@ -1826,7 +1826,7 @@ function SecaoDegradeAnimado() {
     <div className="space-y-6">
       <div>
         <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Animated gradient", "Degradê animado")}</h2>
-        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("A light page background with colour spots that move slowly behind a card. It is a ready component: put it inside an area with relative isolate overflow-hidden, or use fundo=\"degrade\" in the account frame.", "Um fundo claro de página com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.")}</p>
+        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("A very light pink, pastel background with colour spots that move slowly behind a card. It is a ready component: put it inside an area with relative isolate overflow-hidden, or use fundo=\"degrade\" in the account frame.", "Um fundo rosa bem claro, em tons pastel, com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.")}</p>
       </div>
       <div className="overflow-hidden rounded-xl border border-border">
         <MolduraDeConta
@@ -1873,10 +1873,10 @@ function SecaoDegradeAnimado() {
       <TokenTable groups={[{
         group: t("Animated gradient", "Degradê animado"),
         tokens: [
-          { name: "--degrade-rosa", description: t("Pink spot of the first pair", "Foco rosa da primeira dupla"), light: "crimson-300 · 55%" },
-          { name: "--degrade-rosa-claro", description: t("Pink spot of the second pair", "Foco rosa da segunda dupla"), light: "crimson-200 · 90%" },
-          { name: "--degrade-amarelo", description: t("Pastel yellow spot of both pairs (decorative only)", "Foco amarelo pastel das duas duplas (só decorativo)"), light: "#F8D49B · 60%" },
-          { name: "base", description: t("Page background behind the spots", "Fundo da página atrás dos focos"), light: "background (#F6F7F9)" },
+          { name: "--degrade-rosa", description: t("Pink spot of the first pair", "Foco rosa da primeira dupla"), light: "crimson-200 · 80%" },
+          { name: "--degrade-rosa-claro", description: t("Pink spot of the second pair", "Foco rosa da segunda dupla"), light: "crimson-100 · 100%" },
+          { name: "--degrade-amarelo", description: t("Pastel yellow spot of both pairs (decorative only)", "Foco amarelo pastel das duas duplas (só decorativo)"), light: "#FCE6C6 · 90%" },
+          { name: "--degrade-base", description: t("Page background behind the spots", "Fundo da página atrás dos focos"), light: "crimson-50 (#FDF2F2)" },
         ],
       }]} />
     </div>

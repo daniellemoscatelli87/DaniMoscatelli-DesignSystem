@@ -2,12 +2,14 @@
 
 **Motivo:** pedido da dona do produto. Nas propostas da tela de login, feitas no DS FindLook e espelhadas aqui com os tokens deste DS, ela pediu um fundo com degradê animado em que as cores aparecessem e se movimentassem. Depois de várias rodadas em vídeo, aprovou o modelo (26/12/2026): "Aprovado o degrade, pode transformar em componente e seguir para o DS e depois para os projetos". O DS só tinha o "Gradiente animado" como demonstração, sem componente importável.
 
+**Ajuste de 26/12/2026:** ela achou o degradê pouco pastel e pediu a paleta de uma ilustração de referência (rosa bem claro, rosas suaves e creme). A base passou a ser rosa bem claro e os focos usam os rosas mais claros e um amarelo creme.
+
 **Tela de origem:** telas de conta (entrar e criar conta), consumidor e lojista.
 
 **API:**
 - `ui/degrade-animado.tsx`: `DegradeAnimado(props de div)`. Camada de fundo (`absolute inset-0 -z-10`, `aria-hidden`): a área que o recebe precisa de `relative isolate overflow-hidden`.
 - `MolduraDeConta` ganha `fundo?: "liso" | "degrade"` (padrão `"liso"`). Com `"degrade"`, o DegradeAnimado fica atrás do card e o card fica sem borda (também sem a linha entre a coluna da marca e o formulário).
-- Tokens novos: `--degrade-rosa` (crimson-300), `--degrade-rosa-claro` (crimson-200) e `--degrade-amarelo` #F8D49B (o laranja amarelado de aviso #F0A020 com 55% de branco), só decorativo. Base: --background (#F6F7F9).
+- Tokens novos (paleta pastel, a partir da ilustração de referência da dona do produto): `--degrade-base` (crimson-50), `--degrade-rosa` (crimson-200), `--degrade-rosa-claro` (crimson-100) e `--degrade-amarelo` (#FCE6C6, creme), só decorativos.
 
 **Como funciona:**
 - duas duplas de focos difusos; em cada dupla, um rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que se aproximam e se afastam um pouco (7 s);
