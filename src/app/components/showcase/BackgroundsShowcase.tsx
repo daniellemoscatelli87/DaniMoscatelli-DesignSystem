@@ -10,6 +10,10 @@ import { Button } from "../ui/button";
 import { Dica } from "../ui/tooltip";
 import { DataTable } from "./shared/Guidance";
 import { useI18n } from "../../i18n";
+import { MolduraDeConta } from "../ui/moldura-de-conta";
+import { GradienteAnimado } from "../ui/gradiente-animado";
+import { Campo } from "../ui/campo";
+import { LogIn, X } from "lucide-react";
 import { VejaEm } from "./shared/VejaEm";
 import {
   Zap, Shield, BarChart2, TrendingUp, Package,
@@ -35,20 +39,6 @@ function useDarkMode() {
    Inspiration: Aceternity Background Gradient Animation
    Animated color blobs that create an organic atmosphere
 ══════════════════════════════════════════════════════════ */
-
-/* 10 trajectory slots — each selected color takes one slot */
-const BLOB_SLOTS = [
-  { w: 620, h: 620, top: "0%",   left: "0%",   x: ["0%","28%","-18%","0%"],   y: ["0%","22%","42%","0%"],    dur: 18 },
-  { w: 520, h: 520, top: "-10%", left: "55%",  x: ["55%","30%","68%","55%"],   y: ["-10%","38%","6%","-10%"], dur: 23 },
-  { w: 560, h: 560, top: "50%",  left: "-12%", x: ["-12%","42%","14%","-12%"], y: ["50%","8%","68%","50%"],   dur: 16 },
-  { w: 360, h: 360, top: "55%",  left: "65%",  x: ["65%","18%","78%","65%"],   y: ["55%","78%","18%","55%"],  dur: 21 },
-  { w: 460, h: 460, top: "25%",  left: "25%",  x: ["25%","-22%","48%","25%"],  y: ["25%","58%","-12%","25%"], dur: 19 },
-  { w: 420, h: 420, top: "5%",   left: "-28%", x: ["-28%","58%","8%","-28%"],  y: ["5%","48%","78%","5%"],    dur: 25 },
-  { w: 500, h: 500, top: "45%",  left: "48%",  x: ["48%","8%","68%","48%"],    y: ["45%","18%","68%","45%"],  dur: 14 },
-  { w: 320, h: 320, top: "75%",  left: "18%",  x: ["18%","68%","-12%","18%"],  y: ["75%","8%","38%","75%"],   dur: 22 },
-  { w: 480, h: 480, top: "8%",   left: "75%",  x: ["75%","48%","88%","75%"],   y: ["8%","38%","28%","8%"],    dur: 17 },
-  { w: 380, h: 380, top: "-18%", left: "38%",  x: ["38%","78%","18%","38%"],   y: ["-18%","28%","58%","-18%"],dur: 20 },
-];
 
 /* Dark palette — visible swatches + matching blob color */
 type PaletteEntry = { id: string; group: "Graphite" | "Crimson"; label: string; display: string; blob: string };
@@ -80,30 +70,21 @@ const LIGHT_PALETTE: PaletteEntry[] = [
   { id: "c400l", group: "Crimson",  label: "Primary", display: "#D44D4D", blob: "rgba(212,77,77,0.22)"  },
 ];
 
-const DEFAULT_DARK  = ["g700", "c900", "g800", "c700"];
-const DEFAULT_LIGHT = ["g50", "c50", "g100", "c200"];
+/* Sem cores escolhidas = o padrão do componente (escala de cinza). */
+const DEFAULT_DARK: string[]  = [];
+const DEFAULT_LIGHT: string[] = [];
+/* Cores do gradiente da marca (exemplo atrás do header): grafite + vermelho, como antes. */
+const MARCA_DARK  = ["g700", "c900", "g800", "c700"];
+const MARCA_LIGHT = ["g50", "c50", "g100", "c200"];
 const MAX_BLOBS = 8;
 
-/* Core blob renderer — accepts a dynamic array of colors */
+/* Prévia: o componente GradienteAnimado (ui/gradiente-animado.tsx). Sem cores escolhidas, usa a escala de cinza padrão. */
 function GradientAnimBg({
-  dark, blobColors, children,
+  blobColors, children,
 }: { dark: boolean; blobColors: string[]; children: React.ReactNode }) {
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: dark ? "#0D1119" : "#FFFFFF" }}>
-      {BLOB_SLOTS.slice(0, blobColors.length).map((slot, i) => (
-        <motion.div key={i}
-          style={{
-            position: "absolute",
-            width: slot.w, height: slot.h,
-            borderRadius: "50%",
-            background: blobColors[i],
-            filter: "blur(90px)",
-            top: slot.top, left: slot.left,
-          }}
-          animate={{ x: slot.x, y: slot.y }}
-          transition={{ duration: slot.dur, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" }}
-        />
-      ))}
+    <div className="relative isolate h-full w-full overflow-hidden">
+      <GradienteAnimado cores={blobColors.length ? blobColors : undefined} />
       <div style={{ position: "relative", zIndex: 10, width: "100%", height: "100%" }}>
         {children}
       </div>
@@ -156,8 +137,8 @@ function Swatch({
 
 /* Inline control panel — lives inside the card, outside the preview */
 function GradientControls({
-  dark, activeIds, onToggle,
-}: { dark: boolean; activeIds: string[]; onToggle: (id: string) => void }) {
+  dark, activeIds, onToggle, onPadrao,
+}: { dark: boolean; activeIds: string[]; onToggle: (id: string) => void; onPadrao: () => void }) {
   const { t } = useI18n();
   const palette    = dark ? DARK_PALETTE : LIGHT_PALETTE;
   const graphite   = palette.filter(e => e.group === "Graphite");
@@ -171,13 +152,20 @@ function GradientControls({
         <span className="text-caption font-semibold uppercase tracking-[0.07em] text-muted-foreground">
           {t("Blob colors", "Cores dos blobs")}
         </span>
-        <span className={`text-caption font-bold px-2 py-1 rounded-full ${
-          maxReached
-            ? "bg-destructive/10 text-error-text"
-            : "bg-muted text-muted-foreground"
-        }`}>
-          {activeIds.length}/{MAX_BLOBS} {t("active", "ativas")}
-        </span>
+        {activeIds.length === 0 ? (
+          <span className="text-caption font-bold px-2 py-1 rounded-full bg-muted text-muted-foreground">{t("Default: greyscale", "Padrão: escala de cinza")}</span>
+        ) : (
+          <span className="flex items-center gap-2">
+            <span className={`text-caption font-bold px-2 py-1 rounded-full ${
+              maxReached
+                ? "bg-destructive/10 text-error-text"
+                : "bg-muted text-muted-foreground"
+            }`}>
+              {activeIds.length}/{MAX_BLOBS} {t("active", "ativas")}
+            </span>
+            <Button type="button" size="sm" variant="link" className="px-0 has-[>svg]:px-0" onClick={onPadrao}>{t("Back to default", "Voltar ao padrão")}</Button>
+          </span>
+        )}
       </div>
 
       {/* Groups */}
@@ -225,15 +213,15 @@ function GradientAnimCard() {
 
   const toggle = useCallback((id: string) => {
     setActiveIds(prev => {
-      if (prev.includes(id)) return prev.length > 1 ? prev.filter(x => x !== id) : prev;
+      if (prev.includes(id)) return prev.filter(x => x !== id);
       if (prev.length >= MAX_BLOBS) return prev;
       return [...prev, id];
     });
   }, []);
 
-  const name        = "Gradient Animation";
-  const description = t("Color blobs that move to create an organic atmosphere. Select up to 8 colors from the graphite + crimson palette directly below.", "Blobs de cor que se movem para criar uma atmosfera orgânica. Selecione até 8 cores da paleta graphite + crimson logo abaixo.");
-  const technique   = t("motion/react blobs (circular divs with filter: blur) animated in a loop with repeatType 'mirror'. 10 predefined trajectory slots. Select and combine palette colors freely — each active color takes one slot.", "Blobs com motion/react (divs circulares com filter: blur) animados em loop com repeatType 'mirror'. 10 slots de trajetória predefinidos. Selecione e combine as cores da paleta livremente — cada cor ativa ocupa um slot.");
+  const name        = t("Gradient animation", "Gradiente animado");
+  const description = t("Soft spots of colour that move slowly and blend like light and shadow. The default is greyscale; to customise, pick up to 8 colours from the palette below.", "Focos de cor difusos que andam devagar e se misturam como luz e sombra. O padrão é a escala de cinza; para personalizar, escolha até 8 cores da paleta logo abaixo.");
+  const technique   = t("Component GradienteAnimado (ui/gradiente-animado.tsx). Up to 8 soft spots (radial gradients) on 4 paths, each with its mirror across the centre; one loop takes 30 to 48 seconds. Pass the colours in cores; without them, the greyscale default (tokens --gradiente-animado-*).", "Componente GradienteAnimado (ui/gradiente-animado.tsx). Até 8 focos difusos em 4 caminhos, cada um com o seu espelho em relação ao centro; uma volta leva de 30 a 48 segundos. Passe as cores em cores; sem elas, vale a escala de cinza padrão (tokens --gradiente-animado-*).");
   const tags: EffectTag[] = ["Animado"];
   const components  = [
     t("Hero section", "Seção hero"), t("Login page", "Página de login"),
@@ -258,7 +246,7 @@ function GradientAnimCard() {
       </div>
 
       {/* Color controls — between preview and docs */}
-      <GradientControls dark={dark} activeIds={activeIds} onToggle={toggle} />
+      <GradientControls dark={dark} activeIds={activeIds} onToggle={toggle} onPadrao={() => setActiveIds([])} />
 
       {/* Info — same as the default EffectCard */}
       <div className="p-5 space-y-4">
@@ -1484,15 +1472,6 @@ const effects: EffectDef[] = [
 
 const getBgTokenGroups = (t: (en: string, pt: string) => string): TokenGroup[] => [
   {
-    group: t("Gradient Animation — blobs", "Gradient Animation — blobs"),
-    tokens: [
-      { name: "--graphite-700", description: t("Blob base dark", "Base do blob (dark)"),    light: "#283043", dark: "#283043", isColor: true },
-      { name: "--crimson-900",  description: t("Blob accent dark", "Destaque do blob (dark)"),  light: "#3A0909", dark: "#3A0909", isColor: true },
-      { name: "--graphite-100", description: t("Blob base light", "Base do blob (light)"),   light: "#D6DCE6", isColor: true },
-      { name: "--crimson-50",   description: t("Blob accent light", "Destaque do blob (light)"), light: "#FDF2F2", isColor: true },
-    ],
-  },
-  {
     group: t("Canvas Reveal — hover cells", "Canvas Reveal — células no hover"),
     tokens: [
       { name: "--graphite-900", description: t("Dark cell (tone 1)", "Célula escura (tom 1)"),  light: "#131A27", dark: "#131A27", isColor: true },
@@ -1641,8 +1620,9 @@ export function BackgroundsShowcase() {
       </div>
 
       {/* Gradient Animation — dedicated card with controls */}
-      <section id="gradient-anim-bg">
+      <section id="gradient-anim-bg" className="space-y-8">
         <GradientAnimCard />
+        <SecaoGradienteAnimadoUso />
       </section>
 
       {/* Canvas Reveal — dedicated card with color and size controls */}
@@ -1800,10 +1780,91 @@ export function BackgroundsShowcase() {
   );
 }
 
+/* Gradiente animado: regras, uso nas telas de conta, código e tokens. */
+function SecaoGradienteAnimadoUso() {
+  const { t } = useI18n();
+  const regras = [
+    t("Default in greyscale: six soft spots, from white to mid grey, on the light grey of the page.", "Padrão em escala de cinza: seis focos difusos, do branco ao cinza médio, sobre o cinza bem claro da página."),
+    t("Balance: the spots move in pairs, and the second of each pair takes the same path mirrored across the centre. The partner of a dark spot is a light one, so the screen is never heavy on one side.", "Equilíbrio: os focos andam em pares, e o segundo de cada par faz o mesmo caminho espelhado em relação ao centro. O par de um foco escuro é um foco claro, então a tela nunca fica pesada de um lado só."),
+    t("Slow, elegant motion: each pair has its own pace, and one loop takes 30 to 48 seconds. With reduced motion, the spots stay still.", "Movimento lento e elegante: cada par tem o seu ritmo, e uma volta leva de 30 a 48 segundos. Com “menos movimento”, os focos ficam parados."),
+    t("Always behind a card (for example, the account screens or a short hero). On the gradient, the card has no border.", "Sempre atrás de um card (por exemplo, as telas de conta ou um hero curto). Sobre o gradiente, o card fica sem borda."),
+  ];
+  const evitar = [
+    t("Behind running text with no card: the motion competes with reading.", "Atrás de texto corrido sem card: o movimento compete com a leitura."),
+    t("In several sections of the same page: keep it for one area.", "Em várias seções da mesma página: reserve para uma área só."),
+    t("Strong colours in the custom palette: they take attention away from the content.", "Cores fortes na paleta personalizada: elas tiram a atenção do conteúdo."),
+  ];
+  return (
+    <div className="space-y-6">
+      <div>
+        <h3 className="text-body font-black tracking-[-0.025em] text-foreground">{t("On the account screens", "Nas telas de conta")}</h3>
+        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("Use fundo=\"gradiente\" on the account frame: the greyscale gradient goes behind the card, and the card loses its border.", "Use fundo=\"gradiente\" na moldura de conta: o gradiente em escala de cinza fica atrás do card, e o card fica sem borda.")}</p>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-border">
+        <MolduraDeConta
+          telaCheia={false}
+          fundo="gradiente"
+          inicioHref="#gradient-anim-bg"
+          titulo={t("Que bom ter você aqui!", "Que bom ter você aqui!")}
+          descricao={t("Tela de exemplo, com dados fictícios.", "Tela de exemplo, com dados fictícios.")}
+          className="py-16"
+        >
+          <form className="grid gap-y-6" onSubmit={(e) => e.preventDefault()}>
+            <Campo rotulo={t("E-mail", "E-mail")} type="email" autoComplete="off" placeholder="nome@exemplo.com" />
+            <Button type="submit" size="lg" className="w-full"><LogIn aria-hidden />{t("Entrar", "Entrar")}</Button>
+          </form>
+        </MolduraDeConta>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-foreground">{t("How it works", "Como funciona")}</p>
+          <ul className="mt-2 space-y-2">
+            {regras.map((r) => (
+              <li key={r} className="flex items-start gap-2 text-body-sm leading-relaxed text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0" style={{ color: "var(--success)" }} aria-hidden />{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-foreground">{t("Avoid", "Evite")}</p>
+          <ul className="mt-2 space-y-2">
+            {evitar.map((r) => (
+              <li key={r} className="flex items-start gap-2 text-body-sm leading-relaxed text-muted-foreground"><X className="mt-1 h-4 w-4 shrink-0 text-destructive" aria-hidden />{r}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GradienteAnimado } from "@/app/components/ui/gradiente-animado";
+
+<section className="relative isolate overflow-hidden">
+  <GradienteAnimado />                      {/* escala de cinza padrão */}
+  <div className="rounded-xl bg-card">…</div>   {/* card sem borda */}
+</section>
+
+{/* Cores personalizadas: até 8, uma por foco */}
+<GradienteAnimado cores={["var(--pink-100)", "#FFFFFF", "var(--graphite-100)"]} />
+
+{/* Nas telas de conta */}
+<MolduraDeConta fundo="gradiente" titulo="Entrar">…</MolduraDeConta>`}</code></pre>
+      <TokenTable groups={[{
+        group: t("Animated gradient (default)", "Gradiente animado (padrão)"),
+        tokens: [
+          { name: "--gradiente-animado-base", description: t("Page background behind the spots", "Fundo da página atrás dos focos"), light: "background", dark: "background" },
+          { name: "--gradiente-animado-1", description: t("Pair 1: dark spot", "Par 1: foco escuro"), light: "graphite-200 · 40%", dark: "graphite-600 · 40%" },
+          { name: "--gradiente-animado-2", description: t("Pair 1: light spot", "Par 1: foco claro"), light: "#FFFFFF", dark: "graphite-900" },
+          { name: "--gradiente-animado-3", description: t("Pair 2: mid spot", "Par 2: foco médio"), light: "graphite-100 · 65%", dark: "graphite-700 · 65%" },
+          { name: "--gradiente-animado-4", description: t("Pair 2: light spot", "Par 2: foco claro"), light: "graphite-50", dark: "graphite-800" },
+          { name: "--gradiente-animado-5", description: t("Pair 3: light spot", "Par 3: foco claro"), light: "#FFFFFF · 90%", dark: "graphite-900 · 90%" },
+          { name: "--gradiente-animado-6", description: t("Pair 3: dark spot", "Par 3: foco escuro"), light: "graphite-200 · 35%", dark: "graphite-600 · 35%" },
+        ],
+      }]} />
+    </div>
+  );
+}
+
 /* Gradiente da marca pronto para reuso (ex.: fundo por trás do header em Cabeçalhos e menus › Site) */
 export function FundoGradienteDaMarca({ dark, children }: { dark: boolean; children: React.ReactNode }) {
   const palette = dark ? DARK_PALETTE : LIGHT_PALETTE;
-  const blobColors = (dark ? DEFAULT_DARK : DEFAULT_LIGHT)
+  const blobColors = (dark ? MARCA_DARK : MARCA_LIGHT)
     .map(id => palette.find(e => e.id === id)?.blob)
     .filter(Boolean) as string[];
   return <GradientAnimBg dark={dark} blobColors={blobColors}>{children}</GradientAnimBg>;

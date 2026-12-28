@@ -78,6 +78,15 @@
   --crimson-900: #3A0909;
   --crimson-950: #220505;
 
+  /* ── Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo ── */
+  --gradiente-animado-base: var(--background);
+  --gradiente-animado-1: color-mix(in srgb, var(--graphite-200) 40%, transparent);
+  --gradiente-animado-2: #FFFFFF;
+  --gradiente-animado-3: color-mix(in srgb, var(--graphite-100) 65%, transparent);
+  --gradiente-animado-4: var(--graphite-50);
+  --gradiente-animado-5: color-mix(in srgb, #FFFFFF 90%, transparent);
+  --gradiente-animado-6: color-mix(in srgb, var(--graphite-200) 35%, transparent);
+
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive
      match (pure white, rgba alphas, fine-tuned grays) keep their raw value. */
@@ -256,6 +265,14 @@
 
 /* ── DARK MODE ── */
 .dark {
+  /* Gradiente animado: tons de grafite sobre o fundo escuro */
+  --gradiente-animado-base: var(--background);
+  --gradiente-animado-1: color-mix(in srgb, var(--graphite-600) 40%, transparent);
+  --gradiente-animado-2: var(--graphite-900);
+  --gradiente-animado-3: color-mix(in srgb, var(--graphite-700) 65%, transparent);
+  --gradiente-animado-4: var(--graphite-800);
+  --gradiente-animado-5: color-mix(in srgb, var(--graphite-900) 90%, transparent);
+  --gradiente-animado-6: color-mix(in srgb, var(--graphite-600) 35%, transparent);
   --background:        var(--graphite-950);
   --foreground:        #E4E9F0;
   --foreground-muted:  var(--graphite-300);
