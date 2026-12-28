@@ -260,9 +260,9 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
   <CartaoFlutuante className="absolute left-4 top-8" icone={<PenTool />} titulo="Design & UX" estado="Protótipo em validação" />
 </div>
 // Com ilustração (256 px de largura):
-<CartaoFlutuante icone={<Target />} titulo="Estratégia" ilustracao={<MiniIlustracao tipo="alvo" />} />
-<CartaoFlutuante icone={<Workflow />} titulo="Mapa do serviço" ilustracao={<MiniIlustracao tipo="jornada" />} />
-<CartaoFlutuante icone={<Sparkles />} titulo="Etapas aceleradas" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
+<CartaoFlutuante icone={<Target />} titulo="Estratégia de Produto" ilustracao={<MiniIlustracao tipo="alvo" />} />
+<CartaoFlutuante icone={<Workflow />} titulo="Service Design" ilustracao={<MiniIlustracao tipo="jornada" />} />
+<CartaoFlutuante icone={<Sparkles />} titulo="AI-Augmented Design" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
 // Vidro mais transparente, por cima da foto:
 <CartaoFlutuante vidro="transparente" icone={<PenTool />} titulo="Design & UX" estado="Protótipo em validação" />`}
       >
@@ -281,9 +281,9 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
           <CartaoFlutuante className="absolute bottom-6 right-6" atraso={0.6} tom="info" icone={<Search />} titulo={t("Research", "Pesquisa")} estado={t("Default glass", "Vidro padrão")} />
         </div>
         <div className="flex flex-wrap items-start justify-center gap-6 rounded-xl border border-border bg-background p-6">
-          <CartaoFlutuante icone={<Target />} titulo={t("Strategy", "Estratégia")} ilustracao={<MiniIlustracao tipo="alvo" />} />
-          <CartaoFlutuante atraso={0.3} icone={<Workflow />} titulo={t("Service map", "Mapa do serviço")} ilustracao={<MiniIlustracao tipo="jornada" />} />
-          <CartaoFlutuante atraso={0.6} icone={<Sparkles />} titulo={t("Faster steps", "Etapas aceleradas")} ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
+          <CartaoFlutuante icone={<Target />} titulo={t("Product Strategy", "Estratégia de Produto")} ilustracao={<MiniIlustracao tipo="alvo" />} />
+          <CartaoFlutuante atraso={0.3} icone={<Workflow />} titulo="Service Design" ilustracao={<MiniIlustracao tipo="jornada" />} />
+          <CartaoFlutuante atraso={0.6} icone={<Sparkles />} titulo="AI-Augmented Design" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
         </div>
       </SectionBlock>
 

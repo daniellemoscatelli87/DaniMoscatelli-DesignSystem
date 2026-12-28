@@ -29,9 +29,9 @@ Site, página de cases (prévia), hero: os três cartões em volta da foto.
   Pedido da dona do produto (28/12/2026): o vidro das tags de uma página de parceiros, feitas à mão só para ela, deixava ver mais da foto. Essa versão passa a ser uma variação do DS. Use `"transparente"` só com o cartão por cima da foto.
 
 ```tsx
-<CartaoFlutuante icone={<Target />} titulo="Estratégia" ilustracao={<MiniIlustracao tipo="alvo" />} />
-<CartaoFlutuante icone={<Workflow />} titulo="Mapa do serviço" ilustracao={<MiniIlustracao tipo="jornada" />} />
-<CartaoFlutuante icone={<Sparkles />} titulo="Etapas aceleradas" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
+<CartaoFlutuante icone={<Target />} titulo="Estratégia de Produto" ilustracao={<MiniIlustracao tipo="alvo" />} />
+<CartaoFlutuante icone={<Workflow />} titulo="Service Design" ilustracao={<MiniIlustracao tipo="jornada" />} />
+<CartaoFlutuante icone={<Sparkles />} titulo="AI-Augmented Design" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
 ```
 
 ## Variações e estados
