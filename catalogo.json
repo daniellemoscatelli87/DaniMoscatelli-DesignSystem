@@ -8,7 +8,7 @@
     "arquivosDeComponentes": 170,
     "componentesExportados": 504,
     "templatesEPadroesSoEmDemonstracao": 115,
-    "secoesComMarcacaoAMao": 51,
+    "secoesComMarcacaoAMao": 52,
     "tokens": 192,
     "paginas": 39,
     "ancoras": 311,
@@ -1500,7 +1500,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 396,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "BarraDeNumeros"
@@ -4292,7 +4292,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -6155,7 +6155,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 396,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "CardDeNavegacao"
@@ -6820,7 +6820,7 @@
         {
           "nome": "CartaoFlutuante",
           "tipo": "componente",
-          "linha": 41,
+          "linha": 51,
           "descricao": "",
           "props": [
             "icone",
@@ -6830,6 +6830,7 @@
             "flutuar",
             "atraso",
             "decorativo",
+            "vidro",
             "ilustracao",
             "className"
           ],
@@ -7144,7 +7145,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -8107,7 +8108,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "Conversa",
@@ -8252,7 +8253,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 345,
+          "linha": 352,
           "uso": "direto",
           "exports": [
             "DiagramaDeEcossistema"
@@ -10555,7 +10556,7 @@
           "ancora": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 396,
+          "linha": 403,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -10568,7 +10569,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 416,
+          "linha": 423,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -11740,7 +11741,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11752,7 +11753,7 @@
           "ancora": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 345,
+          "linha": 352,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -15011,7 +15012,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 416,
+          "linha": 423,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -15271,7 +15272,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -18077,7 +18078,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 416,
+          "linha": 423,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -19906,7 +19907,7 @@
           "ancora": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283,
+          "linha": 290,
           "uso": "direto",
           "exports": [
             "Simulacao",
@@ -26498,6 +26499,20 @@
     {
       "pagina": "secoes-site",
       "paginaRotulo": "Seções do site",
+      "ancora": "secoes-flutuantes",
+      "titulo": "Cartão flutuante e luzes",
+      "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
+      "linha": 248,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "CartaoFlutuante",
+        "LuzesDifusas",
+        "MiniIlustracao"
+      ]
+    },
+    {
+      "pagina": "secoes-site",
+      "paginaRotulo": "Seções do site",
       "ancora": "secoes-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
@@ -28846,7 +28861,7 @@
     },
     {
       "arquivo": "propostas/2026-12-28-cartao-flutuante-ilustracao.md",
-      "titulo": "Cartão flutuante com ilustração e mini ilustrações",
+      "titulo": "Cartão flutuante com ilustração, vidro transparente e mini ilustrações",
       "status": "proposta",
       "componente": "CartaoFlutuante em src/app/components/ui/cartao-flutuante.tsx (nova opção ilustracao) e MiniIlustracao em src/app/components/ui/mini-ilustracao.tsx (novo)"
     }
@@ -30649,25 +30664,25 @@
           "id": "secoes-simulacao",
           "titulo": "Simulação em etapas",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 283
+          "linha": 290
         },
         {
           "id": "secoes-ecossistema",
           "titulo": "Diagrama do ecossistema",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 345
+          "linha": 352
         },
         {
           "id": "secoes-numeros",
           "titulo": "Números e cards de navegação",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 396
+          "linha": 403
         },
         {
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 416
+          "linha": 423
         },
         {
           "id": "secoes-carrossel-depoimentos",

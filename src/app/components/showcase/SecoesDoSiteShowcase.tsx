@@ -249,8 +249,8 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         id="secoes-flutuantes"
         titulo={t("Floating card and diffuse lights", "Cartão flutuante e luzes difusas")}
         quando={t(
-          "CartaoFlutuante: small context cards over a hero photo, floating slowly; with ilustracao, a MiniIlustracao (target, journey or steps) shows the idea of each card. LuzesDifusas (from the FindLook DS): blurred brand lights behind a dark section or the hero photo. Both are decoration and stop with reduced motion.",
-          "CartaoFlutuante: cartõezinhos de contexto sobre a foto do hero, flutuando devagar; com ilustracao, uma MiniIlustracao (alvo, jornada ou etapas) mostra a ideia de cada cartão. LuzesDifusas (do DS da FindLook): luzes desfocadas da marca atrás de uma seção escura ou da foto do hero. Os dois são decoração e param com menos movimento.",
+          "CartaoFlutuante: small context cards over a hero photo, floating slowly; with ilustracao, a MiniIlustracao (target, journey or steps) shows the idea of each card; vidro “transparente” lets more of the photo show through. LuzesDifusas (from the FindLook DS): blurred brand lights behind a dark section or the hero photo. Both are decoration and stop with reduced motion.",
+          "CartaoFlutuante: cartõezinhos de contexto sobre a foto do hero, flutuando devagar; com ilustracao, uma MiniIlustracao (alvo, jornada ou etapas) mostra a ideia de cada cartão; vidro “transparente” deixa ver mais da foto. LuzesDifusas (do DS da FindLook): luzes desfocadas da marca atrás de uma seção escura ou da foto do hero. Os dois são decoração e param com menos movimento.",
         )}
         arquivo="ui/cartao-flutuante.tsx · ui/mini-ilustracao.tsx · ui/luzes-difusas.tsx"
         nomes={["CartaoFlutuante", "MiniIlustracao", "LuzesDifusas"]}
@@ -262,7 +262,9 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
 // Com ilustração (256 px de largura):
 <CartaoFlutuante icone={<Target />} titulo="Estratégia" ilustracao={<MiniIlustracao tipo="alvo" />} />
 <CartaoFlutuante icone={<Workflow />} titulo="Mapa do serviço" ilustracao={<MiniIlustracao tipo="jornada" />} />
-<CartaoFlutuante icone={<Sparkles />} titulo="Etapas aceleradas" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />`}
+<CartaoFlutuante icone={<Sparkles />} titulo="Etapas aceleradas" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
+// Vidro mais transparente, por cima da foto:
+<CartaoFlutuante vidro="transparente" icone={<PenTool />} titulo="Design & UX" estado="Protótipo em validação" />`}
       >
         <div className="dark relative isolate grid min-h-[26rem] place-items-center overflow-hidden rounded-xl border border-border bg-graphite-950 p-6">
           <LuzesDifusas variante="esquerda" />
@@ -272,6 +274,11 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
             <CartaoFlutuante className="absolute -right-2 top-1/2 sm:-right-8" atraso={0.6} tom="info" icone={<Search />} titulo={t("Research", "Pesquisa")} estado={t("User interviews", "Entrevistas com usuários")} />
             <CartaoFlutuante className="absolute bottom-6 left-4" atraso={1.2} tom="sucesso" icone={<Code2 />} titulo={t("Technology", "Tecnologia")} estado={t("Integration in progress", "Integração em andamento")} />
           </div>
+        </div>
+        <div className="relative isolate overflow-hidden rounded-xl border border-border">
+          <img src={FOTO} alt="" className="aspect-[16/9] w-full object-cover" />
+          <CartaoFlutuante vidro="transparente" className="absolute left-6 top-6" icone={<PenTool />} titulo="Design & UX" estado={t("Transparent glass", "Vidro transparente")} />
+          <CartaoFlutuante className="absolute bottom-6 right-6" atraso={0.6} tom="info" icone={<Search />} titulo={t("Research", "Pesquisa")} estado={t("Default glass", "Vidro padrão")} />
         </div>
         <div className="flex flex-wrap items-start justify-center gap-6 rounded-xl border border-border bg-background p-6">
           <CartaoFlutuante icone={<Target />} titulo={t("Strategy", "Estratégia")} ilustracao={<MiniIlustracao tipo="alvo" />} />

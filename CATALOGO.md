@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 170 arquivos de componentes em `src/app/components/ui/` com 504 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 101 propostas de componente.
+**Resumo:** 170 arquivos de componentes em `src/app/components/ui/` com 504 componentes exportados · 115 templates e padrões ainda só em demonstração · 52 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 101 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -526,7 +526,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/cartao-flutuante.tsx](src/app/components/ui/cartao-flutuante.tsx)
 - **Quando usar:** CartaoFlutuante (selo de contexto sobre uma foto do hero): Os cartõezinhos que flutuam sobre a foto de um hero ("Design & UX · Protótipo em validação", "Pesquisa · Entrevistas com usuários"), em sites e landing pages. Ícone na base, título e uma linha de estado com o ponto colorido.
 - **Componentes:**
-  - `CartaoFlutuante` (props: `icone`, `titulo`, `estado`, `tom`, `flutuar`, `atraso`, `decorativo`, `ilustracao`, `className`)
+  - `CartaoFlutuante` (props: `icone`, `titulo`, `estado`, `tom`, `flutuar`, `atraso`, `decorativo`, `vidro`, `ilustracao`, `className`)
 - **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`) · Hero › Hero (`hero#hero`)
 
 ### chart
@@ -1910,7 +1910,7 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `ImagemDeExemplo`<br>Imagem de exemplo (fictícia): um quadro nos tons da marca, no lugar da foto ou ilustração da página. | Hero › Hero (`hero#hero`) | [src/app/components/showcase/HeroShowcase.tsx:27](src/app/components/showcase/HeroShowcase.tsx#L27) |  | 2 |
 | `ExemploDeHero`<br>Hero de exemplo, com rolagem própria: selo, título, frase, ação e foto; a seção seguinte fica no branco da aba. | Hero › Hero (`hero#hero`) | [src/app/components/showcase/HeroShowcase.tsx:38](src/app/components/showcase/HeroShowcase.tsx#L38) | `Button`, `CabecalhoDoSite`, `CartaoFlutuante`, `Heading`, `HeroComAba`, `SeloSecao` | 3 |
 
-### 2.4 Seções com marcação feita à mão no próprio corpo (51)
+### 2.4 Seções com marcação feita à mão no próprio corpo (52)
 
 Seções que montam peças direto na página, sem componente local, com 3 ou mais elementos de estilo próprio. Antes de copiar uma delas, confira se a peça já existe na seção 1.
 
@@ -1961,6 +1961,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Overlays › Accordion (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:345](src/app/components/showcase/OverlaysShowcase.tsx#L345) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:200](src/app/components/showcase/SitePatternsShowcase.tsx#L200) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
 | Padrões do site › Divisores curvos (`site#site-curvas`) | [src/app/components/showcase/SitePatternsShowcase.tsx:626](src/app/components/showcase/SitePatternsShowcase.tsx#L626) | `CurvaSecao`, `EtiquetaDeSecao` | 3 |
+| Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`) | [src/app/components/showcase/SecoesDoSiteShowcase.tsx:248](src/app/components/showcase/SecoesDoSiteShowcase.tsx#L248) | `CartaoFlutuante`, `LuzesDifusas`, `MiniIlustracao` | 3 |
 | Seções do site › Botão do WhatsApp (`secoes-site#secoes-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:238](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L238) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
 | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:286](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L286) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:352](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L352) | `CurvaSecao` | 4 |
@@ -2341,7 +2342,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 | [Ícone ilustrado](propostas/2026-12-13-icone-ilustrado.md) | `IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx` | proposta |
 | [Gradiente animado vira componente (26 a 28/12/2026)](propostas/2026-12-26-gradiente-animado.md) | — | sem status |
-| [Cartão flutuante com ilustração e mini ilustrações](propostas/2026-12-28-cartao-flutuante-ilustracao.md) | `CartaoFlutuante em src/app/components/ui/cartao-flutuante.tsx (nova opção ilustracao) e MiniIlustracao em src/app/components/ui/mini-ilustracao.tsx (novo)` | proposta |
+| [Cartão flutuante com ilustração, vidro transparente e mini ilustrações](propostas/2026-12-28-cartao-flutuante-ilustracao.md) | `CartaoFlutuante em src/app/components/ui/cartao-flutuante.tsx (nova opção ilustracao) e MiniIlustracao em src/app/components/ui/mini-ilustracao.tsx (novo)` | proposta |
 
 ## 6. Páginas e âncoras do site
 

@@ -1,4 +1,4 @@
-# Cartão flutuante com ilustração e mini ilustrações
+# Cartão flutuante com ilustração, vidro transparente e mini ilustrações
 
 - **Status:** proposta
 - **Componente:** `CartaoFlutuante` em `src/app/components/ui/cartao-flutuante.tsx` (nova opção `ilustracao`) e `MiniIlustracao` em `src/app/components/ui/mini-ilustracao.tsx` (novo)
@@ -22,6 +22,11 @@ Site, página de cases (prévia), hero: os três cartões em volta da foto.
 - `MiniIlustracao({ tipo, selo?, className? })`:
   - `tipo`: `"alvo"`, `"jornada"` ou `"etapas"`;
   - `selo`: só em `etapas`, um rótulo curto antes da barra de avanço.
+- `CartaoFlutuante` ganha também `vidro?: "padrao" | "transparente"`, com padrão `"padrao"`:
+  - `"padrao"`: o fundo do card a 90% e desfoque médio, como antes;
+  - `"transparente"`: o fundo a 70%, desfoque maior, saturação de 150% e borda clara.
+
+  Pedido da dona do produto (28/12/2026): o vidro das tags de uma página de parceiros, feitas à mão só para ela, deixava ver mais da foto. Essa versão passa a ser uma variação do DS. Use `"transparente"` só com o cartão por cima da foto.
 
 ```tsx
 <CartaoFlutuante icone={<Target />} titulo="Estratégia" ilustracao={<MiniIlustracao tipo="alvo" />} />
@@ -33,6 +38,7 @@ Site, página de cases (prévia), hero: os três cartões em volta da foto.
 - **Alvo:** três opções, uma escolhida (rosa de selecionado), com uma seta tracejada até um alvo.
 - **Jornada:** uma pessoa e quatro etapas. Abaixo da linha pontilhada, a operação e os bastidores, ligados a cada etapa.
 - **Etapas:** cinco ícones numa linha que vai do claro à cor da marca, com a última etapa concluída e uma barra de avanço. O selo é opcional.
+- **Vidro:** padrão ou transparente, nos dois tipos de cartão (com e sem ilustração).
 - **Estados:** sem estados de interação, porque o cartão é decorativo. Ele flutua como o CartaoFlutuante e fica parado com "menos movimento".
 - **Cores:** só tokens (`primary`, `primary-suave`, `border`, `muted`, `muted-foreground`, `foreground`, `background`, `card`).
 
