@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 100 propostas de componente.
+**Resumo:** 170 arquivos de componentes em `src/app/components/ui/` com 504 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 101 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -526,7 +526,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/cartao-flutuante.tsx](src/app/components/ui/cartao-flutuante.tsx)
 - **Quando usar:** CartaoFlutuante (selo de contexto sobre uma foto do hero): Os cartõezinhos que flutuam sobre a foto de um hero ("Design & UX · Protótipo em validação", "Pesquisa · Entrevistas com usuários"), em sites e landing pages. Ícone na base, título e uma linha de estado com o ponto colorido.
 - **Componentes:**
-  - `CartaoFlutuante` (props: `icone`, `titulo`, `estado`, `tom`, `flutuar`, `atraso`, `decorativo`, `className`)
+  - `CartaoFlutuante` (props: `icone`, `titulo`, `estado`, `tom`, `flutuar`, `atraso`, `decorativo`, `ilustracao`, `className`)
 - **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`) · Hero › Hero (`hero#hero`)
 
 ### chart
@@ -1183,6 +1183,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `MiniGrafico` (props: `valores`, `tipo`, `tom`, `rotulo`, `pontoFinal`, `animar`, `className`)
 - **Onde ver:** Cards › Cards com gráfico (`cards#card-graficos`) · Cards › Carregando (esqueleto) (`cards#card-carregando`) · Cards › Arquitetura de informação (`cards#card-ia`)
+
+### mini-ilustracao
+
+- **Arquivo:** [src/app/components/ui/mini-ilustracao.tsx](src/app/components/ui/mini-ilustracao.tsx)
+- **Quando usar:** MiniIlustracao (pequena ilustração de uma ideia, para dentro de um cartão): Desenhos simples, feitos só com os tokens de cor do DS, que mostram uma ideia em vez de dizê-la. Nascem para o CartaoFlutuante com ilustração (prop `ilustracao`), mas cabem em qualquer cartão de até 256 px de largura.
+- **Componentes:**
+  - `MiniIlustracao` (props: `tipo`, `selo`, `className`)
+- **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`)
 
 ### moldura-de-conta
 
@@ -2333,6 +2341,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 | [Ícone ilustrado](propostas/2026-12-13-icone-ilustrado.md) | `IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx` | proposta |
 | [Gradiente animado vira componente (26 a 28/12/2026)](propostas/2026-12-26-gradiente-animado.md) | — | sem status |
+| [Cartão flutuante com ilustração e mini ilustrações](propostas/2026-12-28-cartao-flutuante-ilustracao.md) | `CartaoFlutuante em src/app/components/ui/cartao-flutuante.tsx (nova opção ilustracao) e MiniIlustracao em src/app/components/ui/mini-ilustracao.tsx (novo)` | proposta |
 
 ## 6. Páginas e âncoras do site
 

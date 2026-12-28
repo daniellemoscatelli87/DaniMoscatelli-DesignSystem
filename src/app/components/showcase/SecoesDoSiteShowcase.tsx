@@ -1,5 +1,5 @@
 import React from "react";
-import { BarChart3, BookOpen, Briefcase, Building, Code2, Database, Factory, GraduationCap, Handshake, HeartPulse, Landmark, LayoutGrid, LayoutTemplate, Leaf, Lightbulb, Megaphone, MessageCircle, Monitor, Network, Package, PenTool, Search, ShoppingBag, Sparkles, TrendingUp, Truck, Users, CircleCheck } from "lucide-react";
+import { BarChart3, BookOpen, Briefcase, Building, CircleCheck, Code2, Database, Factory, GraduationCap, Handshake, HeartPulse, Landmark, LayoutGrid, LayoutTemplate, Leaf, Lightbulb, Megaphone, MessageCircle, Monitor, Network, Package, PenTool, Search, ShoppingBag, Sparkles, Target, TrendingUp, Truck, Users, Workflow } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionBlock, ShowcaseCard, CodeBlock } from "./shared/SectionBlock";
 import { SecaoBotaoWhatsApp, SecaoCardDeRedeSocial, SecaoLinkDeRedeSocial, SecaoPilulaDeDestaque } from "./shared/SecoesRedesEDestaques";
@@ -8,6 +8,7 @@ import { CardDeArtigo } from "../ui/card-de-artigo";
 import { FaixaDeLogos } from "../ui/faixa-de-logos";
 import { Citacao } from "../ui/citacao";
 import { CartaoFlutuante } from "../ui/cartao-flutuante";
+import { MiniIlustracao } from "../ui/mini-ilustracao";
 import { Simulacao, MockDeCampo } from "../ui/simulacao";
 import { DiagramaDeEcossistema } from "../ui/diagrama-de-ecossistema";
 import { GradeDeCampos } from "../ui/campo";
@@ -248,16 +249,20 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         id="secoes-flutuantes"
         titulo={t("Floating card and diffuse lights", "Cartão flutuante e luzes difusas")}
         quando={t(
-          "CartaoFlutuante: small context cards over a hero photo, floating slowly. LuzesDifusas (from the FindLook DS): blurred brand lights behind a dark section or the hero photo. Both are decoration and stop with reduced motion.",
-          "CartaoFlutuante: cartõezinhos de contexto sobre a foto do hero, flutuando devagar. LuzesDifusas (do DS da FindLook): luzes desfocadas da marca atrás de uma seção escura ou da foto do hero. Os dois são decoração e param com menos movimento.",
+          "CartaoFlutuante: small context cards over a hero photo, floating slowly; with ilustracao, a MiniIlustracao (target, journey or steps) shows the idea of each card. LuzesDifusas (from the FindLook DS): blurred brand lights behind a dark section or the hero photo. Both are decoration and stop with reduced motion.",
+          "CartaoFlutuante: cartõezinhos de contexto sobre a foto do hero, flutuando devagar; com ilustracao, uma MiniIlustracao (alvo, jornada ou etapas) mostra a ideia de cada cartão. LuzesDifusas (do DS da FindLook): luzes desfocadas da marca atrás de uma seção escura ou da foto do hero. Os dois são decoração e param com menos movimento.",
         )}
-        arquivo="ui/cartao-flutuante.tsx · ui/luzes-difusas.tsx"
-        nomes={["CartaoFlutuante", "LuzesDifusas"]}
+        arquivo="ui/cartao-flutuante.tsx · ui/mini-ilustracao.tsx · ui/luzes-difusas.tsx"
+        nomes={["CartaoFlutuante", "MiniIlustracao", "LuzesDifusas"]}
         api={`<div className="relative isolate overflow-hidden">
   <LuzesDifusas variante="esquerda" />
   <img src="…" alt="" />
   <CartaoFlutuante className="absolute left-4 top-8" icone={<PenTool />} titulo="Design & UX" estado="Protótipo em validação" />
-</div>`}
+</div>
+// Com ilustração (256 px de largura):
+<CartaoFlutuante icone={<Target />} titulo="Estratégia" ilustracao={<MiniIlustracao tipo="alvo" />} />
+<CartaoFlutuante icone={<Workflow />} titulo="Mapa do serviço" ilustracao={<MiniIlustracao tipo="jornada" />} />
+<CartaoFlutuante icone={<Sparkles />} titulo="Etapas aceleradas" ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />`}
       >
         <div className="dark relative isolate grid min-h-[26rem] place-items-center overflow-hidden rounded-xl border border-border bg-graphite-950 p-6">
           <LuzesDifusas variante="esquerda" />
@@ -267,6 +272,11 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
             <CartaoFlutuante className="absolute -right-2 top-1/2 sm:-right-8" atraso={0.6} tom="info" icone={<Search />} titulo={t("Research", "Pesquisa")} estado={t("User interviews", "Entrevistas com usuários")} />
             <CartaoFlutuante className="absolute bottom-6 left-4" atraso={1.2} tom="sucesso" icone={<Code2 />} titulo={t("Technology", "Tecnologia")} estado={t("Integration in progress", "Integração em andamento")} />
           </div>
+        </div>
+        <div className="flex flex-wrap items-start justify-center gap-6 rounded-xl border border-border bg-background p-6">
+          <CartaoFlutuante icone={<Target />} titulo={t("Strategy", "Estratégia")} ilustracao={<MiniIlustracao tipo="alvo" />} />
+          <CartaoFlutuante atraso={0.3} icone={<Workflow />} titulo={t("Service map", "Mapa do serviço")} ilustracao={<MiniIlustracao tipo="jornada" />} />
+          <CartaoFlutuante atraso={0.6} icone={<Sparkles />} titulo={t("Faster steps", "Etapas aceleradas")} ilustracao={<MiniIlustracao tipo="etapas" selo="IA" />} />
         </div>
       </SectionBlock>
 

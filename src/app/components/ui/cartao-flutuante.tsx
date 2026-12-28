@@ -17,6 +17,9 @@ import { IconeComBase } from "./painel-dados";
  *   parado com "menos movimento". Entra subindo quando a página abre.
  * - É ilustração: fica com aria-hidden por padrão (`decorativo`). Posicione com className (absolute, top/left…).
  * - Ponto do estado: marca, sucesso, info ou aviso; o texto do estado diz o que é (nunca só a cor).
+ * - Com ilustração (`ilustracao`, por exemplo uma MiniIlustracao): o cartão fica com 256 px de largura, o ícone menor
+ *   (32 px) e o título na primeira linha, e a ilustração embaixo, na largura toda. Use quando a ideia de cada cartão
+ *   precisa ser vista, não só lida; no máximo três por foto.
  */
 
 const PONTO = { marca: "bg-primary", sucesso: "bg-success", info: "bg-info", aviso: "bg-warning" } as const;
@@ -30,10 +33,12 @@ export type CartaoFlutuanteProps = {
   /** Segundos de atraso da entrada e da flutuação. */
   atraso?: number;
   decorativo?: boolean;
+  /** Ilustração embaixo do título (por exemplo, <MiniIlustracao tipo="alvo" />). */
+  ilustracao?: React.ReactNode;
   className?: string;
 };
 
-function CartaoFlutuante({ icone, titulo, estado, tom = "marca", flutuar = true, atraso = 0, decorativo = true, className }: CartaoFlutuanteProps) {
+function CartaoFlutuante({ icone, titulo, estado, tom = "marca", flutuar = true, atraso = 0, decorativo = true, ilustracao, className }: CartaoFlutuanteProps) {
   const reduzir = useReducedMotion();
   return (
     <motion.div
@@ -44,9 +49,32 @@ function CartaoFlutuante({ icone, titulo, estado, tom = "marca", flutuar = true,
       transition={reduzir || !flutuar
         ? { duration: 0.4, delay: atraso }
         : { opacity: { duration: 0.4, delay: atraso }, y: { duration: 5, delay: atraso, repeat: Infinity, ease: "easeInOut" } }}
-      className={cn("flex w-max max-w-64 items-center gap-3 rounded-lg border border-border bg-card/90 py-2 pl-2 pr-4 shadow-md backdrop-blur-md", className)}
+      className={cn(
+        "flex rounded-lg border border-border bg-card/90 shadow-md backdrop-blur-md",
+        ilustracao ? "w-64 flex-col gap-3 p-3" : "w-max max-w-64 items-center gap-3 py-2 pl-2 pr-4",
+        className,
+      )}
     >
-      <IconeComBase tom="informativo" tamanho="md">{icone}</IconeComBase>
+      {ilustracao ? (
+        <>
+          <span className="flex min-w-0 items-center gap-3">
+            <IconeComBase tom="informativo" tamanho="sm">{icone}</IconeComBase>
+            <Texto titulo={titulo} estado={estado} tom={tom} reduzir={!!reduzir} />
+          </span>
+          {ilustracao}
+        </>
+      ) : (
+        <>
+          <IconeComBase tom="informativo" tamanho="md">{icone}</IconeComBase>
+          <Texto titulo={titulo} estado={estado} tom={tom} reduzir={!!reduzir} />
+        </>
+      )}
+    </motion.div>
+  );
+}
+
+function Texto({ titulo, estado, tom, reduzir }: { titulo: string; estado?: string; tom: keyof typeof PONTO; reduzir: boolean }) {
+  return (
       <span className="min-w-0">
         <strong className="block truncate text-body-sm font-bold text-foreground">{titulo}</strong>
         {estado && (
@@ -56,7 +84,6 @@ function CartaoFlutuante({ icone, titulo, estado, tom = "marca", flutuar = true,
           </span>
         )}
       </span>
-    </motion.div>
   );
 }
 
