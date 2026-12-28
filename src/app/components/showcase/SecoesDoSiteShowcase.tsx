@@ -8,6 +8,7 @@ import { CardDeArtigo } from "../ui/card-de-artigo";
 import { FaixaDeLogos } from "../ui/faixa-de-logos";
 import { Citacao } from "../ui/citacao";
 import { CartaoFlutuante } from "../ui/cartao-flutuante";
+import { ImagemDissolvida } from "../ui/imagem-dissolvida";
 import { Simulacao, MockDeCampo } from "../ui/simulacao";
 import { DiagramaDeEcossistema } from "../ui/diagrama-de-ecossistema";
 import { GradeDeCampos } from "../ui/campo";
@@ -267,6 +268,32 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
             <CartaoFlutuante className="absolute -right-2 top-1/2 sm:-right-8" atraso={0.6} tom="info" icone={<Search />} titulo={t("Research", "Pesquisa")} estado={t("User interviews", "Entrevistas com usuários")} />
             <CartaoFlutuante className="absolute bottom-6 left-4" atraso={1.2} tom="sucesso" icone={<Code2 />} titulo={t("Technology", "Tecnologia")} estado={t("Integration in progress", "Integração em andamento")} />
           </div>
+        </div>
+      </SectionBlock>
+
+      <SectionBlock
+        id="secoes-imagem-dissolvida"
+        titulo={t("Fading image", "Imagem dissolvida")}
+        quando={t(
+          "ImagemDissolvida: an image whose edge fades until it disappears into the section background, with no straight cut. For a cut-out photo resting on the bottom of a hero or a section.",
+          "ImagemDissolvida: uma imagem cuja borda vai sumindo até desaparecer no fundo da seção, sem corte reto. Para uma foto recortada apoiada na base de um hero ou de uma seção.",
+        )}
+        arquivo="ui/imagem-dissolvida.tsx"
+        nomes={["ImagemDissolvida"]}
+        api={`<ImagemDissolvida src="…" alt="…" width={1200} height={800} />
+<ImagemDissolvida src="…" alt="" borda="base" intensidade="forte" />`}
+      >
+        <div className="grid gap-6 sm:grid-cols-3">
+          {(["leve", "media", "forte"] as const).map(i => (
+            <figure key={i} className="m-0 flex flex-col gap-3">
+              <div className="overflow-hidden rounded-xl border border-border bg-background px-6 pt-6">
+                <ImagemDissolvida src={FOTO} alt="" intensidade={i} className="aspect-[4/5] rounded-t-lg object-cover" />
+              </div>
+              <figcaption className="text-body-sm text-muted-foreground">
+                {i === "leve" ? t("Light: the last 15%", "Leve: os últimos 15%") : i === "media" ? t("Medium (default): the last 30%", "Média (padrão): os últimos 30%") : t("Strong: half of the image", "Forte: a metade da imagem")}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </SectionBlock>
 
