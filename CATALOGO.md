@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 100 propostas de componente.
+**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 115 templates e padrões ainda só em demonstração · 51 seções com marcação feita à mão · 192 tokens · 39 páginas e 311 âncoras no site (https://designsystem.danimoscatelli.com.br) · 101 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -2333,6 +2333,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 | [Ícone ilustrado](propostas/2026-12-13-icone-ilustrado.md) | `IconeIlustrado em src/app/components/ui/icone-ilustrado.tsx` | proposta |
 | [Gradiente animado vira componente (26 a 28/12/2026)](propostas/2026-12-26-gradiente-animado.md) | — | sem status |
+| [Barra de números com ícone](propostas/2026-12-28-barra-de-numeros-icone.md) | `BarraDeNumeros em src/app/components/ui/barra-de-numeros.tsx (nova opção icone em cada número)` | proposta |
 
 ## 6. Páginas e âncoras do site
 

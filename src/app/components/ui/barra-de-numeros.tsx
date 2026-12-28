@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "./utils";
+import { IconeComBase } from "./painel-dados";
 
 /**
  * BarraDeNumeros (números de destaque de uma seção)
@@ -11,9 +12,13 @@ import { cn } from "./utils";
  * Responsiva pela própria largura: 2 × 2 abaixo de 40rem e todos lado a lado a partir dela, separados por linhas
  * finas; número e rótulo alinhados à mesma borda (esquerda, ou ao centro com `centralizar`). Números com algarismos de
  * mesma largura. Use só números reais e verificáveis: o DS não inventa dados.
+ *
+ * - icone (opcional, por número): um ícone de linha numa base cinza (IconeComBase informativo, 32 px), acima do número.
+ *   Use em todos os números ou em nenhum, para a faixa ficar alinhada. É decorativo: quem lê com leitor de tela ouve só
+ *   o número e o rótulo.
  */
 
-export type NumeroDaBarra = { valor: string; rotulo: string; detalhe?: string };
+export type NumeroDaBarra = { valor: string; rotulo: string; detalhe?: string; icone?: React.ReactNode };
 
 function BarraDeNumeros({ itens, centralizar = false, className }: { itens: NumeroDaBarra[]; centralizar?: boolean; className?: string }) {
   return (
@@ -22,7 +27,10 @@ function BarraDeNumeros({ itens, centralizar = false, className }: { itens: Nume
         {itens.map(n => (
           <div key={n.rotulo} className={cn("flex min-w-0 flex-col-reverse gap-1 bg-card p-4 @min-[40rem]/numeros:p-6", centralizar && "items-center text-center", itens.length === 3 && "last:col-span-2 @min-[40rem]/numeros:last:col-span-1")}>
             <dt className="text-body-sm text-muted-foreground">{n.rotulo}{n.detalhe && <span className="mt-1 block text-label">{n.detalhe}</span>}</dt>
-            <dd className="text-h2 font-bold leading-none tracking-[-0.03em] text-foreground tabular-nums">{n.valor}</dd>
+            <dd className={cn("text-h2 font-bold leading-none tracking-[-0.03em] text-foreground tabular-nums", n.icone && "flex flex-col gap-4", n.icone && centralizar && "items-center")}>
+              {n.icone && <IconeComBase tom="informativo" tamanho="sm">{n.icone}</IconeComBase>}
+              {n.icone ? <span>{n.valor}</span> : n.valor}
+            </dd>
           </div>
         ))}
       </dl>

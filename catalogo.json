@@ -12,7 +12,7 @@
     "tokens": 192,
     "paginas": 39,
     "ancoras": 311,
-    "propostas": 100
+    "propostas": 101
   },
   "componentes": [
     {
@@ -1479,7 +1479,7 @@
         {
           "nome": "BarraDeNumeros",
           "tipo": "componente",
-          "linha": 18,
+          "linha": 23,
           "descricao": "",
           "props": [
             "itens",
@@ -10567,7 +10567,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -15010,7 +15010,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -18038,7 +18038,7 @@
           "ancora": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406,
+          "linha": 408,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -28804,6 +28804,12 @@
       "titulo": "Gradiente animado vira componente (26 a 28/12/2026)",
       "status": "sem status",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-28-barra-de-numeros-icone.md",
+      "titulo": "Barra de números com ícone",
+      "status": "proposta",
+      "componente": "BarraDeNumeros em src/app/components/ui/barra-de-numeros.tsx (nova opção icone em cada número)"
     }
   ],
   "paginas": [
@@ -30622,7 +30628,7 @@
           "id": "secoes-saiba-prosa",
           "titulo": "Saiba mais e texto longo",
           "arquivo": "src/app/components/showcase/SecoesDoSiteShowcase.tsx",
-          "linha": 406
+          "linha": 408
         },
         {
           "id": "secoes-carrossel-depoimentos",

@@ -387,15 +387,17 @@ logos={[{ nome: "Empresa", src: "/logos/branco.svg", silhueta: true }]}   // só
         id="secoes-numeros"
         titulo={t("Numbers and navigation cards", "Números e cards de navegação")}
         quando={t(
-          "BarraDeNumeros: three or four real numbers of a section (2 × 2 on phones). CardDeNavegacao: a whole card that leads to another page, with a grey hover and an arrow.",
-          "BarraDeNumeros: três ou quatro números reais de uma seção (2 × 2 no celular). CardDeNavegacao: um card inteiro que leva a outra página, com hover cinza e seta.",
+          "BarraDeNumeros: three or four real numbers of a section (2 × 2 on phones), with an optional icon above each number (on all of them or on none). CardDeNavegacao: a whole card that leads to another page, with a grey hover and an arrow.",
+          "BarraDeNumeros: três ou quatro números reais de uma seção (2 × 2 no celular), com um ícone opcional acima de cada número (em todos ou em nenhum). CardDeNavegacao: um card inteiro que leva a outra página, com hover cinza e seta.",
         )}
         arquivo="ui/barra-de-numeros.tsx · ui/card-de-navegacao.tsx"
         nomes={["BarraDeNumeros", "CardDeNavegacao"]}
         api={`<BarraDeNumeros itens={[{ valor: "15+", rotulo: "anos de experiência" }]} />
+<BarraDeNumeros itens={[{ valor: "15+", rotulo: "anos de experiência", icone: <Briefcase /> }]} />
 <CardDeNavegacao href="/servicos/" icone={<LayoutGrid />} titulo="Serviços" descricao="…" />`}
       >
         <BarraDeNumeros itens={[{ valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }, { valor: "00", rotulo: t("example number", "número de exemplo") }]} />
+        <BarraDeNumeros itens={[{ valor: "00", rotulo: t("example number with icon", "número de exemplo com ícone"), icone: <Briefcase /> }, { valor: "00", rotulo: t("example number with icon", "número de exemplo com ícone"), icone: <BarChart3 /> }, { valor: "00", rotulo: t("example number with icon", "número de exemplo com ícone"), icone: <LayoutGrid /> }]} />
         <GradeDeCards className="md:grid-cols-3 gap-4">
           <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<LayoutGrid />} titulo={t("Services", "Serviços")} descricao={t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes.")} /></ItemDaGrade>
           <ItemDaGrade><CardDeNavegacao href="#secoes-numeros" icone={<Handshake />} titulo={t("Partners", "Parceiros")} descricao={t("Professionals who join our projects.", "Profissionais que somam aos nossos projetos.")} /></ItemDaGrade>
